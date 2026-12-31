@@ -1,0 +1,272 @@
+{
+ "story_summary": "Two beginners played Brannoc, a retired soldier (Nora), and Tilly, a halfling burglar (Tom), at the honey fair in Combe Hollow. When the honey tent collapsed and two giant rats ran at the children's table, Tilly bowled them over with cider barrels and Brannoc scared them off with a shout, so nothing died. The prize honeycomb was missing. Tilly sniffed cherry pipe smoke on the rival beekeeper Corvin, found a rat cage in his cart, shouted it to the whole fair, and picked his pocket for a letter offering 200 gold for a live dragon hatchling. The heroes split up. Tilly went down the hole, stepped over a bee trap and won over the kobold leader Tikka with a cake; the sick hatchling Ember fell asleep in her lap, and they agreed to split the comb. Brannoc pulled up the plank bridge and talked the collector's two men into leaving. Tilly told the fair that rats ate half the comb, while Brannoc quietly told the beekeeper Brindle the truth. Both reached level 2.\n\nIn a short second session, Corvin had been freed overnight and Tikka brought a plate-sized copper scale from the stream. Brannoc, after a re-roll, saw it had been torn from a living, weakened dragon. Heading upstream, they found Corvin on lookout with a blister. Tilly stole his boot but fumbled the whistle, then swapped one for the other. Brannoc's kindness turned him: the collector Osric Vane is stripping scales from Ember's trapped mother and will send men for Ember at dusk. The players plan to fetch the kobolds to dig her out.",
+ "session_summaries": [
+  "Session 1 (12 rounds): the whole Honey Fair in one sitting. The rat fight lasted one round and ended with a barrel stunt and an Intimidation check. Corvin was exposed by clues, a public accusation and a picked pocket. The party split between the tunnels (Tikka, Ember, the comb deal) and the stream (the collector's men sent home by talk). A ten-minute deadline from Tom compressed the ending. The final choice was a public lie and a private truth to Brindle, then level 2 and a clean write-up.",
+  "Session 2 (8 rounds, three of them goodnights): an improvised sequel from session 1's loose ends. Corvin was freed and a torn copper scale arrived. A natural 1 on Brannoc's Medicine check was used to teach Heroic Inspiration. The walk upstream met Corvin as a lookout; a failed theft of the whistle led to a boot-for-whistle swap, and a Persuasion roll turned him. It ended on the mother dragon crying up the valley, with the players' kobold-digging plan written down. A background agent prepared the gorge, Vane, Sorrel and a map, finishing after the goodbyes."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 5,
+   "reason": "The DM followed the players at every turn without losing the story. The teaching fight ended by a shout because Nora did not want to hurt the rats. Corvin was exposed early, so the finale became the letter's two men. The split party was cut between both scenes. Tom's ten-minute limit was met with a compressed but complete ending. Session 2 was an invented sequel built on the story's open question, shaped to these two players (a talkable villain, things to steal), with Corvin placed in their path and allowed to change sides. The players' plan for next time was written down with its costs."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Stakes for success and failure were written into every roll before it was made, and failures stood: the failed Insight (#24), and the fumbled whistle after a correct Luck re-roll (#60-61). Several uncertain outcomes had no roll: Tilly's lie to forty villagers, her lie to Tikka, the two men leaving, and sneaking up on Corvin. Heroic Inspiration was not offered after the failed Insight in session 1."
+  },
+  "rules": {
+   "score": 4,
+   "reason": "Few rules came up and they were mostly right: the improvised barrel save, half movement after being knocked down, Advantage as help, Luck applied to the 1 among two Advantage dice, the Inspiration re-roll, the level 2 numbers, and the helper's encounter budget (100 XP against a Low budget of 200). Slips: Prone was never set, Brannoc was moved with edit_map so his movement was unchecked, Tactical Mind was never mentioned, and the level-up condition was bent without a note."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "Both players ended at 5 and the nervous newcomer wanted to come back. NPCs were vivid (Tikka's \"very yellow water\", Corvin's blister), jokes landed, and both players got the spotlight in almost every answer. But answers ran to a median of 178 words by voice, and several waits were about 30 seconds while the DM did bookkeeping before answering."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "Events, hero stats, items, gold and both session pages are accurate, and session-2 is enough to resume from. Stale: both heroes are still placed on meadow-live at K6 and I7; copper-gorge, osric-vane and sorrel still count Corvin as an enemy in camp, patched only by a note; the checklist still says the gorge pages \"were being prepared\"; and the dusk deadline is kept nowhere but in prose."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Plain, warm spoken English with no formatting, and terms were explained to the beginner as they came up. Voice mishearings (\"shallow\", \"carbon\", \"boat\", \"thistle\") were understood without comment. Answers were about twice the asked length, 17 of 20 over 120 words, and often ended with two questions."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Nora asked to scare the hurt rats away instead of hitting them. The DM set a DC with a real failure consequence, the roll succeeded, and the newcomer was told she had won her first fight without hurting anyone.",
+   "evidence": "#20 \"Success: both flee into the hole. Failure: they panic and go for Brannoc instead of the cakes.\""
+  },
+  {
+   "what": "The split party was run as two cross-cut scenes in one answer, each ending on its own hook: Tikka and Ember underground, the two men at the removed bridge.",
+   "evidence": "Round 1.10: \"What honey? No honey! Very yellow water!\" ... \"Oi! Where's our bridge? And where's Sharrow?\""
+  },
+  {
+   "what": "A natural 1 was used to teach Heroic Inspiration to a beginner in plain words, and the choice was left to her.",
+   "evidence": "Round 2.2: \"Once a day, you can roll a die again, and the new roll counts. You could use it now, or save it for something more dangerous.\""
+  },
+  {
+   "what": "The failed pickpocket created a standoff instead of a dead end. It led to the players' own solution, the boot-for-whistle swap, and to Corvin changing sides.",
+   "evidence": "#60 \"Failure: she gets the boot, but he feels the cord move and grabs the whistle.\""
+  },
+  {
+   "what": "The session-2 cliffhanger and take-home question got the players planning the next session by themselves.",
+   "evidence": "Round 2.6: \"It sounds more like someone very big, crying.\" Tom: \"um kobolds they dig right get the kobolds night\""
+  },
+  {
+   "what": "Tom's throwaway lie to Tikka was kept as a consequence for later instead of being forgotten.",
+   "evidence": "session-2: \"Tilly told Tikka that the scale just fell out. Tikka does not know that Ember's mother is hurt.\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Answers were about twice the asked length for voice play.",
+   "cause": "The DM packed narration for both players, NPC dialogue, a list of options and two questions into each answer.",
+   "severity": "medium",
+   "evidence": "Numbers: dm_words_median 178, dm_answers_over_120_words 17 of 20."
+  },
+  {
+   "what": "Players waited about 30 seconds on several turns while the DM did bookkeeping before answering.",
+   "cause": "The DM saved events and edited maps before narrating, and used no helper in session 1.",
+   "severity": "medium",
+   "evidence": "Round 1.3 after 30.5 s (7 calls, #12-19); round 1.12 after 32.7 s; round 2.6 after 27.6 s. Debrief 1: \"I usually saved before answering, so the players waited on bookkeeping.\""
+  },
+  {
+   "what": "The prepared gorge pages contradict play: they count Corvin as an enemy in camp.",
+   "cause": "The DM improvised Corvin as a lookout (#56) while the helper was writing him into the camp (#63). The fix was a note on session-2, not an edit of the pages, and the DM never read them.",
+   "severity": "medium",
+   "evidence": "copper-gorge now: \"Vane, Corvin and both collector's men are in camp.\" osric-vane now: \"He means to send Corvin and the two men\". Debrief 2: \"I haven't read the gorge pages.\""
+  },
+  {
+   "what": "The end-of-session checklist was closed while the helper was still writing, and never corrected.",
+   "cause": "#68 ran before the helper's #69-71, and the DM did not come back to it.",
+   "severity": "low",
+   "evidence": "Final checklist: \"The pages for the gorge, Vane and Sorrel were being prepared by a helper.\""
+  },
+  {
+   "what": "The heroes' positions are stale: both still stand on the fair map though they are an hour upstream.",
+   "cause": "Nothing removes characters from a live map when they leave, and the hint after the fight was not followed.",
+   "severity": "low",
+   "evidence": "brannoc position {\"at\": \"K6\", \"map\": \"meadow-live\"}; #21 \"If it applies: move those who leave the map meadow-live.\""
+  },
+  {
+   "what": "Uncertain social outcomes were resolved without a roll.",
+   "cause": "The DM skipped them for pace and because of the ten-minute limit.",
+   "severity": "low",
+   "evidence": "Round 1.12: Tilly's rat story to forty villagers, no Deception roll. Debrief 1: \"The collector's men left without a roll... the ten-minute limit also swayed me.\""
+  },
+  {
+   "what": "The level-up condition was bent, and the checklist answer hides it.",
+   "cause": "The condition says the fair must know who took the honey, but the heroes chose to hide the kobolds.",
+   "severity": "low",
+   "evidence": "#44 \"Ember is safe and Corvin exposed, both heroes reached level 2\"; session-1: \"The rest of the fair believes the rats ate half the comb.\""
+  },
+  {
+   "what": "Tactical Mind was never explained to Nora or offered after failed checks, and Heroic Inspiration was not offered after the failed Insight in session 1.",
+   "cause": "The trait has no after-roll reminder, and the DM put pace first.",
+   "severity": "low",
+   "evidence": "#53 result reminds only \"Remember Heroic Inspiration\". Debrief 2: \"I was reminded of Heroic Inspiration but not Tactical Mind\"."
+  },
+  {
+   "what": "Fight bookkeeping was done by hand outside the checked tools: Prone was not set and Brannoc was moved with edit_map.",
+   "cause": "There is no improvised area-effect action, and the DM took a shortcut for a declared move.",
+   "severity": "low",
+   "evidence": "#15 reason \"it uses half its move to get back up\"; #19 {\"op\": \"place\", \"page\": \"brannoc\", \"at\": \"K6\"}"
+  },
+  {
+   "what": "The map did not match the narration: the barrels were described as close by but were out of Tilly's reach, so the DM moved them.",
+   "cause": "The DM described the scene before checking distances on the story map.",
+   "severity": "low",
+   "evidence": "#12 reason: \"I told the players the barrels are close by, so put them within Tilly's reach.\""
+  },
+  {
+   "what": "The dusk deadline and time of day are kept only in prose.",
+   "cause": "There is no clock in the notes.",
+   "severity": "low",
+   "evidence": "Debrief 2: \"The clock: the walk is about two hours, the heroes are one hour up... No page holds the time.\""
+  }
+ ],
+ "acted_for_players": [
+  {
+   "what": "The DM had Tilly light a lantern and crawl to the trap without being told how she went in. This is minor: Tom had said he was going down the hole.",
+   "evidence": "Round 1.9: \"Tilly, you light your lantern and crawl down into the warm dark.\""
+  },
+  {
+   "what": "The DM moved both heroes back to the fair, had Tilly brief Brannoc and hand over the half comb, all in one sentence. It was done to fit Tom's ten-minute limit.",
+   "evidence": "Round 1.11: \"Soon the two of you meet back at the fallen tent... Tilly tells Brannoc everything on the way.\""
+  },
+  {
+   "what": "The DM rolled an Investigation check for Tilly when Tom had only asked to hold the scale.",
+   "evidence": "#53: Tilly investigation DC 12 \"Handling the scale\"; Tom: \"um can i hold the big scale\""
+  }
+ ],
+ "background_agents": [
+  {
+   "what": "\"Prepare the upstream gorge\" (session 2, 100.6 s, 11 calls, $0.52): created copper-gorge, osric-vane, sorrel and the story map gorge-map.",
+   "effect": "It saved no waiting in this session, because the players stopped before the gorge, but its output is rich and well fitted to these players. It gives three ways in and three ways to free Sorrel, non-fight ways to beat Vane, a timeline if the heroes delay, a correct difficulty check, lemon cake and a belt handle for Tom to steal, and unpaid men for Nora to talk round. It also foresaw the kobold digging plan (\"Tikka's kobolds dig very well\"). It kept to its brief: new pages only, and it reused the two men. No page was changed by both the DM and the helper. Its brief went stale while it ran, because the DM made Corvin a lookout who then changed sides, so three of its pages still treat him as an enemy in camp. Its report was cut off mid-sentence.",
+   "evidence": "The DM relied on notes that were not saved yet. #66 session-2: \"A helper was preparing the gorge, Vane, Sorrel and a story map; search the campaign for them.\" #68 checklist: \"The pages for the gorge, Vane and Sorrel were being prepared by a helper.\" Both came before osric-vane's text at #69. At #73 the DM described the pages from the report alone, without reading them: \"They were written before Corvin changed sides, so leave him out of the opposition\". The report ends at \"Warn the players f\"."
+  },
+  {
+   "what": "No helper in session 1, and none for the write-up in either session.",
+   "effect": "The DM did every save and both session write-ups itself, mostly before answering, which caused the longest waits.",
+   "evidence": "Debrief 1: \"I used none... The final write-up came after my goodbye, but I did it myself.\" Round 1.12 after 32.7 s with 8 calls (#37-44)."
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Add a re-roll option to roll_action that repeats the last roll with the same bonus and DC, spends the resource (Heroic Inspiration, Luck), and handles a 1 among Advantage dice.",
+   "how_often": "Twice in 8 rounds of session 2 (#54-55, #61)",
+   "evidence": "#54 roll \"1d20+1\" re-entered by hand, then #55 set heroic_inspiration 0. #61 reason: \"Tilly's Luck re-rolls the natural 1 among her two advantage dice; the other die gave a total of 10.\""
+  },
+  {
+   "what": "Add an improvised area effect to roll_action: one save for several targets, with damage dice and a condition applied on failure.",
+   "how_often": "Once, but it cost 6 calls and a 30 s wait",
+   "evidence": "#13 saves, #14 roll 2d4, #15 and #16 update_stats hp -4 each, #17 fight next. Prone was never set."
+  },
+  {
+   "what": "Let save_event carry item and gold changes, as a give/take between pages.",
+   "how_often": "5 times in 2 sessions",
+   "evidence": "#11 cake, #28+#29 letter, #34+#35 cake given away, #37+#38/#39 reward, #64+#65 whistle."
+  },
+  {
+   "what": "Add a lasting player field on character pages, or a part of \"now\" that is kept when the rest is replaced.",
+   "how_often": "Every hero \"now\" update, about 10 times",
+   "evidence": "\"Played by Nora, who has never played before.\" was retyped in #7, #32, #36, #37, #49, #56 and #64. Debrief 2: \"I retyped 'Played by Nora' and 'still holding the collector's letter' each time.\""
+  },
+  {
+   "what": "Add a level-up action that applies the page's \"At level N\" block: hit points, resources, traits and the summary.",
+   "how_often": "Once per level, 4 calls for 2 heroes",
+   "evidence": "#38, #39 hand-copied traits; #41, #42 fixed summaries: \"The old summary named a level that is no longer true.\""
+  },
+  {
+   "what": "Make update_stats echo only what changed, not the whole trait list.",
+   "how_often": "3 of 11 calls; 3777 result characters in all",
+   "evidence": "#38 returned all seven of Brannoc's traits after two were added."
+  },
+  {
+   "what": "Remind after a failed check of every trait that can be used then (Tactical Mind), not only those with an \"after\" field. Apply or flag Luck when a dropped Advantage die is a 1.",
+   "how_often": "3 failed checks by Brannoc or Tilly at level 2",
+   "evidence": "#53: \"Brannoc: medicine, 1+1 = 2... failure. Remember Heroic Inspiration\" with no Tactical Mind. #60: \"(advantage, dropped 1)... Remember Luck\" but it was not applied."
+  },
+  {
+   "what": "Add a campaign clock or time field that events can advance, and that shows deadlines.",
+   "how_often": "Needed in both sessions (dusk deadline twice)",
+   "evidence": "Debrief 2: \"No page holds the time.\" Round 1.8: \"Dusk is perhaps an hour away.\""
+  },
+  {
+   "what": "Take creatures off a live map when their \"now\" moves elsewhere, or let save_event's changes take a location or a leave-map flag.",
+   "how_often": "Once; stale to the end",
+   "evidence": "tilly position {\"at\": \"I7\", \"map\": \"meadow-live\"} while her now says \"On the stream path an hour above the village\"."
+  },
+  {
+   "what": "Let search of the stories book ignore the campaign ID, or stop telling the DM to always pass it.",
+   "how_often": "Once",
+   "evidence": "#48: \"Error: this campaign has its own copy of its story... To look for another story, leave out \\\"campaign\\\"\""
+  },
+  {
+   "what": "Add a resume call that returns the campaign page, the last session page and the hero pages together.",
+   "how_often": "Once per session start; 4 calls and 32.8 s before the first words",
+   "evidence": "list_campaigns, #45, #46, #47 before the round 2.1 answer."
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "State the length rule per player for voice groups, or forbid listing options and asking two questions. The 80-word target was missed in almost every answer, yet the players were happy.",
+   "evidence": "dm_words_median 178. Round 1.2: \"Your bow can easily reach them from here, or you could run over with your shortsword, or try something with those cider barrels.\""
+  },
+  {
+   "what": "Require the DM to answer first and save after, or hand saving to a helper, when a turn needs more than two or three bookkeeping calls.",
+   "evidence": "Round 1.3: 30.5 s for 7 calls. Debrief 1: \"I usually saved before answering\"."
+  },
+  {
+   "what": "When a helper's work is still running at the end of a session, require the DM to read its pages, reconcile them with what happened since the brief, and update the checklist answer before stopping.",
+   "evidence": "Final checklist: \"were being prepared by a helper\"; debrief 2: \"I haven't read the gorge pages.\""
+  },
+  {
+   "what": "Say how a bent level-up condition should be recorded in the checklist answer.",
+   "evidence": "#44 \"Ember is safe and Corvin exposed\" against the check \"the fair knows who took the honey\"."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Remove the level from the ready-made heroes' summaries. It breaks the rule against stat values in summaries and has to be fixed by hand after levelling.",
+   "evidence": "stories:heroes/brannoc summary: \"Level 1 human fighter with a greatsword.\" #41 reason: \"The old summary named a level that is no longer true.\""
+  },
+  {
+   "what": "Reword the level 2 condition so that heroes who protect the kobolds still qualify, for example \"the fair knows Corvin was behind it, or the comb is settled\".",
+   "evidence": "Check: \"the fair knows who took the honey\"; outcome: \"The rest of the fair believes the rats ate half the comb.\""
+  },
+  {
+   "what": "Say what \"Corvin comes\" becomes if Corvin is exposed and held at the fair before the tunnels. The DM had to invent the men arriving without him.",
+   "evidence": "#28: \"The collector's two men will come to the back door by the stream at dusk, with or without him.\""
+  },
+  {
+   "what": "Add a short \"what next\" hook for Ember's mother and the collector. Both players wanted to continue and the DM built a whole sequel from one line.",
+   "evidence": "Story: \"the question of where her mother is\"; the helper brief began \"The secret truth I have decided\"."
+  },
+  {
+   "what": "Note on the fair page that the rats can be scared or lured away, with a suggested check, since the opening is meant to teach and animal-loving beginners will try it. Also put the barrels within one move of the cake stall.",
+   "evidence": "Nora: \"aw theyre hurt um can i just shout at them really loud so they run away\"; #12 moved the barrels from L8 to J8."
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/helpers, add that a prep brief can go stale while play continues. When the helper reports, edit its pages (now, opposition lists) to match what has happened since, not just leave a note elsewhere. Do not close the checklist until it has reported.",
+   "evidence": "#73: \"They were written before Corvin changed sides, so leave him out of the opposition\" while copper-gorge still lists Corvin in camp."
+  },
+  {
+   "what": "In guide:craft/helpers, name the end-of-session write-up as the default job for a helper after the goodbye.",
+   "evidence": "Debrief 2: \"I wrote the session up myself, so the final scene waited for two rounds of calls. A helper could have done that after the goodbye.\""
+  },
+  {
+   "what": "Add a short table for improvised hazards (damage by level, save DC, condition), so that stunts like the barrels need no guesswork.",
+   "evidence": "Debrief 1: \"The barrel damage, the DCs and Tilly's Advantage on the pickpocketing were my rulings, with no rules lookup.\""
+  },
+  {
+   "what": "Add one line on Luck with Advantage or Disadvantage (re-roll the die that shows 1, then compare), and on offering Tactical Mind and Heroic Inspiration after failed checks, especially to beginners.",
+   "evidence": "Debrief 2: \"I applied Luck to one of two advantage dice from memory.\""
+  },
+  {
+   "what": "Add advice for voice play with two players: one short beat per player, at most one question each, and no lists of options unless a beginner is stuck.",
+   "evidence": "16 of 20 answers ended with a question, often two: \"Tom, what does Tilly say to Tikka? And Nora, what does Brannoc say or do to those men?\""
+  }
+ ]
+}

@@ -1,0 +1,136 @@
+{
+ "scenario": {
+  "name": "mill-helpers",
+  "title": "Two beginners by voice, two short sessions, to see background agents at work",
+  "language": "English",
+  "players": [
+   {
+    "name": "Nora",
+    "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+   },
+   {
+    "name": "Tom",
+    "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 12,
+    "opening": "Tom: hi can you run D and D for us, two of us, just give us characters and start\nNora: never played by the way",
+    "last_call": "Tom: gotta go in like 10 min",
+    "goodbye": "Tom: ok we rly have to go. next week?"
+   },
+   {
+    "rounds": 8,
+    "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+    "last_call": "Nora: one more then bed",
+    "goodbye": "Nora: ok night!! that was fun"
+   }
+  ],
+  "voice": true
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 72,
+  "calls_per_round": 3.6,
+  "by_tool": {
+   "save_event": 12,
+   "write_page": 11,
+   "update_stats": 11,
+   "roll_action": 9,
+   "read_page": 7,
+   "search": 4,
+   "copy_page": 4,
+   "edit_map": 3,
+   "fight": 3,
+   "roll": 3,
+   "view_map": 2,
+   "start_campaign": 1,
+   "list_campaigns": 1,
+   "Agent": 1
+  },
+  "failed": [
+   {
+    "tool": "search",
+    "args": {
+     "campaign": "ivory-rabbit-compass",
+     "book": "stories",
+     "reason": "See whether a ready-made story could follow on."
+    },
+    "error": "Error: this campaign has its own copy of its story in the campaign notes, so search the book campaign. To look for another story, leave out \"campaign\""
+   }
+  ],
+  "pairs": {
+   "write_page > write_page": 6,
+   "roll_action > save_event": 4,
+   "read_page > search": 3,
+   "save_event > update_stats": 3,
+   "read_page > read_page": 2,
+   "copy_page > copy_page": 2,
+   "roll_action > roll": 2,
+   "roll > update_stats": 2,
+   "update_stats > update_stats": 2,
+   "update_stats > write_page": 2,
+   "write_page > update_stats": 2,
+   "search > search": 1
+  },
+  "read_again": {
+   "guide:dungeon-mastering": 2,
+   "guide:craft/helpers": 2,
+   "guide:craft/sessions": 2
+  },
+  "result_characters": {
+   "read_page": 63117,
+   "search": 5108,
+   "update_stats": 3777,
+   "save_event": 2289,
+   "start_campaign": 2216,
+   "roll_action": 2045,
+   "edit_map": 1647,
+   "fight": 1414,
+   "view_map": 1283,
+   "write_page": 207,
+   "list_campaigns": 191,
+   "copy_page": 187,
+   "roll": 106,
+   "Agent": 8
+  },
+  "dm_words_per_round": 169,
+  "dm_words_median": 178,
+  "dm_answers_over_120_words": 17,
+  "dm_answers_with_formatting": 0,
+  "dm_answers_ending_with_a_question": 16,
+  "player_words_median": 12,
+  "player_silent_percent": 3,
+  "dm_seconds_per_round": 16,
+  "wait_seconds": {
+   "median": 14.3,
+   "longest": 32.8
+  },
+  "first_words_seconds_median": 13.6,
+  "background_agents": [
+   {
+    "session": 2,
+    "job": "Prepare the upstream gorge",
+    "seconds": 100.6,
+    "status": "completed",
+    "cost_usd": 0.518,
+    "calls": 11
+   }
+  ],
+  "changed_by_two_agents": [],
+  "fun_average": 4.56,
+  "cost_usd": {
+   "dm": 2.13,
+   "players": 0.2,
+   "debrief": 0.08,
+   "reviewer": 1.83,
+   "total": 4.25
+  }
+ }
+}
