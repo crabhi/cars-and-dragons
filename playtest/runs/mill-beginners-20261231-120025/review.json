@@ -1,0 +1,227 @@
+{
+ "story_summary": "Two beginners played The Silent Mill over two short sessions. Nora took Tilly, a halfling burglar with a pet mouse, and Tom took Big Brannoc, a soldier whose sword is \"mostly for pie\". At Alder Ford they talked a mob down with one question and got the reeve to hold the village until dawn. A detour to the bakery turned up button-paying bread thieves and a trader called Vessa. They followed footprints into the reeds, laid down their weapons for the goblin leader Skrit and found the missing boy Pip safe. At the mill, Pip's button got the miller Odo to confess he had sold the shrine's bell. As the drowned climbed out, Tilly sneaked Odo away, while Brannoc unjammed the wheel, jumped to a stone in the river and held two dead villagers with a song about gravy. Vessa arrived, sleepless, and handed the bell back. Tilly rang it like a lullaby and hung it in the shrine, and the dead lay down. At dawn both heroes apologised to the goblins in public. In session 2 they investigated a year-old warning scratched in the shrine. They found a chisel marked A.R. and a refused gold coin stamped with a closed eye. Odo named his former mill hand Ansa Reed and a polite man in grey gloves. They reached the inn by a goblin path, and Tilly got Ansa off a roof unseen while Brannoc kept the man talking. Ansa revealed there are three bells and he already has two. The session stopped as he asked Brannoc whether anyone guards the bell at night.",
+ "session_summaries": [
+  "Session 1 (16 rounds): Setup, with Tilly for Nora and Big Brannoc for Tom. They calmed the mob at the ford, collected clues at the bakery, and made peace with Skrit's goblins by laying down their weapons and offering a pie. Pip was found safe and Odo confessed. Tilly sneaked Odo out (22 vs DC 13), Brannoc jumped to the washing stone (18 vs DC 10) and held the drowned with a gravy song (19 vs DC 12). Vessa brought the bell back for free. Two rounds of bell saves and one missed slam followed. With ten minutes left, the walk down to the shrine and the hanging of the bell were narrated in one paragraph. Dawn brought the reward and the public apology to the goblins. Nobody took any damage.",
+  "Session 2 (8 rounds): Recap, then the scratched warning in the shrine. An Investigation roll of 18 found the chisel marked A.R., and Tom's poke behind the altar found a closed-eye coin with NO scratched beside it. Odo, asked kindly and given his pie, named Ansa Reed and the man in grey gloves and handed over 4 gp in wages. Skrit led them upriver. Tilly fetched Ansa off the stable roof (Stealth 26) while Brannoc sat with the man and failed a Perception roll (10 vs 13) on his pockets. Ansa revealed there are three bells. It ended on a cliffhanger because Nora had to go to bed."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "Very strong bending. Tom's bakery detour became the main clue source, 'being loud' became a real tactic, Nora's lullaby idea shaped the ending, and session 2 was built from the thread Tom asked about, with his look behind the altar rewarded. It loses a point because the bell was simply delivered free by Vessa with no talk or cost, the DM offered option menus and hints nearly every round ('Remember, the bell itself is still with Vessa'), and the climax was narrated for the players, including Tilly hanging the bell."
+  },
+  "dice": {
+   "score": 3,
+   "reason": "Every roll stated its stakes beforehand and all results stood, including the bad ones: the apron woman resisted twice and Brannoc's Perception failed. The weak spot is the finish. An unsubdued zombie that had just attacked then 'shuffles after the bell' down two floors with no further saves, attacks or initiative. The DM also invented disadvantage on all four bell saves, which tilted them towards the players, and the bell was obtained with no check."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "The bonuses were right: Stealth +7, Athletics +5, Investigation +4, Perception +3, flat Charisma for Performance, the zombie's +0 Wisdom save, and slam +3 against AC 16. The DCs of 10, 12 and 13 match guide:craft/difficulty, although the DM never opened that page. Against that, there was no initiative once a zombie attacked, and the bell's 'until the end of its next turn' was handled loosely. Heroic Inspiration and the heroes' abilities were never mentioned to the players. Level 2 was judged 'earned' but neither applied nor announced across two sessions. evaluate_action was never used."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "The players' asides were 5 almost throughout, with a 4.8 average. Both players got equal spotlight, and each player's style was served: Nora talked and sneaked, Tom wandered and joked. The turns were short (234 words), the NPC voices were memorable (Skrit, Berta, Odo), and there was real tension at the trapdoor ('Those grey fingers properly gave me the creeps'). Both sessions closed well inside real time limits, the second on a strong cliffhanger."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "The session pages are detailed enough to resume from and include next-time notes. The gold is correct: 14 − 0.6 + 12.5 = 25.9, though the DM doubted it in the debrief. But the copied pages are stale. Odo is still 'Drunk, ashamed and lying', Pip is still 'hiding with the goblins', and the bell page still says Vessa 'wants 20' and does not say it is hung. Tilly's page says she still has the frog button, which she slid under Odo's door. Vessa has no page, and Hilde's page lacks her dawn promise. Session-1 contradicts itself in places ('Not done yet', and an 'Unresolved' item later replaced)."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Natural, warm British-flavoured English that matches the players' register, with distinct voices and good comic timing ('Good evening, knees. You may cross.'). Rules terms were avoided or explained for the newcomer."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "The DM reused the note's own phrasing for Skrit's acceptance of the apology, which paid off a running joke with real feeling.",
+   "evidence": "\"It is received,\" he says, a little unsteadily, \"with pleasure.\""
+  },
+  {
+   "what": "Tom's off-quest bakery detour was turned into the investigation hub: the buttons, the formal goblin note and the Vessa lead.",
+   "evidence": "\"Kindly make the next one larger. There is a growing child.\" (#7)"
+  },
+  {
+   "what": "Skrit's advice made Tom's loud, silly character a legitimate tactic, and the story's 'stop at running water' was used for the washing-stone plan, with stakes stated before the roll.",
+   "evidence": "#25: 'The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.'"
+  },
+  {
+   "what": "Two players claiming the same hero was handled gracefully, and a real disagreement (reeds or mill) was put back to the players instead of being decided for them.",
+   "evidence": "\"Tilly wants the reeds and Brannoc wants the mill. Talk it over: which is it?\""
+  },
+  {
+   "what": "Session 2 was improvised from the story's one open question into a new villain and a cliffhanger, saved as a thread page with the truth marked as changeable.",
+   "evidence": "#60 '**Truth (secret, can change until seen):** Ansa Reed...'; \"He already had the other two.\""
+  },
+  {
+   "what": "A failed roll was kept as a failure and still gave a hook.",
+   "evidence": "#71 Perception 10 vs 13: 'all you can tell is that his left hand never leaves the left one.'"
+  }
+ ],
+ "problems": [
+  {
+   "what": "The climax was resolved by narration. After the apron woman resisted the bell and attacked, she and Sunday Best simply followed down to the shrine, and the DM narrated Tilly hanging the bell.",
+   "cause": "Tom's ten-minute warning. The DM chose speed over rolls and wrote the outcome, including dawn and the reward, into the notes (#38) before narrating it.",
+   "severity": "medium",
+   "evidence": "\"Then she shuffles after the bell, and Sunday Best falls in behind... **Tilly reaches up and hangs the bell.**\" Debrief: 'stopped rolling saves on the way to the shrine'"
+  },
+  {
+   "what": "The DM invented disadvantage on all four of the drowned's saves against the bell.",
+   "cause": "A reward for the lullaby idea, with no basis in the bell's page, applied a second time without the players doing anything new.",
+   "severity": "low",
+   "evidence": "#32, #33, #35, #36 'Wisdom save, disadvantage thanks to the lullaby'"
+  },
+  {
+   "what": "No initiative or turn structure once a zombie attacked. Brannoc's jump back to the bank went unrolled, although the same jump out had needed DC 10.",
+   "cause": "The DM treated the scene as free-form for pace.",
+   "severity": "low",
+   "evidence": "Debrief: 'I skipped initiative, let Brannoc jump back without a roll'"
+  },
+  {
+   "what": "Nora did not learn her character was a halfling until the last round of session 1. Neither player was ever told about Luck, Sneak Attack, Heroic Inspiration or Second Wind.",
+   "cause": "Heroes were offered 'in one line about who they are' and nothing prompted the DM to follow up later.",
+   "severity": "medium",
+   "evidence": "Nora: \"what's a halfling, is that me? Have I been small this whole time?\""
+  },
+  {
+   "what": "The bell arrived with no effort from the players. Vessa drove up and handed it over before Tilly spoke.",
+   "cause": "The story's allowance to bring the bell sooner was combined with time pressure. The story's 'can be talked down to nothing' was skipped rather than played.",
+   "severity": "low",
+   "evidence": "\"Is this about the bell?\" says Vessa, before Tilly has got a word out... \"No charge. Just take it.\""
+  },
+  {
+   "what": "Copied NPC and item pages were never updated, so they contradict the session log. Vessa has no page.",
+   "cause": "The DM appended everything to session pages. copy_page creates pages with the story's pre-play summary and nothing flags that they have gone stale.",
+   "severity": "medium",
+   "evidence": "End notes: odo-the-miller 'Drunk, ashamed and lying about goblins'; pip 'hiding with the goblins'; the-drowned-bell 'wants 20'; tilly 'Has Pip's second frog button, to show to his father'"
+  },
+  {
+   "what": "Level 2 was declared 'earned' in the notes but never applied or announced, in either session.",
+   "cause": "No XP was tracked and the guide gives no prompt on when to level. The DM deferred it twice.",
+   "severity": "low",
+   "evidence": "session-1: 'They have not been told about gaining a level'; session-2: 'They have earned level 2 and have not been told'"
+  },
+  {
+   "what": "The DM used a fact the players had never been told, and Hilde's knowledge was never delivered: eleven drowned, and her grandmother hearing the bell.",
+   "cause": "No record of which facts have been revealed to the players.",
+   "severity": "low",
+   "evidence": "\"Nobody has bowed to her in forty years.\" Debrief: 'the players never heard about the eleven drowned'"
+  },
+  {
+   "what": "Resuming session 2 cost 13 calls before the first word to the players, including re-reading two guide pages and the whole story page.",
+   "cause": "No resume tool exists. The guide says to read the last session and the characters, but the DM read every page.",
+   "severity": "low",
+   "evidence": "Round 2.1: list_campaigns, read guide:dungeon-mastering, #44–#56"
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "A resume_campaign call that returns the last session page, the player characters with their current stats, and one-line summaries of the other pages.",
+   "how_often": "Once per continued session. It took 13 calls here.",
+   "evidence": "Round 2.1: #44 search, then #46–#54 nine read_page calls. Debrief: 'One \"resume campaign\" call could return the last session, the characters and linked pages.'"
+  },
+  {
+   "what": "copy_page should return a short confirmation instead of the full text, accept a notes/append field, and take several source pages in one call.",
+   "how_often": "8 copies. 5 were followed at once by write_page and 3 by another copy.",
+   "evidence": "pairs: 'copy_page > write_page': 5, 'copy_page > copy_page': 3. #1–#5 copied the heroes and then appended the players' choices. copy_page returned 7,106 characters of text the DM had just read."
+  },
+  {
+   "what": "One call to read a whole story: the main page plus all its sub-pages, with maps rendered inline.",
+   "how_often": "Once per new campaign: 7 consecutive reads here, plus view_map and read_page pairs on the shrine twice.",
+   "evidence": "Round 1.3: read_page hilde, odo, pip, skrit, bell, mill, shrine in a row. #57 and #58 were view_map plus read_page on the same shrine page."
+  },
+  {
+   "what": "Let roll take several creatures in one call, for example the same save for a group, with one result per creature.",
+   "how_often": "Twice in one short scene. It would be constant in real fights.",
+   "evidence": "#32 and #33, then #35 and #36: identical DC 13 Wisdom saves for the two drowned."
+  },
+  {
+   "what": "A combined end-of-turn save: one call that appends to the session log and applies stat changes on several pages.",
+   "how_often": "Most rounds with a state change: 'write_page > update_stats' 5 times and 'write_page > write_page' 8 times.",
+   "evidence": "#14 and #15, #38–#40, #41–#43, #62 and #63, #64 and #65."
+  },
+  {
+   "what": "List add/remove operations in update_stats, so one inventory item can change without resending the array.",
+   "how_often": "5 of 9 update_stats calls.",
+   "evidence": "#8, #10, #15, #43 and #66 each resent Brannoc's whole carrying_extra to change one pie."
+  },
+  {
+   "what": "A warning when a copied page's summary is unchanged although session notes linked to it record changes, or a status field on write_page.",
+   "how_often": "It affected at least 6 pages by the end.",
+   "evidence": "Debrief 2: 'Campaign pages were stale. Odo's summary still says \"Drunk, ashamed and lying\"'; suggestion: 'Have write_page on a session point out linked pages that weren't updated.'"
+  },
+  {
+   "what": "Scope story searches to the campaign's own story by default once a campaign is running.",
+   "how_often": "Once here.",
+   "evidence": "#55 returned stories:glass-barrow/deed, isaura-vane and prior-sunniva for a Silent Mill query."
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "In a beginner's first scenes, the DM must tell each player what their character visibly is (species, size) and name one or two things they are good at. It should offer abilities such as Heroic Inspiration or Luck when they first become relevant.",
+   "evidence": "\"Have I been small this whole time?\"; debrief: 'I never told Tom about Heroic Inspiration'"
+  },
+  {
+   "what": "When real time runs short, the DM may cut scenes but must not resolve a live threat without dice or narrate a player character's decisive action. It should ask for one final declared action and roll once.",
+   "evidence": "\"**Tilly reaches up and hangs the bell.**\" after the apron woman had just passed her save (#35)"
+  },
+  {
+   "what": "When an NPC's or item's situation changes, its own page (summary included) must be updated, not only the session log. Every named NPC who has been met gets a page.",
+   "evidence": "Vessa has no page; the-drowned-bell still reads 'wants 20'; the pip summary still reads 'hiding with the goblins'"
+  },
+  {
+   "what": "Outcomes should be written to notes after they are narrated and the players have responded, not before.",
+   "evidence": "#38 recorded 'Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces' before the narration. Debrief: 'I saved the dawn scene and reward before narrating them.'"
+  },
+  {
+   "what": "Advancement must be resolved at session end: either apply the level and tell the players, or record explicitly that none was earned.",
+   "evidence": "session-2: 'They have earned level 2 and have not been told; do it at the start.' This is the second deferral."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Reconcile the shrine page with the night scene: 'most stand empty now' against one zombie per hero. Say where the other drowned are or how many have woken.",
+   "evidence": "Debrief 1: 'The shrine page says most niches stand empty, but the story sends one dead per hero. I didn't resolve that.'"
+  },
+  {
+   "what": "Give Hilde's lore a trigger (for example, she tells it if asked about the mill or the river), so the flood and the grandmother's bell reach the players.",
+   "evidence": "Hilde 'Knows that the flood forty years ago drowned eleven people' was never told to the players, yet the DM narrated 'forty years'."
+  },
+  {
+   "what": "Give Vessa her own page with a short scene, covering what she wants and how talking her down works, so the bell hand-over is a played moment even when she is moved into the heroes' path.",
+   "evidence": "\"No charge. Just take it.\" came before Tilly spoke. Vessa exists only as two lines on the bell page."
+  },
+  {
+   "what": "Add a 'tell the player' line to each ready-made hero: species and size, plus the two abilities to mention first.",
+   "evidence": "The Tilly page states 'halfling' only in the summary and stats. Nora learned it in round 1.16."
+  },
+  {
+   "what": "Add a line on what the heroes earn at the end (level 2 or not) and one or two seeds for the scratched warning, since a follow-up session naturally starts there.",
+   "evidence": "The story's endings say only 'who carved a fresh warning into the shrine last year'. The DM invented Ansa, the closed-eye coin and three bells from nothing (#60, #72)."
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/sessions, 'Continuing', give a concrete minimal reading list and say the guide's craft pages need not be re-read every session.",
+   "evidence": "Session 2 re-read guide:dungeon-mastering and guide:craft/sessions, then all nine campaign pages. read_again: 'guide:dungeon-mastering': 2, 'guide:craft/sessions': 2."
+  },
+  {
+   "what": "Add advice on ending quickly when players announce a time limit: compress travel, keep one decisive roll, and leave the final act to the players.",
+   "evidence": "Tom: 'we have to leave in about ten minutes'. The DM answered 'Short and quick from here!' and then narrated the whole shrine descent with no rolls."
+  },
+  {
+   "what": "Say when to grant situational advantage or disadvantage on a monster's save against an item, and that a creative bonus applies once unless the players add something new.",
+   "evidence": "#35 and #36 reused 'disadvantage for the lullaby' on the second ring. Debrief: 'The disadvantage for the lullaby was my invention.'"
+  },
+  {
+   "what": "In 'Ending a session', add when and how to level characters, with a link to the level-up pages. For the ready-made heroes that is stories:vlci-zima/hrdinove-2-urovne.",
+   "evidence": "The guide says only 'Update the pages of the characters: hit points, spell slots, items, experience'. The DM deferred level 2 twice."
+  },
+  {
+   "what": "In running-fights, state the minimum structure for a slow, single-threat scene: when initiative may be skipped, and that a hostile creature in reach still acts each round.",
+   "evidence": "After #37 the apron woman, unlulled and adjacent to Brannoc, made no further attacks all the way down to the shrine."
+  },
+  {
+   "what": "Make the DC table easier to find from guide:dungeon-mastering, or surface it in the roll tool's description. The DM set every DC without ever opening it.",
+   "evidence": "Debrief 1: 'I set DCs of 13, 10 and 12 by feel, without reading the difficulty page'. Debrief 2 says the same."
+  }
+ ]
+}

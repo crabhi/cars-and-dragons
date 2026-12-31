@@ -34,55 +34,61 @@
   "reviewer": "fable"
  },
  "metrics": {
-  "rounds": 16,
-  "calls": 60,
-  "calls_per_round": 3.8,
+  "rounds": 24,
+  "calls": 94,
+  "calls_per_round": 3.9,
   "by_tool": {
-   "write_page": 16,
-   "read_page": 15,
+   "read_page": 28,
+   "write_page": 28,
+   "roll": 11,
+   "update_stats": 9,
    "copy_page": 8,
-   "roll": 8,
-   "update_stats": 7,
-   "search": 2,
-   "view_map": 2,
-   "list_campaigns": 1,
+   "search": 4,
+   "view_map": 3,
+   "list_campaigns": 2,
    "start_campaign": 1
   },
   "failed": [],
   "pairs": {
-   "read_page > read_page": 11,
+   "read_page > read_page": 20,
+   "write_page > write_page": 8,
+   "roll > write_page": 6,
    "copy_page > write_page": 5,
    "write_page > update_stats": 5,
-   "roll > write_page": 4,
+   "read_page > search": 4,
+   "roll > roll": 4,
    "copy_page > copy_page": 3,
-   "roll > roll": 3,
-   "read_page > search": 2,
-   "write_page > write_page": 2,
-   "update_stats > update_stats": 2,
-   "search > list_campaigns": 1,
-   "list_campaigns > read_page": 1,
-   "start_campaign > read_page": 1
+   "update_stats > update_stats": 3,
+   "list_campaigns > read_page": 2,
+   "view_map > read_page": 2,
+   "search > read_page": 2
   },
-  "read_again": {},
+  "read_again": {
+   "guide:dungeon-mastering": 2,
+   "stories:silent-mill": 2,
+   "guide:craft/sessions": 2,
+   "stories:silent-mill/shrine": 2
+  },
   "result_characters": {
-   "read_page": 19713,
+   "read_page": 44528,
    "copy_page": 7106,
-   "search": 2487,
+   "search": 5817,
+   "view_map": 1518,
    "start_campaign": 1281,
-   "view_map": 1096,
-   "update_stats": 774,
-   "roll": 537,
-   "write_page": 296,
-   "list_campaigns": 60
+   "update_stats": 1133,
+   "roll": 731,
+   "write_page": 574,
+   "list_campaigns": 335
   },
-  "dm_words_per_round": 252,
+  "dm_words_per_round": 234,
   "dm_seconds_per_round": 16,
-  "fun_average": 4.83,
+  "fun_average": 4.8,
   "cost_usd": {
-   "dm": 1.14,
-   "players": 0.24,
-   "debrief": 0.05,
-   "total": 1.43
+   "dm": 1.75,
+   "players": 0.33,
+   "debrief": 0.08,
+   "reviewer": 1.61,
+   "total": 3.77
   }
  }
 }

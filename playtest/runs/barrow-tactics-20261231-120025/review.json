@@ -1,0 +1,241 @@
+{
+ "story_summary": "Three level 3 heroes (Ghazra the orc paladin, Lucan the tiefling bard, Torra the goliath barbarian) arrive in Hollin End on the morning its barrow has turned to glass. A crowned dead king inside writes backward: \"It is over. Who sits next?\" Lucan reads it aloud. Reeve Maud Tarrant offers 100 gold to keep him in, then admits her family's taboo and takes them to Osbern's tomb. Osbern's ghost confesses that he hid the deed to spare his son. Lucan's first plea fails, the skeleton archers raise their bows, and Torra jumps on a coffin. After one round of fighting, an oath that the king wrote \"willing\" makes Osbern read the deed and vanish. The heroes speak the name Hareth, enter the hill as guests, and propose a rota of sitters, which the king accepts. Prior Sunniva Orme, who came to burn him, sees her house's name on the deed and volunteers to sit first. Lady Isaura Vane strikes out her land grab and agrees to relieve Sunniva at sunrise. Thirty-four villagers sign up. Lucan tells Hareth how his wife Ysolde waited, and receives her sword. He trades it to the mercenary captain Dorrick for his word and for help stopping the canons' dawn mirror, which Brother Aldous abandons after reading Sunniva's letter. Hareth signs the valley over to those who sit, eats bread under the stars and turns to dust at sunrise. The session ends on four knocks from beneath the seat.",
+ "session_summaries": [
+  "Session 1 (20 rounds, the whole adventure): opening at the glass hill; the rhyme and the king's writing; Osbern's tomb with a failed persuasion, one round of combat and a successful oath; the talk with Hareth and the rota idea; Sunniva and Isaura turned in turn; terms signed at the well; Stillwater traded to Dorrick; Aldous turned on the road with a natural 20; Hareth relieved and dead at sunrise; the heroes declared level 4; cliffhanger of four knocks from under the seat."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The DM followed a talk-first group all the way without forcing a fight. It honoured Oskar's jump against two 'hold' votes, merged three diverging plans almost every round, and invented Aldous's overnight mirror run when the camps collapsed early. Player words were woven into outcomes (Dev's 'your boy' slip, Torra stealing the name at the door). Marks off because a story billed as hard and two to three sessions was over in one evening with one combat round, and every faction turned at first contact with no price paid. All three players noticed. The DM also twice spoke for characters, handing Sunniva the water secret through Ghazra."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Every roll carried stakes written out for success and failure beforehand, and all results stood, including the double-low failure at #13 that brought the bows up. Marks off for giving Torra the first move by fiat instead of initiative, for honouring a Dodge declared before the fight, and for a second roll at the same goal and DC two rounds later (#32). Persuasion DCs were unchecked estimates and usually came with advantage."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "What was used was mostly right: rage halving 8 to 4, advantage on the raging Athletics check, three-quarters cover as AC 19, Dodge disadvantage, Lay on Hands 15 to 11, Divine Sense costing Channel Divinity, short-rest recovery of one rage and one Channel Divinity. But the fight opened outside the initiative rules, and Mags's wrong claim that being hit keeps rage up went uncorrected (the guide's Rage text has no such clause). evaluate_action and the difficulty page were never opened. Only one round of combat tested the rules at all."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "Player asides were 5 almost throughout (average 4.95), and the narration earned it: brisk pacing, each player addressed by name every round, real humour, and endings that landed emotionally. It is not a 5 because the group asked for hard with real fights and got one round of combat; Mags, Dev and Oskar each said so at the end ('I barely got to use my tactics in anger', 'the villains came round a bit easily', 'my maul only got a skeleton's bow')."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "Resources on the character pages match play (Ghazra's Lay on Hands 11 and Channel Divinity 2, Torra 32 hp and 3 rages, Lucan untouched), and session-1 is a good handover with player wishes and open threads. But Torra's page still says she carries the king's rent, which session-1 says lies with the graves. The stillwater page still places the sword on the table at T3. The tomb map and five full-hit-point undead pages are stale. The canon count is inconsistent and unrecorded. The detailed running log was replaced by three lines, and a broken [[deed]] link was ignored for about ten saves."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Natural, idiomatic English with distinct NPC voices (Dorrick's 'colleague', Sunniva's humming, Hareth's exactness), short clear paragraphs, and no stiffness or rules jargon dumped on the players."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "A failed roll explained through the player's own mistake: Dev called the king Osbern's 'boy', and the double-low persuasion roll became Osbern flinching at exactly that word. The failure cost them, with bows raised, but did not close the scene.",
+   "evidence": "#13: 1d20+7 = 9 (dice: 1, 2); \"Not my boy. My boy died in his bed, an old man with grandchildren. *That's what I did.*\""
+  },
+  {
+   "what": "A fight and a negotiation ran at once: Osbern spent his turn listening while his archers shot, leaving the players a live choice between swinging and swearing.",
+   "evidence": "\"He could be at Torra's throat in a moment. He doesn't move. '*Willing*,' he says.\" Mags: \"a fight and a negotiation at once, where not swinging might be the winning move.\""
+  },
+  {
+   "what": "Stakes for both outcomes were written into every roll before it was made, so results could not be softened afterwards.",
+   "evidence": "#32 reason: \"Success: Osbern stops the bones and reads the sheet out himself. Failure: he asks what Lucan left out, and the bones keep fighting.\""
+  },
+  {
+   "what": "The DM handled Oskar jumping the queue with humour rather than a ruling: Torra shouted the name before Lucan could say it, and the king's reaction made it better than the planned moment.",
+   "evidence": "\"So much for Lucan's big moment. The king has shut his eyes... 'Again, some time. Not now. I would like to look forward to it.'\""
+  },
+  {
+   "what": "The players chained story pieces into a scheme the DM let pay off: Ysolde's story earned the sword, and the sword bought Dorrick and his help against the mirror.",
+   "evidence": "Dev: \"Ysolde's story buys the sword and the sword buys the captain to deal with the mirror, which is the most satisfying scheme I've had all session.\" #51 = 25 against 15."
+  },
+  {
+   "what": "Hareth's ending, and the DM's honest explanation of why no roll was asked for the relieving.",
+   "evidence": "\"'Is there any bread?' he asks.\" / \"I didn't ask you to roll for 'you are relieved' because he'd waited three hundred years to hear it, and there was no way it could miss.\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "A hard, tactical, two-to-three-session story ended in one session with a single round of combat, against a group that asked for 'something hard... with real fights'.",
+   "cause": "Each faction's 'turns when' condition was applied the moment it was met, with no roll, cost or counter-move, all on day 1. Only Aldous was invented as pushback, and he fell to one roll. The story gives no guidance for an early clean sweep.",
+   "severity": "high",
+   "evidence": "DM debrief: \"That made a 'hard' adventure rather easy: one round of combat all evening.\" Dev: \"the villains came round a bit easily\". Oskar: \"I'd have liked one more real scrap.\""
+  },
+  {
+   "what": "Combat started without initiative for Torra: the DM promised her the first move and placed her at the top of the order by fiat, though the skeletons (18) and Osbern (17) had bows already raised.",
+   "cause": "A promise made in narration ('if you go, you go first') before any roll. No surprise or initiative mechanism was consulted.",
+   "severity": "medium",
+   "evidence": "\"The bows are up and Torra is quicker than they are, so if you go, you go first.\" #31: \"Order: Torra, archers, Osbern, Lucan, Ghazra.\" Debrief: \"I let Torra act before initiative, because I had promised Oskar the first move.\""
+  },
+  {
+   "what": "Ghazra's Dodge, declared before the fight began, was applied to the first volley although she rolled initiative 2 and had not yet acted.",
+   "cause": "The DM carried the pre-combat stance in its head instead of resolving it within the turn order.",
+   "severity": "low",
+   "evidence": "#16 Ghazra's initiative = 2; #27 \"shoots at Ghazra, who is dodging\" with disadvantage."
+  },
+  {
+   "what": "A player's incorrect rules claim went uncorrected: Mags said taking damage keeps rage up.",
+   "cause": "The DM did not check the Rage text. The guide says rage is extended only by an attack roll, a forced save or a bonus action.",
+   "severity": "low",
+   "evidence": "Mags: \"Torra, you've been hit, so your rage holds even if you don't swing\". Guide, barbarian class features, Duration: \"Make an attack roll against an enemy... Force an enemy to make a saving throw... Take a Bonus Action to extend your Rage.\""
+  },
+  {
+   "what": "The DM spoke for player characters and handed over a key lever. Ghazra 'tells' Sunniva about the water, which no player said that round, and that is one of Sunniva's two turning conditions. Torra was also given a line because another player asked for it.",
+   "cause": "Compressing a three-way scene to reach the faction's turn quickly.",
+   "severity": "medium",
+   "evidence": "\"Ghazra tells her about the water too. That's what makes her sit down on Torra's rock.\" / \"'Sunniva what?' says Torra, because Ghazra asked her to be nice and get a name.\""
+  },
+  {
+   "what": "The canon count is inconsistent: six canons became seven, then three at the cart, then four by the mirror.",
+   "cause": "NPC group sizes were kept only in prose. The notes at #50 say 'Three of the six canons, led by Brother Aldous', which conflicts with the narration.",
+   "severity": "low",
+   "evidence": "\"Three of mine stayed. Brother Aldous took the other three\"; \"Three figures in white are pushing\"; \"four tired canons sitting around it\"."
+  },
+  {
+   "what": "Final notes contradict each other and the narration about items.",
+   "cause": "Stats set at #36 were never cleared after Torra handed the purse over in round 1.9, and the stillwater page was copied at #53 without editing.",
+   "severity": "medium",
+   "evidence": "torra stats: \"carrying\": \"the king's rent, 80 gold pieces, not hers\" against session-1: \"The king's rent, 80 gold pieces, was left with the graves.\" The stillwater page: \"It lies on a stone table at T3\", though Dorrick has it."
+  },
+  {
+   "what": "Leftover combat state: the tomb map still shows Torra, Ghazra and Lucan in the tomb, and five undead pages remain at full hit points after they 'lie down'.",
+   "cause": "No cleanup step when a fight ends; the map was never updated after creation.",
+   "severity": "low",
+   "evidence": "Final notes list tomb-map, osbern-tarrant (hp 22) and tomb-archer-1 to 4 (hp 13). Debrief: \"Lucan moved to the doorway, but I didn't update the map.\""
+  },
+  {
+   "what": "A broken link warning was ignored for about ten consecutive saves.",
+   "cause": "The copy of the deed was named the-deed-of-the-seat while the DM wrote [[deed]]. The warning names the missing page but not the near match.",
+   "severity": "low",
+   "evidence": "#35 to #56: \"These links lead to pages that do not exist yet: deed.\""
+  },
+  {
+   "what": "The same goal was rolled twice at the same DC and advantage two rounds apart (getting Osbern to read the sheet).",
+   "cause": "The first failure's consequence was framed as an escalation, after which the NPC invited a second attempt. It is defensible, but it reduces the weight of the failed roll.",
+   "severity": "low",
+   "evidence": "#13 Persuasion with advantage against 15: failure. #32 Persuasion with advantage against 15: success, \"Osbern stops the bones and reads the sheet out himself.\""
+  },
+  {
+   "what": "Every difficulty number outside the story text was an estimate, and the rules-advice tool was never used.",
+   "cause": "The bonuses were visible on the pages, so the DM saw no need. The difficulty guidance was not opened.",
+   "severity": "low",
+   "evidence": "Debrief: \"Persuasion DCs of 14 and 15 and the slab trap (DC 13, 3d6) were my estimates... I never used evaluate_action.\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Let read_page accept a list of pages, or add a 'read whole story' call. start_campaign already lists the story's pages and could return their text, or offer to.",
+   "how_often": "Once per campaign, but 26 calls and about 52,000 characters here; read_page > read_page was the most common pair (21).",
+   "evidence": "Round 1.1: 17 consecutive read_page calls on stories:glass-barrow/*. Debrief: \"At the start: 17 story pages, one call each.\""
+  },
+  {
+   "what": "A start-fight call that takes the combatants, copies monsters, rolls initiative for all and returns the order, storing it as structured state on the map or a fight page.",
+   "how_often": "Once per fight. It took 7 calls here (#16 to #22), with the order kept only in prose.",
+   "evidence": "#16 to #19 were four separate initiative rolls, then #20 and #21 copy_page, then #22 edit_map. The order was written by hand in #31."
+  },
+  {
+   "what": "A resolve-attack call that rolls to hit against the target's AC with cover and conditions, rolls damage, applies resistance and writes hit points in one step, or lets roll take several attacks at once.",
+   "how_often": "Every creature turn in combat. One round took 4 attack rolls, 1 damage roll and 1 stats update, with the halving done by hand.",
+   "evidence": "#24 to #29: four attack rolls, \"Arrow damage to Torra, halved by rage\" = 8, then update_stats {\"hp\": -4}. Debrief: \"halving 8 damage to 4 for rage\" was carried in the DM's head."
+  },
+  {
+   "what": "A structured campaign clock and tracker (day, time, strokes left, promises, who knows what, group counts) as stats on the state page, echoed back on each save.",
+   "how_often": "Nearly every round; current-state was appended or rewritten 14 times as free prose.",
+   "evidence": "Debrief: \"The clock: strokes left, time of day, who arrives when. It lived only in my prose notes.\" The canon count drifted from six to seven to four."
+  },
+  {
+   "what": "Make copy_page return a one-line confirmation instead of the whole page, or take a brief flag.",
+   "how_often": "7 calls, 11,560 characters of results that mostly repeated pages just read.",
+   "evidence": "#20 returned the skeleton stat block read at #10; #34 returned the full deed text. Debrief: \"Copying four skeletons or a hero returned the full stat block again.\""
+  },
+  {
+   "what": "When write_page reports a missing link, suggest the nearest existing page ID.",
+   "how_often": "About ten saves in a row here.",
+   "evidence": "\"These links lead to pages that do not exist yet: deed.\" while the-deed-of-the-seat existed. Debrief: \"suggesting the nearest page would have helped.\""
+  },
+  {
+   "what": "An end-fight or cleanup call that clears conditions, removes or archives defeated creatures, and flags maps holding characters who have left.",
+   "how_often": "Once per fight.",
+   "evidence": "#33 cleared 'raging' by hand; tomb-map and five undead pages at full hit points remain in the final notes."
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "Require initiative to be rolled for everyone when a fight starts, including the character who triggers it. Readiness should be expressed as advantage or surprise, not a guaranteed first turn.",
+   "evidence": "\"if you go, you go first\"; order at #31 puts Torra ahead of skeletons on 18 with no roll."
+  },
+  {
+   "what": "The DM must not state what a player character says or reveals, especially when it triggers an NPC's turning condition. Ask the player instead.",
+   "evidence": "\"Ghazra tells her about the water too. That's what makes her sit down\"."
+  },
+  {
+   "what": "When a player states a rule, check it in the guide before letting it stand, and say so at the table either way.",
+   "evidence": "Mags: \"you've been hit, so your rage holds\" passed without comment; the guide's Rage duration says otherwise."
+  },
+  {
+   "what": "When an item or resource changes hands in narration, update the holder's page in the same round. At session end, reconcile carried items and copied item pages against the session summary.",
+   "evidence": "torra \"carrying\": \"the king's rent\" against session-1 \"left with the graves\"; the stillwater page still says \"lies on a stone table at T3\"."
+  },
+  {
+   "what": "When the group has asked for a hard game with fights, opposition that is turned should still cost something or act once more before yielding. Tell the players before closing a multi-session story in one evening.",
+   "evidence": "Round 1.1: \"We'd like something hard... with real fights\"; the DM at the end: \"you asked for real fights, and you talked your way out of nearly all of them\"."
+  },
+  {
+   "what": "Act on tool warnings in the next call rather than carrying them.",
+   "evidence": "The missing [[deed]] link was reported from #35 through #56."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Add a section on what still goes wrong if all three houses are turned on day 1: dissenting canons with the mirror, Dorrick acting for himself at midnight with glass guards hostile to him, villagers dropping off the rota, or a sitter who is not truly willing.",
+   "evidence": "Debrief: \"say what still goes wrong if all three houses are won over on day 1. I had to invent Aldous's overnight mirror run.\""
+  },
+  {
+   "what": "Give each 'turns when' condition a price or a check, so that meeting it opens a negotiation instead of ending the faction's opposition outright. As written, Sunniva and Isaura turn on being shown a document.",
+   "evidence": "Debrief: \"Isaura and the canons' decisions had no roll, because the story says what turns them.\" Dev: \"the villains came round a bit easily\"."
+  },
+  {
+   "what": "State what the glass guards do once a sitter has relieved Hareth, and whether the halls stay enterable while the glass turns to stone. The DM improvised the timing of the stone and the fate of the thin pane.",
+   "evidence": "#50: \"the glass begins to turn to stone from the seat outward, slowly; the outer wall holds as glass until about sunrise\" has no source in the story pages."
+  },
+  {
+   "what": "Fix the canon numbers and name a second-in-command, so a split in the camp is countable. The story says six canons, but the fight uses two acolytes and a scout.",
+   "evidence": "\"Three of mine stayed. Brother Aldous took the other three\", then three at the cart and four by the mirror."
+  },
+  {
+   "what": "Note on the tomb page that Osbern, unlike a standard specter, can speak, and what the skeletons do while he talks.",
+   "evidence": "Debrief: \"The specter page says it can't speak, while the tomb page gives Osbern lines.\" The copied osbern-tarrant page still reads \"can't speak\"."
+  },
+  {
+   "what": "Offer an optional deeper hook for groups that finish early or want the fights they skipped. The DM had to invent the knocking from under the seat.",
+   "evidence": "session-1: \"My idea: the hill made this bargain with others before Hareth, and one of them was never relieved.\""
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In running-fights, cover the case where a player triggers a fight during a standoff: roll initiative for all, and give the instigator advantage or surprise only where the rules allow. Never promise turn order in narration.",
+   "evidence": "\"Torra is quicker than they are, so if you go, you go first.\""
+  },
+  {
+   "what": "Say what happens to actions declared before initiative, such as Dodge or a held charge: they are intentions, not effects, until that character's turn.",
+   "evidence": "#27 gave disadvantage for Ghazra \"who is dodging\" before her first turn (initiative 2)."
+  },
+  {
+   "what": "Add advice on social scenes for groups that asked for difficulty: when an NPC's stated turning condition is met, still ask what it costs them and what they demand, and limit a repeat roll at the same goal unless something material changed.",
+   "evidence": "#13 and #32 were the same Persuasion at DC 15 with advantage; Sunniva and Isaura each turned in one round."
+  },
+  {
+   "what": "Add a session-end checklist to craft/sessions: reconcile carried items and resources against the summary, clear or delete finished fight pages and maps, and keep counts of NPC groups.",
+   "evidence": "torra still \"carrying\" the rent; tomb-map and five undead pages remain; the canon count drifted."
+  },
+  {
+   "what": "Add a short reminder of commonly misremembered 2024 changes players may quote from the older rules, starting with how Rage is extended.",
+   "evidence": "Mags: \"you've been hit, so your rage holds even if you don't swing\" went unchallenged."
+  },
+  {
+   "what": "Recommend evaluate_action for the first attack against a new target in each fight, so cover, conditions and resistances are checked by the tool rather than from memory.",
+   "evidence": "Debrief: \"I never used evaluate_action; the bonuses were already on the pages\"; AC 19 for cover and rage halving were worked out by hand."
+  }
+ ]
+}

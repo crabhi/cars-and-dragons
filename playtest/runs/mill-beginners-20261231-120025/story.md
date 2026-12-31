@@ -325,3 +325,165 @@
 > You finished the whole story without drawing a sword or losing a single hit point. Everything is saved for next week: the promise to Skrit, Berta's larger loaves, and Odo's pie, which Brannoc *still* hasn't delivered. When you're back, just say you'd like to continue **The Silent Mill**, and we'll start with that scratched warning.
 > 
 > Good night to you both, and to Biscuit!
+
+## Session 2
+
+**Tom:** Hi, it's Nora and Tom, we're back for the game from last week!
+
+**Nora:** Can you remind us where we were? I forgot half of it.
+
+> Welcome back, Nora and Tom!
+> 
+> Nora, you play Tilly, a small, always hungry halfling burglar with Biscuit the mouse in her left pocket. Tom, you're Big Brannoc, the retired soldier whose huge sword is mostly for pie.
+> 
+> Last time, the mill at Alder Ford had stopped, and the miller's boy, Pip, was missing. The village blamed the goblins, but they were hiding him from the drowned dead, who climbed out of the mill's cellar every night. Pip's father, Odo, had sold the silver bell that kept them asleep.
+> 
+> Brannoc held the dead spellbound with a song about gravy while Tilly got the bell back. She hung it in the shrine under the mill, and the dead lay down for good. Pip is home, and you both apologised to the goblins in front of the whole village. They now have food for the winter and a promise that nobody will shoot at them.
+> 
+> One thing was left unexplained, and that's where we begin.
+> 
+> You're both rested and back in the shrine, knee-deep in cold water. Above you the mill wheel rumbles round, and the little bell rings softly with every turn. The dead lie still in their niches. Brannoc still has the pie he never gave to Odo.
+> 
+> Your lantern lights the old carving of people ringing a bell. Beneath it, someone has scratched: *Do not sell what is not yours.* The scratches are only about a year old, but Odo sold the bell just days ago. Somebody saw this coming.
+> 
+> Tilly, Brannoc, what do you do?
+
+**Nora:** Ooh, a year old? Tilly holds the lantern right up to the scratches, one hand on her pocket so Biscuit doesn't fall in the water. Tom, who d'you reckon could've written that? Was it someone tall like Brannoc, or are they down low, like somebody my size did them?
+
+**Tom:** Hang on, who's been scratching on the walls a YEAR ago? I hold the lantern right up to it and look around for whatever they scratched it with, or footprints, or a name. Tilly, ask your mouse if he smells anyone. Or cheese.
+
+> The letters are exactly level with Tilly's eyes. So either somebody about her size stood here, or somebody taller knelt in the freezing water to write them. They're neat and deep. Whoever it was took their time.
+> 
+> A year of dark water has left no footprints, Brannoc, and there's no name on the wall. But Biscuit pokes his nose out of Tilly's pocket, whiskers going like mad, and leans towards the gap behind the altar.
+> 
+> Tilly slides her small hand in and pulls out a little steel chisel, its handle wrapped in cloth. The tip fits the scratches perfectly. There's no cheese, sadly for Biscuit, but there is old flour caked in the folds of the cloth.
+> 
+> Brannoc, you've seen tools like this in army mills: it's for sharpening the grooves in a millstone. And when you unwrap the handle, two letters are burned into the wood: *A.R.*
+> 
+> Above you, the floorboards creak. Odo is up there, humming badly as he sweeps his mill.
+> 
+> What do you do?
+
+**Nora:** A.R... Brannoc, do we know anybody with those letters? I'm putting the chisel in my other pocket, not the mouse one, and I say we go up and ask Odo nicely who it is, maybe over that pie, because I'm starving.
+
+**Tom:** A.R... Right, nobody tell Odo yet, I want to know where that gap behind the altar goes. I squeeze my big self over and stick my head in, holding the pie up out of the water. Nora, d'you know any A.R.s, or is it just "A Rat" and Biscuit's been keeping secrets?
+
+> Neither of you knows an A.R., I'm afraid. Nobody you've met in Alder Ford has those letters, and Biscuit is admitting nothing.
+> 
+> Brannoc, you wedge yourself in beside the altar, pie held high and dry. The gap doesn't lead anywhere: it's only about a hand deep, so what fits is your nose and one eye. But that one eye sees something Tilly's fingers missed.
+> 
+> Right at the back is a dry little ledge with a stub of candle on it. Pushed deep into the wax, like a thumb into dough, is a gold coin. It isn't one you know. Instead of a king's head, it's stamped with a closed eye. Beside it, in the same neat letters as the warning, someone has scratched one word:
+> 
+> *NO.*
+> 
+> Gold, just left there for a year. The coin is within easy reach of Tilly's fingers.
+> 
+> Then the humming upstairs stops. Boots cross the floor, and Odo's voice comes down through the trapdoor, hopeful and a bit wobbly.
+> 
+> "Hello? Is that you two down there? Only... is that *pie* I can smell?"
+> 
+> Do you take the coin or leave it where it is? And what do you tell Odo?
+
+**Nora:** I'm not touching that, somebody wrote NO and we've just seen what happens when people sell things that aren't theirs. "Hiya Odo! It *is* pie, come and sit on the steps and share it with us... and has anybody ever offered you a funny gold coin with an eye on it?"
+
+**Tom:** Tilly, there's a gold coin with a shut eye on it and somebody's written "NO" next to it, so I vote we don't pinch it, even you. *Shouting up:* "No pie down here, Odo, that's just how I smell! ...Who's A.R., and has anyone ever tried paying you with a funny coin?"
+
+> The coin stays where it is, shut eye and all.
+> 
+> Odo comes down as far as the last dry step, broom in hand. He looks at Brannoc. He looks at the pie Brannoc is holding in the air.
+> 
+> "You smell *wonderful*," he says.
+> 
+> Then Tilly's question sinks in, and he sits down with a bump.
+> 
+> "A.R. That's Ansa. Ansa Reed, my mill hand. Sixteen, no bigger than you, Tilly, and stubborn as a gatepost. She left last autumn." He rubs his face. "There was a man. Lovely manners, grey gloves. He asked what was under my mill, and I said mice, because that's all I knew of. He bought a sack of flour with one of those eye coins. Ansa saw it and went white as the flour. Next morning she was gone."
+> 
+> He stares into the water. "I thought it was because I owed her a month's wages. I still do. She must have found this place before I did, and she never sold a thing."
+> 
+> "Where is she now?" is written all over both your faces, so he goes on.
+> 
+> "She works at the inn, an hour upriver. The one where Vessa stays." His hands tighten on the broom. "Only... he was back. This morning, at the ford, same gloves. He asked me why the bell was ringing again. Then he thanked me, very politely, and took the road upriver."
+> 
+> Above the altar, the bell gives its soft little ring.
+> 
+> Odo swallows. "Should I have said something sooner?"
+> 
+> The man in the grey gloves has a few hours' head start, and he's on the road to Ansa. What do you do? And does poor Odo get his pie?
+
+**Nora:** Oh Odo, yes, sooner would've been nice, but you've told us now. Brannoc, give the poor man some pie and save a bit for the road, because we're going after Ansa right now. Odo, you find her wages so we can take them to her, and is there any quicker way upriver than the road, like a boat or a shortcut?
+
+**Tom:** *I hand Odo the pie.* Yes, you should've, and yes, you get it, but cough up Ansa's month of wages 'cause we're taking it to her. Come on, Tilly, upriver before Mr Fancy Gloves gets there... and I want to know what a man with lovely manners keeps in his pockets.
+
+> Brannoc keeps back two slices for the road, and Odo hugs the rest of the pie like a lost relative. Then he digs behind the flour bins and comes back with a small purse. "Four gold. That's all of it. Tell her... tell her I'm sorry it's late."
+> 
+> "A boat's no good, you'd be rowing against the river," he says. "But the goblins have a path through the reeds. It cuts off the whole bend."
+> 
+> Skrit is delighted to be asked. He straightens his colander, bows, and says, "It would be my honour to make you extremely muddy."
+> 
+> He keeps his word. But half an hour later, in half the time the road takes, you're crouching at the edge of the reeds, looking across a yard at the inn.
+> 
+> On a bench right beside the front door sits a slim man in grey gloves. There are two cups of tea next to him. One is his. The other is full and has stopped steaming. He isn't in any hurry. He looks like he could wait all week.
+> 
+> Then Biscuit squeaks, and Tilly looks up. Behind the inn, flat on her belly on the stable roof, lies a girl about Tilly's size with straw in her hair. The man can't see her from the bench, but she has seen you. Her eyes go very wide, and she puts a finger to her lips.
+> 
+> "I shall guard the reeds," whispers Skrit. "Politely."
+> 
+> The man hasn't noticed any of you yet. There's open yard between you and him, but the reeds curve round behind the stable. What do you do?
+
+**Nora:** *Whispering:* Tom, you go and sit with Mr Gloves and be big and chatty, show him your pie slices, and keep his eyes off the back. I'll creep round through the reeds to the stable with Biscuit and get Ansa down. Can I do that without him seeing me, and is there a way for us to slip off from back there?
+
+**Tom:** Tilly, you sneak round the reeds to Ansa, you're the burglar. I'm going to stroll up with my pie, plonk down next to Gloves and ask who the other tea's for, 'cause if he's looking at me he's not looking at the roof.
+
+**Nora:** I need to go to bed soon, so maybe one more scene?
+
+> One last scene, then, Nora.
+> 
+> Brannoc strolls across the yard and sits down so heavily that the other end of the bench lifts. The slim man rises an inch, comes down again, and doesn't spill a drop.
+> 
+> "Who's the other tea for?"
+> 
+> "A friend," the man says warmly. "She's shy." He admires the pie, but won't take a slice. You try to get a look at his pockets, Brannoc, but all you can tell is that his left hand never leaves the left one.
+> 
+> Meanwhile, Tilly goes through those reeds like a breeze. Nobody hears a thing, not even the stable cat. Ansa slides off the roof into your arms, and a moment later you're both hidden in the reeds beside Skrit, with the goblin path home open behind you.
+> 
+> "You hung it back up," Ansa whispers. "I heard it was ringing. Oh, you shouldn't have let him hear it!" She grabs your sleeve. "There isn't just one bell. There are three, and each one keeps something asleep. He told me so himself, last year, when he wanted me to sell him ours."
+> 
+> She looks through the reeds at the man on the bench.
+> 
+> "He already had the other two."
+> 
+> And on that bench, the man in the grey gloves turns to Brannoc with the kindest smile in the world.
+> 
+> "You're one of the two who hung the bell, aren't you? Such good work. Tell me, does anybody guard it at night?"
+> 
+> Nobody does.
+> 
+> And that's where we stop! Tom, you've got until next time to think of an answer. Ansa is safe with Tilly, her wages are still in Brannoc's purse, and everything is saved, so we can pick up right on that bench.
+> 
+> Goodnight, Nora. Goodnight, Tom. Goodnight, Biscuit.
+
+**Nora:** No, you can't stop there! Tom, whatever you do, don't tell him nobody's guarding it, tell him there's a whole army of goblins down there or something. And thank you, I was really nervous about this and I loved it, when are we playing again?
+
+**Tom:** Aww, you can't stop there, he's still got his hand in that pocket! Night all, I've got a week to come up with something better than "yes, a massive angry goose guards it."
+
+> Nora, I'm so glad you loved it! You'd never have guessed the nerves from the way Tilly went through those reeds.
+> 
+> Tom's giving himself a week, so how about this time next week? Pick whichever evening suits you both, then just come back and say hello, and we'll carry on from that bench.
+> 
+> I've made a note of the goblin army and the massive angry goose. For the record, Tom, I wouldn't rule out the goose.
+> 
+> As for what's in that pocket, he's far too polite to say, and so am I.
+> 
+> Sleep well, both of you!
+
+**Nora:** Same night next week works for me, if Tom can do it. Night, both of you, and Tom, I'm rooting for the goose.
+
+**Tom:** Same night next week works for me, Nora, and you were ace, I didn't even hear you in those reeds. Goose army it is. Night!
+
+**Nora:** That's it for me tonight. Thank you, that was nice!
+
+> Thank you both, it was a lovely evening! Same night next week it is, then.
+> 
+> Until then, Brannoc is on the bench, Ansa is safe in the reeds, and somewhere in Alder Ford a goose has no idea what's coming.
+> 
+> Goodnight, Nora. Goodnight, Tom!

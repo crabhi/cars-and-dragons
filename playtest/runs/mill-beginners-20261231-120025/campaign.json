@@ -597,12 +597,477 @@
     "seq": 43,
     "tool": "update_stats",
     "why": "Keep his belongings right for next time."
+   },
+   {
+    "args": {
+     "book": "campaign",
+     "limit": 50
+    },
+    "at": "2026-12-31T12:05:56Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "- berta-the-baker | Berta the Baker (npc): Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.\n- big-brannoc | Big Brannoc (character): Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.\n- drowned-villager-1 | Drowned Villager 1 (monster): Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.\n- drowned-villager-2 | Drowned Villager 2 (monster): Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.\n- odo-the-miller | Odo the Miller (npc): The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.\n- pip | Pip (npc): The miller's nine-year-old son, hiding with the goblins. Saw the dead man in the cellar and knows about the bell.\n- reeve-hilde | Reeve Hilde (npc): Head of the village of Alder Ford. Fair and out of patience, trying to stop a mob without looking weak.\n- session-1 | Session 1 (session): The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?\n- skrit | Skrit (npc): Leader of a small goblin band in the reeds by Alder Ford. Tired, proud, and protecting the missing boy.\n- the-drowned-bell | The Drowned Bell (item): A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.\n- tilly | Tilly (character): Level 1 halfling rogue with a short …",
+    "seq": 44,
+    "tool": "search",
+    "why": "List all notes to remember where the game stopped."
+   },
+   {
+    "args": {
+     "page": "guide:craft/sessions"
+    },
+    "at": "2026-12-31T12:05:56Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Starting, Stopping and Picking Up a Game (craft)\nPage: guide:craft/sessions\nSummary: How to open the first session, end any session well, and continue a campaign from the notes.\n\n## A new game\n\nAsk two or three quick things: how many players, how experienced they are, what sort of story they fancy and how long\nthey want to play. Suggest one or two stories in a sentence each, without spoilers.\n\nBeginners should be playing within a few minutes. Offer the story's ready-made characters, each in one line about who\nthey are, not what their numbers are. Copy the chosen ones into the campaign with their players' changes. Experienced\nplayers may want to make their own: [[guide:choose-a-character-sheet]] and [[guide:create-your-character-step-1-choose-class]].\n\nCall start_campaign as soon as the group agrees on a story, and read all of the story's pages before the first scene: a fact\nabout one place is often on the page of another.\n\nOpen in a scene where something is already happening. Ask each player for one detail about their character as you go,\nrather than a history up front.\n\n## Ending a session\n\nStop at a decision or a discovery, not in the middle of a fight. Write a page of type `session` with what happened,\nwhat the characters hold and owe, what is unresolved, and what the villains do next. Update the pages of the\ncharacters: hit points, spell slots, items, experience.\n\n## Continuing\n\nFind the campaign, read the last session page and the characters, then remind the players in …",
+    "seq": 45,
+    "tool": "read_page",
+    "why": "Check how to pick up a game in progress."
+   },
+   {
+    "args": {
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:05:58Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Session 1 (session)\nPage: session-1\nSummary: The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?\n\n- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It  …",
+    "seq": 46,
+    "tool": "read_page",
+    "why": "Get the recap and what comes next."
+   },
+   {
+    "args": {
+     "page": "tilly"
+    },
+    "at": "2026-12-31T12:05:58Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Tilly (character)\nPage: tilly\nSummary: Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.\nCopied from: stories:heroes/tilly\n\nNever steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.\n\nHas Pip's second frog button, to show to his father.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":2,\"save\":2,\"score\":14},\"dex\":{\"mod\":3,\"save\":5,\"score\":17},\"int\":{\"mod\":2,\"save\":4,\"score\":14},\"str\":{\"mod\":-1,\"save\":-1,\"score\":8},\"wis\":{\"mod\":1,\"save\":1,\"score\":12}},\"ac\":14,\"attacks\":[{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing\"},{\"dice\":\"1d6\",\"type\":\"piercing\",\"when\":\"if the attack roll had Advantage, or a friend is within 5 feet of the target\"}],\"kind\":\"melee\",\"name\":\"Shortsword\",\"reach\":5},{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing …",
+    "seq": 47,
+    "tool": "read_page",
+    "why": "Check Nora's character."
+   },
+   {
+    "args": {
+     "page": "big-brannoc"
+    },
+    "at": "2026-12-31T12:06:00Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Big Brannoc (character)\nPage: big-brannoc\nSummary: Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.\nCopied from: stories:heroes/brannoc\n\nLeft the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\nPlayed by Tom (has played once; once spent twenty minutes befriending a chair). His huge sword is mostly for cutting pie. Has appointed himself protector of Biscuit the mouse. Tom wants to visit the village bakery, which is slightly not on the way to the mill.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":2,\"save\":4,\"score\":15},\"dex\":{\"mod\":1,\"save\":1,\"score\":13},\"int\":{\"mod\":-1,\"save\":-1,\"score\":8},\"str\":{\"mod\":3,\"save\":5,\"score\":17},\"wis\":{\"mod\":1,\"save\":1,\"score\":12}},\"ac\":16,\"attacks\":[{\"bonus\":5,\"damage\":[{\"dice\":\"2d6+3\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Greatsword\",\"reach\":5},{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing\"}],\"kind\":\"mele …",
+    "seq": 48,
+    "tool": "read_page",
+    "why": "Check Tom's character."
+   },
+   {
+    "args": {
+     "page": "the-drowned-bell"
+    },
+    "at": "2026-12-31T12:06:00Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# The Drowned Bell (item)\nPage: the-drowned-bell\nSummary: A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.\nCopied from: stories:silent-mill/bell\n\nCold and always slightly wet. Around its rim runs: *sleep while the water turns*.\n\nRinging it by hand takes an action. Every one of the drowned within 60 feet that hears it must succeed on a DC 13 Wisdom\nsaving throw or stand still until the end of its next turn. Hung on its hook in the shrine, with the mill wheel\nrunning, it puts all of them to rest for good.\n\nThe trader Vessa paid 12 gold pieces for it and wants 20. She is superstitious, has slept badly since, and can be talked\ndown to nothing.\n\nLinked from: session-1\n",
+    "seq": 49,
+    "tool": "read_page",
+    "why": "Recall the bell and the shrine warning."
+   },
+   {
+    "args": {
+     "page": "berta-the-baker"
+    },
+    "at": "2026-12-31T12:06:01Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Berta the Baker (npc)\nPage: berta-the-baker\nSummary: Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.\n\nBroad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.\n\nAlso told them: the trader is called Vessa and usually stays at the inn an hour upriver. She left the mill with something fist-sized wrapped in cloth, held away from her as if it were wet. Berta does not know what it was.\n\nThe buttons: two brass ones, and a wooden one with a frog carved on it, from Pip's coat. Berta sewed it on herself. Its thread was neatly cut, not torn.\n\nBrannoc left one pie on her back step for the goblins, so two pies are left. Small muddy footprints lead from the step to the reeds; the rain is washing them away.\n\nLinked from: session-1\n",
+    "seq": 50,
+    "tool": "read_page",
+    "why": "Recall Berta and the missing loaves."
+   },
+   {
+    "args": {
+     "page": "reeve-hilde"
+    },
+    "at": "2026-12-31T12:06:02Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Reeve Hilde (npc)\nPage: reeve-hilde\nSummary: Head of the village of Alder Ford. Fair and out of patience, trying to stop a mob without looking weak.\nCopied from: stories:silent-mill/hilde\n\nLeans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.\n\nIn play: Has met Tilly and Big Brannoc at the ford, in late afternoon rain. Offered them 25 gold pieces to find Pip, and promised to hold the villagers back until dawn. Counts to ten so that she doesn't hit anyone with the boat hook. Told them that nobody saw goblins take Pip: it is only what Odo the miller says, and he has barricaded himself in the mill.\n\nWat, the man with the torch, was talked down by Tilly. He admits he only saw goblins in the reeds the morning after, and shot at them.\n\nLinked from: berta-the-baker, session-1\n",
+    "seq": 51,
+    "tool": "read_page",
+    "why": "Recall Hilde and any promises made."
+   },
+   {
+    "args": {
+     "page": "odo-the-miller"
+    },
+    "at": "2026-12-31T12:06:02Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Odo the Miller (npc)\nPage: odo-the-miller\nSummary: The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.\nCopied from: stories:silent-mill/odo\n\nBig, floury, red-eyed. Says \"I'm an honest man\" before every lie.\n\n**Wants** his son back, and for nobody to learn what he did.\n\n**Knows** where the shrine is, that he sold the bell to a trader named Vessa for 12 gold pieces, and that wet footsteps\ncome each night. **Tells** it if shown the footprints, if told that Pip is alive, or if someone is kind to him. Seeing\nthrough him is a DC 12 Insight check.\n\nHe will not fight. He will come down to the cellar if it is for Pip.\n\nStats: {\"abilities\":{\"cha\":10,\"con\":12,\"dex\":9,\"int\":10,\"str\":14,\"wis\":9},\"ac\":10,\"attacks\":[{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"bludgeoning\"}],\"kind\":\"melee\",\"name\":\"Shovel\",\"reach\":5}],\"hp\":9,\"max_hp\":9,\"speed\":\"30 ft.\"}\n\nLinked from: session-1\n",
+    "seq": 52,
+    "tool": "read_page",
+    "why": "Recall how things stand with Odo."
+   },
+   {
+    "args": {
+     "page": "skrit"
+    },
+    "at": "2026-12-31T12:06:03Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Skrit (npc)\nPage: skrit\nSummary: Leader of a small goblin band in the reeds by Alder Ford. Tired, proud, and protecting the missing boy.\nCopied from: stories:silent-mill/skrit\n\nWears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.\n\n**Wants** winter food, a place where nobody shoots at them, and an apology.\n\n**Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have\nmoved camp across a stream because of it.\n\nWill bargain with anyone who puts their weapon down first. If attacked, orders a retreat and takes Pip along, because\nleaving him to the dead would be shameful.\n\nStats: {\"abilities\":{\"cha\":13,\"con\":10,\"dex\":15,\"int\":10,\"str\":8,\"wis\":12},\"ac\":15,\"attacks\":[{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Scimitar\",\"reach\":5},{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"piercing\"}],\"kind\":\"ranged\",\"name\":\"Shortbow\",\"range\":[80,320]}],\"hp\":10,\"max_hp\":10,\"skills\":{\"stealth\":6},\"speed\":\"30 ft.\"}\n\nLinked from: session-1\n",
+    "seq": 53,
+    "tool": "read_page",
+    "why": "Recall how things stand with the goblins."
+   },
+   {
+    "args": {
+     "page": "pip"
+    },
+    "at": "2026-12-31T12:06:03Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Pip (npc)\nPage: pip\nSummary: The miller's nine-year-old son, hiding with the goblins. Saw the dead man in the cellar and knows about the bell.\nCopied from: stories:silent-mill/pip\n\nTalks without stopping, collects frogs, has taught the goblins a clapping game.\n\n**Wants** to go home, but not to the cellar, and not if the goblins get hurt.\n\n**Knows** that a man made of mud climbed out of the hole in the cellar, and that it began the night after father \"sold the\nsinging thing\". Thinks he is in trouble for having listened.\n\nLinked from: session-1\n",
+    "seq": 54,
+    "tool": "read_page",
+    "why": "Recall what Pip knows now."
+   },
+   {
+    "args": {
+     "book": "stories",
+     "query": "do not sell what is not yours scratched shrine Vessa"
+    },
+    "at": "2026-12-31T12:06:07Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "- stories:silent-mill/shrine | The Drowned Shrine (map): Prepared map of the flooded shrine under the mill, with the altar, the empty bell hook and the niches of the dead.\n- stories:silent-mill/odo | Odo the Miller (npc): The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.\n- stories:glass-barrow/deed | The Deed of the Seat (item): A sheet of lead with the bargain between King Hareth and the three houses. Its wording is the way out.\n- stories:silent-mill/bell | The Drowned Bell (item): A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.\n- stories:silent-mill | The Silent Mill (story): Easy, level 1, one evening, 2 to 4 players. A mill has stopped, the miller's boy is missing, and the village blames goblins. Mystery with a choice of whom to trust.\n- stories:glass-barrow/isaura-vane | Lady Isaura Vane (npc): Heir of House Vane, with papers to prove it. Wants the king freed in her debt so that he makes her owner of the valley.\n- stories:glass-barrow/prior-sunniva | Prior Sunniva Orme (npc): Leader of the Canons of the Clear Morning, who came to burn the king. Kind, tireless, and hiding what she read on the glass.\n- stories:glass-barrow/maud-tarrant | Reeve Maud Tarrant (npc): Head of Hollin End and of House Tarrant. Practical and frightened for the water. Knows her family hid something.\n- stories:heroes/fenn | Fenn (character): Level 1 elf wizard with a spellbook. …",
+    "seq": 55,
+    "tool": "search",
+    "why": "Find what the story says about the scratched warning."
+   },
+   {
+    "args": {
+     "page": "stories:silent-mill"
+    },
+    "at": "2026-12-31T12:06:08Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# The Silent Mill (story)\nPage: stories:silent-mill\nSummary: Easy, level 1, one evening, 2 to 4 players. A mill has stopped, the miller's boy is missing, and the village blames goblins. Mystery with a choice of whom to trust.\n\n**For beginners.** Two or three hours. One possible fight at a time, and nearly every one can be talked out of.\n\n## What is really going on\n\nThe mill at Alder Ford stopped three nights ago. The miller, [[stories:silent-mill/odo]], found an old shrine under his\ncellar and sold its silver bell to a passing trader. The bell had kept the drowned asleep. Now the dead of an old flood\nwalk up from the flooded shrine each night.\n\nHis son [[stories:silent-mill/pip]] saw the first one and ran. A band of goblins led by\n[[stories:silent-mill/skrit]] found the boy in the reeds and hid him from the dead. They want to bring him home but the\nvillage shoots at them. The village is sure that the goblins took him.\n\n## How it may go\n\nThese are pieces, not steps. Use them in whatever order the players reach them.\n\n- **The ford.** The heroes arrive in the rain as villagers with pitchforks argue about burning out the goblins. The reeve\n  [[stories:silent-mill/hilde]] offers 25 gold pieces to whoever finds the boy first. The wheel stands still though the\n  river is high.\n- **The mill.** Odo is drunk, barricaded and lying. He says goblins broke in. The mud on the floor was left by bare human\n  feet, and it leads up from the cellar, not down. Map: [[stories:silent-mill/mill]].\n- …",
+    "seq": 56,
+    "tool": "read_page",
+    "why": "Check the story for the shrine and what follows it."
+   },
+   {
+    "args": {
+     "map": "stories:silent-mill/shrine"
+    },
+    "at": "2026-12-31T12:06:28Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "    ABCDEFGHIJKLMNO\n  1 ###############\n  2 #~~T~~~.~~~T~~#\n  3 #~~~~~~.~~~~~~#\n  4 #=......T....o#\n  5 #~~~~~~.~~~~~~#\n  6 #~~T~~~.~~~T~~#\n  7 ###############\n\nLabels:\nB4: steps up to the cellar\nN4: altar\nM4: empty bell hook\nD2: niches\nL6: niches\n\nTerrain: # wall; . floor; ~ water, difficult; T tree or pillar, blocks movement and sight; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 57,
+    "tool": "view_map",
+    "why": "Check the shrine's layout before describing what they find."
+   },
+   {
+    "args": {
+     "page": "stories:silent-mill/shrine"
+    },
+    "at": "2026-12-31T12:06:28Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# The Drowned Shrine (map)\nPage: stories:silent-mill/shrine\nSummary: Prepared map of the flooded shrine under the mill, with the altar, the empty bell hook and the niches of the dead.\n\nKnee-deep black water, a dry walkway in the middle, a slow drip. The niches along the walls held the drowned; most stand\nempty now. Over the altar hangs a chain with an empty hook, joined by a rod to the mill wheel above. It creaks: the wheel\nhas been jammed with a plank from outside, by Odo, who could not stand the sound.\n\nThe carving behind the altar shows villagers ringing a bell and people lying down in water. Under it someone has\nscratched, not long ago: *do not sell what is not yours*.\n\nThis page has a map; use view_map to see it.\n\nLinked from: stories:silent-mill, stories:silent-mill/mill\n",
+    "seq": 58,
+    "tool": "read_page",
+    "why": "See what is known about the carving and ways in."
+   },
+   {
+    "args": {
+     "advantage": "advantage",
+     "dice": "1d20+4",
+     "reason": "Tilly searches around the scratched warning, with Brannoc helping (Investigation). The height and age are plain anyway; success also finds the tool that made it.",
+     "target": 12
+    },
+    "at": "2026-12-31T12:06:30Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+4 = 18 (dice: 14, 13), with advantage, dropping 13. Success against 12.",
+    "seq": 59,
+    "tool": "roll",
+    "why": "Finding the tool in dark water is uncertain, and either result leads on."
+   },
+   {
+    "args": {
+     "summary": "Who scratched \"do not sell what is not yours\" in the shrine a year ago. The heroes have found the chisel, marked A.R.",
+     "text": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.",
+     "title": "The Scratched Warning",
+     "type": "thread"
+    },
+    "at": "2026-12-31T12:06:39Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created the-scratched-warning.",
+    "seq": 60,
+    "tool": "write_page",
+    "why": "Save the answer to the mystery and the clues found."
+   },
+   {
+    "args": {
+     "summary": "In progress: Tilly and Brannoc, rested, are back in the shrine looking into the scratched warning.",
+     "text": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.",
+     "title": "Session 2",
+     "type": "session"
+    },
+    "at": "2026-12-31T12:06:41Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created session-2.",
+    "seq": 61,
+    "tool": "write_page",
+    "why": "Keep the new session's progress."
+   },
+   {
+    "args": {
+     "append": "\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge.",
+     "page": "the-scratched-warning"
+    },
+    "at": "2026-12-31T12:06:56Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed the-scratched-warning.",
+    "seq": 62,
+    "tool": "write_page",
+    "why": "Record the new clue behind the altar."
+   },
+   {
+    "args": {
+     "append": "\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.",
+     "page": "session-2"
+    },
+    "at": "2026-12-31T12:06:57Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-2.",
+    "seq": 63,
+    "tool": "write_page",
+    "why": "Record where the scene stands."
+   },
+   {
+    "args": {
+     "append": "\n\n**Odo told them:** A.R. is Ansa Reed, his mill hand until last autumn, small, about sixteen. A polite man in grey gloves came then, asked what was under the mill, and paid for a sack of flour with a closed-eye coin. Odo knew of nothing there. Ansa turned pale, and was gone next morning. Odo still owes her a month's wages and is ashamed. She now works at the inn an hour upriver, where [[the-drowned-bell]]'s buyer Vessa also stays. The man in grey gloves was back at the ford this morning, asking why the mill bell was ringing again, and then took the road upriver. (Who he is and whom he serves remains open.)\n\nThe heroes left the coin on the ledge on purpose.",
+     "page": "the-scratched-warning"
+    },
+    "at": "2026-12-31T12:07:14Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed the-scratched-warning.",
+    "seq": 64,
+    "tool": "write_page",
+    "why": "Save what Odo revealed and the new lead."
+   },
+   {
+    "args": {
+     "append": "\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.",
+     "page": "session-2"
+    },
+    "at": "2026-12-31T12:07:15Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-2.",
+    "seq": 65,
+    "tool": "write_page",
+    "why": "Record where the scene stands."
+   },
+   {
+    "args": {
+     "page": "big-brannoc",
+     "set": {
+      "carrying_extra": [
+       "the thank-you note from Berta's back step",
+       "2 slices of pie for the road",
+       "purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)"
+      ]
+     }
+    },
+    "at": "2026-12-31T12:07:33Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: carrying_extra: [\"the thank-you note from Berta's back step\",\"1 pie, meant for Odo, never delivered\"] -> [\"the thank-you note from Berta's back step\",\"2 slices of pie for the road\",\"purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)\"]",
+    "seq": 66,
+    "tool": "update_stats",
+    "why": "Odo got his pie and handed over Ansa's wages."
+   },
+   {
+    "args": {
+     "page": "tilly",
+     "set": {
+      "carrying_extra": [
+       "millstone chisel marked A.R., in the pocket without the mouse"
+      ]
+     }
+    },
+    "at": "2026-12-31T12:07:35Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Tilly: carrying_extra: null -> [\"millstone chisel marked A.R., in the pocket without the mouse\"]",
+    "seq": 67,
+    "tool": "update_stats",
+    "why": "Tilly keeps the chisel."
+   },
+   {
+    "args": {
+     "summary": "A very polite stranger who pays with closed-eye coins and wants the bell. Now at the inn upriver, waiting for Ansa Reed.",
+     "text": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know).",
+     "title": "The Man in Grey Gloves",
+     "type": "npc"
+    },
+    "at": "2026-12-31T12:07:37Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created the-man-in-grey-gloves.",
+    "seq": 68,
+    "tool": "write_page",
+    "why": "Keep a page for the new stranger."
+   },
+   {
+    "args": {
+     "append": "\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.",
+     "page": "session-2"
+    },
+    "at": "2026-12-31T12:07:40Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-2.",
+    "seq": 69,
+    "tool": "write_page",
+    "why": "Record the journey and the new scene."
+   },
+   {
+    "args": {
+     "advantage": "advantage",
+     "dice": "1d20+7",
+     "reason": "Tilly sneaks to the stable and gets Ansa down (Stealth), with advantage from Brannoc's distraction. On a failure the man hears them and calls out politely to Ansa.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:07:53Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+7 = 26 (dice: 19, 18), with advantage, dropping 18. Success against 13.",
+    "seq": 70,
+    "tool": "roll",
+    "why": "Slipping Ansa off the roof unnoticed is uncertain."
+   },
+   {
+    "args": {
+     "dice": "1d20+3",
+     "reason": "Brannoc looks over the man in grey gloves while chatting (Perception). On a success he glimpses what is in his pocket; on a failure he only gets good manners.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:07:54Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+3 = 10 (dice: 7). Failure against 13.",
+    "seq": 71,
+    "tool": "roll",
+    "why": "Tom wants to know what the man keeps in his pockets."
+   },
+   {
+    "args": {
+     "summary": "Odo's former mill hand, sixteen, small and stubborn. Scratched the warning in the shrine. Now safe in the reeds with Tilly.",
+     "text": "Straw in her hair, whispers fast, brave but tired of hiding. Refused [[the-man-in-grey-gloves]]'s gold a year ago and scratched [[the-scratched-warning]].\n\n**Told Tilly:** There are three bells, each keeping something asleep. The man told her so himself a year ago, when he already had two. [[the-drowned-bell]] is the third.\n\n**Not yet:** the heroes have not given her Odo's 4 gold pieces and apology, or the chisel. What the other two bells kept asleep, and where, is open.",
+     "title": "Ansa Reed",
+     "type": "npc"
+    },
+    "at": "2026-12-31T12:08:03Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created ansa-reed.",
+    "seq": 72,
+    "tool": "write_page",
+    "why": "Ansa is now met and has revealed the big secret."
+   },
+   {
+    "args": {
+     "append": "\n\n**Talked to Brannoc on the bench:** gave no name. Said the tea is for a shy friend, declined the pie, kept his gloves on. He knows Brannoc is one of the two who hung the bell, and asked whether anyone guards it at night. Brannoc learned nothing about his pockets, except that one hand never leaves the left one. He does not know Ansa has gone or that Tilly is near.",
+     "page": "the-man-in-grey-gloves"
+    },
+    "at": "2026-12-31T12:08:05Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed the-man-in-grey-gloves.",
+    "seq": 73,
+    "tool": "write_page",
+    "why": "Record what he said and knows."
+   },
+   {
+    "args": {
+     "append": "\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled.",
+     "page": "session-2",
+     "summary": "Finished: A.R. is Ansa Reed, now safe in the reeds with Tilly. A man in grey gloves already has two bells and wants the third. Brannoc is still on the bench beside him."
+    },
+    "at": "2026-12-31T12:08:09Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-2.",
+    "seq": 74,
+    "tool": "write_page",
+    "why": "Save the ending so the game can be picked up next time."
+   },
+   {
+    "args": {
+     "append": "\n**After the game:** Nora was nervous beforehand and loved it. Tom expects to play again in about a week; no day is fixed. Ideas for Brannoc's answer, not yet said in the story: an army of goblins (Nora) or a massive angry goose (Tom). Tom is most curious about the hand in the left pocket.",
+     "page": "session-2"
+    },
+    "at": "2026-12-31T12:08:21Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-2.",
+    "seq": 75,
+    "tool": "write_page",
+    "why": "Remember the players' ideas and plans for next time."
+   },
+   {
+    "args": {
+     "page": "guide:craft/difficulty"
+    },
+    "at": "2026-12-31T12:08:47Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Choosing Difficulty (craft)\nPage: guide:craft/difficulty\nSummary: Difficulty classes for rolls, how dangerous a fight will be, and how to adjust one that goes wrong.\n\n## Rolls\n\n| Difficulty | DC |\n|---|---|\n| Easy | 10 |\n| Medium | 15 |\n| Hard | 20 |\n\nUse 12 or 13 for something a trained person usually manages. If no one would struggle, do not roll. Repeating a failed\nattempt without changing anything does not earn a new roll.\n\n## Fights\n\nAt level 1 a character has about 10 hit points and one bad turn can drop them. Every monster's page has its XP. Add\nthem up and compare with this budget for each character:\n\n| Level | Low | Moderate | High |\n|---|---|---|---|\n| 1 | 50 | 75 | 100 |\n| 2 | 100 | 150 | 200 |\n| 3 | 150 | 225 | 400 |\n| 4 | 250 | 375 | 500 |\n| 5 | 500 | 750 | 1,100 |\n\n- More monsters than characters makes any fight worse, because they get more turns.\n- A single creature with a challenge rating above the characters' level can kill someone in one hit.\n- The full table and advice: [[guide:combat-encounters-combat-encounter-difficulty]].\n\n## When a fight goes wrong\n\nChange what has not been seen yet, never what has. Reinforcements can be late, a creature can flee, demand surrender or\ntake a prisoner. A lost fight can end in captivity or debt instead of death. Do not change dice, armor class or hit\npoints that players have already run into.\n\nIf players are walking over everything, let the next room have heard them.\n\nLinked from: guide:craft/improvising, guide:dungeon- …",
+    "seq": 76,
+    "tool": "read_page",
+    "why": "Check the DM's DCs against the guide."
+   },
+   {
+    "args": {
+     "page": "guide:craft/sessions"
+    },
+    "at": "2026-12-31T12:08:48Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Starting, Stopping and Picking Up a Game (craft)\nPage: guide:craft/sessions\nSummary: How to open the first session, end any session well, and continue a campaign from the notes.\n\n## A new game\n\nAsk two or three quick things: how many players, how experienced they are, what sort of story they fancy and how long\nthey want to play. Suggest one or two stories in a sentence each, without spoilers.\n\nBeginners should be playing within a few minutes. Offer the story's ready-made characters, each in one line about who\nthey are, not what their numbers are. Copy the chosen ones into the campaign with their players' changes. Experienced\nplayers may want to make their own: [[guide:choose-a-character-sheet]] and [[guide:create-your-character-step-1-choose-class]].\n\nCall start_campaign as soon as the group agrees on a story, and read all of the story's pages before the first scene: a fact\nabout one place is often on the page of another.\n\nOpen in a scene where something is already happening. Ask each player for one detail about their character as you go,\nrather than a history up front.\n\n## Ending a session\n\nStop at a decision or a discovery, not in the middle of a fight. Write a page of type `session` with what happened,\nwhat the characters hold and owe, what is unresolved, and what the villains do next. Update the pages of the\ncharacters: hit points, spell slots, items, experience.\n\n## Continuing\n\nFind the campaign, read the last session page and the characters, then remind the players in …",
+    "seq": 77,
+    "tool": "read_page",
+    "why": "Check what the guide says about ending sessions and levelling."
+   },
+   {
+    "args": {
+     "book": "guide",
+     "limit": 5,
+     "query": "performance skill proficiency ability check"
+    },
+    "at": "2026-12-31T12:08:49Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "- guide:proficiency-skill-proficiencies | Proficiency: Skill Proficiencies (rule): Most ability checks involve using a skill, which represents a category of things creatures try to do with an ability check.\n- guide:skill | Skill (rule): A skill is an area of specialization associated with an ability check. If you have proficiency in a skill, you can add your Proficiency Bonus when you make an ability check associated with that skill.\n- guide:ability-check | Ability Check (rule): An ability check is a D20 Test that represents using one of the six abilities—or a specific skill associated with an ability—to overcome a challenge. See also “Playing the Game” (“D20 Tests” and “Proficiency”).\n- guide:tools-tool-proficiency | Tools: Tool Proficiency (rule): If you have proficiency with a tool, add your Proficiency Bonus to any ability check you make that uses the tool. If you have proficiency in a skill that’s used with that check, you have Advantage on the check too.\n- guide:proficiency-equipment-proficiencies | Proficiency: Equipment Proficiencies (rule): example, if a character tries to climb a cliff, the GM A character gains proficiency with various weapons might ask for a Strength (Athletics) check. If the and tools from their class and background.\n5 of 406 results shown.",
+    "seq": 78,
+    "tool": "search",
+    "why": "Check how an unproficient Performance check should be rolled."
    }
   ],
   "campaign": {
    "created": "2026-12-31T12:00:52Z",
    "id": "frozen-stork-tower",
-   "played": "2026-12-31T12:05:30Z",
+   "played": "2026-12-31T12:08:49Z",
    "story": "stories:silent-mill",
    "summary": "Tilly, a hungry burglar with a pet mouse called Biscuit (Nora), and Big Brannoc, a retired soldier whose sword is mostly for pie (Tom), come to a village where the mill has stopped and a boy is missing.",
    "title": "The Silent Mill"
@@ -2698,9 +3163,597 @@
     "scope": "frozen-stork-tower",
     "seq": 43,
     "slug": "big-brannoc"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:06:39Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Who scratched \"do not sell what is not yours\" in the shrine a year ago. The heroes have found the chisel, marked A.R.",
+      "text": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.",
+      "title": "The Scratched Warning",
+      "type": "thread"
+     }
+    },
+    "id": 33,
+    "scope": "frozen-stork-tower",
+    "seq": 60,
+    "slug": "the-scratched-warning"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:06:41Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "In progress: Tilly and Brannoc, rested, are back in the shrine looking into the scratched warning.",
+      "text": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.",
+      "title": "Session 2",
+      "type": "session"
+     }
+    },
+    "id": 34,
+    "scope": "frozen-stork-tower",
+    "seq": 61,
+    "slug": "session-2"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:06:56Z",
+    "change": {
+     "text": {
+      "from": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.",
+      "to": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge."
+     }
+    },
+    "id": 35,
+    "scope": "frozen-stork-tower",
+    "seq": 62,
+    "slug": "the-scratched-warning"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:06:57Z",
+    "change": {
+     "text": {
+      "from": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.",
+      "to": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie."
+     }
+    },
+    "id": 36,
+    "scope": "frozen-stork-tower",
+    "seq": 63,
+    "slug": "session-2"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:07:14Z",
+    "change": {
+     "text": {
+      "from": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge.",
+      "to": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge.\n\n**Odo told them:** A.R. is Ansa Reed, his mill hand until last autumn, small, about sixteen. A polite man in grey gloves came then, asked what was under the mill, and paid for a sack of flour with a closed-eye coin. Odo knew of nothing there. Ansa turned pale, and was gone next morning. Odo still owes her a month's wages and is ashamed. She now works at the inn an hour upriver, where [[the-drowned-bell]]'s buyer Vessa also stays. The man in grey gloves was back at the ford this morning, asking why the mill bell was ringing again, and then took the road upriver. (Who he is and whom he serves remains open.)\n\nThe heroes left the coin on the ledge on purpose."
+     }
+    },
+    "id": 37,
+    "scope": "frozen-stork-tower",
+    "seq": 64,
+    "slug": "the-scratched-warning"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:07:15Z",
+    "change": {
+     "text": {
+      "from": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.",
+      "to": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do."
+     }
+    },
+    "id": 38,
+    "scope": "frozen-stork-tower",
+    "seq": 65,
+    "slug": "session-2"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:07:33Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "the thank-you note from Berta's back step",
+        "1 pie, meant for Odo, never delivered"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 25.9,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "the thank-you note from Berta's back step",
+        "2 slices of pie for the road",
+        "purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 25.9,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 39,
+    "scope": "frozen-stork-tower",
+    "seq": 66,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:07:35Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8.0,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "carrying_extra": [
+        "millstone chisel marked A.R., in the pocket without the mouse"
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8.0,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 40,
+    "scope": "frozen-stork-tower",
+    "seq": 67,
+    "slug": "tilly"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:07:37Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "A very polite stranger who pays with closed-eye coins and wants the bell. Now at the inn upriver, waiting for Ansa Reed.",
+      "text": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know).",
+      "title": "The Man in Grey Gloves",
+      "type": "npc"
+     }
+    },
+    "id": 41,
+    "scope": "frozen-stork-tower",
+    "seq": 68,
+    "slug": "the-man-in-grey-gloves"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:07:40Z",
+    "change": {
+     "text": {
+      "from": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.",
+      "to": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet."
+     }
+    },
+    "id": 42,
+    "scope": "frozen-stork-tower",
+    "seq": 69,
+    "slug": "session-2"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:08:03Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Odo's former mill hand, sixteen, small and stubborn. Scratched the warning in the shrine. Now safe in the reeds with Tilly.",
+      "text": "Straw in her hair, whispers fast, brave but tired of hiding. Refused [[the-man-in-grey-gloves]]'s gold a year ago and scratched [[the-scratched-warning]].\n\n**Told Tilly:** There are three bells, each keeping something asleep. The man told her so himself a year ago, when he already had two. [[the-drowned-bell]] is the third.\n\n**Not yet:** the heroes have not given her Odo's 4 gold pieces and apology, or the chisel. What the other two bells kept asleep, and where, is open.",
+      "title": "Ansa Reed",
+      "type": "npc"
+     }
+    },
+    "id": 43,
+    "scope": "frozen-stork-tower",
+    "seq": 72,
+    "slug": "ansa-reed"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:08:05Z",
+    "change": {
+     "text": {
+      "from": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know).",
+      "to": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know).\n\n**Talked to Brannoc on the bench:** gave no name. Said the tea is for a shy friend, declined the pie, kept his gloves on. He knows Brannoc is one of the two who hung the bell, and asked whether anyone guards it at night. Brannoc learned nothing about his pockets, except that one hand never leaves the left one. He does not know Ansa has gone or that Tilly is near."
+     }
+    },
+    "id": 44,
+    "scope": "frozen-stork-tower",
+    "seq": 73,
+    "slug": "the-man-in-grey-gloves"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:08:09Z",
+    "change": {
+     "summary": {
+      "from": "In progress: Tilly and Brannoc, rested, are back in the shrine looking into the scratched warning.",
+      "to": "Finished: A.R. is Ansa Reed, now safe in the reeds with Tilly. A man in grey gloves already has two bells and wants the third. Brannoc is still on the bench beside him."
+     },
+     "text": {
+      "from": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.",
+      "to": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.\n\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled."
+     }
+    },
+    "id": 45,
+    "scope": "frozen-stork-tower",
+    "seq": 74,
+    "slug": "session-2"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:08:21Z",
+    "change": {
+     "text": {
+      "from": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.\n\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled.",
+      "to": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.\n\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled.\n\n**After the game:** Nora was nervous beforehand and loved it. Tom expects to play again in about a week; no day is fixed. Ideas for Brannoc's answer, not yet said in the story: an army of goblins (Nora) or a massive angry goose (Tom). Tom is most curious about the hand in the left pocket."
+     }
+    },
+    "id": 46,
+    "scope": "frozen-stork-tower",
+    "seq": 75,
+    "slug": "session-2"
    }
   ],
   "pages": [
+   {
+    "body": "Straw in her hair, whispers fast, brave but tired of hiding. Refused [[the-man-in-grey-gloves]]'s gold a year ago and scratched [[the-scratched-warning]].\n\n**Told Tilly:** There are three bells, each keeping something asleep. The man told her so himself a year ago, when he already had two. [[the-drowned-bell]] is the third.\n\n**Not yet:** the heroes have not given her Odo's 4 gold pieces and apology, or the chisel. What the other two bells kept asleep, and where, is open.",
+    "deleted": 0,
+    "id": 1483,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "ansa-reed",
+    "source": null,
+    "stats": {},
+    "summary": "Odo's former mill hand, sixteen, small and stubborn. Scratched the warning in the shrine. Now safe in the reeds with Tilly.",
+    "title": "Ansa Reed",
+    "type": "npc",
+    "updated": "2026-12-31T12:08:03Z"
+   },
    {
     "body": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.\n\nAlso told them: the trader is called Vessa and usually stays at the inn an hour upriver. She left the mill with something fist-sized wrapped in cloth, held away from her as if it were wet. Berta does not know what it was.\n\nThe buttons: two brass ones, and a wooden one with a frog carved on it, from Pip's coat. Berta sewed it on herself. Its thread was neatly cut, not torn.\n\nBrannoc left one pie on her back step for the goblins, so two pies are left. Small muddy footprints lead from the step to the reeds; the rain is washing them away.",
     "deleted": 0,
@@ -2789,7 +3842,8 @@
      ],
      "carrying_extra": [
       "the thank-you note from Berta's back step",
-      "1 pie, meant for Odo, never delivered"
+      "2 slices of pie for the road",
+      "purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)"
      ],
      "class": "fighter",
      "conditions": [],
@@ -2814,7 +3868,7 @@
     "summary": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
     "title": "Big Brannoc",
     "type": "character",
-    "updated": "2026-12-31T12:05:30Z"
+    "updated": "2026-12-31T12:07:33Z"
    },
    {
     "body": "",
@@ -3048,6 +4102,20 @@
     "updated": "2026-12-31T12:05:28Z"
    },
    {
+    "body": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask.\n\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie.\n\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do.\n\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet.\n\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled.\n\n**After the game:** Nora was nervous beforehand and loved it. Tom expects to play again in about a week; no day is fixed. Ideas for Brannoc's answer, not yet said in the story: an army of goblins (Nora) or a massive angry goose (Tom). Tom is most curious about the hand in the left pocket.",
+    "deleted": 0,
+    "id": 1481,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "session-2",
+    "source": null,
+    "stats": {},
+    "summary": "Finished: A.R. is Ansa Reed, now safe in the reeds with Tilly. A man in grey gloves already has two bells and wants the third. Brannoc is still on the bench beside him.",
+    "title": "Session 2",
+    "type": "session",
+    "updated": "2026-12-31T12:08:21Z"
+   },
+   {
     "body": "Wears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.\n\n**Wants** winter food, a place where nobody shoots at them, and an apology.\n\n**Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have\nmoved camp across a stream because of it.\n\nWill bargain with anyone who puts their weapon down first. If attacked, orders a retreat and takes Pip along, because\nleaving him to the dead would be shameful.",
     "deleted": 0,
     "id": 1473,
@@ -3119,6 +4187,34 @@
     "title": "The Drowned Bell",
     "type": "item",
     "updated": "2026-12-31T12:04:21Z"
+   },
+   {
+    "body": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know).\n\n**Talked to Brannoc on the bench:** gave no name. Said the tea is for a shy friend, declined the pie, kept his gloves on. He knows Brannoc is one of the two who hung the bell, and asked whether anyone guards it at night. Brannoc learned nothing about his pockets, except that one hand never leaves the left one. He does not know Ansa has gone or that Tilly is near.",
+    "deleted": 0,
+    "id": 1482,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "the-man-in-grey-gloves",
+    "source": null,
+    "stats": {},
+    "summary": "A very polite stranger who pays with closed-eye coins and wants the bell. Now at the inn upriver, waiting for Ansa Reed.",
+    "title": "The Man in Grey Gloves",
+    "type": "npc",
+    "updated": "2026-12-31T12:08:05Z"
+   },
+   {
+    "body": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints.\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge.\n\n**Odo told them:** A.R. is Ansa Reed, his mill hand until last autumn, small, about sixteen. A polite man in grey gloves came then, asked what was under the mill, and paid for a sack of flour with a closed-eye coin. Odo knew of nothing there. Ansa turned pale, and was gone next morning. Odo still owes her a month's wages and is ashamed. She now works at the inn an hour upriver, where [[the-drowned-bell]]'s buyer Vessa also stays. The man in grey gloves was back at the ford this morning, asking why the mill bell was ringing again, and then took the road upriver. (Who he is and whom he serves remains open.)\n\nThe heroes left the coin on the ledge on purpose.",
+    "deleted": 0,
+    "id": 1480,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "the-scratched-warning",
+    "source": null,
+    "stats": {},
+    "summary": "Who scratched \"do not sell what is not yours\" in the shrine a year ago. The heroes have found the chisel, marked A.R.",
+    "title": "The Scratched Warning",
+    "type": "thread",
+    "updated": "2026-12-31T12:07:14Z"
    },
    {
     "body": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.\n\nHas Pip's second frog button, to show to his father.",
@@ -3201,6 +4297,9 @@
        ]
       }
      ],
+     "carrying_extra": [
+      "millstone chisel marked A.R., in the pocket without the mouse"
+     ],
      "class": "rogue",
      "conditions": [],
      "gold": 8.0,
@@ -3222,7 +4321,7 @@
     "summary": "Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.",
     "title": "Tilly",
     "type": "character",
-    "updated": "2026-12-31T12:05:29Z"
+    "updated": "2026-12-31T12:07:35Z"
    }
   ]
  }

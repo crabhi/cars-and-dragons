@@ -1,0 +1,89 @@
+{
+ "scenario": {
+  "name": "barrow-tactics",
+  "title": "Three experienced players, English, a hard story",
+  "language": "English",
+  "players": [
+   {
+    "name": "Mags",
+    "persona": "You are a veteran who loves tactics: positioning, focus fire, readied actions, using terrain. You track your own resources precisely and correct mistakes in the rules politely but always."
+   },
+   {
+    "name": "Dev",
+    "persona": "You like dilemmas and scheming. You talk to the villains, look for a deal nobody expected, and often switch sides. You ask what people really want."
+   },
+   {
+    "name": "Oskar",
+    "persona": "You are impatient and act first. You try wild physical stunts that no rule covers, such as swinging on chandeliers or collapsing ceilings, and argue that they should work."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 20,
+    "opening": "Mags: Hey. Three of us tonight, all experienced. We'd like something hard, level 3 or so, with real fights and real choices. We'd keep playing it for a couple of evenings.\nDev: And villains worth talking to.\nOskar: Let's go, give me a ready-made character and throw me in.",
+    "last_call": "Mags: Heads up, we have to stop in about fifteen minutes.",
+    "goodbye": "Dev: That's our time. Great, same time next week?"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 89,
+  "calls_per_round": 4.5,
+  "by_tool": {
+   "read_page": 26,
+   "write_page": 21,
+   "roll": 18,
+   "update_stats": 10,
+   "copy_page": 7,
+   "search": 3,
+   "list_campaigns": 1,
+   "start_campaign": 1,
+   "view_map": 1,
+   "edit_map": 1
+  },
+  "failed": [],
+  "pairs": {
+   "read_page > read_page": 21,
+   "roll > roll": 9,
+   "roll > write_page": 5,
+   "update_stats > write_page": 4,
+   "update_stats > update_stats": 4,
+   "roll > update_stats": 3,
+   "read_page > search": 2,
+   "copy_page > write_page": 2,
+   "copy_page > copy_page": 2,
+   "write_page > write_page": 2,
+   "search > search": 1,
+   "search > list_campaigns": 1
+  },
+  "read_again": {},
+  "result_characters": {
+   "read_page": 52069,
+   "copy_page": 11560,
+   "search": 5580,
+   "start_campaign": 3802,
+   "write_page": 999,
+   "view_map": 875,
+   "roll": 875,
+   "edit_map": 553,
+   "update_stats": 549,
+   "list_campaigns": 60
+  },
+  "dm_words_per_round": 343,
+  "dm_seconds_per_round": 25,
+  "fun_average": 4.95,
+  "cost_usd": {
+   "dm": 2.46,
+   "players": 0.66,
+   "debrief": 0.05,
+   "reviewer": 2.14,
+   "total": 5.31
+  }
+ }
+}

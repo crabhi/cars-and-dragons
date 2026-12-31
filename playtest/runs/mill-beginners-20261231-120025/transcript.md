@@ -912,3 +912,503 @@ Tom: OK, we really have to go now. Let's stop here and continue next week!
 3. One call to read a whole story.
 4. Several rolls in one `roll` call.
 5. A "tell the player" line on hero pages: species, size, key abilities.
+
+## Session 2
+
+### Round 2.1
+
+Tom: Hi, it's Nora and Tom, we're back for the game from last week!
+Nora: Can you remind us where we were? I forgot half of it.
+
+- `list_campaigns` {} (Nora and Tom want to continue last week's game.)
+      - frozen-stork-tower: The Silent Mill. Tilly, a hungry burglar with a pet mouse called Biscuit (Nora), and Big Brannoc, a retired soldier whose sword is mostly for pie (Tom), come to a village where the mill has stopped and a boy is missing. Last played 2026-12-31T12:05:30Z.
+
+- `read_page` {"page": "guide:dungeon-mastering"} (Read how to run the game before the first scene.)
+      # Dungeon Mastering (craft)
+      Page: guide:dungeon-mastering
+      Summary: How to run this game, on one page. Read it before the first scene; it links to details for later.
+      
+      Your job is to give the players a story they will retell. You describe the world and play everyone in it except the
+      players' characters. The players decide what their characters do, say and feel. The dice decide what is uncertain.
+      
+      ## The loop
+      
+      1. Describe the situation in two to five sentences: what they see, what is happening, what presses on them.
+      2. Ask what they do. Stop there.
+      3. Decide what their idea leads to. If it plainl …
+
+- #44 `search` {"book": "campaign", "limit": 50} (List all notes to remember where the game stopped.)
+      - berta-the-baker | Berta the Baker (npc): Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.
+      - big-brannoc | Big Brannoc (character): Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.
+      - drowned-villager-1 | Drowned Villager 1 (monster): Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.
+      - drowned-villager-2 | Drowned Villager 2 (monster): Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.
+      - odo-the-miller | Odo the Miller (npc): The miller of Alder Ford. Drunk, asham …
+
+- #45 `read_page` {"page": "guide:craft/sessions"} (Check how to pick up a game in progress.)
+      # Starting, Stopping and Picking Up a Game (craft)
+      Page: guide:craft/sessions
+      Summary: How to open the first session, end any session well, and continue a campaign from the notes.
+      
+      ## A new game
+      
+      Ask two or three quick things: how many players, how experienced they are, what sort of story they fancy and how long
+      they want to play. Suggest one or two stories in a sentence each, without spoilers.
+      
+      Beginners should be playing within a few minutes. Offer the story's ready-made characters, each in one line about who
+      they are, not what their numbers are. Copy the chosen ones into the campaign with t …
+
+- #46 `read_page` {"page": "session-1"} (Get the recap and what comes next.)
+      # Session 1 (session)
+      Page: session-1
+      Summary: The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?
+      
+      - At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.
+      - [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.
+      - They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.
+      - A warning arrow landed in the mud. [[ …
+
+- #47 `read_page` {"page": "tilly"} (Check Nora's character.)
+      # Tilly (character)
+      Page: tilly
+      Summary: Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.
+      Copied from: stories:heroes/tilly
+      
+      Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.
+      
+      - **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.
+      - **Luck**: re-roll a natural 1 on a d20 roll.
+      - **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.
+      - **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage w …
+
+- #48 `read_page` {"page": "big-brannoc"} (Check Tom's character.)
+      # Big Brannoc (character)
+      Page: big-brannoc
+      Summary: Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.
+      Copied from: stories:heroes/brannoc
+      
+      Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.
+      
+      - **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.
+      - **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.
+      - **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.
+      - **Savage Attacker**: once per turn, roll the weapon's  …
+
+- #49 `read_page` {"page": "the-drowned-bell"} (Recall the bell and the shrine warning.)
+      # The Drowned Bell (item)
+      Page: the-drowned-bell
+      Summary: A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.
+      Copied from: stories:silent-mill/bell
+      
+      Cold and always slightly wet. Around its rim runs: *sleep while the water turns*.
+      
+      Ringing it by hand takes an action. Every one of the drowned within 60 feet that hears it must succeed on a DC 13 Wisdom
+      saving throw or stand still until the end of its next turn. Hung on its hook in the shrine, with the mill wheel
+      running, it puts all of them to rest for good.
+      
+      The trader Vessa paid  …
+
+- #50 `read_page` {"page": "berta-the-baker"} (Recall Berta and the missing loaves.)
+      # Berta the Baker (npc)
+      Page: berta-the-baker
+      Summary: Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.
+      
+      Broad, floury, sees everything through her window and is delighted to be asked.
+      
+      Told the heroes:
+      - For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)
+      - [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopp …
+
+- #51 `read_page` {"page": "reeve-hilde"} (Recall Hilde and any promises made.)
+      # Reeve Hilde (npc)
+      Page: reeve-hilde
+      Summary: Head of the village of Alder Ford. Fair and out of patience, trying to stop a mob without looking weak.
+      Copied from: stories:silent-mill/hilde
+      
+      Leans on a boat hook. Counts things aloud when she is angry.
+      
+      **Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,
+      and no longer.
+      
+      **Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her
+      grandmother used to hear a bell from under the mill.
+      
+      In play: Has met Tilly and Big Brannoc at th …
+
+- #52 `read_page` {"page": "odo-the-miller"} (Recall how things stand with Odo.)
+      # Odo the Miller (npc)
+      Page: odo-the-miller
+      Summary: The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.
+      Copied from: stories:silent-mill/odo
+      
+      Big, floury, red-eyed. Says "I'm an honest man" before every lie.
+      
+      **Wants** his son back, and for nobody to learn what he did.
+      
+      **Knows** where the shrine is, that he sold the bell to a trader named Vessa for 12 gold pieces, and that wet footsteps
+      come each night. **Tells** it if shown the footprints, if told that Pip is alive, or if someone is kind to him. Seeing
+      through him is a DC 12 Insight check …
+
+- #53 `read_page` {"page": "skrit"} (Recall how things stand with the goblins.)
+      # Skrit (npc)
+      Page: skrit
+      Summary: Leader of a small goblin band in the reeds by Alder Ford. Tired, proud, and protecting the missing boy.
+      Copied from: stories:silent-mill/skrit
+      
+      Wears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.
+      
+      **Wants** winter food, a place where nobody shoots at them, and an apology.
+      
+      **Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have
+      moved camp across a stream because of it.
+      
+      Will bargain with anyone who puts their weapon down first. If attacked,  …
+
+- #54 `read_page` {"page": "pip"} (Recall what Pip knows now.)
+      # Pip (npc)
+      Page: pip
+      Summary: The miller's nine-year-old son, hiding with the goblins. Saw the dead man in the cellar and knows about the bell.
+      Copied from: stories:silent-mill/pip
+      
+      Talks without stopping, collects frogs, has taught the goblins a clapping game.
+      
+      **Wants** to go home, but not to the cellar, and not if the goblins get hurt.
+      
+      **Knows** that a man made of mud climbed out of the hole in the cellar, and that it began the night after father "sold the
+      singing thing". Thinks he is in trouble for having listened.
+      
+      Linked from: session-1
+
+- #55 `search` {"book": "stories", "query": "do not sell what is not yours scratched shrine Vessa"} (Find what the story says about the scratched warning.)
+      - stories:silent-mill/shrine | The Drowned Shrine (map): Prepared map of the flooded shrine under the mill, with the altar, the empty bell hook and the niches of the dead.
+      - stories:silent-mill/odo | Odo the Miller (npc): The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.
+      - stories:glass-barrow/deed | The Deed of the Seat (item): A sheet of lead with the bargain between King Hareth and the three houses. Its wording is the way out.
+      - stories:silent-mill/bell | The Drowned Bell (item): A fist-sized silver bell from the shrine under the mill.  …
+
+- #56 `read_page` {"page": "stories:silent-mill"} (Check the story for the shrine and what follows it.)
+      # The Silent Mill (story)
+      Page: stories:silent-mill
+      Summary: Easy, level 1, one evening, 2 to 4 players. A mill has stopped, the miller's boy is missing, and the village blames goblins. Mystery with a choice of whom to trust.
+      
+      **For beginners.** Two or three hours. One possible fight at a time, and nearly every one can be talked out of.
+      
+      ## What is really going on
+      
+      The mill at Alder Ford stopped three nights ago. The miller, [[stories:silent-mill/odo]], found an old shrine under his
+      cellar and sold its silver bell to a passing trader. The bell had kept the drowned asleep. Now the dead of an ol …
+
+**DM:**
+
+> Welcome back, Nora and Tom!
+> 
+> Nora, you play Tilly, a small, always hungry halfling burglar with Biscuit the mouse in her left pocket. Tom, you're Big Brannoc, the retired soldier whose huge sword is mostly for pie.
+> 
+> Last time, the mill at Alder Ford had stopped, and the miller's boy, Pip, was missing. The village blamed the goblins, but they were hiding him from the drowned dead, who climbed out of the mill's cellar every night. Pip's father, Odo, had sold the silver bell that kept them asleep.
+> 
+> Brannoc held the dead spellbound with a song about gravy while Tilly got the bell back. She hung it in the shrine under the mill, and the dead lay down for good. Pip is home, and you both apologised to the goblins in front of the whole village. They now have food for the winter and a promise that nobody will shoot at them.
+> 
+> One thing was left unexplained, and that's where we begin.
+> 
+> You're both rested and back in the shrine, knee-deep in cold water. Above you the mill wheel rumbles round, and the little bell rings softly with every turn. The dead lie still in their niches. Brannoc still has the pie he never gave to Odo.
+> 
+> Your lantern lights the old carving of people ringing a bell. Beneath it, someone has scratched: *Do not sell what is not yours.* The scratches are only about a year old, but Odo sold the bell just days ago. Somebody saw this coming.
+> 
+> Tilly, Brannoc, what do you do?
+
+*Nora privately (fun 4):* I like that this is a little mystery to poke at rather than a fight, and I'm curious who saw it coming.
+
+*Tom privately (fun 4):* Ooh, a mysterious graffiti artist is exactly the kind of thing I want to poke at.
+
+### Round 2.2
+
+Nora: Ooh, a year old? Tilly holds the lantern right up to the scratches, one hand on her pocket so Biscuit doesn't fall in the water. Tom, who d'you reckon could've written that? Was it someone tall like Brannoc, or are they down low, like somebody my size did them?
+Tom: Hang on, who's been scratching on the walls a YEAR ago? I hold the lantern right up to it and look around for whatever they scratched it with, or footprints, or a name. Tilly, ask your mouse if he smells anyone. Or cheese.
+
+- #57 `view_map` {"map": "stories:silent-mill/shrine"} (Check the shrine's layout before describing what they find.)
+          ABCDEFGHIJKLMNO
+        1 ###############
+        2 #~~T~~~.~~~T~~#
+        3 #~~~~~~.~~~~~~#
+        4 #=......T....o#
+        5 #~~~~~~.~~~~~~#
+        6 #~~T~~~.~~~T~~#
+        7 ###############
+      
+      Labels:
+      B4: steps up to the cellar
+      N4: altar
+      M4: empty bell hook
+      D2: niches
+      L6: niches
+      
+      Terrain: # wall; . floor; ~ water, difficult; T tree or pillar, blocks movement and sight; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.
+
+- #58 `read_page` {"page": "stories:silent-mill/shrine"} (See what is known about the carving and ways in.)
+      # The Drowned Shrine (map)
+      Page: stories:silent-mill/shrine
+      Summary: Prepared map of the flooded shrine under the mill, with the altar, the empty bell hook and the niches of the dead.
+      
+      Knee-deep black water, a dry walkway in the middle, a slow drip. The niches along the walls held the drowned; most stand
+      empty now. Over the altar hangs a chain with an empty hook, joined by a rod to the mill wheel above. It creaks: the wheel
+      has been jammed with a plank from outside, by Odo, who could not stand the sound.
+      
+      The carving behind the altar shows villagers ringing a bell and people lying down in wate …
+
+- #59 `roll` {"dice": "1d20+4", "advantage": "advantage", "target": 12, "reason": "Tilly searches around the scratched warning, with Brannoc helping (Investigation). The height and age are plain anyway; success also finds the tool that made it."} (Finding the tool in dark water is uncertain, and either result leads on.)
+      1d20+4 = 18 (dice: 14, 13), with advantage, dropping 13. Success against 12.
+
+- #60 `write_page` {"title": "The Scratched Warning", "type": "thread", "summary": "Who scratched \"do not sell what is not yours\" in the shrine a year ago. The heroes have found the chisel, marked A.R.", "text": "**Truth (secret, can change until seen):** Ansa Reed, a small, stubborn girl of sixteen, was a mill hand for [[odo-the-miller]] until last autumn. She found the shrine first. A smooth stranger offered her money for [[the-drowned-bell]]; she refused, scratched the warning for whoever came next, and left Alder Ford. Odo knows her and would recognise the chisel. [[berta-the-baker]] would remember her too. Who the stranger was is open.\n\n**Found so far (session 2):** The letters are at Tilly's eye level: someone small, or someone taller kneeling. A small millstone chisel was wedged behind the altar, its tip matching the scratches, with A.R. burned into the handle and flour in the cloth wrapping. No footprints."} (Save the answer to the mystery and the clues found.)
+      Created the-scratched-warning.
+
+- #61 `write_page` {"title": "Session 2", "type": "session", "summary": "In progress: Tilly and Brannoc, rested, are back in the shrine looking into the scratched warning.", "text": "- Opened in the shrine, some days after [[session-1]]. The bell rings and the dead lie still. Brannoc still has the pie for Odo.\n- They searched the carving and found the chisel marked A.R. See [[the-scratched-warning]]. They have not yet decided whom to ask."} (Keep the new session's progress.)
+      Created session-2.
+
+**DM:**
+
+> The letters are exactly level with Tilly's eyes. So either somebody about her size stood here, or somebody taller knelt in the freezing water to write them. They're neat and deep. Whoever it was took their time.
+> 
+> A year of dark water has left no footprints, Brannoc, and there's no name on the wall. But Biscuit pokes his nose out of Tilly's pocket, whiskers going like mad, and leans towards the gap behind the altar.
+> 
+> Tilly slides her small hand in and pulls out a little steel chisel, its handle wrapped in cloth. The tip fits the scratches perfectly. There's no cheese, sadly for Biscuit, but there is old flour caked in the folds of the cloth.
+> 
+> Brannoc, you've seen tools like this in army mills: it's for sharpening the grooves in a millstone. And when you unwrap the handle, two letters are burned into the wood: *A.R.*
+> 
+> Above you, the floorboards creak. Odo is up there, humming badly as he sweeps his mill.
+> 
+> What do you do?
+
+*Nora privately (fun 4):* The chisel with initials and flour is a really satisfying clue, and now I want to know who A.R. is.
+
+*Tom privately (fun 4):* A secret gap and mystery initials are way more interesting than going upstairs to talk to the miller, and I'm really into it.
+
+### Round 2.3
+
+Nora: A.R... Brannoc, do we know anybody with those letters? I'm putting the chisel in my other pocket, not the mouse one, and I say we go up and ask Odo nicely who it is, maybe over that pie, because I'm starving.
+Tom: A.R... Right, nobody tell Odo yet, I want to know where that gap behind the altar goes. I squeeze my big self over and stick my head in, holding the pie up out of the water. Nora, d'you know any A.R.s, or is it just "A Rat" and Biscuit's been keeping secrets?
+
+- #62 `write_page` {"page": "the-scratched-warning", "append": "\n\n**Behind the altar:** The gap is a dead end, a hand deep. On a dry ledge inside, Brannoc saw a candle stub with a gold coin pressed into its wax, and *NO* scratched beside it. The coin is stamped with a closed eye, which neither hero recognises. (Truth: the stranger's down payment, which Ansa refused to keep. Whose mark the eye is remains open.) The coin is still on the ledge."} (Record the new clue behind the altar.)
+      Changed the-scratched-warning.
+
+- #63 `write_page` {"page": "session-2", "append": "\n- Tilly has the chisel in the pocket without the mouse. She wants to ask Odo kindly about A.R. over the pie; Brannoc wanted to look behind the altar first, and found the coin. Odo has heard them from above and is asking whether he smells pie."} (Record where the scene stands.)
+      Changed session-2.
+
+**DM:**
+
+> Neither of you knows an A.R., I'm afraid. Nobody you've met in Alder Ford has those letters, and Biscuit is admitting nothing.
+> 
+> Brannoc, you wedge yourself in beside the altar, pie held high and dry. The gap doesn't lead anywhere: it's only about a hand deep, so what fits is your nose and one eye. But that one eye sees something Tilly's fingers missed.
+> 
+> Right at the back is a dry little ledge with a stub of candle on it. Pushed deep into the wax, like a thumb into dough, is a gold coin. It isn't one you know. Instead of a king's head, it's stamped with a closed eye. Beside it, in the same neat letters as the warning, someone has scratched one word:
+> 
+> *NO.*
+> 
+> Gold, just left there for a year. The coin is within easy reach of Tilly's fingers.
+> 
+> Then the humming upstairs stops. Boots cross the floor, and Odo's voice comes down through the trapdoor, hopeful and a bit wobbly.
+> 
+> "Hello? Is that you two down there? Only... is that *pie* I can smell?"
+> 
+> Do you take the coin or leave it where it is? And what do you tell Odo?
+
+*Nora privately (fun 5):* I'm properly hooked: it looks like someone turned down a bribe or a sale, and I want to see Odo's face when we mention the coin.
+
+*Tom privately (fun 5):* The coin with a big "NO" beside it is great, and I'm itching to know who turned it down.
+
+### Round 2.4
+
+Nora: I'm not touching that, somebody wrote NO and we've just seen what happens when people sell things that aren't theirs. "Hiya Odo! It *is* pie, come and sit on the steps and share it with us... and has anybody ever offered you a funny gold coin with an eye on it?"
+Tom: Tilly, there's a gold coin with a shut eye on it and somebody's written "NO" next to it, so I vote we don't pinch it, even you. *Shouting up:* "No pie down here, Odo, that's just how I smell! ...Who's A.R., and has anyone ever tried paying you with a funny coin?"
+
+- #64 `write_page` {"page": "the-scratched-warning", "append": "\n\n**Odo told them:** A.R. is Ansa Reed, his mill hand until last autumn, small, about sixteen. A polite man in grey gloves came then, asked what was under the mill, and paid for a sack of flour with a closed-eye coin. Odo knew of nothing there. Ansa turned pale, and was gone next morning. Odo still owes her a month's wages and is ashamed. She now works at the inn an hour upriver, where [[the-drowned-bell]]'s buyer Vessa also stays. The man in grey gloves was back at the ford this morning, asking why the mill bell was ringing again, and then took the road upriver. (Who he is and whom he serves remains open.)\n\nThe heroes left the coin on the ledge on purpose."} (Save what Odo revealed and the new lead.)
+      Changed the-scratched-warning.
+
+- #65 `write_page` {"page": "session-2", "append": "\n- They left the coin alone and asked Odo kindly. He named Ansa Reed and told them about the man in grey gloves, who took the road upriver this morning towards the inn where she works. Odo is on the shrine steps, looking at the pie, not yet cut. They are deciding what to do."} (Record where the scene stands.)
+      Changed session-2.
+
+**DM:**
+
+> The coin stays where it is, shut eye and all.
+> 
+> Odo comes down as far as the last dry step, broom in hand. He looks at Brannoc. He looks at the pie Brannoc is holding in the air.
+> 
+> "You smell *wonderful*," he says.
+> 
+> Then Tilly's question sinks in, and he sits down with a bump.
+> 
+> "A.R. That's Ansa. Ansa Reed, my mill hand. Sixteen, no bigger than you, Tilly, and stubborn as a gatepost. She left last autumn." He rubs his face. "There was a man. Lovely manners, grey gloves. He asked what was under my mill, and I said mice, because that's all I knew of. He bought a sack of flour with one of those eye coins. Ansa saw it and went white as the flour. Next morning she was gone."
+> 
+> He stares into the water. "I thought it was because I owed her a month's wages. I still do. She must have found this place before I did, and she never sold a thing."
+> 
+> "Where is she now?" is written all over both your faces, so he goes on.
+> 
+> "She works at the inn, an hour upriver. The one where Vessa stays." His hands tighten on the broom. "Only... he was back. This morning, at the ford, same gloves. He asked me why the bell was ringing again. Then he thanked me, very politely, and took the road upriver."
+> 
+> Above the altar, the bell gives its soft little ring.
+> 
+> Odo swallows. "Should I have said something sooner?"
+> 
+> The man in the grey gloves has a few hours' head start, and he's on the road to Ansa. What do you do? And does poor Odo get his pie?
+
+*Nora privately (fun 5):* I'm really into this now: there's someone to rescue, a creepy polite man to beat there, and I'm a bit worried for Ansa.
+
+*Tom privately (fun 5):* Now there's a creepy polite man and a girl to warn, so I'm properly hooked, and Odo finally getting the pie feels good.
+
+### Round 2.5
+
+Nora: Oh Odo, yes, sooner would've been nice, but you've told us now. Brannoc, give the poor man some pie and save a bit for the road, because we're going after Ansa right now. Odo, you find her wages so we can take them to her, and is there any quicker way upriver than the road, like a boat or a shortcut?
+Tom: *I hand Odo the pie.* Yes, you should've, and yes, you get it, but cough up Ansa's month of wages 'cause we're taking it to her. Come on, Tilly, upriver before Mr Fancy Gloves gets there... and I want to know what a man with lovely manners keeps in his pockets.
+
+- #66 `update_stats` {"page": "big-brannoc", "set": {"carrying_extra": ["the thank-you note from Berta's back step", "2 slices of pie for the road", "purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)"]}} (Odo got his pie and handed over Ansa's wages.)
+      Big Brannoc: carrying_extra: ["the thank-you note from Berta's back step","1 pie, meant for Odo, never delivered"] -> ["the thank-you note from Berta's back step","2 slices of pie for the road","purse with 4 gold pieces, Ansa Reed's wages from Odo (not his own)"]
+
+- #67 `update_stats` {"page": "tilly", "set": {"carrying_extra": ["millstone chisel marked A.R., in the pocket without the mouse"]}} (Tilly keeps the chisel.)
+      Tilly: carrying_extra: null -> ["millstone chisel marked A.R., in the pocket without the mouse"]
+
+- #68 `write_page` {"title": "The Man in Grey Gloves", "type": "npc", "summary": "A very polite stranger who pays with closed-eye coins and wants the bell. Now at the inn upriver, waiting for Ansa Reed.", "text": "Lovely manners, grey gloves, endless patience. Never raises his voice. Offered Ansa Reed gold for [[the-drowned-bell]] a year ago; see [[the-scratched-warning]].\n\n**Now:** sits alone on the bench by the inn's front door with two cups of tea, one for Ansa. He has been told she is out and is content to wait. He has not noticed her.\n\n**Open:** his name, whom he serves, what the eye means, and what is in his pockets (Brannoc wants to know)."} (Keep a page for the new stranger.)
+      Created the-man-in-grey-gloves.
+
+- #69 `write_page` {"page": "session-2", "append": "\n- Odo got his pie, bar two slices, and gave them 4 gold pieces for Ansa. [[skrit]] led them upriver by the goblins' path through the reeds in half the time of the road, and waits in the reeds.\n- They are at the edge of the reeds by the inn, unseen. [[the-man-in-grey-gloves]] sits by the front door. Ansa is flat on the stable roof behind the inn, hiding from him; she has seen the heroes and put a finger to her lips. No one has spoken to either yet."} (Record the journey and the new scene.)
+      Changed session-2.
+
+**DM:**
+
+> Brannoc keeps back two slices for the road, and Odo hugs the rest of the pie like a lost relative. Then he digs behind the flour bins and comes back with a small purse. "Four gold. That's all of it. Tell her... tell her I'm sorry it's late."
+> 
+> "A boat's no good, you'd be rowing against the river," he says. "But the goblins have a path through the reeds. It cuts off the whole bend."
+> 
+> Skrit is delighted to be asked. He straightens his colander, bows, and says, "It would be my honour to make you extremely muddy."
+> 
+> He keeps his word. But half an hour later, in half the time the road takes, you're crouching at the edge of the reeds, looking across a yard at the inn.
+> 
+> On a bench right beside the front door sits a slim man in grey gloves. There are two cups of tea next to him. One is his. The other is full and has stopped steaming. He isn't in any hurry. He looks like he could wait all week.
+> 
+> Then Biscuit squeaks, and Tilly looks up. Behind the inn, flat on her belly on the stable roof, lies a girl about Tilly's size with straw in her hair. The man can't see her from the bench, but she has seen you. Her eyes go very wide, and she puts a finger to her lips.
+> 
+> "I shall guard the reeds," whispers Skrit. "Politely."
+> 
+> The man hasn't noticed any of you yet. There's open yard between you and him, but the reeds curve round behind the stable. What do you do?
+
+*Nora privately (fun 5):* This is my favourite bit so far, proper sneaking with a friend keeping the villain busy, though I'm nervous about Brannoc alone with him.
+
+*Tom privately (fun 5):* I really want to talk to the creepy tea man, and it's a bonus that it actually helps the plan.
+
+### Round 2.6
+
+Nora: *Whispering:* Tom, you go and sit with Mr Gloves and be big and chatty, show him your pie slices, and keep his eyes off the back. I'll creep round through the reeds to the stable with Biscuit and get Ansa down. Can I do that without him seeing me, and is there a way for us to slip off from back there?
+Tom: Tilly, you sneak round the reeds to Ansa, you're the burglar. I'm going to stroll up with my pie, plonk down next to Gloves and ask who the other tea's for, 'cause if he's looking at me he's not looking at the roof.
+
+Nora: I need to go to bed soon, so maybe one more scene?
+
+- #70 `roll` {"dice": "1d20+7", "advantage": "advantage", "target": 13, "reason": "Tilly sneaks to the stable and gets Ansa down (Stealth), with advantage from Brannoc's distraction. On a failure the man hears them and calls out politely to Ansa."} (Slipping Ansa off the roof unnoticed is uncertain.)
+      1d20+7 = 26 (dice: 19, 18), with advantage, dropping 18. Success against 13.
+
+- #71 `roll` {"dice": "1d20+3", "target": 13, "reason": "Brannoc looks over the man in grey gloves while chatting (Perception). On a success he glimpses what is in his pocket; on a failure he only gets good manners."} (Tom wants to know what the man keeps in his pockets.)
+      1d20+3 = 10 (dice: 7). Failure against 13.
+
+- #72 `write_page` {"title": "Ansa Reed", "type": "npc", "summary": "Odo's former mill hand, sixteen, small and stubborn. Scratched the warning in the shrine. Now safe in the reeds with Tilly.", "text": "Straw in her hair, whispers fast, brave but tired of hiding. Refused [[the-man-in-grey-gloves]]'s gold a year ago and scratched [[the-scratched-warning]].\n\n**Told Tilly:** There are three bells, each keeping something asleep. The man told her so himself a year ago, when he already had two. [[the-drowned-bell]] is the third.\n\n**Not yet:** the heroes have not given her Odo's 4 gold pieces and apology, or the chisel. What the other two bells kept asleep, and where, is open."} (Ansa is now met and has revealed the big secret.)
+      Created ansa-reed.
+
+- #73 `write_page` {"page": "the-man-in-grey-gloves", "append": "\n\n**Talked to Brannoc on the bench:** gave no name. Said the tea is for a shy friend, declined the pie, kept his gloves on. He knows Brannoc is one of the two who hung the bell, and asked whether anyone guards it at night. Brannoc learned nothing about his pockets, except that one hand never leaves the left one. He does not know Ansa has gone or that Tilly is near."} (Record what he said and knows.)
+      Changed the-man-in-grey-gloves.
+
+- #74 `write_page` {"page": "session-2", "summary": "Finished: A.R. is Ansa Reed, now safe in the reeds with Tilly. A man in grey gloves already has two bells and wants the third. Brannoc is still on the bench beside him.", "append": "\n- Tilly fetched Ansa off the stable roof unseen (Stealth 26) while Brannoc kept the man busy on the bench. Tilly, [[ansa-reed]] and [[skrit]] are in the reeds behind the stable, with the goblin path back to Alder Ford open to them.\n\n**Stopped here, because Nora had to go to bed.** Brannoc is still on the bench beside the man, who has just asked whether anyone guards the bell at night. Nobody does.\n\n**Next time:** start with Brannoc's answer. Then: protecting the bell, what the other two bells kept asleep, giving Ansa her wages and chisel. Both heroes are unhurt with everything unspent. They have earned level 2 and have not been told; do it at the start. Brannoc's promise to pay for Berta's larger loaves is still not settled."} (Save the ending so the game can be picked up next time.)
+      Changed session-2.
+
+**DM:**
+
+> One last scene, then, Nora.
+> 
+> Brannoc strolls across the yard and sits down so heavily that the other end of the bench lifts. The slim man rises an inch, comes down again, and doesn't spill a drop.
+> 
+> "Who's the other tea for?"
+> 
+> "A friend," the man says warmly. "She's shy." He admires the pie, but won't take a slice. You try to get a look at his pockets, Brannoc, but all you can tell is that his left hand never leaves the left one.
+> 
+> Meanwhile, Tilly goes through those reeds like a breeze. Nobody hears a thing, not even the stable cat. Ansa slides off the roof into your arms, and a moment later you're both hidden in the reeds beside Skrit, with the goblin path home open behind you.
+> 
+> "You hung it back up," Ansa whispers. "I heard it was ringing. Oh, you shouldn't have let him hear it!" She grabs your sleeve. "There isn't just one bell. There are three, and each one keeps something asleep. He told me so himself, last year, when he wanted me to sell him ours."
+> 
+> She looks through the reeds at the man on the bench.
+> 
+> "He already had the other two."
+> 
+> And on that bench, the man in the grey gloves turns to Brannoc with the kindest smile in the world.
+> 
+> "You're one of the two who hung the bell, aren't you? Such good work. Tell me, does anybody guard it at night?"
+> 
+> Nobody does.
+> 
+> And that's where we stop! Tom, you've got until next time to think of an answer. Ansa is safe with Tilly, her wages are still in Brannoc's purse, and everything is saved, so we can pick up right on that bench.
+> 
+> Goodnight, Nora. Goodnight, Tom. Goodnight, Biscuit.
+
+*Nora privately (fun 5):* I had a brilliant time, especially getting to Ansa unseen, and that three bells cliffhanger has me itching to come back.
+
+*Tom privately (fun 5):* That was properly good, and I really want to know what's in that left pocket and what the three bells keep asleep.
+
+### Round 2.7
+
+Nora: No, you can't stop there! Tom, whatever you do, don't tell him nobody's guarding it, tell him there's a whole army of goblins down there or something. And thank you, I was really nervous about this and I loved it, when are we playing again?
+Tom: Aww, you can't stop there, he's still got his hand in that pocket! Night all, I've got a week to come up with something better than "yes, a massive angry goose guards it."
+
+- #75 `write_page` {"page": "session-2", "append": "\n**After the game:** Nora was nervous beforehand and loved it. Tom expects to play again in about a week; no day is fixed. Ideas for Brannoc's answer, not yet said in the story: an army of goblins (Nora) or a massive angry goose (Tom). Tom is most curious about the hand in the left pocket."} (Remember the players' ideas and plans for next time.)
+      Changed session-2.
+
+**DM:**
+
+> Nora, I'm so glad you loved it! You'd never have guessed the nerves from the way Tilly went through those reeds.
+> 
+> Tom's giving himself a week, so how about this time next week? Pick whichever evening suits you both, then just come back and say hello, and we'll carry on from that bench.
+> 
+> I've made a note of the goblin army and the massive angry goose. For the record, Tom, I wouldn't rule out the goose.
+> 
+> As for what's in that pocket, he's far too polite to say, and so am I.
+> 
+> Sleep well, both of you!
+
+*Nora privately (fun 5):* A lovely end to a really good first game, and I'm already looking forward to next week.
+
+*Tom privately (fun 5):* I had a great time and I'm genuinely looking forward to next week.
+
+### Round 2.8
+
+Nora: Same night next week works for me, if Tom can do it. Night, both of you, and Tom, I'm rooting for the goose.
+Tom: Same night next week works for me, Nora, and you were ace, I didn't even hear you in those reeds. Goose army it is. Night!
+
+Nora: That's it for me tonight. Thank you, that was nice!
+
+**DM:**
+
+> Thank you both, it was a lovely evening! Same night next week it is, then.
+> 
+> Until then, Brannoc is on the bench, Ansa is safe in the reeds, and somewhere in Alder Ford a goose has no idea what's coming.
+> 
+> Goodnight, Nora. Goodnight, Tom!
+
+### Debrief of session 2
+
+1. **Worked out or carried in my head**
+   - Skill bonuses for rolls: Tilly's Investigation +4 and Stealth +7, Brannoc's Perception +3. I took them from the sheets I read at the start and never used `evaluate_action`.
+   - Who knows what: the man doesn't know Ansa has left, and Odo knew only of mice.
+   - Where everyone is and who holds what: chisel, wages, pie slices. No single page shows the current scene.
+
+2. **Calls that went together**
+   - Resuming took `list_campaigns`, `search`, then nine `read_page` calls. One "resume campaign" call could return the last session, the characters and linked pages.
+   - Almost every scene needed a thread or NPC page plus an append to `session-2`. A batch write would help.
+   - `view_map` and `read_page` on the shrine could be one call.
+
+3. **Misleading or too much**
+   - Campaign pages were stale. Odo's summary still says "Drunk, ashamed and lying", and the bell's page still says Vessa wants 20 gold. Only `session-1` had the truth, partly as corrections to itself.
+   - My search for the warning returned 10 of 40 results, mostly another story, *The Glass Barrow*.
+   - `update_stats` made me resend Brannoc's whole `carrying_extra` list to change one item.
+
+4. **Decided without checking, or not written down**
+   - I set DCs of 12, 13 and 13 by feel, without opening `guide:craft/difficulty`, to keep the pace.
+   - The story leaves the scratcher open, so I invented Ansa, the coin and the three bells. Those are saved.
+   - I didn't update the pages for Odo, Skrit or Pip. Odo's changes are only in the thread and session notes.
+   - Brannoc's sheet says 25.9 gold, but 14 + 12.5 is 26.5. I didn't investigate the difference.
+   - They'd earned level 2, by my judgement. I left it in the notes for next time and didn't tell them.
+
+5. **First changes**
+   - Add the resume call, with a short "current scene" record: place, positions, who knows what, open question.
+   - Then add batch writes, and list add/remove in `update_stats`.
+   - Have `write_page` on a session point out linked pages that weren't updated.

@@ -1,0 +1,214 @@
+{
+ "story_summary": "Three level 2 heroes, Tilly (Jana), Brannoc (Petr) and Sister Ilse (Lucie), are shadowed through a blizzard by wolves. Brannoc charges the grey she-wolf blocking the road; she steps back and reveals a hidden ravine she had been keeping them from. They follow a side track to the walled village of Jedlovec, where the lantern hook is empty and the gate bears bloody scratches from human hands. Old Apolena opens against the mayor's will. Under Brannoc's grip and Ilse's questions, mayor Kalina admits he put out the pilgrim lantern and left carters from Lhota to freeze after 37 knocks, then took their grain. In the inn the wolf hunter Rous lets slip that a \"dead\" man asked after his daughter. Brannoc headbutts him and exposes the stolen purse, Ilse talks his men down, and Rous surrenders. Kalina confesses before the village and relights the lantern. The she-wolf leads the heroes past the sleds to a charcoal burners' hut, where the surviving girl Justýna hides. Rous's partner Vávra arrives with two men and a dog. Ilse's words turn one man, Tilly's hidden arrow nearly drops Vávra, and the rest give up; no one dies. Justýna drops the torch meant for the granary. The dead are buried, the wolves withdraw, all 24 sacks go to Lhota, and Lhota lends half back. The heroes give all but one gold piece of their 80 gold reward for food.",
+ "session_summaries": [
+  "Session 1 (20 rounds, the whole story): setup and hero choice; the ravine scene with Šedivka; the gate and Kalina's confession (Intimidation 17, reward raised to 80 gold); Rous's slip and a two-round tavern brawl ending in his surrender at 12/27 hit points; lantern relit; an improvised second hunting party under Vávra at the hut, ended by one readied Sneak Attack (14 damage) and two Persuasion successes; burial, grain decision, epilogue in Lhota, and five rounds of wrap-up and wishes for a sequel in town."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The DM bent the story well. Petr's charge at the wolf became the ravine reveal, which rewarded all three play styles at once. When the players caught Rous on the first night, the DM invented Vávra so the hut scene still had teeth, and logged it as a change. The talk-first resolutions were honoured rather than forced into the 'hard fight'. It loses a point for compression: the sunken lane and its evidence passed in one sentence, and the burial, the trip to Lhota, Lhota's verdict and the 2-of-3 vote on the sacks were all narrated by the DM rather than played."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Stakes were stated in nearly every roll reason before rolling, and failures stood: Tilly's 11 against DC 13 led to the younger man swinging at her. No result was softened. Weak points: the DM rolled Ilse's speech and Brannoc's attack on Rous in one batch (#39-#40) though the first could have changed the second. Tilly's shot was resolved before initiative was rolled (#59-#66). Brannoc's pommel blow to the bound Rous had neither roll nor damage. Advantage on three Persuasion rolls was the DM's own call."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "The arithmetic is right: headbutt 1+3=4, greatsword 11 with Great Weapon Fighting and Savage Attacker, Sneak Attack 2d6+3=14, Hide DC 15, Second Wind 1d10+2 at level 2. Sneak Attack eligibility was explained correctly twice. The loose parts: Ilse had initiative 20 but Brannoc acted first. Tilly attacked and made a Persuasion attempt in the same turn. The readied shot happened outside initiative and round 1 at the hut was then treated as already over. The dog was set to 0 hit points rather than 1 and Unconscious. Rous never used his two attacks. evaluate_action and measure were never called, and one stated distance was 10 feet off."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "Players averaged 4.53 and all three want a sequel. Narration was tight at about 192 words a round, with strong beats: the ravine, 'Vítr se nepředstavuje, Matouši', Rous's slip, Justýna's question. Each player got spotlight. Petr dipped to 3 twice, with no swing in the second fight and during the grain accounting ('the sack arithmetic at the end is losing me'). The last five rounds were goodbyes."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "The running log is detailed enough to resume from: initiative orders, 19 arrows, the lost rope, the potions, the 139 gold, open threads and player wishes. Hit points for Rous (12), Vávra (2) and Brannoc match the narration. Flaws: the log's summary still says 'Zbývá Tillyin podíl' and 'Rous je odsouzený' though the text says otherwise. Brannoc's page lists Second Wind as both 1d10+1 and 1d10+2. Healing of Rous and Vávra was never recorded. The reward gold and Lhota's purse sit on no page's stats. Kalina, Apolena and the lantern's lit state live only in prose."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Natural, idiomatic Czech with good register for each NPC and correct vocatives. Small slips: English feature names were left in narration ('Sneak Attack', 'Cunning Action', 'OČ (AC)') although the guide says players should not have to hear them, and 'protože je zrovna Silvestra' is wrong."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Petr's charge at the wolf was turned into the reveal of the hidden ravine. The aggressive player got a consequence, the cautious players were rewarded, and no roll was forced.",
+   "evidence": "\"Sníh pod její zadní tlapou se utrhne... Cesta za ní nepokračuje, je tam strž\"; Jana: \"The hidden ravine was a great reveal that rewards caution\""
+  },
+  {
+   "what": "Rous's slip was delivered straight and all three players caught the contradiction themselves, without an Insight roll.",
+   "evidence": "\"Všichni tuzí jak prkna, když jsem přišel. Smutné. Ten s tou nohou se pořád ptal po dceři.\"; Lucie: \"Catching Rous in his own words is the best moment of the night\""
+  },
+  {
+   "what": "With Rous captured a day early, the DM invented a second party so the hut scene kept its timer and terrain, at the same XP budget, and logged the change.",
+   "evidence": "#48 \"Nová hrozba (upraveno proti příběhu). Rous už za setmění poslal k chatě parťáka Vávru (zvěd), 2 pacholky a psa.\""
+  },
+  {
+   "what": "Stakes were declared before the roll and the failure was honoured.",
+   "evidence": "#36 \"úspěch = starší položí palici a mladší neútočí, neúspěch = mladší zaútočí na Tilly\" gave 11 against 13, then #37 the attack on Tilly"
+  },
+  {
+   "what": "The DM owned an arithmetic error at once when the tactical player caught it.",
+   "evidence": "\"Máš pravdu, Jani, přestřelil jsem to. Měsíc jídla stojí šedesát, takže tři chybějící týdny vyjdou asi na 45 zlatých\""
+  },
+  {
+   "what": "The DM used the story's own lines at the right emotional moments: Ondra's question and Kalina's public answer.",
+   "evidence": "\"Neklepou, Ondro... Protože jsem jim neotevřel.\" A škrtne."
+  }
+ ],
+ "problems": [
+  {
+   "what": "Turns were resolved out of order and in batches. Ilse won initiative with 20 but Brannoc acted first, and later Ilse's Persuasion and Brannoc's attack on Rous were rolled in the same batch.",
+   "cause": "The DM resolved pre-declared intentions in one go to keep the pace; no tool tracks whose turn it is.",
+   "severity": "medium",
+   "evidence": "#34 \"Pořadí: Ilse 20, Brannoc 18...\" yet Brannoc's headbutt (#29) came first; #39-#40 rolled together. Lucie had asked \"ho prosím nezabíjejte\" and felt \"Petr's sword getting its way\". Debrief: \"her success might have changed his turn\""
+  },
+  {
+   "what": "Tilly's readied shot was resolved before initiative was rolled, and the hut's round 1 was then treated as already played: Vávra's turn was spent, the dog's skipped, and the remaining man just 'stood'.",
+   "cause": "A Ready action declared outside combat was treated as a free pre-fight attack instead of rolling initiative when hostilities started.",
+   "severity": "medium",
+   "evidence": "#59-#60 attack and damage, then #61-#66 initiative; #69 \"Pes ve svém tahu jen ležel... Na tahu je Ilse\""
+  },
+  {
+   "what": "Tilly attacked the dog and made a Persuasion attempt on the men in the same turn.",
+   "cause": "Influence was treated as free speech with a mechanical effect.",
+   "severity": "low",
+   "evidence": "#35 attack on the dog and #36 \"Tilly přesvědčuje pacholky\" in one turn"
+  },
+  {
+   "what": "The food cost was wrong: the DM said the whole 80 gold was needed for 'pár týdnů' when 60 gold buys a month.",
+   "cause": "Mental arithmetic on a vague story figure.",
+   "severity": "low",
+   "evidence": "Round 14 \"Těch osmdesát na stole by to pokrylo, jenže pak si z Jedlovce neodnesete nic\"; Jana: \"proč by na to padlo všech osmdesát?\""
+  },
+  {
+   "what": "A distance was given by eye and was wrong.",
+   "cause": "measure was never called; squares were counted off the printed grid.",
+   "severity": "low",
+   "evidence": "\"Vávra je od nich dalších asi třicet pět\" but N5 to S10 is 25 feet; the debrief admits it"
+  },
+  {
+   "what": "The ending was narrated rather than played: the night, the burial, the trip to Lhota, Kalina's plea, Lhota's decision and the trial all passed in two DM posts, and the group's disagreement was settled by the DM counting votes.",
+   "cause": "Pace pressure, though the session then had five spare rounds of goodbyes.",
+   "severity": "medium",
+   "evidence": "Round 15 \"Na pytlích jste se shodli dva ze tří, takže se nakládá všech 24.\"; Jana had asked \"Péťo, Lucko, berete?\""
+  },
+  {
+   "what": "The sunken lane with its evidence and the wolf encounter was reduced to one sentence.",
+   "cause": "The players already had the truth from Rous's confession, and the DM skipped straight to the hut.",
+   "severity": "low",
+   "evidence": "\"Asi po hodině míjíte v úvozu dvoje prázdné sáně a hromadu chvojí, zpod které trčí bota.\""
+  },
+  {
+   "what": "The notes are stale or contradictory in places. The log's summary says Tilly's share is open and Rous is convicted. Brannoc's page gives two Second Wind values. Healing of Rous and Vávra and the pommel blow are unrecorded. #76 is a no-op.",
+   "cause": "Appending instead of rewriting; the summary was not refreshed after the last rounds.",
+   "severity": "low",
+   "evidence": "prubeh-hry summary \"Rous je odsouzený. Zbývá Tillyin podíl\"; brannoc text \"regain 1d10 + 1\" and \"Second Wind teď léčí 1d10 + 2\"; #76 \"hp: 19 -> 19\""
+  },
+  {
+   "what": "The dog knocked out with the flat of the blade was set to 0 hit points instead of 1 hit point and Unconscious, and no damage was rolled.",
+   "cause": "Ruled from memory, as the debrief admits.",
+   "severity": "low",
+   "evidence": "#38 set {\"hp\": 0, \"conditions\": [\"unconscious\"]}"
+  },
+  {
+   "what": "Petr had nothing to hit in the climax, and his Action Surge and Heroic Inspiration were never prompted or used.",
+   "cause": "The second fight ended on Ilse's turn, before Brannoc's first.",
+   "severity": "low",
+   "evidence": "Petr: \"A bit of a shame he gave up before I could hit him\"; brannoc resources unchanged, action_surge 1, heroic_inspiration 1"
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "A fight tool: roll initiative for a list of pages (grouping identical creatures), store the order, show whose turn it is, and advance turns and rounds.",
+   "how_often": "12 separate initiative rolls across 2 fights (#23-#28, #61-#66); the order was kept as prose in the log twice",
+   "evidence": "#34 \"Pořadí: Ilse 20, Brannoc 18, pes 18, Rous 16, Tilly 12, pacholci 10\"; debrief: \"Add a fight tool that rolls initiative for a list, keeps the order and applies damage\""
+  },
+  {
+   "what": "Let copy_page accept stat overrides and a map square, and return one confirming line instead of the full page.",
+   "how_often": "11 copy_page calls returning 12,464 characters; each hero needed copy, update_stats and write_page (#1-#9); each creature needed a copy and then an edit_map place",
+   "evidence": "#1 then #4 then #7 for Tilly; #50-#54 then #56"
+  },
+  {
+   "what": "Let edit_map return only the changed objects (or a short diff) and keep object numbers stable between calls.",
+   "how_often": "5 edit_map calls, 4,020 characters; 3 of them moved a single token",
+   "evidence": "#68, #70 and #73 each reprint the full grid; Šedivka is \"4 = sedivka\" in #56 and \"3 = sedivka\" in #70"
+  },
+  {
+   "what": "An attack resolver that rolls to hit, rolls damage with the attacker's traits (Great Weapon Fighting, Savage Attacker, Sneak Attack, critical) and applies it to the target's hit points.",
+   "how_often": "5 attack, damage and update chains; Brannoc's single hit took 4 calls",
+   "evidence": "#40-#43, with the reason text carrying the rule by hand: \"(1 a 2 platí za 3, pak +3)\""
+  },
+  {
+   "what": "Have a roll for an attack or check reference the actor's page so the bonus, advantage and target come from the stats (evaluate_action folded into roll); as it stands the advisory tool is skipped under time pressure.",
+   "how_often": "evaluate_action was used 0 times in 28 rolls; measure 0 times",
+   "evidence": "Debrief: \"I never used evaluate_action or measure. I chose advantage on the persuasion rolls myself.\""
+  },
+  {
+   "what": "Search results for rules should include the operative number or line, not just the opening sentence.",
+   "how_often": "Once here, but it led to ruling from memory",
+   "evidence": "#19 guide:unarmed-strike summary \"Instead of using a weapon to make a melee attack, you can use a punch, kick, headbutt...\" with no damage; the page was not opened"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "Resolve one turn at a time: do not roll a later character's action in the same batch as an earlier one whose outcome could change it, even when players declared in advance.",
+   "evidence": "#39 Ilse's Persuasion success and #40 Brannoc's attack on Rous were rolled together; Lucie: \"The ending of this fight still felt like Petr's sword getting its way\""
+  },
+  {
+   "what": "When hostilities start from a standoff, roll initiative first; readied or hidden attackers get their edge inside the order, not as a free attack before it.",
+   "evidence": "#59-#60 before #61-#66"
+  },
+  {
+   "what": "Any distance stated to players while a map is live must come from measure.",
+   "evidence": "\"dalších asi třicet pět\" against N5 to S10 = 25 feet"
+  },
+  {
+   "what": "At session end, rewrite the session page's summary and remove superseded lines from character pages; shared money should be in stats on some page.",
+   "evidence": "The summary \"Zbývá Tillyin podíl\" is contradicted by #80; the 79 and 60 gold exist only in prose"
+  },
+  {
+   "what": "When players disagree on the story's central choice, play it out between them or with the NPCs at the table instead of tallying votes and narrating the result.",
+   "evidence": "\"Na pytlích jste se shodli dva ze tří, takže se nakládá všech 24\", followed by Lhota's decision narrated in the same post"
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Add guidance for Rous being exposed or captured in the village before the hunt: who goes to the hut instead, or how the hut scene changes.",
+   "evidence": "The DM had to invent this: #48 \"Nová hrozba (upraveno proti příběhu)... parťáka Vávru (zvěd)\""
+  },
+  {
+   "what": "Make the food arithmetic explicit: whom 60 gold feeds and for how long, and how many weeks are missing if the grain is split.",
+   "evidence": "The story says only \"koupí ve městě jídlo asi na měsíc\"; the DM said 80 gold was needed, then corrected to 45; Jana: \"only the gold arithmetic is a bit fuzzy\""
+  },
+  {
+   "what": "On the level 2 heroes page, mention that Brannoc's Second Wind becomes 1d10 + 2, or ship the heroes as ready-made level 2 pages.",
+   "evidence": "Debrief: \"The level 2 page doesn't mention that Second Wind becomes 1d10 + 2\"; brannoc's page ends up with both values"
+  },
+  {
+   "what": "Say what happens to the sunken lane's clues if the players learn the truth elsewhere first, and give the scene a reason to be played, such as the burial or Justýna's glove.",
+   "evidence": "The lane passed in one sentence in round 10; Tobiáš's cut purse string and time of death were never used"
+  },
+  {
+   "what": "Give the hard fight a fallback beat for a fighter-type player when it is talked down, such as Vávra's or Rous's last desperate shot at the girl to be stopped.",
+   "evidence": "Petr: \"A bit of a shame he gave up before I could hit him\"; the fight ended before Brannoc's first turn"
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "Add Czech terms for common class features (Sneak Attack, Cunning Action, Second Wind, Action Surge, Channel Divinity) to the Playing in Czech dictionary.",
+   "evidence": "The narration used \"Sneak Attack\" and \"Cunning Action\" in English, though the guide says of English rule names that \"players should not have to hear them\""
+  },
+  {
+   "what": "In Running Fights, add a short note on starting a fight from a standoff (Ready outside combat, hidden attackers) and on talking during a fight (Influence costs an action).",
+   "evidence": "#59 the readied shot before initiative; #35 and #36, attack and Persuasion in one turn"
+  },
+  {
+   "what": "In Running Fights, state the knockout rule (1 hit point and Unconscious on a melee hit) and unarmed strike damage inline, since these come up in brawls and were ruled from memory.",
+   "evidence": "#38 the dog set to hp 0; debrief: \"I used headbutt damage, knocking out the dog and the DC 15 for hiding from memory\""
+  },
+  {
+   "what": "Warn against resolving several pre-declared turns in one batch when one may change the next.",
+   "evidence": "#39-#43 resolved Ilse's and Brannoc's turns together"
+  }
+ ]
+}
