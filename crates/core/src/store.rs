@@ -17,7 +17,7 @@ pub const SCHEMA: &[&str] = &[
         UNIQUE (scope, slug))",
     "CREATE INDEX IF NOT EXISTS pages_type ON pages (scope, type)",
     "CREATE VIRTUAL TABLE IF NOT EXISTS pages_fts USING fts5 (
-        title, summary, body, stems, tokenize = \"unicode61 remove_diacritics 2\")",
+        title, summary, body, title_stems, stems, tokenize = \"unicode61 remove_diacritics 2\")",
     "CREATE TABLE IF NOT EXISTS links (
         page INTEGER NOT NULL, target TEXT NOT NULL, PRIMARY KEY (page, target)) WITHOUT ROWID",
     "CREATE INDEX IF NOT EXISTS links_target ON links (target)",
@@ -189,10 +189,13 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
         page.title.as_str().into(),
         page.summary.as_str().into(),
         page.body.as_str().into(),
+        stems(&page.title).into(),
         stems(&indexed).into(),
     ]);
     out.push(stmt(
-        &format!("INSERT INTO pages_fts (rowid, title, summary, body, stems) VALUES ({ID}, ?, ?, ?, ?)"),
+        &format!(
+            "INSERT INTO pages_fts (rowid, title, summary, body, title_stems, stems) VALUES ({ID}, ?, ?, ?, ?, ?)"
+        ),
         params,
     ));
     for target in links(&page.body) {
@@ -339,7 +342,7 @@ pub async fn search<D: Db>(db: &D, s: &Search<'_>) -> Result<(Vec<Page>, i64)> {
         // An exact title beats everything; then titles and summaries beat text.
         (
             "pages_fts JOIN pages p ON p.id = pages_fts.rowid",
-            "(p.slug = ?) DESC, bm25(pages_fts, 12.0, 5.0, 1.0, 3.0)",
+            "(p.slug = ? OR pages_fts.title_stems = ?) DESC, bm25(pages_fts, 12.0, 5.0, 1.0, 12.0, 3.0)",
         )
     } else {
         ("pages p", "p.title")
@@ -357,6 +360,7 @@ pub async fn search<D: Db>(db: &D, s: &Search<'_>) -> Result<(Vec<Page>, i64)> {
         .unwrap_or(0);
     if order.contains('?') {
         params.push(slug(s.query).into());
+        params.push(stems(s.query).into());
     }
     params.push(s.limit.into());
     let rows = db

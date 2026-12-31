@@ -126,7 +126,7 @@ pub fn stems(text: &str) -> String {
 pub fn fts_query(query: &str) -> Option<String> {
     let mut terms = Vec::new();
     for word in words(query) {
-        terms.push(format!("stems:\"{}\"", stem(&word)));
+        terms.push(format!("{{title_stems stems}}:\"{}\"", stem(&word)));
         if word.chars().count() >= 3 {
             terms.push(format!("{{title summary body}}:\"{word}\"*"));
         }
