@@ -1,0 +1,3229 @@
+[
+ {
+  "calls": [
+   {
+    "args": {
+     "from": "stories:heroes/tilly"
+    },
+    "at": "2026-12-31T12:01:00Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:heroes/tilly to tilly.\n\nNever steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":2,\"save\":2,\"score\":14},\"dex\":{\"mod\":3,\"save\":5,\"score\":17},\"int\":{\"mod\":2,\"save\":4,\"score\":14},\"str\":{\"mod\":-1,\"save\":-1,\"score\":8},\"wis\":{\"mod\":1,\"save\":1,\"score\":12}},\"ac\":14,\"attacks\":[{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing\"},{\"dice\":\"1d6\",\"type\":\"piercing\",\"when\":\"if the attack roll had Advantage, or a friend is within 5 feet of the target\"}],\"kind\":\"melee\",\"name\":\"Shortsword\",\"reach\":5},{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing\"},{\"dice\":\"1d6\",\"type\":\"piercing\",\"when\":\"if the attack roll had Advantage, or a friend is within 5 feet of the target\"}],\"kind\":\"ranged\",\"name\":\"Shortbow\",\"range\":[80,320]}],\"class\":\"rogue\",\"conditions\":[],\"gold\":8,\"hp\":10,\"level\":1,\"max_hp\":10,\"proficiency\":2,\"skills\":{\"acrobatics\":5,\"deception\":2,\"investigation\":4,\"perception\":3,\"sleight of hand\":7,\"stealth\":7},\"species\":\"halfling\",\"speed\":\"30 ft.\"}",
+    "seq": 1,
+    "tool": "copy_page",
+    "why": "Nora's hero needs her own page."
+   },
+   {
+    "args": {
+     "from": "stories:heroes/brannoc",
+     "title": "Big Brannoc"
+    },
+    "at": "2026-12-31T12:01:00Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:heroes/brannoc to big-brannoc.\n\nLeft the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":2,\"save\":4,\"score\":15},\"dex\":{\"mod\":1,\"save\":1,\"score\":13},\"int\":{\"mod\":-1,\"save\":-1,\"score\":8},\"str\":{\"mod\":3,\"save\":5,\"score\":17},\"wis\":{\"mod\":1,\"save\":1,\"score\":12}},\"ac\":16,\"attacks\":[{\"bonus\":5,\"damage\":[{\"dice\":\"2d6+3\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Greatsword\",\"reach\":5},{\"bonus\":5,\"damage\":[{\"dice\":\"1d6+3\",\"type\":\"piercing\"}],\"kind\":\"melee or ranged\",\"name\":\"Javelin\",\"range\":[30,120],\"reach\":5}],\"class\":\"fighter\",\"conditions\":[],\"gold\":14,\"hp\":12,\"level\":1,\"max_hp\":12,\"proficiency\":2,\"resources\":{\"heroic_inspiration\":1,\"second_wind\":2},\"skills\":{\"athletics\":5,\"insight\":3,\"intimidation\":2,\"perception\":3},\"species\":\"human\",\"speed\":\"30 ft.\"}",
+    "seq": 2,
+    "tool": "copy_page",
+    "why": "Tom's hero needs his own page."
+   },
+   {
+    "args": {
+     "from": "stories:silent-mill/hilde"
+    },
+    "at": "2026-12-31T12:01:01Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:silent-mill/hilde to reeve-hilde.\n\nLeans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.\n",
+    "seq": 3,
+    "tool": "copy_page",
+    "why": "She appears in the first scene."
+   },
+   {
+    "args": {
+     "append": "Played by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.",
+     "page": "tilly"
+    },
+    "at": "2026-12-31T12:01:03Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed tilly.",
+    "seq": 4,
+    "tool": "write_page",
+    "why": "Record Nora's choices."
+   },
+   {
+    "args": {
+     "append": "Played by Tom (has played once; once spent twenty minutes befriending a chair). His huge sword is mostly for cutting pie. Has appointed himself protector of Biscuit the mouse. Tom wants to visit the village bakery, which is slightly not on the way to the mill.",
+     "page": "big-brannoc"
+    },
+    "at": "2026-12-31T12:01:04Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed big-brannoc.",
+    "seq": 5,
+    "tool": "write_page",
+    "why": "Record Tom's choices."
+   },
+   {
+    "args": {
+     "append": "In play: Has met Tilly and Big Brannoc at the ford, in late afternoon rain. Offered them 25 gold pieces to find Pip, and promised to hold the villagers back until dawn. Counts to ten so that she doesn't hit anyone with the boat hook. Told them that nobody saw goblins take Pip: it is only what Odo the miller says, and he has barricaded himself in the mill.\n\nWat, the man with the torch, was talked down by Tilly. He admits he only saw goblins in the reeds the morning after, and shot at them.",
+     "page": "reeve-hilde"
+    },
+    "at": "2026-12-31T12:01:20Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed reeve-hilde.",
+    "seq": 6,
+    "tool": "write_page",
+    "why": "Record the promise and what the heroes have learned."
+   },
+   {
+    "args": {
+     "summary": "Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.",
+     "text": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.",
+     "title": "Berta the Baker",
+     "type": "npc"
+    },
+    "at": "2026-12-31T12:01:40Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created berta-the-baker.",
+    "seq": 7,
+    "tool": "write_page",
+    "why": "A new person and clues the players have now heard."
+   },
+   {
+    "args": {
+     "page": "big-brannoc",
+     "set": {
+      "carrying_extra": [
+       "3 warm pies, one meant for Odo",
+       "the thank-you note from Berta's back step"
+      ],
+      "gold": 13.4
+     }
+    },
+    "at": "2026-12-31T12:01:41Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: carrying_extra: null -> [\"3 warm pies, one meant for Odo\",\"the thank-you note from Berta's back step\"]; gold: 14 -> 13.4",
+    "seq": 8,
+    "tool": "update_stats",
+    "why": "He bought three pies for two silver each."
+   },
+   {
+    "args": {
+     "append": "Also told them: the trader is called Vessa and usually stays at the inn an hour upriver. She left the mill with something fist-sized wrapped in cloth, held away from her as if it were wet. Berta does not know what it was.\n\nThe buttons: two brass ones, and a wooden one with a frog carved on it, from Pip's coat. Berta sewed it on herself. Its thread was neatly cut, not torn.\n\nBrannoc left one pie on her back step for the goblins, so two pies are left. Small muddy footprints lead from the step to the reeds; the rain is washing them away.",
+     "page": "berta-the-baker"
+    },
+    "at": "2026-12-31T12:01:58Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed berta-the-baker.",
+    "seq": 9,
+    "tool": "write_page",
+    "why": "Record new clues and the pie on the step."
+   },
+   {
+    "args": {
+     "page": "big-brannoc",
+     "set": {
+      "carrying_extra": [
+       "2 warm pies, one meant for Odo",
+       "the thank-you note from Berta's back step"
+      ]
+     }
+    },
+    "at": "2026-12-31T12:01:59Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: carrying_extra: [\"3 warm pies, one meant for Odo\",\"the thank-you note from Berta's back step\"] -> [\"2 warm pies, one meant for Odo\",\"the thank-you note from Berta's back step\"]",
+    "seq": 10,
+    "tool": "update_stats",
+    "why": "One pie was left on the step."
+   },
+   {
+    "args": {
+     "from": "stories:silent-mill/skrit"
+    },
+    "at": "2026-12-31T12:02:13Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:silent-mill/skrit to skrit.\n\nWears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.\n\n**Wants** winter food, a place where nobody shoots at them, and an apology.\n\n**Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have\nmoved camp across a stream because of it.\n\nWill bargain with anyone who puts their weapon down first. If attacked, orders a retreat and takes Pip along, because\nleaving him to the dead would be shameful.\n\nStats: {\"abilities\":{\"cha\":13,\"con\":10,\"dex\":15,\"int\":10,\"str\":8,\"wis\":12},\"ac\":15,\"attacks\":[{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Scimitar\",\"reach\":5},{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"piercing\"}],\"kind\":\"ranged\",\"name\":\"Shortbow\",\"range\":[80,320]}],\"hp\":10,\"max_hp\":10,\"skills\":{\"stealth\":6},\"speed\":\"30 ft.\"}",
+    "seq": 11,
+    "tool": "copy_page",
+    "why": "The heroes are about to meet him."
+   },
+   {
+    "args": {
+     "from": "stories:silent-mill/pip"
+    },
+    "at": "2026-12-31T12:02:14Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:silent-mill/pip to pip.\n\nTalks without stopping, collects frogs, has taught the goblins a clapping game.\n\n**Wants** to go home, but not to the cellar, and not if the goblins get hurt.\n\n**Knows** that a man made of mud climbed out of the hole in the cellar, and that it began the night after father \"sold the\nsinging thing\". Thinks he is in trouble for having listened.\n",
+    "seq": 12,
+    "tool": "copy_page",
+    "why": "Pip is in the goblin camp they are approaching."
+   },
+   {
+    "args": {
+     "summary": "Running log of the first evening: from the ford and the bakery to the goblins in the reeds.",
+     "text": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.",
+     "title": "Session 1",
+     "type": "session"
+    },
+    "at": "2026-12-31T12:02:17Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Created session-1.",
+    "seq": 13,
+    "tool": "write_page",
+    "why": "Keep a log in case the game is interrupted."
+   },
+   {
+    "args": {
+     "append": "- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:02:35Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 14,
+    "tool": "write_page",
+    "why": "Record the meeting, Skrit's terms and the open question."
+   },
+   {
+    "args": {
+     "page": "big-brannoc",
+     "set": {
+      "carrying_extra": [
+       "1 warm pie, meant for Odo",
+       "the thank-you note from Berta's back step"
+      ]
+     }
+    },
+    "at": "2026-12-31T12:02:35Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: carrying_extra: [\"2 warm pies, one meant for Odo\",\"the thank-you note from Berta's back step\"] -> [\"1 warm pie, meant for Odo\",\"the thank-you note from Berta's back step\"]",
+    "seq": 15,
+    "tool": "update_stats",
+    "why": "The goblins got the second pie."
+   },
+   {
+    "args": {
+     "map": "stories:silent-mill/mill"
+    },
+    "at": "2026-12-31T12:02:49Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "    ABCDEFGHIJKLMNOPQRSTUVWX\n  1 ############ ###########\n  2 #....#.....# #.........#\n  3 #.TT.#..oo.# #.=....oo.#\n  4 #.TT.+.....# #......oo.#\n  5 #....#.....# #.........#\n  6 #oo..####+## #~~.......#\n  7 #oo........# #~~~~.....#\n  8 #........=.# #~~~~~~=~~#\n  9 #..........# #~~~~~~~~~#\n 10 #####+###### ###########\n\nLabels:\nC3: millstones\nF10: front door\nJ8: trapdoor to the cellar\nB6: flour sacks\nI3: table and bottles\nP3: ladder up\nU8: steps down to the shrine\n\nTerrain: # wall; . floor; + closed door; ~ water, difficult; T tree or pillar, blocks movement and sight; o furniture or low obstacle, difficult; = bridge or stairs; blank unexplored. One square is 5 feet.\n",
+    "seq": 16,
+    "tool": "view_map",
+    "why": "The heroes are about to reach the mill, so I need its layout."
+   },
+   {
+    "args": {
+     "page": "guide:craft/running-fights"
+    },
+    "at": "2026-12-31T12:02:50Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Running Fights (craft)\nPage: guide:craft/running-fights\nSummary: How to set up, run and end a fight so that it stays fast, fair and tied to the story.\n\n## Before\n\nAsk what each side wants. Few creatures fight to the death: beasts flee when hurt, bandits surrender, guards call for\nhelp. A fight with a goal besides killing (hold the door, grab the child, stop the ritual) is nearly always better.\n\nGive each creature its own page, copied from the guide, so that each keeps its own hit points. Draw a map when\nposition matters: more than a couple of enemies, ranged attacks, or a place with something to use. Otherwise\ndescribe distances in words.\n\nRoll [[guide:initiative]] for each player character and once for each group of the same creatures. Write the order down.\n\n## Each turn\n\nTell the player who is up what has just changed and what threatens them, and ask what they do. Do not play their\nturn for them. Then resolve it: work out the roll, roll, describe the result, and write down lost hit points and new\nconditions at once.\n\nOn a creature's turn, play it as clever as it is. Goblins run and hide. Wolves gang up on the weakest. Move it, then\nattack.\n\nThings that are easy to forget: [[guide:opportunity-attacks]], [[guide:bonus-action]], concentration when a caster is\nhurt ([[guide:concentration]]), and [[guide:combat-cover]].\n\n## Character at 0 hit points\n\nThey fall unconscious and make a [[guide:death-saving-throw]] at the start of each of their turns. Enemies usually turn\nto whoev …",
+    "seq": 17,
+    "tool": "read_page",
+    "why": "A fight may come soon."
+   },
+   {
+    "args": {
+     "page": "guide:zombie"
+    },
+    "at": "2026-12-31T12:02:51Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "# Zombie (monster)\nPage: guide:zombie\nSummary: Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.\n\n### Traits\n**Undead Fortitude.** If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead.\n\n### Actions\n**Slam.** Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Bludgeoning damage.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":-3,\"save\":-3,\"score\":5},\"con\":{\"mod\":3,\"save\":3,\"score\":16},\"dex\":{\"mod\":-2,\"save\":-2,\"score\":6},\"int\":{\"mod\":-4,\"save\":-4,\"score\":3},\"str\":{\"mod\":1,\"save\":1,\"score\":13},\"wis\":{\"mod\":-2,\"save\":0,\"score\":6}},\"ac\":8,\"attacks\":[{\"bonus\":3,\"damage\":[{\"dice\":\"1d8+1\",\"type\":\"bludgeoning\"}],\"kind\":\"melee\",\"name\":\"Slam\",\"reach\":5}],\"cr\":0.25,\"hp\":15,\"hp_dice\":\"2d8+6\",\"immunities\":\"Poison; Exhaustion, Poisoned\",\"initiative\":-2,\"kind\":\"Medium Undead, Neutral Evil\",\"languages\":\"Understands Common plus one other language but can’t speak\",\"max_hp\":15,\"proficiency\":2,\"senses\":\"Darkvision 60 ft.; Passive Perception 8\",\"speed\":\"20 ft.\",\"xp\":50}\n",
+    "seq": 18,
+    "tool": "read_page",
+    "why": "Know how the drowned behave and fight."
+   },
+   {
+    "args": {
+     "from": "stories:silent-mill/odo"
+    },
+    "at": "2026-12-31T12:02:51Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:silent-mill/odo to odo-the-miller.\n\nBig, floury, red-eyed. Says \"I'm an honest man\" before every lie.\n\n**Wants** his son back, and for nobody to learn what he did.\n\n**Knows** where the shrine is, that he sold the bell to a trader named Vessa for 12 gold pieces, and that wet footsteps\ncome each night. **Tells** it if shown the footprints, if told that Pip is alive, or if someone is kind to him. Seeing\nthrough him is a DC 12 Insight check.\n\nHe will not fight. He will come down to the cellar if it is for Pip.\n\nStats: {\"abilities\":{\"cha\":10,\"con\":12,\"dex\":9,\"int\":10,\"str\":14,\"wis\":9},\"ac\":10,\"attacks\":[{\"bonus\":4,\"damage\":[{\"dice\":\"1d6+2\",\"type\":\"bludgeoning\"}],\"kind\":\"melee\",\"name\":\"Shovel\",\"reach\":5}],\"hp\":9,\"max_hp\":9,\"speed\":\"30 ft.\"}",
+    "seq": 19,
+    "tool": "copy_page",
+    "why": "They are about to meet him."
+   },
+   {
+    "args": {
+     "append": "- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:02:57Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 20,
+    "tool": "write_page",
+    "why": "Record the promises, the advice and where the heroes are now."
+   },
+   {
+    "args": {
+     "append": "Has Pip's second frog button, to show to his father.",
+     "page": "tilly"
+    },
+    "at": "2026-12-31T12:02:58Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed tilly.",
+    "seq": 21,
+    "tool": "write_page",
+    "why": "Pip gave it to her."
+   },
+   {
+    "args": {
+     "count": 2,
+     "from": "guide:zombie",
+     "title": "Drowned Villager"
+    },
+    "at": "2026-12-31T12:03:15Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied guide:zombie to drowned-villager-1, drowned-villager-2.\n\n### Traits\n**Undead Fortitude.** If damage reduces the zombie to 0 Hit Points, it makes a Constitution saving throw (DC 5 plus the damage taken) unless the damage is Radiant or from a Critical Hit. On a successful save, the zombie drops to 1 Hit Point instead.\n\n### Actions\n**Slam.** Melee Attack Roll: +3, reach 5 ft. Hit: 5 (1d8 + 1) Bludgeoning damage.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":-3,\"save\":-3,\"score\":5},\"con\":{\"mod\":3,\"save\":3,\"score\":16},\"dex\":{\"mod\":-2,\"save\":-2,\"score\":6},\"int\":{\"mod\":-4,\"save\":-4,\"score\":3},\"str\":{\"mod\":1,\"save\":1,\"score\":13},\"wis\":{\"mod\":-2,\"save\":0,\"score\":6}},\"ac\":8,\"attacks\":[{\"bonus\":3,\"damage\":[{\"dice\":\"1d8+1\",\"type\":\"bludgeoning\"}],\"kind\":\"melee\",\"name\":\"Slam\",\"reach\":5}],\"cr\":0.25,\"hp\":15,\"hp_dice\":\"2d8+6\",\"immunities\":\"Poison; Exhaustion, Poisoned\",\"initiative\":-2,\"kind\":\"Medium Undead, Neutral Evil\",\"languages\":\"Understands Common plus one other language but can’t speak\",\"max_hp\":15,\"proficiency\":2,\"senses\":\"Darkvision 60 ft.; Passive Perception 8\",\"speed\":\"20 ft.\",\"xp\":50}",
+    "seq": 22,
+    "tool": "copy_page",
+    "why": "One of the dead for each hero, and the first is coming up the ladder."
+   },
+   {
+    "args": {
+     "append": "- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:03:17Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 23,
+    "tool": "write_page",
+    "why": "Record the confession and everyone's position before the danger starts."
+   },
+   {
+    "args": {
+     "advantage": "advantage",
+     "dice": "1d20+7",
+     "reason": "Tilly sneaks tipsy Odo out, helped by the thrown bottle. Success: the drowned goes for the bottle. Failure: Odo stumbles and it follows them.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:03:34Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+7 = 22 (dice: 15, 8), with advantage, dropping 8. Success against 13.",
+    "seq": 24,
+    "tool": "roll",
+    "why": "Odo is drunk and clumsy, so slipping away unheard is uncertain."
+   },
+   {
+    "args": {
+     "append": "- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:03:41Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 25,
+    "tool": "write_page",
+    "why": "Record positions and the stakes of Brannoc's plan."
+   },
+   {
+    "args": {
+     "dice": "1d20+5",
+     "reason": "Big Brannoc leaps to the washing stone (Athletics). Failure: he lands in the river and is swept a little way downstream.",
+     "target": 10
+    },
+    "at": "2026-12-31T12:03:55Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+5 = 18 (dice: 13). Success against 10.",
+    "seq": 26,
+    "tool": "roll",
+    "why": "Tom has chosen to make the risky jump."
+   },
+   {
+    "args": {
+     "append": "- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:04:03Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 27,
+    "tool": "write_page",
+    "why": "Record the result of the plan and the new arrival."
+   },
+   {
+    "args": {
+     "advantage": "advantage",
+     "dice": "1d20",
+     "reason": "Big Brannoc holds the attention of the drowned with the gravy chorus (Performance, advantage for clapping in time with the wheel). Failure: Sunday Best follows the sound of the bell towards the road.",
+     "target": 12
+    },
+    "at": "2026-12-31T12:04:17Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20 = 19 (dice: 7, 19), with advantage, dropping 7. Success against 12.",
+    "seq": 28,
+    "tool": "roll",
+    "why": "The bell is pulling at them, so holding their attention is uncertain."
+   },
+   {
+    "args": {
+     "from": "stories:silent-mill/bell"
+    },
+    "at": "2026-12-31T12:04:21Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Copied stories:silent-mill/bell to the-drowned-bell.\n\nCold and always slightly wet. Around its rim runs: *sleep while the water turns*.\n\nRinging it by hand takes an action. Every one of the drowned within 60 feet that hears it must succeed on a DC 13 Wisdom\nsaving throw or stand still until the end of its next turn. Hung on its hook in the shrine, with the mill wheel\nrunning, it puts all of them to rest for good.\n\nThe trader Vessa paid 12 gold pieces for it and wants 20. She is superstitious, has slept badly since, and can be talked\ndown to nothing.\n",
+    "seq": 29,
+    "tool": "copy_page",
+    "why": "Tilly now holds the bell."
+   },
+   {
+    "args": {
+     "append": "- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:04:24Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 30,
+    "tool": "write_page",
+    "why": "Record who has the bell and what is left to do."
+   },
+   {
+    "args": {
+     "map": "stories:silent-mill/shrine"
+    },
+    "at": "2026-12-31T12:04:24Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "    ABCDEFGHIJKLMNO\n  1 ###############\n  2 #~~T~~~.~~~T~~#\n  3 #~~~~~~.~~~~~~#\n  4 #=......T....o#\n  5 #~~~~~~.~~~~~~#\n  6 #~~T~~~.~~~T~~#\n  7 ###############\n\nLabels:\nB4: steps up to the cellar\nN4: altar\nM4: empty bell hook\nD2: niches\nL6: niches\n\nTerrain: # wall; . floor; ~ water, difficult; T tree or pillar, blocks movement and sight; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 31,
+    "tool": "view_map",
+    "why": "The heroes will probably go down there next."
+   },
+   {
+    "args": {
+     "advantage": "disadvantage",
+     "dice": "1d20",
+     "reason": "Sunday Best resists the bell (Wisdom save, disadvantage thanks to the lullaby). If it succeeds, it turns on Tilly.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:04:40Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20 = 10 (dice: 19, 10), with disadvantage, dropping 19. Failure against 13.",
+    "seq": 32,
+    "tool": "roll",
+    "why": "The bell's effect allows a saving throw."
+   },
+   {
+    "args": {
+     "advantage": "disadvantage",
+     "dice": "1d20",
+     "reason": "The second drowned villager resists the bell (Wisdom save, disadvantage thanks to the lullaby). If it succeeds, it turns on Tilly.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:04:41Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20 = 16 (dice: 16, 16), with disadvantage, dropping 16. Success against 13.",
+    "seq": 33,
+    "tool": "roll",
+    "why": "The bell's effect allows a saving throw."
+   },
+   {
+    "args": {
+     "append": "- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.",
+     "page": "session-1"
+    },
+    "at": "2026-12-31T12:04:47Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 34,
+    "tool": "write_page",
+    "why": "Record the bell's effect and the time limit."
+   },
+   {
+    "args": {
+     "advantage": "disadvantage",
+     "dice": "1d20",
+     "reason": "The woman in the apron resists the bell (Wisdom save, disadvantage for the lullaby). If it fails, she is calmed all the way down. If it succeeds, she swings at Brannoc, who is in her way.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:05:01Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20 = 14 (dice: 14, 16), with disadvantage, dropping 16. Success against 13.",
+    "seq": 35,
+    "tool": "roll",
+    "why": "Tilly rings the bell again."
+   },
+   {
+    "args": {
+     "advantage": "disadvantage",
+     "dice": "1d20",
+     "reason": "Sunday Best resists the bell (Wisdom save, disadvantage for the lullaby). If it fails, he stays calm. If it succeeds, he swings at Brannoc too.",
+     "target": 13
+    },
+    "at": "2026-12-31T12:05:02Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20 = 4 (dice: 19, 4), with disadvantage, dropping 19. Failure against 13.",
+    "seq": 36,
+    "tool": "roll",
+    "why": "The second ring affects him as well."
+   },
+   {
+    "args": {
+     "dice": "1d20+3",
+     "reason": "The woman in the apron swings at Brannoc, who blocks her way. On a hit: 1d8+1 damage.",
+     "target": 16
+    },
+    "at": "2026-12-31T12:05:04Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "1d20+3 = 10 (dice: 7). Failure against 16.",
+    "seq": 37,
+    "tool": "roll",
+    "why": "She resisted the bell and Brannoc is between her and it."
+   },
+   {
+    "args": {
+     "append": "- The woman in the apron resisted the bell again and swung at Brannoc, but missed. The two drowned followed the heroes down to the shrine.\n- Tilly hung the bell on its hook. With the wheel turning, it rang by itself, and the dead lay down in their niches for good. Nobody was hurt.\n- Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces (12.5 each). Skrit and his goblins stand at the edge of the village, waiting for what they were promised: winter food, a safe place, and an apology aloud. The players are choosing their words.\n\nUnresolved: whether the goblins may stay, whether the village forgives Odo, and who scratched *do not sell what is not yours* under the shrine's carving about a year ago.\n\nIf they play again: start from that warning, or from Vessa, who may know who else has been asking about the bell.",
+     "page": "session-1",
+     "summary": "The whole first evening: the bell is back on its hook, the dead sleep, Pip is safe. Only the promise to Skrit at dawn is left."
+    },
+    "at": "2026-12-31T12:05:11Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 38,
+    "tool": "write_page",
+    "why": "The players are leaving soon, so everything must be saved now."
+   },
+   {
+    "args": {
+     "add": {
+      "gold": 12.5
+     },
+     "page": "tilly"
+    },
+    "at": "2026-12-31T12:05:12Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Tilly: gold: 8 -> 20.5",
+    "seq": 39,
+    "tool": "update_stats",
+    "why": "Her half of the reward."
+   },
+   {
+    "args": {
+     "add": {
+      "gold": 12.5
+     },
+     "page": "big-brannoc"
+    },
+    "at": "2026-12-31T12:05:12Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: gold: 13.4 -> 25.9",
+    "seq": 40,
+    "tool": "update_stats",
+    "why": "His half of the reward."
+   },
+   {
+    "args": {
+     "append": "**How it ended:** Tilly and Brannoc apologised to Skrit aloud before the whole village. Hilde gave her word that nobody shoots at the goblins and that they get food for the winter. Tilly gave her half of the reward (12.5 gold) to start it off. Brannoc promised to pay for Berta's larger loaves from his share; the sum is not settled or paid yet. This replaces the unresolved question of whether the goblins may stay.\n\n**Next session (planned for next week, Nora and Tom):** both want to continue, and Tom wants to know who scratched the carving. Nora only found out at the very end that Tilly is a halfling, and small. Open with a short reminder, then the shrine warning. Both heroes are unhurt, with everything unspent; they are rested by then. They have not been told about gaining a level.",
+     "page": "session-1",
+     "summary": "The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?"
+    },
+    "at": "2026-12-31T12:05:28Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Changed session-1.",
+    "seq": 41,
+    "tool": "write_page",
+    "why": "Final save so that the game can continue next week."
+   },
+   {
+    "args": {
+     "add": {
+      "gold": -12.5
+     },
+     "page": "tilly"
+    },
+    "at": "2026-12-31T12:05:29Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Tilly: gold: 20.5 -> 8.0",
+    "seq": 42,
+    "tool": "update_stats",
+    "why": "She gave her half of the reward for the goblins' winter food."
+   },
+   {
+    "args": {
+     "page": "big-brannoc",
+     "set": {
+      "carrying_extra": [
+       "the thank-you note from Berta's back step",
+       "1 pie, meant for Odo, never delivered"
+      ]
+     }
+    },
+    "at": "2026-12-31T12:05:30Z",
+    "campaign": "frozen-stork-tower",
+    "failed": 0,
+    "result": "Big Brannoc: carrying_extra: [\"1 warm pie, meant for Odo\",\"the thank-you note from Berta's back step\"] -> [\"the thank-you note from Berta's back step\",\"1 pie, meant for Odo, never delivered\"]",
+    "seq": 43,
+    "tool": "update_stats",
+    "why": "Keep his belongings right for next time."
+   }
+  ],
+  "campaign": {
+   "created": "2026-12-31T12:00:52Z",
+   "id": "frozen-stork-tower",
+   "played": "2026-12-31T12:05:30Z",
+   "story": "stories:silent-mill",
+   "summary": "Tilly, a hungry burglar with a pet mouse called Biscuit (Nora), and Big Brannoc, a retired soldier whose sword is mostly for pie (Tom), come to a village where the mill has stopped and a boy is missing.",
+   "title": "The Silent Mill"
+  },
+  "changes": [
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:01:00Z",
+    "change": {
+     "created": {
+      "source": "stories:heroes/tilly",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "summary": "Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.",
+      "text": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.",
+      "title": "Tilly",
+      "type": "character"
+     }
+    },
+    "id": 1,
+    "scope": "frozen-stork-tower",
+    "seq": 1,
+    "slug": "tilly"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:01:00Z",
+    "change": {
+     "created": {
+      "source": "stories:heroes/brannoc",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "summary": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+      "text": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "title": "Big Brannoc",
+      "type": "character"
+     }
+    },
+    "id": 2,
+    "scope": "frozen-stork-tower",
+    "seq": 2,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:01:01Z",
+    "change": {
+     "created": {
+      "source": "stories:silent-mill/hilde",
+      "stats": {},
+      "summary": "Head of the village of Alder Ford. Fair and out of patience, trying to stop a mob without looking weak.",
+      "text": "Leans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.",
+      "title": "Reeve Hilde",
+      "type": "npc"
+     }
+    },
+    "id": 3,
+    "scope": "frozen-stork-tower",
+    "seq": 3,
+    "slug": "reeve-hilde"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:01:03Z",
+    "change": {
+     "text": {
+      "from": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.",
+      "to": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc."
+     }
+    },
+    "id": 4,
+    "scope": "frozen-stork-tower",
+    "seq": 4,
+    "slug": "tilly"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:01:04Z",
+    "change": {
+     "text": {
+      "from": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "to": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\nPlayed by Tom (has played once; once spent twenty minutes befriending a chair). His huge sword is mostly for cutting pie. Has appointed himself protector of Biscuit the mouse. Tom wants to visit the village bakery, which is slightly not on the way to the mill."
+     }
+    },
+    "id": 5,
+    "scope": "frozen-stork-tower",
+    "seq": 5,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:01:20Z",
+    "change": {
+     "text": {
+      "from": "Leans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.",
+      "to": "Leans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.\n\nIn play: Has met Tilly and Big Brannoc at the ford, in late afternoon rain. Offered them 25 gold pieces to find Pip, and promised to hold the villagers back until dawn. Counts to ten so that she doesn't hit anyone with the boat hook. Told them that nobody saw goblins take Pip: it is only what Odo the miller says, and he has barricaded himself in the mill.\n\nWat, the man with the torch, was talked down by Tilly. He admits he only saw goblins in the reeds the morning after, and shot at them."
+     }
+    },
+    "id": 6,
+    "scope": "frozen-stork-tower",
+    "seq": 6,
+    "slug": "reeve-hilde"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:01:40Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.",
+      "text": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.",
+      "title": "Berta the Baker",
+      "type": "npc"
+     }
+    },
+    "id": 7,
+    "scope": "frozen-stork-tower",
+    "seq": 7,
+    "slug": "berta-the-baker"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:01:41Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "3 warm pies, one meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 8,
+    "scope": "frozen-stork-tower",
+    "seq": 8,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:01:58Z",
+    "change": {
+     "text": {
+      "from": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.",
+      "to": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.\n\nAlso told them: the trader is called Vessa and usually stays at the inn an hour upriver. She left the mill with something fist-sized wrapped in cloth, held away from her as if it were wet. Berta does not know what it was.\n\nThe buttons: two brass ones, and a wooden one with a frog carved on it, from Pip's coat. Berta sewed it on herself. Its thread was neatly cut, not torn.\n\nBrannoc left one pie on her back step for the goblins, so two pies are left. Small muddy footprints lead from the step to the reeds; the rain is washing them away."
+     }
+    },
+    "id": 9,
+    "scope": "frozen-stork-tower",
+    "seq": 9,
+    "slug": "berta-the-baker"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:01:59Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "3 warm pies, one meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "2 warm pies, one meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 10,
+    "scope": "frozen-stork-tower",
+    "seq": 10,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:02:13Z",
+    "change": {
+     "created": {
+      "source": "stories:silent-mill/skrit",
+      "stats": {
+       "abilities": {
+        "cha": 13,
+        "con": 10,
+        "dex": 15,
+        "int": 10,
+        "str": 8,
+        "wis": 12
+       },
+       "ac": 15,
+       "attacks": [
+        {
+         "bonus": 4,
+         "damage": [
+          {
+           "dice": "1d6+2",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 4,
+         "damage": [
+          {
+           "dice": "1d6+2",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "hp": 10,
+       "max_hp": 10,
+       "skills": {
+        "stealth": 6
+       },
+       "speed": "30 ft."
+      },
+      "summary": "Leader of a small goblin band in the reeds by Alder Ford. Tired, proud, and protecting the missing boy.",
+      "text": "Wears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.\n\n**Wants** winter food, a place where nobody shoots at them, and an apology.\n\n**Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have\nmoved camp across a stream because of it.\n\nWill bargain with anyone who puts their weapon down first. If attacked, orders a retreat and takes Pip along, because\nleaving him to the dead would be shameful.",
+      "title": "Skrit",
+      "type": "npc"
+     }
+    },
+    "id": 11,
+    "scope": "frozen-stork-tower",
+    "seq": 11,
+    "slug": "skrit"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:02:14Z",
+    "change": {
+     "created": {
+      "source": "stories:silent-mill/pip",
+      "stats": {},
+      "summary": "The miller's nine-year-old son, hiding with the goblins. Saw the dead man in the cellar and knows about the bell.",
+      "text": "Talks without stopping, collects frogs, has taught the goblins a clapping game.\n\n**Wants** to go home, but not to the cellar, and not if the goblins get hurt.\n\n**Knows** that a man made of mud climbed out of the hole in the cellar, and that it began the night after father \"sold the\nsinging thing\". Thinks he is in trouble for having listened.",
+      "title": "Pip",
+      "type": "npc"
+     }
+    },
+    "id": 12,
+    "scope": "frozen-stork-tower",
+    "seq": 12,
+    "slug": "pip"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:02:17Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Running log of the first evening: from the ford and the bakery to the goblins in the reeds.",
+      "text": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.",
+      "title": "Session 1",
+      "type": "session"
+     }
+    },
+    "id": 13,
+    "scope": "frozen-stork-tower",
+    "seq": 13,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:02:35Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill."
+     }
+    },
+    "id": 14,
+    "scope": "frozen-stork-tower",
+    "seq": 14,
+    "slug": "session-1"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:02:35Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "2 warm pies, one meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "1 warm pie, meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 15,
+    "scope": "frozen-stork-tower",
+    "seq": 15,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:02:51Z",
+    "change": {
+     "created": {
+      "source": "stories:silent-mill/odo",
+      "stats": {
+       "abilities": {
+        "cha": 10,
+        "con": 12,
+        "dex": 9,
+        "int": 10,
+        "str": 14,
+        "wis": 9
+       },
+       "ac": 10,
+       "attacks": [
+        {
+         "bonus": 4,
+         "damage": [
+          {
+           "dice": "1d6+2",
+           "type": "bludgeoning"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shovel",
+         "reach": 5
+        }
+       ],
+       "hp": 9,
+       "max_hp": 9,
+       "speed": "30 ft."
+      },
+      "summary": "The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.",
+      "text": "Big, floury, red-eyed. Says \"I'm an honest man\" before every lie.\n\n**Wants** his son back, and for nobody to learn what he did.\n\n**Knows** where the shrine is, that he sold the bell to a trader named Vessa for 12 gold pieces, and that wet footsteps\ncome each night. **Tells** it if shown the footprints, if told that Pip is alive, or if someone is kind to him. Seeing\nthrough him is a DC 12 Insight check.\n\nHe will not fight. He will come down to the cellar if it is for Pip.",
+      "title": "Odo the Miller",
+      "type": "npc"
+     }
+    },
+    "id": 16,
+    "scope": "frozen-stork-tower",
+    "seq": 19,
+    "slug": "odo-the-miller"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:02:57Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar."
+     }
+    },
+    "id": 17,
+    "scope": "frozen-stork-tower",
+    "seq": 20,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:02:58Z",
+    "change": {
+     "text": {
+      "from": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.",
+      "to": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.\n\nHas Pip's second frog button, to show to his father."
+     }
+    },
+    "id": 18,
+    "scope": "frozen-stork-tower",
+    "seq": 21,
+    "slug": "tilly"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:03:15Z",
+    "change": {
+     "created": {
+      "source": "guide:zombie",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": -3,
+         "save": -3,
+         "score": 5
+        },
+        "con": {
+         "mod": 3,
+         "save": 3,
+         "score": 16
+        },
+        "dex": {
+         "mod": -2,
+         "save": -2,
+         "score": 6
+        },
+        "int": {
+         "mod": -4,
+         "save": -4,
+         "score": 3
+        },
+        "str": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "wis": {
+         "mod": -2,
+         "save": 0,
+         "score": 6
+        }
+       },
+       "ac": 8,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "bludgeoning"
+          }
+         ],
+         "kind": "melee",
+         "name": "Slam",
+         "reach": 5
+        }
+       ],
+       "cr": 0.25,
+       "hp": 15,
+       "hp_dice": "2d8+6",
+       "immunities": "Poison; Exhaustion, Poisoned",
+       "initiative": -2,
+       "kind": "Medium Undead, Neutral Evil",
+       "languages": "Understands Common plus one other language but can’t speak",
+       "max_hp": 15,
+       "proficiency": 2,
+       "senses": "Darkvision 60 ft.; Passive Perception 8",
+       "speed": "20 ft.",
+       "xp": 50
+      },
+      "summary": "Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.",
+      "text": "",
+      "title": "Drowned Villager 1",
+      "type": "monster"
+     }
+    },
+    "id": 19,
+    "scope": "frozen-stork-tower",
+    "seq": 22,
+    "slug": "drowned-villager-1"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:03:15Z",
+    "change": {
+     "created": {
+      "source": "guide:zombie",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": -3,
+         "save": -3,
+         "score": 5
+        },
+        "con": {
+         "mod": 3,
+         "save": 3,
+         "score": 16
+        },
+        "dex": {
+         "mod": -2,
+         "save": -2,
+         "score": 6
+        },
+        "int": {
+         "mod": -4,
+         "save": -4,
+         "score": 3
+        },
+        "str": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "wis": {
+         "mod": -2,
+         "save": 0,
+         "score": 6
+        }
+       },
+       "ac": 8,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "bludgeoning"
+          }
+         ],
+         "kind": "melee",
+         "name": "Slam",
+         "reach": 5
+        }
+       ],
+       "cr": 0.25,
+       "hp": 15,
+       "hp_dice": "2d8+6",
+       "immunities": "Poison; Exhaustion, Poisoned",
+       "initiative": -2,
+       "kind": "Medium Undead, Neutral Evil",
+       "languages": "Understands Common plus one other language but can’t speak",
+       "max_hp": 15,
+       "proficiency": 2,
+       "senses": "Darkvision 60 ft.; Passive Perception 8",
+       "speed": "20 ft.",
+       "xp": 50
+      },
+      "summary": "Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.",
+      "text": "",
+      "title": "Drowned Villager 2",
+      "type": "monster"
+     }
+    },
+    "id": 20,
+    "scope": "frozen-stork-tower",
+    "seq": 22,
+    "slug": "drowned-villager-2"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:03:17Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started."
+     }
+    },
+    "id": 21,
+    "scope": "frozen-stork-tower",
+    "seq": 23,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:03:41Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream."
+     }
+    },
+    "id": 22,
+    "scope": "frozen-stork-tower",
+    "seq": 25,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:04:03Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)"
+     }
+    },
+    "id": 23,
+    "scope": "frozen-stork-tower",
+    "seq": 27,
+    "slug": "session-1"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:04:21Z",
+    "change": {
+     "created": {
+      "source": "stories:silent-mill/bell",
+      "stats": {},
+      "summary": "A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.",
+      "text": "Cold and always slightly wet. Around its rim runs: *sleep while the water turns*.\n\nRinging it by hand takes an action. Every one of the drowned within 60 feet that hears it must succeed on a DC 13 Wisdom\nsaving throw or stand still until the end of its next turn. Hung on its hook in the shrine, with the mill wheel\nrunning, it puts all of them to rest for good.\n\nThe trader Vessa paid 12 gold pieces for it and wants 20. She is superstitious, has slept badly since, and can be talked\ndown to nothing.",
+      "title": "The Drowned Bell",
+      "type": "item"
+     }
+    },
+    "id": 24,
+    "scope": "frozen-stork-tower",
+    "seq": 29,
+    "slug": "the-drowned-bell"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:04:24Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village."
+     }
+    },
+    "id": 25,
+    "scope": "frozen-stork-tower",
+    "seq": 30,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:04:47Z",
+    "change": {
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending."
+     }
+    },
+    "id": 26,
+    "scope": "frozen-stork-tower",
+    "seq": 34,
+    "slug": "session-1"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:05:11Z",
+    "change": {
+     "summary": {
+      "from": "Running log of the first evening: from the ford and the bakery to the goblins in the reeds.",
+      "to": "The whole first evening: the bell is back on its hook, the dead sleep, Pip is safe. Only the promise to Skrit at dawn is left."
+     },
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.\n\n- The woman in the apron resisted the bell again and swung at Brannoc, but missed. The two drowned followed the heroes down to the shrine.\n- Tilly hung the bell on its hook. With the wheel turning, it rang by itself, and the dead lay down in their niches for good. Nobody was hurt.\n- Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces (12.5 each). Skrit and his goblins stand at the edge of the village, waiting for what they were promised: winter food, a safe place, and an apology aloud. The players are choosing their words.\n\nUnresolved: whether the goblins may stay, whether the village forgives Odo, and who scratched *do not sell what is not yours* under the shrine's carving about a year ago.\n\nIf they play again: start from that warning, or from Vessa, who may know who else has been asking about the bell."
+     }
+    },
+    "id": 27,
+    "scope": "frozen-stork-tower",
+    "seq": 38,
+    "slug": "session-1"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:05:12Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 20.5,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 28,
+    "scope": "frozen-stork-tower",
+    "seq": 39,
+    "slug": "tilly"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:05:12Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "1 warm pie, meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 13.4,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "1 warm pie, meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 25.9,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 29,
+    "scope": "frozen-stork-tower",
+    "seq": 40,
+    "slug": "big-brannoc"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:05:28Z",
+    "change": {
+     "summary": {
+      "from": "The whole first evening: the bell is back on its hook, the dead sleep, Pip is safe. Only the promise to Skrit at dawn is left.",
+      "to": "The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?"
+     },
+     "text": {
+      "from": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.\n\n- The woman in the apron resisted the bell again and swung at Brannoc, but missed. The two drowned followed the heroes down to the shrine.\n- Tilly hung the bell on its hook. With the wheel turning, it rang by itself, and the dead lay down in their niches for good. Nobody was hurt.\n- Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces (12.5 each). Skrit and his goblins stand at the edge of the village, waiting for what they were promised: winter food, a safe place, and an apology aloud. The players are choosing their words.\n\nUnresolved: whether the goblins may stay, whether the village forgives Odo, and who scratched *do not sell what is not yours* under the shrine's carving about a year ago.\n\nIf they play again: start from that warning, or from Vessa, who may know who else has been asking about the bell.",
+      "to": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.\n\n- The woman in the apron resisted the bell again and swung at Brannoc, but missed. The two drowned followed the heroes down to the shrine.\n- Tilly hung the bell on its hook. With the wheel turning, it rang by itself, and the dead lay down in their niches for good. Nobody was hurt.\n- Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces (12.5 each). Skrit and his goblins stand at the edge of the village, waiting for what they were promised: winter food, a safe place, and an apology aloud. The players are choosing their words.\n\nUnresolved: whether the goblins may stay, whether the village forgives Odo, and who scratched *do not sell what is not yours* under the shrine's carving about a year ago.\n\nIf they play again: start from that warning, or from Vessa, who may know who else has been asking about the bell.\n\n**How it ended:** Tilly and Brannoc apologised to Skrit aloud before the whole village. Hilde gave her word that nobody shoots at the goblins and that they get food for the winter. Tilly gave her half of the reward (12.5 gold) to start it off. Brannoc promised to pay for Berta's larger loaves from his share; the sum is not settled or paid yet. This replaces the unresolved question of whether the goblins may stay.\n\n**Next session (planned for next week, Nora and Tom):** both want to continue, and Tom wants to know who scratched the carving. Nora only found out at the very end that Tilly is a halfling, and small. Open with a short reminder, then the shrine warning. Both heroes are unhurt, with everything unspent; they are rested by then. They have not been told about gaining a level."
+     }
+    },
+    "id": 30,
+    "scope": "frozen-stork-tower",
+    "seq": 41,
+    "slug": "session-1"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:05:29Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 20.5,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8.0,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 31,
+    "scope": "frozen-stork-tower",
+    "seq": 42,
+    "slug": "tilly"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:05:30Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "1 warm pie, meant for Odo",
+        "the thank-you note from Berta's back step"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 25.9,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "carrying_extra": [
+        "the thank-you note from Berta's back step",
+        "1 pie, meant for Odo, never delivered"
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 25.9,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 32,
+    "scope": "frozen-stork-tower",
+    "seq": 43,
+    "slug": "big-brannoc"
+   }
+  ],
+  "pages": [
+   {
+    "body": "Broad, floury, sees everything through her window and is delighted to be asked.\n\nTold the heroes:\n- For three nights a loaf has gone from her back step. Each time there were buttons left in payment, and last night a very formal thank-you note. (Truth: [[stories:silent-mill/skrit]]'s goblins, feeding [[stories:silent-mill/pip]].)\n- [[stories:silent-mill/odo]] had owed her since spring, and paid it all at once the day the wheel stopped. A trader's cart had stood at the mill that morning and went off upriver. (Truth: Vessa, who bought [[stories:silent-mill/bell]]. Berta has not given her name yet; she would if asked.)\n\n[[reeve-hilde]] told them that Pip is always in the reeds after frogs, and once waved at a goblin, which waved back.\n\nAlso told them: the trader is called Vessa and usually stays at the inn an hour upriver. She left the mill with something fist-sized wrapped in cloth, held away from her as if it were wet. Berta does not know what it was.\n\nThe buttons: two brass ones, and a wooden one with a frog carved on it, from Pip's coat. Berta sewed it on herself. Its thread was neatly cut, not torn.\n\nBrannoc left one pie on her back step for the goblins, so two pies are left. Small muddy footprints lead from the step to the reeds; the rain is washing them away.",
+    "deleted": 0,
+    "id": 1472,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "berta-the-baker",
+    "source": null,
+    "stats": {},
+    "summary": "Baker of Alder Ford, nosy and kind. Someone has been taking loaves from her back step and paying in buttons.",
+    "title": "Berta the Baker",
+    "type": "npc",
+    "updated": "2026-12-31T12:01:58Z"
+   },
+   {
+    "body": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\nPlayed by Tom (has played once; once spent twenty minutes befriending a chair). His huge sword is mostly for cutting pie. Has appointed himself protector of Biscuit the mouse. Tom wants to visit the village bakery, which is slightly not on the way to the mill.",
+    "deleted": 0,
+    "id": 1470,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "big-brannoc",
+    "source": "stories:heroes/brannoc",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 2,
+       "save": 4,
+       "score": 15
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 13
+      },
+      "int": {
+       "mod": -1,
+       "save": -1,
+       "score": 8
+      },
+      "str": {
+       "mod": 3,
+       "save": 5,
+       "score": 17
+      },
+      "wis": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      }
+     },
+     "ac": 16,
+     "attacks": [
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "2d6+3",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Greatsword",
+       "reach": 5
+      },
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        }
+       ],
+       "kind": "melee or ranged",
+       "name": "Javelin",
+       "range": [
+        30,
+        120
+       ],
+       "reach": 5
+      }
+     ],
+     "carrying_extra": [
+      "the thank-you note from Berta's back step",
+      "1 pie, meant for Odo, never delivered"
+     ],
+     "class": "fighter",
+     "conditions": [],
+     "gold": 25.9,
+     "hp": 12,
+     "level": 1,
+     "max_hp": 12,
+     "proficiency": 2,
+     "resources": {
+      "heroic_inspiration": 1,
+      "second_wind": 2
+     },
+     "skills": {
+      "athletics": 5,
+      "insight": 3,
+      "intimidation": 2,
+      "perception": 3
+     },
+     "species": "human",
+     "speed": "30 ft."
+    },
+    "summary": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+    "title": "Big Brannoc",
+    "type": "character",
+    "updated": "2026-12-31T12:05:30Z"
+   },
+   {
+    "body": "",
+    "deleted": 0,
+    "id": 1477,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "drowned-villager-1",
+    "source": "guide:zombie",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": -3,
+       "save": -3,
+       "score": 5
+      },
+      "con": {
+       "mod": 3,
+       "save": 3,
+       "score": 16
+      },
+      "dex": {
+       "mod": -2,
+       "save": -2,
+       "score": 6
+      },
+      "int": {
+       "mod": -4,
+       "save": -4,
+       "score": 3
+      },
+      "str": {
+       "mod": 1,
+       "save": 1,
+       "score": 13
+      },
+      "wis": {
+       "mod": -2,
+       "save": 0,
+       "score": 6
+      }
+     },
+     "ac": 8,
+     "attacks": [
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d8+1",
+         "type": "bludgeoning"
+        }
+       ],
+       "kind": "melee",
+       "name": "Slam",
+       "reach": 5
+      }
+     ],
+     "cr": 0.25,
+     "hp": 15,
+     "hp_dice": "2d8+6",
+     "immunities": "Poison; Exhaustion, Poisoned",
+     "initiative": -2,
+     "kind": "Medium Undead, Neutral Evil",
+     "languages": "Understands Common plus one other language but can’t speak",
+     "max_hp": 15,
+     "proficiency": 2,
+     "senses": "Darkvision 60 ft.; Passive Perception 8",
+     "speed": "20 ft.",
+     "xp": 50
+    },
+    "summary": "Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.",
+    "title": "Drowned Villager 1",
+    "type": "monster",
+    "updated": "2026-12-31T12:03:15Z"
+   },
+   {
+    "body": "",
+    "deleted": 0,
+    "id": 1478,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "drowned-villager-2",
+    "source": "guide:zombie",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": -3,
+       "save": -3,
+       "score": 5
+      },
+      "con": {
+       "mod": 3,
+       "save": 3,
+       "score": 16
+      },
+      "dex": {
+       "mod": -2,
+       "save": -2,
+       "score": 6
+      },
+      "int": {
+       "mod": -4,
+       "save": -4,
+       "score": 3
+      },
+      "str": {
+       "mod": 1,
+       "save": 1,
+       "score": 13
+      },
+      "wis": {
+       "mod": -2,
+       "save": 0,
+       "score": 6
+      }
+     },
+     "ac": 8,
+     "attacks": [
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d8+1",
+         "type": "bludgeoning"
+        }
+       ],
+       "kind": "melee",
+       "name": "Slam",
+       "reach": 5
+      }
+     ],
+     "cr": 0.25,
+     "hp": 15,
+     "hp_dice": "2d8+6",
+     "immunities": "Poison; Exhaustion, Poisoned",
+     "initiative": -2,
+     "kind": "Medium Undead, Neutral Evil",
+     "languages": "Understands Common plus one other language but can’t speak",
+     "max_hp": 15,
+     "proficiency": 2,
+     "senses": "Darkvision 60 ft.; Passive Perception 8",
+     "speed": "20 ft.",
+     "xp": 50
+    },
+    "summary": "Medium Undead, Neutral Evil. CR 1/4, AC 8, HP 15. Attacks: Slam +3.",
+    "title": "Drowned Villager 2",
+    "type": "monster",
+    "updated": "2026-12-31T12:03:15Z"
+   },
+   {
+    "body": "Big, floury, red-eyed. Says \"I'm an honest man\" before every lie.\n\n**Wants** his son back, and for nobody to learn what he did.\n\n**Knows** where the shrine is, that he sold the bell to a trader named Vessa for 12 gold pieces, and that wet footsteps\ncome each night. **Tells** it if shown the footprints, if told that Pip is alive, or if someone is kind to him. Seeing\nthrough him is a DC 12 Insight check.\n\nHe will not fight. He will come down to the cellar if it is for Pip.",
+    "deleted": 0,
+    "id": 1476,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "odo-the-miller",
+    "source": "stories:silent-mill/odo",
+    "stats": {
+     "abilities": {
+      "cha": 10,
+      "con": 12,
+      "dex": 9,
+      "int": 10,
+      "str": 14,
+      "wis": 9
+     },
+     "ac": 10,
+     "attacks": [
+      {
+       "bonus": 4,
+       "damage": [
+        {
+         "dice": "1d6+2",
+         "type": "bludgeoning"
+        }
+       ],
+       "kind": "melee",
+       "name": "Shovel",
+       "reach": 5
+      }
+     ],
+     "hp": 9,
+     "max_hp": 9,
+     "speed": "30 ft."
+    },
+    "summary": "The miller of Alder Ford. Drunk, ashamed and lying about goblins to hide that he sold the shrine's bell.",
+    "title": "Odo the Miller",
+    "type": "npc",
+    "updated": "2026-12-31T12:02:51Z"
+   },
+   {
+    "body": "Talks without stopping, collects frogs, has taught the goblins a clapping game.\n\n**Wants** to go home, but not to the cellar, and not if the goblins get hurt.\n\n**Knows** that a man made of mud climbed out of the hole in the cellar, and that it began the night after father \"sold the\nsinging thing\". Thinks he is in trouble for having listened.",
+    "deleted": 0,
+    "id": 1474,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "pip",
+    "source": "stories:silent-mill/pip",
+    "stats": {},
+    "summary": "The miller's nine-year-old son, hiding with the goblins. Saw the dead man in the cellar and knows about the bell.",
+    "title": "Pip",
+    "type": "npc",
+    "updated": "2026-12-31T12:02:14Z"
+   },
+   {
+    "body": "Leans on a boat hook. Counts things aloud when she is angry.\n\n**Wants** the boy found and no blood. Offers 25 gold pieces. Will hold the villagers back until dawn if the heroes ask,\nand no longer.\n\n**Knows** that the flood forty years ago drowned eleven people, that their bodies were never found, and that her\ngrandmother used to hear a bell from under the mill.\n\nIn play: Has met Tilly and Big Brannoc at the ford, in late afternoon rain. Offered them 25 gold pieces to find Pip, and promised to hold the villagers back until dawn. Counts to ten so that she doesn't hit anyone with the boat hook. Told them that nobody saw goblins take Pip: it is only what Odo the miller says, and he has barricaded himself in the mill.\n\nWat, the man with the torch, was talked down by Tilly. He admits he only saw goblins in the reeds the morning after, and shot at them.",
+    "deleted": 0,
+    "id": 1471,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "reeve-hilde",
+    "source": "stories:silent-mill/hilde",
+    "stats": {},
+    "summary": "Head of the village of Alder Ford. Fair and out of patience, trying to stop a mob without looking weak.",
+    "title": "Reeve Hilde",
+    "type": "npc",
+    "updated": "2026-12-31T12:01:20Z"
+   },
+   {
+    "body": "- At the ford, [[tilly]] and [[big-brannoc]] calmed the mob. [[reeve-hilde]] holds the villagers until dawn.\n- [[berta-the-baker]] gave them the note, the frog button and the news about Vessa the trader.\n- They followed the footprints to the reeds at nightfall, sword on Brannoc's back and pie held out. They have 2 pies, one meant for Odo.\n- A warning arrow landed in the mud. [[skrit]] stands across a stream with two archers hidden near him. He asked if they are alive, and asked them to put their weapons down.\n\nNot done yet: the mill and Odo, whom they plan to visit afterwards with a pie.\n\n- They put down their weapons (lying on the near bank of the stream) and gave the goblins a pie. One pie is left, for Odo. Skrit welcomed them over the stream.\n- Met [[pip]], alive and cheerful. He told them that a man made of mud climbed out of the hole in the cellar, that it started the night after his father \"sold the singing thing\", and that he fears he is in trouble for listening.\n- Skrit told them that the dead come out of the mill every night once it is fully dark and do not cross running water. He asks for winter food, a place where nobody shoots at them, and an apology, said in public. The heroes have not answered yet.\n- Pip asked whether his father is all right. It is almost fully dark, and Odo is alone in the mill.\n\n- Tilly promised Skrit to stand next to Hilde and ask aloud for all three of his wishes. Brannoc promised to bellow the apology himself, with Hilde there to hear it.\n- They have their weapons back. Pip stays in the goblin camp across the stream. He gave Tilly his second frog button to show his father.\n- Pip described the singing thing: a silver bell the size of a fist, always wet, which sang whenever the wheel turned. He thinks it sang to people sleeping under the floor.\n- Skrit's advice: the dead are slow, go for whoever is loudest, and do not cross running water. He came along and waits by the river near the mill, ready to help if they shout.\n- It is now fully dark. They are at the mill's front door, barricaded with a table. [[odo-the-miller]] answered through it and blamed goblins. Something is making the stopped wheel strain and creak (truth: Odo's plank). A splash came from the cellar.\n\n- Shown the button, Odo opened the door and confessed: he sold the bell to Vessa for 12 gold pieces, it had hung in an old shrine under the cellar, and he jammed the wheel with a plank because the empty hook creaked whenever it turned.\n- Brannoc saw the plank, hammered in between wheel and wall. He could wrench it out, but it would be loud. It is still there.\n- The first of the drowned is lifting the trapdoor in the living room. Tilly is at the open front door with Odo, Brannoc is outside by the wheel a few steps away, Skrit is on the river bank. No fight has started.\n\n- Tilly threw a bottle into the far corner of the living room and tiptoed Odo out unheard (roll 22). The first drowned is in that corner, and a second is climbing up behind it. Tilly and Odo are on the river bank with Skrit, who can lead Odo to Pip across the small stream.\n- Brannoc is still at the wheel, plank not pulled yet. His plan: pull it once Tilly is clear, then jump to the flat washing stone in the river near the bank and shout, so that the drowned follow and get stuck. The jump is an Athletics check, DC 10; on a failure he lands in the river and is swept a little way downstream.\n\n- Skrit led Odo away to Pip across the small stream.\n- Brannoc pulled the plank (the wheel turns again) and made the jump (18). He stands on the washing stone singing his army song about gravy. Both drowned stand at the water's edge facing him and cannot reach him. They are villagers from the old flood; one still wears a Sunday coat, and they sway to the song.\n- Tilly is unnoticed in a leaning willow about twenty strides downstream, out of reach, with three empty bottles.\n- A cart with a lantern is coming down the river road from upriver, a minute away, with a faint ringing from it. The drowned have begun to turn their heads towards it. (Truth: it is Vessa, who cannot sleep and is bringing [[stories:silent-mill/bell]] back. The players do not know who it is yet.)\n\n- Brannoc held both drowned with the gravy chorus (Performance 19), clapping in time with the wheel. He is still on the stone, and they are still at the water's edge.\n- Tilly met the cart. Vessa has not slept since she bought [[the-drowned-bell]], was bringing it back, and gave it to Tilly for nothing. Vessa waits on the road with her cart, about a minute from the mill.\n- Still to do: hang the bell on the hook in the shrine under the cellar. The wheel is already turning. After that: Skrit's three wishes, Hilde's reward, Odo and the village.\n\n- Tilly rang the bell gently by hand, humming. [[drowned-villager-1]] (Sunday Best) stands lulled for the moment. [[drowned-villager-2]] resisted and is coming at Tilly, three slow steps away. Brannoc can now jump back to the bank behind it. Signal for \"help, run\": \"CUSTARD!\"\n- Vessa stays by her cart. The players must stop in about ten minutes, so go quickly to the shrine and the ending.\n\n- The woman in the apron resisted the bell again and swung at Brannoc, but missed. The two drowned followed the heroes down to the shrine.\n- Tilly hung the bell on its hook. With the wheel turning, it rang by itself, and the dead lay down in their niches for good. Nobody was hurt.\n- Dawn at the ford: Pip and Odo are reunited, and Hilde paid the 25 gold pieces (12.5 each). Skrit and his goblins stand at the edge of the village, waiting for what they were promised: winter food, a safe place, and an apology aloud. The players are choosing their words.\n\nUnresolved: whether the goblins may stay, whether the village forgives Odo, and who scratched *do not sell what is not yours* under the shrine's carving about a year ago.\n\nIf they play again: start from that warning, or from Vessa, who may know who else has been asking about the bell.\n\n**How it ended:** Tilly and Brannoc apologised to Skrit aloud before the whole village. Hilde gave her word that nobody shoots at the goblins and that they get food for the winter. Tilly gave her half of the reward (12.5 gold) to start it off. Brannoc promised to pay for Berta's larger loaves from his share; the sum is not settled or paid yet. This replaces the unresolved question of whether the goblins may stay.\n\n**Next session (planned for next week, Nora and Tom):** both want to continue, and Tom wants to know who scratched the carving. Nora only found out at the very end that Tilly is a halfling, and small. Open with a short reminder, then the shrine warning. Both heroes are unhurt, with everything unspent; they are rested by then. They have not been told about gaining a level.",
+    "deleted": 0,
+    "id": 1475,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "session-1",
+    "source": null,
+    "stats": {},
+    "summary": "The whole first evening, finished: the bell is back, the dead sleep, Pip is home, and the goblins may stay by the ford. Next time: who scratched the warning in the shrine?",
+    "title": "Session 1",
+    "type": "session",
+    "updated": "2026-12-31T12:05:28Z"
+   },
+   {
+    "body": "Wears a colander as a helmet. Speaks Common in short, very formal sentences learned from a book of manners.\n\n**Wants** winter food, a place where nobody shoots at them, and an apology.\n\n**Knows** the dead walk at night, that they came out of the mill, and that they stop at running water. The goblins have\nmoved camp across a stream because of it.\n\nWill bargain with anyone who puts their weapon down first. If attacked, orders a retreat and takes Pip along, because\nleaving him to the dead would be shameful.",
+    "deleted": 0,
+    "id": 1473,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "skrit",
+    "source": "stories:silent-mill/skrit",
+    "stats": {
+     "abilities": {
+      "cha": 13,
+      "con": 10,
+      "dex": 15,
+      "int": 10,
+      "str": 8,
+      "wis": 12
+     },
+     "ac": 15,
+     "attacks": [
+      {
+       "bonus": 4,
+       "damage": [
+        {
+         "dice": "1d6+2",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Scimitar",
+       "reach": 5
+      },
+      {
+       "bonus": 4,
+       "damage": [
+        {
+         "dice": "1d6+2",
+         "type": "piercing"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Shortbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "hp": 10,
+     "max_hp": 10,
+     "skills": {
+      "stealth": 6
+     },
+     "speed": "30 ft."
+    },
+    "summary": "Leader of a small goblin band in the reeds by Alder Ford. Tired, proud, and protecting the missing boy.",
+    "title": "Skrit",
+    "type": "npc",
+    "updated": "2026-12-31T12:02:13Z"
+   },
+   {
+    "body": "Cold and always slightly wet. Around its rim runs: *sleep while the water turns*.\n\nRinging it by hand takes an action. Every one of the drowned within 60 feet that hears it must succeed on a DC 13 Wisdom\nsaving throw or stand still until the end of its next turn. Hung on its hook in the shrine, with the mill wheel\nrunning, it puts all of them to rest for good.\n\nThe trader Vessa paid 12 gold pieces for it and wants 20. She is superstitious, has slept badly since, and can be talked\ndown to nothing.",
+    "deleted": 0,
+    "id": 1479,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "the-drowned-bell",
+    "source": "stories:silent-mill/bell",
+    "stats": {},
+    "summary": "A fist-sized silver bell from the shrine under the mill. While it hangs and rings with the wheel, the drowned sleep.",
+    "title": "The Drowned Bell",
+    "type": "item",
+    "updated": "2026-12-31T12:04:21Z"
+   },
+   {
+    "body": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\nPlayed by Nora (first game ever; wants it gentle). Has a pet mouse, Biscuit, who lives in her left pocket. Has promised to share her snacks with Big Brannoc.\n\nHas Pip's second frog button, to show to his father.",
+    "deleted": 0,
+    "id": 1469,
+    "origin": "play",
+    "scope": "frozen-stork-tower",
+    "slug": "tilly",
+    "source": "stories:heroes/tilly",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 2,
+       "save": 2,
+       "score": 14
+      },
+      "dex": {
+       "mod": 3,
+       "save": 5,
+       "score": 17
+      },
+      "int": {
+       "mod": 2,
+       "save": 4,
+       "score": 14
+      },
+      "str": {
+       "mod": -1,
+       "save": -1,
+       "score": 8
+      },
+      "wis": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      }
+     },
+     "ac": 14,
+     "attacks": [
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        },
+        {
+         "dice": "1d6",
+         "type": "piercing",
+         "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+        }
+       ],
+       "kind": "melee",
+       "name": "Shortsword",
+       "reach": 5
+      },
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        },
+        {
+         "dice": "1d6",
+         "type": "piercing",
+         "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Shortbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "class": "rogue",
+     "conditions": [],
+     "gold": 8.0,
+     "hp": 10,
+     "level": 1,
+     "max_hp": 10,
+     "proficiency": 2,
+     "skills": {
+      "acrobatics": 5,
+      "deception": 2,
+      "investigation": 4,
+      "perception": 3,
+      "sleight of hand": 7,
+      "stealth": 7
+     },
+     "species": "halfling",
+     "speed": "30 ft."
+    },
+    "summary": "Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.",
+    "title": "Tilly",
+    "type": "character",
+    "updated": "2026-12-31T12:05:29Z"
+   }
+  ]
+ }
+]
