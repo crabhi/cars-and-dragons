@@ -370,9 +370,13 @@ fn resolve(action: &Action, table: &mut Table<'_>) -> Result<Vec<String>> {
         if let (Some(condition), Some(t), true) = (&plan.condition, target, lands && action.apply) {
             line += &suffer(t, condition, table);
         }
+        let standing = match target {
+            Some(t) => table.latest(t.clone()).stats["hp"].as_i64() != Some(0),
+            None => true,
+        };
         for (after, text) in &plan.reminders {
             let due = match after.as_str() {
-                "hit" => lands && !plan.damage.is_empty(),
+                "hit" => lands && standing && !plan.damage.is_empty(),
                 "miss" => !lands,
                 _ => true,
             };

@@ -155,7 +155,7 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "update_stats",
-            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, both applied for you.",
+            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, both applied for you.",
             json!({
                 "campaign": campaign(),
                 "page": text(PAGE_ARG),

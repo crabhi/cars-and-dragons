@@ -210,6 +210,12 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
     };
     let mut out = vec![];
     for t in stats["traits"].as_array().into_iter().flatten() {
+        // What has run out is not worth a reminder.
+        if let Some(resource) = t["resource"].as_str()
+            && stats["resources"][resource].as_i64().is_some_and(|n| n < 1)
+        {
+            continue;
+        }
         out.push(match t {
             Value::String(s) => Trait {
                 name: s.clone(),

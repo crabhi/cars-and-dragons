@@ -83,6 +83,8 @@ traits:
   after: hit
 - name: Lay on Hands
   note: "Bonus Action, heals by touch from the points in resources."
+  resource: lay_on_hands
 - name: Relentless Endurance
   note: "Once per long rest, stays at 1 when an attack would drop Ghazra to 0 hit points."
+  resource: relentless_endurance
 ```

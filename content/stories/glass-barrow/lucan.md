@@ -62,8 +62,10 @@ conditions: []
 traits:
 - name: Bardic Inspiration
   note: "Bonus Action, a friend gets a d6 to add to one failed roll within an hour."
+  resource: bardic_inspiration
 - name: Cutting Words
   note: "Reaction, spends an inspiration to take a d6 off an enemy's successful attack or check, or its damage."
+  resource: bardic_inspiration
 - name: Jack of All Trades
   note: "+1 on checks with skills not listed."
   when: check

@@ -66,7 +66,9 @@ traits:
   after: hit
 - name: Second Wind
   note: "Bonus Action, regains 1d10 + 1 hit points. Uses are in resources."
+  resource: second_wind
 - name: Heroic Inspiration
-  note: "Can re-roll one die right after the roll, if resources.heroic_inspiration is left."
+  note: "Can re-roll one die right after the roll."
+  resource: heroic_inspiration
   after: roll
 ```

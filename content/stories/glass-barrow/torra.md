@@ -67,6 +67,7 @@ conditions: []
 traits:
 - name: Rage
   note: "Bonus Action, uses in resources. Half damage from weapons, +2 damage with Strength attacks, Advantage on Strength checks and saves. Note it in conditions while it lasts."
+  resource: rage
 - name: Reckless Attack
   note: Can have Advantage on Strength attacks this turn; attacks against Torra then have it too.
   when: attack
@@ -83,4 +84,5 @@ traits:
   when: dex
 - name: "Stone's Endurance"
   note: "Reaction, reduces damage taken by 1d12 + 2. Uses are in resources."
+  resource: stones_endurance
 ```

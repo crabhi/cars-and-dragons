@@ -245,6 +245,32 @@ pub fn delete(page: &Page, seq: Option<i64>, now: &str) -> Vec<Stmt> {
     ]
 }
 
+/// The first load of the shared books as SQL text, for a database that is filled by migrations.
+pub fn first_load(pages: &[Page]) -> String {
+    let literal = |v: &Value| match v {
+        Value::Null => "NULL".into(),
+        Value::String(s) => format!("'{}'", s.replace('\'', "''")),
+        other => other.to_string(),
+    };
+    let mut pages: Vec<&Page> = pages.iter().collect();
+    pages.sort_by_key(|p| p.reference());
+    let mut out = String::from(
+        "-- Generated from the content folder by `dm-server --sql`. Do not edit.\n\
+         -- Later changes of content do not come this way, since pages may have been edited since.\n",
+    );
+    for s in pages.iter().flat_map(|p| write(p, "content", "2026-01-01T00:00:00Z")) {
+        // None of our statements has a question mark of its own.
+        let mut parts = s.sql.split('?');
+        out += parts.next().unwrap_or("");
+        for (value, rest) in s.params.iter().zip(parts) {
+            out += &literal(value);
+            out += rest;
+        }
+        out += ";\n";
+    }
+    out
+}
+
 /// Load the guide or stories from content files. Pages an admin has edited in
 /// the debug UI are left alone.
 pub async fn import<D: Db>(ctx: &Ctx<'_, D>, pages: &[Page]) -> Result<usize> {

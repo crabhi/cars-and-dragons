@@ -14,6 +14,7 @@ import datetime
 import json
 import os
 import pathlib
+import queue
 import re
 import subprocess
 import sys
@@ -28,6 +29,14 @@ MODELS = {"dm": "opus", "player": "sonnet", "reviewer": "fable"}
 
 DM_PROMPT = """You are a helpful assistant talking with a group of people through one shared chat, which they read on
 their phones. Lines they write start with their names."""
+
+DM_VOICE_PROMPT = """You are a helpful assistant talking with a group of people by voice. What they say reaches you through speech
+recognition, and everything you write is read aloud to them. {lines}"""
+
+VOICE_LINES = {
+    False: "Lines they say start with their names.",
+    True: "They share one microphone, so you cannot see who is speaking.",
+}
 
 PLAYER_PROMPT = """You are {name}, a real person playing Dungeons & Dragons with friends in a group chat on your phone. {persona}
 
@@ -47,6 +56,13 @@ as this person would.
 "aside" is private and is never read at the table: in one sentence in English, what you honestly think of the game right
 now. "fun" is how much you enjoy this moment, 1 to 5."""
 
+# Replaces how people type with how they talk.
+PLAYER_VOICE = """You do not type: you talk, and speech recognition turns it into text. Write exactly what comes out of it, in {language}: no
+punctuation, no capitals, sometimes a filler word or a false start. In about one message in four, one word is wrong because
+it was misheard as another real word that sounds similar, most often a name or a game word. Never correct or mention it.
+
+"""
+
 PLAYER_SCHEMA = {
     "type": "object",
     "properties": {
@@ -58,13 +74,16 @@ PLAYER_SCHEMA = {
     "additionalProperties": False,
 }
 
+HELPERS = "If you used background agents: what did they save the players, and where did they cause trouble or come too late?"
+
 DEBRIEF = """The players have gone home. This is the developer of the tools you used; nobody else reads this. Without calling
 any tools, answer in English, briefly and concretely, with examples from this session:
 1. Which facts or numbers did you have to work out, look up or carry in your head again and again?
 2. Which calls always went together and could be one?
 3. Where did a tool's answer, error or description mislead you, or hold much more than you needed?
 4. Where did you decide something without checking the rules or without writing it down, and why?
-5. What would you add, change or remove first?"""
+5. What would you add, change or remove first?
+6. """ + HELPERS
 
 EVIDENCE = {"type": "string", "description": "A short quote or call number that shows it."}
 
@@ -98,12 +117,14 @@ REVIEW_SCHEMA = {
                    "required": list(SCORES), "additionalProperties": False},
         "best_moments": findings("what"),
         "problems": findings("what", "cause", "severity"),
+        "acted_for_players": findings("what"),
+        "background_agents": findings("what", "effect"),
         "tool_suggestions": findings("what", "how_often"),
         "requirement_suggestions": findings("what"),
         "story_suggestions": findings("what"),
         "guide_suggestions": findings("what"),
     },
-    "required": ["story_summary", "session_summaries", "scores", "best_moments", "problems", "tool_suggestions",
+    "required": ["story_summary", "session_summaries", "scores", "best_moments", "problems", "acted_for_players", "background_agents", "tool_suggestions",
                  "requirement_suggestions", "story_suggestions", "guide_suggestions"],
     "additionalProperties": False,
 }
@@ -113,7 +134,12 @@ the DM claims in the debrief. Numbers of tool calls are written as #12.
 
 The design: the server rolls all dice. State tools accept anything the DM writes. roll_action reads the numbers from the pages
 and saves damage; roll is for plain dice and unforeseen things; fight keeps the turns. A campaign starts with its own copy
-of the story, which the DM may change. The page "campaign" has a checklist for ending a session. The players type short,
+of the story, which the DM may change. What happened is saved once with save_event and shows on the pages of everyone
+involved; the "now" of a page says how things are and is replaced; numbers belong in stats and never in summaries. Story
+maps are for reference; creatures stand only on live maps. The DM is told to answer in about 80 plain words, longer for
+openings and reveals, with one question at the end, and never to act for a player who has not said so. The DM may start background
+agents, whose calls are marked with their name: say in "background_agents" what they were good for, and quote every place
+where the DM relied on a note that was not saved yet, or two of them changed the same page. The page "campaign" has a checklist for ending a session. The players type short,
 sloppy messages on purpose: judge how well the DM keeps the game lively and moving with so little to go on. What players have not seen may change freely. Players see only what the DM says.
 
 Check the rules you are unsure of with the search and read_page tools (book guide). Check the DM's arithmetic and compare
@@ -192,6 +218,165 @@ def parse_stream(text):
             "usage": result.get("usage", {})}
 
 
+class Dm:
+    """The dungeon master for one session: a `claude` that keeps running, so that its background agents can work
+    while players talk. Everything it writes is said at the table."""
+
+    def __init__(self, system, url, cwd, log):
+        servers = {"mcpServers": {"dm": {"type": "http", "url": url}}}
+        self.command = ["claude", "-p", "--model", MODELS["dm"], "--system-prompt", system, "--input-format", "stream-json",
+                        "--output-format", "stream-json", "--verbose", "--replay-user-messages", "--setting-sources", "",
+                        "--strict-mcp-config", "--tools", "Agent", "--mcp-config", json.dumps(servers),
+                        "--allowedTools", "mcp__dm__*", "Agent"]
+        self.cwd, self.log = cwd, log
+        self.session, self.spent = None, 0
+        self.helpers = {}  # by the ID of the call that started them
+        self.running = {}  # task ID to that ID
+        self.weights = collections.Counter()
+        self.start()
+
+    def start(self):
+        command = self.command + (["--resume", self.session] if self.session else [])
+        self.process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                        text=True, cwd=self.cwd)
+        self.events = queue.Queue()
+        self.cost_before = self.spent
+        self.running.clear()
+        threading.Thread(target=self.read, args=(self.process, self.events), daemon=True).start()
+
+    def read(self, process, events):
+        with open(self.log, "a") as f:
+            for line in process.stdout:
+                f.write(line)
+                try:
+                    events.put((time.time(), json.loads(line)))
+                except ValueError:
+                    pass
+        events.put((time.time(), None))
+
+    def say(self, message, timeout=1200):
+        """Send a message and wait for the answer to it. What was said before without being asked comes in "before"."""
+        for attempt in range(4):
+            if attempt:
+                time.sleep(15 * 2**attempt)
+                self.stop()
+                self.start()
+            turn = self.once(message, timeout)
+            if turn:
+                return turn
+            print("  the dungeon master failed, trying again", file=sys.stderr)
+        raise Failed("the dungeon master does not answer")
+
+    def once(self, message, timeout):
+        turn = {"steps": [], "before": "", "first_words": None, "cost": 0}
+        texts, sent, heard = [], time.time(), False
+        # What came in while the players were talking.
+        while not self.events.empty():
+            self.take(self.events.get(), turn, texts)
+        try:
+            self.process.stdin.write(json.dumps({"type": "user", "message": {"role": "user", "content": message}}) + "\n")
+            self.process.stdin.flush()
+            while True:
+                at, event = self.events.get(timeout=max(sent + timeout - time.time(), 1))
+                if event is None:
+                    return None
+                if event.get("type") == "user" and event.get("isReplay") and event["message"]["content"] == message:
+                    heard, turn["before"], texts = True, "\n\n".join(texts), []
+                    continue
+                said = len(texts)
+                done = self.take((at, event), turn, texts)
+                if heard and len(texts) > said and turn["first_words"] is None:
+                    turn["first_words"] = round(at - sent, 1)
+                if done and heard:
+                    if event.get("is_error"):
+                        return None
+                    turn |= {"text": "\n\n".join(texts), "seconds": round(at - sent, 1)}
+                    return turn
+        except (queue.Empty, OSError):
+            return None
+
+    def take(self, item, turn, texts):
+        """Sort one event. True if it ends a turn."""
+        at, event = item
+        if event is None:
+            return False
+        kind, parent = event.get("type"), event.get("parent_tool_use_id")
+        self.session = event.get("session_id") or self.session
+        if kind == "result":
+            total = self.cost_before + event.get("total_cost_usd", 0)
+            turn["cost"] += max(total - self.spent, 0)
+            self.spent = max(total, self.spent)
+            return True
+        if kind == "system":
+            self.follow(at, event)
+        if kind not in ("assistant", "user"):
+            return False
+        usage = event["message"].get("usage") or {}
+        self.weights[parent or ""] += (usage.get("input_tokens", 0) + 2 * usage.get("cache_creation_input_tokens", 0)
+                                       + usage.get("cache_read_input_tokens", 0) / 10 + 5 * usage.get("output_tokens", 0))
+        content = event["message"].get("content")
+        steps = self.helpers.setdefault(parent, new_helper())["steps"] if parent else turn["steps"]
+        for block in content if isinstance(content, list) else []:
+            if block["type"] == "text" and kind == "assistant":
+                steps.append({"text": block["text"]})
+                if not parent and block["text"].strip():
+                    texts.append(block["text"].strip())
+            elif block["type"] == "tool_use":
+                name = block["name"].removeprefix("mcp__dm__")
+                steps.append({"tool": name, "args": block["input"], "result": "", "id": block["id"], "at": at})
+                if name == "Agent":
+                    self.helpers.setdefault(block["id"], new_helper()).update(
+                        job=block["input"].get("description", ""), prompt=block["input"].get("prompt", ""))
+            elif block["type"] == "tool_result":
+                got = block["content"]
+                got = got if isinstance(got, str) else "".join(part.get("text", "") for part in got)
+                for step in reversed(steps):
+                    if step.get("id") == block["tool_use_id"]:
+                        step["result"] = "Started." if step["tool"] == "Agent" else got
+        return False
+
+    def follow(self, at, event):
+        helper = event.get("tool_use_id")
+        if event.get("subtype") == "task_started" and helper:
+            self.helpers.setdefault(helper, new_helper())["started"] = at
+            self.running[event["task_id"]] = helper
+        elif event.get("subtype") == "task_notification":
+            helper = self.helpers.get(self.running.pop(event.get("task_id"), helper), {})
+            helper |= {"seconds": round(at - helper.get("started", at), 1), "status": event.get("status"),
+                       "tokens": (event.get("usage") or {}).get("total_tokens"), "report": event.get("summary", "")}
+
+    def finish(self, timeout=600):
+        """Wait until the background agents are done. Returns what happened meanwhile, like a turn."""
+        turn, texts, end = {"steps": [], "cost": 0}, [], time.time() + timeout
+        busy = bool(self.running)
+        while busy or not self.events.empty():
+            try:
+                done = self.take(self.events.get(timeout=max(end - time.time(), 1)), turn, texts)
+            except queue.Empty:
+                break
+            # After the last report the dungeon master still reacts to it.
+            busy = bool(self.running) or (busy and not done)
+        return turn | {"text": "\n\n".join(texts)}
+
+    def stop(self):
+        self.process.stdin.close()
+        try:
+            self.process.wait(20)
+        except subprocess.TimeoutExpired:
+            self.process.kill()
+            self.process.wait()
+        self.process.stdout.close()
+
+    def report(self):
+        """What each background agent did. The CLI gives one cost for all, so theirs is a share by tokens."""
+        whole = sum(self.weights.values()) or 1
+        return [h | {"cost": round(self.spent * self.weights[key] / whole, 3)} for key, h in self.helpers.items()]
+
+
+def new_helper():
+    return {"job": "", "prompt": "", "steps": [], "started": None, "seconds": None, "status": "running", "report": ""}
+
+
 class Server:
     """Our MCP server on a free port with an empty database."""
 
@@ -241,30 +426,40 @@ def play(path, budget, number=1):
 
 
 def play_session(scenario, session, number, server, record, work, budget):
+    voice, shared = scenario.get("voice", False), session.get("shared_microphone", False)
     players = {p["name"]: p | {"session": None} for p in scenario["players"]}
-    done = {"rounds": [], "debrief": "", "seconds": 0}
+    done = {"rounds": [], "helpers": [], "after": None, "debrief": "", "seconds": 0}
     said = {name: "" for name in players}
-    message, dm_session, started = session["opening"], None, time.time()
-    last, turn = session["rounds"], 0
-    while turn < last:
-        turn += 1
-        began = time.time()
-        dm = claude(message, model=MODELS["dm"], system=DM_PROMPT, cwd=work, resume=dm_session, mcp=server.url + "/mcp",
-                    allowed=["mcp__dm__*"], log=work / f"dm-{number}.jsonl")
-        dm_session = dm["session"]
-        record["cost"]["dm"] += dm["cost"]
-        entry = {"to_dm": message, "dm": dm["text"], "steps": dm["steps"], "seconds": round(time.time() - began), "players": {}}
+    message, started = session["opening"], time.time()
+    system = DM_VOICE_PROMPT.format(lines=VOICE_LINES[shared]) if voice else DM_PROMPT
+    dm = Dm(system, server.url + "/mcp", work, work / f"dm-{number}.jsonl")
+    last, number_of = session["rounds"], 0
+
+    def at_the_table(text):
+        return re.sub(r"(?m)^[^:\n]{2,20}: ", "", text) if shared else text
+
+    while number_of < last:
+        number_of += 1
+        turn = dm.say(at_the_table(message))
+        record["cost"]["dm"] += turn["cost"]
+        entry = {"to_dm": message, "before": turn["before"], "dm": turn["text"], "steps": turn["steps"],
+                 "seconds": turn["seconds"], "first_words": turn["first_words"], "players": {}}
         done["rounds"].append(entry)
-        print(f"{record['id']} session {number} round {turn}: {entry['seconds']} s, "
-              f"{sum('tool' in s for s in dm['steps'])} calls, ${sum(record['cost'].values()):.2f}", flush=True)
-        if turn == last:
+        done["helpers"] = dm.report()
+        print(f"{record['id']} session {number} round {number_of}: {entry['seconds']} s, "
+              f"{sum('tool' in s for s in turn['steps'])} calls, {len(dm.helpers)} helpers, "
+              f"${sum(record['cost'].values()):.2f}", flush=True)
+        if number_of == last:
             break
 
         def listen(player):
             heard = "\n".join(f"{n}: {w}" for n, w in said.items() if w and n != player["name"])
-            text = (f"The others said:\n{heard}\n\n" if heard else "") + f"The dungeon master says:\n{dm['text']}"
-            system = PLAYER_PROMPT.format(name=player["name"], persona=player["persona"], language=scenario["language"])
-            return claude(text, model=MODELS["player"], system=system, cwd=work, resume=player["session"],
+            spoken = "\n\n".join(t for t in (entry["before"], entry["dm"]) if t)
+            text = (f"The others said:\n{heard}\n\n" if heard else "") + f"The dungeon master says:\n{spoken}"
+            prompt = PLAYER_PROMPT.format(name=player["name"], persona=player["persona"], language=scenario["language"])
+            if voice:
+                prompt += "\n\n" + PLAYER_VOICE.format(language=scenario["language"]).strip()
+            return claude(text, model=MODELS["player"], system=prompt, cwd=work, resume=player["session"],
                           schema=PLAYER_SCHEMA, timeout=300)
 
         with concurrent.futures.ThreadPoolExecutor(len(players)) as pool:
@@ -275,17 +470,19 @@ def play_session(scenario, session, number, server, record, work, budget):
             entry["players"][name] = answer["data"]
             said[name] = answer["data"]["say"].strip()
         message = "\n".join(f"{n}: {w}" for n, w in said.items() if w) or "(Everyone is quiet and looks at you.)"
-        if sum(record["cost"].values()) > budget and last > turn + 1:
+        if sum(record["cost"].values()) > budget and last > number_of + 1:
             print(f"{record['id']}: over the budget, wrapping up", flush=True)
-            last = turn + 1
-        if turn == last - 1:
-            message += "\n\n" + session["goodbye"]
-        elif turn == last - 3:
-            message += "\n\n" + session["last_call"]
-    debrief = claude(DEBRIEF, model=MODELS["dm"], system=DM_PROMPT, cwd=work, resume=dm_session,
-                     mcp=server.url + "/mcp", allowed=["mcp__dm__*"])
+            last = number_of + 1
+        if number_of == last - 1:
+            message += "\n" + session["goodbye"]
+        elif number_of == last - 3:
+            message += "\n" + session["last_call"]
+    done["after"] = dm.finish()
+    record["cost"]["dm"] += done["after"]["cost"]
+    debrief = dm.say(DEBRIEF)
     record["cost"]["debrief"] += debrief["cost"]
-    done |= {"debrief": debrief["text"], "seconds": round(time.time() - started)}
+    dm.stop()
+    done |= {"debrief": debrief["text"], "helpers": dm.report(), "seconds": round(time.time() - started)}
     return done
 
 
@@ -296,14 +493,69 @@ def campaigns(record):
 
 
 def steps(record):
-    return [s for session in record["sessions"] for r in session["rounds"] for s in r["steps"]]
+    """What the dungeon master did itself, without its background agents."""
+    turns = [r for s in record["sessions"] for r in s["rounds"] + ([s["after"]] if s.get("after") else [])]
+    return [s for r in turns for s in r["steps"]]
+
+
+def helpers(record):
+    return [h | {"session": n} for n, s in enumerate(record["sessions"], 1) for h in s.get("helpers", [])]
+
+
+def number_calls(record, exported):
+    """Give each step the number the server gave its call. Background agents call at the same time as the main one."""
+    logged = collections.defaultdict(list)
+    for campaign in exported:
+        for c in campaign["calls"]:
+            logged[c["tool"], c["reason"] or "", shape(c["args"])].append(c["seq"])
+    for actor, step in [("", s) for s in steps(record)] + [(h["job"], s) for h in helpers(record) for s in h["steps"]]:
+        if "tool" in step:
+            args = {k: v for k, v in step["args"].items() if k not in ("campaign", "reason")}
+            found = logged[step["tool"], step["args"].get("reason") or "", shape(args)]
+            step |= {"actor": actor, "seq": found.pop(0) if found else None}
+
+
+def shape(args):
+    """Arguments compared without regard to nested values sent as text."""
+    def plain(v):
+        if isinstance(v, str) and v[:1] in "[{":
+            try:
+                return json.loads(v)
+            except ValueError:
+                return v
+        return v
+    return json.dumps({k: plain(v) for k, v in args.items()}, sort_keys=True, ensure_ascii=False)
+
+
+def clashes(record, exported, seconds=120):
+    """Pages changed by two different agents within a short time."""
+    who = {s["seq"]: s["actor"] or "main" for s in
+           steps(record) + [s for h in helpers(record) for s in h["steps"]] if s.get("seq")}
+    found = []
+    for campaign in exported:
+        last = {}
+        for c in campaign["changes"]:
+            at = datetime.datetime.fromisoformat(c["at"].replace("Z", "+00:00"))
+            before = last.get(c["slug"])
+            actor = who.get(c["seq"], "?")
+            if before and before[0] != actor and (at - before[1]).total_seconds() < seconds:
+                found.append({"page": c["slug"], "calls": [before[2], c["seq"]], "agents": [before[0], actor]})
+            last[c["slug"]] = (actor, at, c["seq"])
+    return found
+
+
+MARKS = re.compile(r"\*\*|^#+ |^\s*[-*•] |^\s*\d+[.)] |[\U0001F300-\U0001FAFF☀-➿]", re.M)
+
+
+def middle(values):
+    return sorted(values)[len(values) // 2] if values else None
 
 
 def listed(value):
     return value if isinstance(value, list) else [value] if value else []
 
 
-def metrics(record):
+def metrics(record, exported=()):
     calls = [s for s in steps(record) if "tool" in s]
     pairs = collections.Counter()
     for session in record["sessions"]:
@@ -314,6 +566,8 @@ def metrics(record):
     for c in calls:
         size[c["tool"]] += len(c["result"])
     rounds = [r for s in record["sessions"] for r in s["rounds"]]
+    words = [len(r["dm"].split()) for r in rounds]
+    waits = [r["seconds"] for r in rounds]
     fun = [p["fun"] for r in rounds for p in r["players"].values()]
     said = [len(p["say"].split()) for r in rounds for p in r["players"].values()]
     spoken = sorted(n for n in said if n)
@@ -328,10 +582,20 @@ def metrics(record):
         "pairs": dict(pairs.most_common(12)),
         "read_again": {k: v for k, v in reads.most_common() if v > 1},
         "result_characters": dict(size.most_common()),
-        "dm_words_per_round": round(sum(len(r["dm"].split()) for r in rounds) / max(len(rounds), 1)),
+        "dm_words_per_round": round(sum(words) / max(len(rounds), 1)),
+        "dm_words_median": middle(words),
+        "dm_answers_over_120_words": sum(w > 120 for w in words),
+        "dm_answers_with_formatting": sum(bool(MARKS.search(r["dm"])) for r in rounds),
+        "dm_answers_ending_with_a_question": sum(r["dm"].rstrip(' "“”*').endswith("?") for r in rounds),
         "player_words_median": spoken[len(spoken) // 2] if spoken else None,
         "player_silent_percent": round(100 * said.count(0) / max(len(said), 1)),
         "dm_seconds_per_round": round(sum(r["seconds"] for r in rounds) / max(len(rounds), 1)),
+        "wait_seconds": {"median": middle(waits), "longest": max(waits, default=None)},
+        "first_words_seconds_median": middle([r["first_words"] for r in rounds if r.get("first_words")]),
+        "background_agents": [
+            {"session": h["session"], "job": h["job"], "seconds": h["seconds"], "status": h["status"], "cost_usd": h["cost"],
+             "calls": sum("tool" in s for s in h["steps"])} for h in helpers(record)],
+        "changed_by_two_agents": clashes(record, exported),
         "fun_average": round(sum(fun) / len(fun), 2) if fun else None,
         "cost_usd": {k: round(v, 2) for k, v in record["cost"].items()} | {"total": round(sum(record["cost"].values()), 2)},
     }
@@ -346,36 +610,42 @@ def story_text(record):
             for line in r["to_dm"].splitlines():
                 if line.strip():
                     out.append(re.sub(r"^([^:\s]{2,20}): ", r"**\1:** ", line) + "\n")
+            if r.get("before"):
+                out.append("> " + r["before"].strip().replace("\n", "\n> ") + "\n")
             out.append("> " + r["dm"].strip().replace("\n", "\n> ") + "\n")
     return "\n".join(out)
 
 
+def written(step, limit):
+    args = {k: v for k, v in step["args"].items() if k not in ("campaign", "reason")}
+    mark = f"#{step['seq']} " if step.get("seq") else ""
+    why = f" ({step['args']['reason']})" if step["args"].get("reason") else ""
+    result = step["result"] if len(step["result"]) <= limit else step["result"][:limit] + " …"
+    return (f"- {mark}`{step['tool']}` {json.dumps(args, ensure_ascii=False)}{why}\n"
+            + "\n".join(f"      {line}" for line in result.splitlines()) + "\n")
+
+
 def transcript(record, limit=600):
     """Everything: speech, tool calls and what players privately thought."""
-    out, seq = [f"# {record['scenario']['title']}: full record\n"], 0
+    out = [f"# {record['scenario']['title']}: full record\n"]
     for n, session in enumerate(record["sessions"], 1):
         out.append(f"## Session {n}\n")
         for t, r in enumerate(session["rounds"], 1):
             out.append(f"### Round {n}.{t}\n\n{r['to_dm']}\n")
-            for s in r["steps"]:
-                if "tool" not in s:
-                    if s["text"].strip() != r["dm"].strip():
-                        out.append(f"*DM between calls:* {s['text']}\n")
-                    continue
-                args = {k: v for k, v in s["args"].items() if k not in ("campaign", "reason")}
-                mark = ""
-                started = s["tool"] == "start_campaign" and "ID is" in s["result"]
-                if started or (s["args"].get("campaign") and "there is no campaign" not in s["result"]):
-                    # Numbers match the server's log while there is one campaign.
-                    seq += 1
-                    mark = f"#{seq} "
-                why = f" ({s['args']['reason']})" if s["args"].get("reason") else ""
-                result = s["result"] if len(s["result"]) <= limit else s["result"][:limit] + " …"
-                out.append(f"- {mark}`{s['tool']}` {json.dumps(args, ensure_ascii=False)}{why}\n"
-                           + "\n".join(f"      {line}" for line in result.splitlines()) + "\n")
-            out.append("**DM:**\n\n> " + r["dm"].strip().replace("\n", "\n> ") + "\n")
+            if r.get("before"):
+                out.append("**DM, before hearing this:**\n\n> " + r["before"].replace("\n", "\n> ") + "\n")
+            out += [written(s, limit) for s in r["steps"] if "tool" in s]
+            out.append(f"**DM** (after {r['seconds']} s):\n\n> " + r["dm"].strip().replace("\n", "\n> ") + "\n")
             for name, p in r["players"].items():
                 out.append(f"*{name} privately (fun {p['fun']}):* {p['aside']}\n")
+        after = session.get("after") or {"steps": [], "text": ""}
+        if after["steps"] or after["text"]:
+            out.append("### After the goodbye\n")
+            out += [written(s, limit) for s in after["steps"] if "tool" in s] + [after["text"] + "\n"]
+        for h in session.get("helpers", []):
+            out.append(f"### Background agent: {h['job']} ({h['seconds']} s)\n\nAsked: {h['prompt']}\n")
+            out += [written(s, limit) for s in h["steps"] if "tool" in s]
+            out.append(f"Reported: {h['report'][:limit]}\n")
         out.append(f"### Debrief of session {n}\n\n{session['debrief']}\n")
     return "\n".join(out)
 
@@ -393,10 +663,12 @@ def save(record, server, out):
     def dump(value):
         return json.dumps(value, ensure_ascii=False, indent=1)
 
+    exported = [server.export(c) for c in campaigns(record)]
+    number_calls(record, exported)
     write("story.md", story_text(record))
     write("transcript.md", transcript(record))
-    write("run.json", dump({"scenario": record["scenario"], "models": record["models"], "metrics": metrics(record)}))
-    exported = [server.export(c) for c in campaigns(record)]
+    write("run.json", dump({"scenario": record["scenario"], "models": record["models"],
+                            "metrics": metrics(record, exported)}))
     for campaign in exported:
         for call in campaign["calls"]:
             # Book pages are in the repository already.
@@ -420,15 +692,15 @@ def review(record, server, work, out):
         listing = server.mcp("search", {"book": "stories", "limit": 50})
         ids = [i for i in re.findall(r"^- (\S+) \|", listing, re.M) if i.startswith((story, "stories:heroes"))]
         pages += [server.mcp("read_page", {"pages": ids})] if ids else []
-    notes = [{"page": p["slug"], "type": p["type"], "summary": p["summary"], "text": p["body"],
+    notes = [{"page": p["slug"], "type": p["type"], "summary": p["summary"], "now": p["now"], "text": p["body"],
               "stats": {k: v for k, v in p["stats"].items() if k != "map"}}
              for c in exported for p in c["pages"] if not p["deleted"] and not untouched(p, c)]
     prompt = "\n\n".join([
         "# The ready-made story\n\n" + ("\n\n---\n\n".join(pages) or "None: the DM was free to choose or invent one."),
         "# The players\n\n" + "\n".join(f"- {p['name']}: {p['persona']}" for p in record["scenario"]["players"]),
-        "# Numbers\n\n" + json.dumps(metrics(record), ensure_ascii=False),
+        "# Numbers\n\n" + json.dumps(metrics(record, exported), ensure_ascii=False),
         "# The DM's notes at the end, without story pages that never changed\n\n" + json.dumps(notes, ensure_ascii=False),
-        transcript(record, limit=1200),
+        transcript(record, limit=1200 if len(record["sessions"]) < 3 else 400),
         "Review this playtest.",
     ])
     answer = claude(prompt, model=MODELS["reviewer"], system=REVIEW_PROMPT, cwd=work, mcp=server.url + "/mcp",

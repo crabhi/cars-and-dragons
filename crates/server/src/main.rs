@@ -1,11 +1,13 @@
+use dm_core::store;
 use dm_server::{Jev, Sqlite, prepare, read_content, serve};
 use std::path::PathBuf;
 
 const HELP: &str = "\
-Usage: dm-server [--port 8484] [--db data/dm.db] [--content content] [--check]
+Usage: dm-server [--port 8484] [--db data/dm.db] [--content content] [--check] [--sql]
 
 Serves MCP at http://127.0.0.1:PORT/mcp and debug pages at http://127.0.0.1:PORT/.
   --check      read and check the content, then exit
+  --sql        print the content as SQL that fills an empty database, then exit
 
 With a key for the decision model Jev in TYPESAFE_API_KEY, saved pages are checked for contradictions.";
 
@@ -14,6 +16,7 @@ struct Settings {
     db: String,
     content: PathBuf,
     check: bool,
+    sql: bool,
 }
 
 fn settings() -> Result<Settings, String> {
@@ -22,6 +25,7 @@ fn settings() -> Result<Settings, String> {
         db: "data/dm.db".into(),
         content: "content".into(),
         check: false,
+        sql: false,
     };
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
@@ -31,6 +35,7 @@ fn settings() -> Result<Settings, String> {
             "--db" => s.db = value()?,
             "--content" => s.content = value()?.into(),
             "--check" => s.check = true,
+            "--sql" => s.sql = true,
             _ => return Err(HELP.into()),
         }
     }
@@ -42,6 +47,10 @@ fn run() -> Result<(), String> {
     let pages = read_content(&s.content).map_err(|e| e.0)?;
     if s.check {
         println!("{} pages are fine", pages.len());
+        return Ok(());
+    }
+    if s.sql {
+        print!("{}", store::first_load(&pages));
         return Ok(());
     }
     if let Some(folder) = std::path::Path::new(&s.db).parent() {

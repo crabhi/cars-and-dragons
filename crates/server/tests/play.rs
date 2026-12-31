@@ -725,6 +725,19 @@ async fn a_whole_turn_in_one_call() {
     let (a, b) = (done, t.ok("fight", json!({"campaign": c, "action": "next"})).await);
     let wolfs = if a.contains("the turn of Wolf") { &a } else { &b };
     assert!(wolfs.contains("Pack Tactics: The wolf has Advantage"), "{wolfs}");
+    let turns = |s: &str| s.contains("Second Wind");
+    let mut seen = vec![a, b];
+    assert!(seen.iter().any(|s| turns(s)), "{seen:?}");
+    t.ok(
+        "update_stats",
+        json!({"campaign": c, "page": "brannoc", "set": {"resources.second_wind": 0}}),
+    )
+    .await;
+    seen = vec![];
+    for _ in 0..2 {
+        seen.push(t.ok("fight", json!({"campaign": c, "action": "next"})).await);
+    }
+    assert!(!seen.iter().any(|s| turns(s)), "{seen:?}");
     let run = json!([{"kind": "move", "actor": "tilly", "move_to": "T8", "reason": "x"}]);
     let run = t.ok("roll_action", act(run, false)).await;
     assert!(run.contains("Too far: 95 feet with a speed of 30"), "{run}");
@@ -844,5 +857,26 @@ async fn saving_works_whatever_jev_says() {
         let page = admin::handle(&context(&t.0), &format!("/page/{c}/odo"), &HashMap::new(), None).await;
         assert!(page.body.contains(shown), "{shown}: {}", page.body);
         assert!(!page.body.contains("secret"));
+    }
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn the_first_load_as_sql_gives_the_same_books() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
+    let pages = read_content(&dir).unwrap();
+    let sql = store::first_load(&pages);
+    // D1 takes statements of up to 100 kB.
+    assert!(sql.split(";\n").all(|s| s.len() < 90_000));
+    let file = std::env::temp_dir().join(format!("dm-first-load-{}.db", std::process::id()));
+    let path = file.to_str().unwrap();
+    drop(Sqlite::open(path).unwrap());
+    rusqlite::Connection::open(path).unwrap().execute_batch(&sql).unwrap();
+    let t = Table(Sqlite::open(path).unwrap());
+    assert_eq!(prepare(&t.0, &pages).await.unwrap(), 0, "nothing is left to import");
+    let found = t.ok("search", json!({"book": "guide", "query": "zombies"})).await;
+    assert!(found.contains("guide:zombie |"), "{found}");
+    drop(t);
+    for end in ["", "-wal", "-shm"] {
+        let _ = std::fs::remove_file(format!("{path}{end}"));
     }
 }

@@ -48,7 +48,7 @@ impl<'a> Table<'a> {
         Ok(self.latest(page))
     }
 
-    fn latest(&self, page: Page) -> Page {
+    pub fn latest(&self, page: Page) -> Page {
         match self.changed.get(&page.slug) {
             Some((_, now)) if now.scope == page.scope => now.clone(),
             _ => page,

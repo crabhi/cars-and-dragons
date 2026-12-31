@@ -68,4 +68,5 @@ traits:
   when: int, wis, cha
 - name: Wild Shape
   note: "Bonus Action, uses in resources."
+  resource: wild_shape
 ```
