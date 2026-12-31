@@ -11,7 +11,9 @@ playtest/run.py playtest/scenarios/mill-beginners.json
 ```
 
 This costs real money, a few dollars for each session. `--budget` makes a session wrap up early. Give several
-scenarios to play them at once.
+scenarios to play them at once, and `--repeat 2` to play each of them twice.
+
+The players write short phone messages with typos, because that is how people play.
 
 Each run gets a folder in `runs`:
 
