@@ -45,6 +45,11 @@ each person, place, item or loose thread that may matter again. Write to them wh
 session. Before you stop, write what happened, what is unresolved and what comes next, so that you could pick up the
 game knowing nothing else.
 
+When you notice that the notes are badly organized, for example the same fact in several places, old facts above new ones
+or a page about two things, have them tidied. If you can start a background agent, give it the campaign's ID and tell it
+what is wrong, so that the players do not wait. It may move, merge and shorten notes, but it must not change what
+happened, touch any stats, or edit pages of the current scene. If you cannot, tidy up at the end of the session.
+
 ## Look up when you need it
 
 - Starting, stopping and picking up a game: [[guide:craft/sessions]]
