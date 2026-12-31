@@ -1,0 +1,242 @@
+[
+ {
+  "slug": "acolyte",
+  "title": "Acolyte",
+  "type": "origin",
+  "summary": "Ability Scores: Intelligence, Wisdom, Charisma Feat: Magic Initiate (Cleric) (see “Feats”) Skill Proficiencies: Insight and Religion Tool Proficiency: Calligrapher’s Supplies Equipment: Choose A or B:",
+  "text": "Ability Scores: Intelligence, Wisdom, Charisma\nFeat: Magic Initiate (Cleric) (see “Feats”)\nSkill Proficiencies: Insight and Religion\nTool Proficiency: Calligrapher’s Supplies\nEquipment: Choose A or B: (A) Calligrapher’s Supplies,\nBook (prayers), Holy Symbol, Parchment (10 sheets),\nRobe, 8 GP; or (B) 50 GP",
+  "data": {}
+ },
+ {
+  "slug": "criminal",
+  "title": "Criminal",
+  "type": "origin",
+  "summary": "Ability Scores: Dexterity, Constitution, Intelligence Feat: Alert (see “Feats”) Skill Proficiencies: Sleight of Hand and Stealth Tool Proficiency: Thieves’ Tools Equipment: Choose A or B:",
+  "text": "Ability Scores: Dexterity, Constitution, Intelligence\nFeat: Alert (see “Feats”)\nSkill Proficiencies: Sleight of Hand and Stealth\nTool Proficiency: Thieves’ Tools\nEquipment: Choose A or B: (A) 2 Daggers, Thieves’\nTools, Crowbar, 2 Pouches, Traveler’s Clothes,\n16 GP; or (B) 50 GP",
+  "data": {}
+ },
+ {
+  "slug": "sage",
+  "title": "Sage",
+  "type": "origin",
+  "summary": "Ability Scores: Constitution, Intelligence, Wisdom Feat: Magic Initiate (Wizard) (see “Feats”) Skill Proficiencies: Arcana and History Tool Proficiency: Calligrapher’s Supplies Equipment: Choose A or B:",
+  "text": "Ability Scores: Constitution, Intelligence, Wisdom\nFeat: Magic Initiate (Wizard) (see “Feats”)\nSkill Proficiencies: Arcana and History\nTool Proficiency: Calligrapher’s Supplies\nEquipment: Choose A or B: (A) Quarterstaff, Callig-\nrapher’s Supplies, Book (history), Parchment (8\nsheets), Robe, 8 GP; or (B) 50 GP",
+  "data": {}
+ },
+ {
+  "slug": "soldier",
+  "title": "Soldier",
+  "type": "origin",
+  "summary": "Ability Scores: Strength, Dexterity, Constitution Feat: Savage Attacker (see “Feats”) Skill Proficiencies: Athletics and Intimidation Tool Proficiency: Choose one kind of Gaming Set (see “Equipment”) Equipment:",
+  "text": "Ability Scores: Strength, Dexterity, Constitution\nFeat: Savage Attacker (see “Feats”)\nSkill Proficiencies: Athletics and Intimidation\nTool Proficiency: Choose one kind of Gaming Set (see\n“Equipment”)\nEquipment: Choose A or B: (A) Spear, Shortbow, 20\nArrows, Gaming Set (same as above), Healer’s Kit,\nQuiver, Traveler’s Clothes, 14 GP; or (B) 50 GP",
+  "data": {}
+ },
+ {
+  "slug": "dragonborn",
+  "title": "Dragonborn",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 5–7 feet tall) Speed: 30 feet As a Dragonborn, you have these special traits. Draconic Ancestry. Your lineage stems from a dragon progenitor.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 5–7 feet tall)\nSpeed: 30 feet\nAs a Dragonborn, you have these special traits.\n**Draconic Ancestry.** Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and Damage Resistance traits as well as your appearance.\nDraconic Ancestors\nDragon Damage Type | Dragon Damage Type\nBlack | Acid | Gold | Fire\nBlue | Lightning | Green | Poison\nBrass | Fire | Red | Fire\nBronze | Lightning | Silver | Cold\nCopper | Acid | White | Cold\n**Breath Weapon.** When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10). You can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.\n**Damage Resistance.** You have Resistance to the damage type determined by your Draconic Ancestry trait.\n**Darkvision.** You have Darkvision with a range of 60 feet.\n**Draconic Flight.** When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest.",
+  "data": {}
+ },
+ {
+  "slug": "dwarf",
+  "title": "Dwarf",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 4–5 feet tall) Speed: 30 feet As a Dwarf, you have these special traits. Darkvision. You have Darkvision with a range of 120 feet. Dwarven Resilience.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 4–5 feet tall)\nSpeed: 30 feet\nAs a Dwarf, you have these special traits.\n**Darkvision.** You have Darkvision with a range of 120 feet.\n**Dwarven Resilience.** You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.\n**Dwarven Toughness.** Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.\n**Stonecunning.** As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked. You can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+  "data": {}
+ },
+ {
+  "slug": "elf",
+  "title": "Elf",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 5–6 feet tall) Speed: 30 feet As an Elf, you have these special traits. Darkvision. You have Darkvision with a range of 60 feet. Elven Lineage.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 5–6 feet tall)\nSpeed: 30 feet\nAs an Elf, you have these special traits.\n**Darkvision.** You have Darkvision with a range of 60 feet.\n**Elven Lineage.** You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage. When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\nElven Lineages\nLineage | Level 1\nDrow | The range of your Darkvision increases to 120\nYou also know the Dancing Lights cantrip.\nHigh Elf | You know the Prestidigitation cantrip. Wheneve\na Long Rest, you can replace that cantrip with a\ncantrip from the Wizard spell list.\nWood Elf | Your Speed increases to 35 feet. You also know\nDruidcraft cantrip.\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).\n**Fey Ancestry.** You have Advantage on saving throws you make to avoid or end the Charmed condition.\n**Keen Senses.** You have proficiency in the Insight, Perception, or Survival skill.\n**Trance.** You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness.",
+  "data": {}
+ },
+ {
+  "slug": "gnome",
+  "title": "Gnome",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Small (about 3–4 feet tall) Speed: 30 feet As a Gnome, you have these special traits. Darkvision. You have Darkvision with a range of 60 feet. Gnomish Cunning.",
+  "text": "Creature Type: Humanoid\nSize: Small (about 3–4 feet tall)\nSpeed: 30 feet\nAs a Gnome, you have these special traits.\n**Darkvision.** You have Darkvision with a range of 60 feet.\n**Gnomish Cunning.** You have Advantage on Intelligence, Wisdom, and Charisma saving throws.\n**Gnomish Lineage.** You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n**Forest Gnome.** You know the Minor Illusion cantrip. You also always have the Speak with Animals spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n**Rock Gnome.** You know the Mending and Prestidigitation cantrips. In addition, you can spend 10 minutes casting Prestidigitation to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from Prestidigitation; the device produces that\nLevel 3 | Level 5\nfeet. | Faerie Fire | Darkness\nr you finish | Detect Magic | Misty Step\ndifferent\nthe | Longstrider | Pass without Trace\neffect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extinguish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action.",
+  "data": {}
+ },
+ {
+  "slug": "goliath",
+  "title": "Goliath",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 7–8 feet tall) Speed: 35 feet As a Goliath, you have these special traits. Giant Ancestry. You are descended from Giants.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 7–8 feet tall)\nSpeed: 35 feet\nAs a Goliath, you have these special traits.\n**Giant Ancestry.** You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:\n**Cloud’s Jaunt (Cloud Giant).** As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.\n**Fire’s Burn (Fire Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.\n**Frost’s Chill (Frost Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.\n**Hill’s Tumble (Hill Giant).** When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.\n**Stone’s Endurance (Stone Giant).** When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total.\n**Storm’s Thunder (Storm Giant).** When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.\n**Large Form.** Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest.\n**Powerful Build.** You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity.",
+  "data": {}
+ },
+ {
+  "slug": "halfling",
+  "title": "Halfling",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Small (about 2–3 feet tall) Speed: 30 feet As a Halfling, you have these special traits. Brave. You have Advantage on saving throws you make to avoid or end the Frightened condition.",
+  "text": "Creature Type: Humanoid\nSize: Small (about 2–3 feet tall)\nSpeed: 30 feet\nAs a Halfling, you have these special traits.\n**Brave.** You have Advantage on saving throws you make to avoid or end the Frightened condition.\n**Halfling Nimbleness.** You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.\n**Luck.** When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.\n**Naturally Stealthy.** You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you.",
+  "data": {}
+ },
+ {
+  "slug": "human",
+  "title": "Human",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species Speed: 30 feet As a Human, you have these special traits. Resourceful.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 4–7 feet tall) or Small (about 2–4\nfeet tall), chosen when you select this species\nSpeed: 30 feet\nAs a Human, you have these special traits.\n**Resourceful.** You gain Heroic Inspiration whenever you finish a Long Rest.\n**Skillful.** You gain proficiency in one skill of your choice.\n**Versatile.** You gain an Origin feat of your choice (see “Feats”). Skilled is recommended.\nFiendish Legacies\nLegacy | Level 1\nAbyssal | You have Resistance to Poison damage.\nYou also know the Poison Spray cantrip.\nChthonic | You have Resistance to Necrotic damage.\nYou also know the Chill Touch cantrip.\nInfernal | You have Resistance to Fire damage.\nYou also know the Fire Bolt cantrip.",
+  "data": {}
+ },
+ {
+  "slug": "orc",
+  "title": "Orc",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 6–7 feet tall) Speed: 30 feet As an Orc, you have these special traits. Adrenaline Rush. You can take the Dash action as a Bonus Action.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 6–7 feet tall)\nSpeed: 30 feet\nAs an Orc, you have these special traits.\n**Adrenaline Rush.** You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus. You can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.\n**Darkvision.** You have Darkvision with a range of 120 feet.\n**Relentless Endurance.** When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest.",
+  "data": {}
+ },
+ {
+  "slug": "tiefling",
+  "title": "Tiefling",
+  "type": "origin",
+  "summary": "Creature Type: Humanoid Size: Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species Speed: 30 feet As a Tiefling, you have the following special traits. Darkvision.",
+  "text": "Creature Type: Humanoid\nSize: Medium (about 4–7 feet tall) or Small (about 3–4\nfeet tall), chosen when you select this species\nSpeed: 30 feet\nAs a Tiefling, you have the following special traits.\n**Darkvision.** You have Darkvision with a range of 60 feet.\n**Fiendish Legacy.** You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy. When you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level. Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).\n**Otherworldly Presence.** You know the Thaumaturgy cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.\nLevel 3 | Level 5\nRay of Sickness | Hold Person\nFalse Life | Ray of Enfeeblement\nHellish Rebuke | Darkness",
+  "data": {}
+ },
+ {
+  "slug": "alert",
+  "title": "Alert",
+  "type": "feat",
+  "summary": "Origin Feat You gain the following benefits. Initiative Proficiency. When you roll Initiative, you can add your Proficiency Bonus to the roll. Initiative Swap.",
+  "text": "Origin Feat\nYou gain the following benefits.\n**Initiative Proficiency.** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n**Initiative Swap.** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition.",
+  "data": {}
+ },
+ {
+  "slug": "magic-initiate",
+  "title": "Magic Initiate",
+  "type": "feat",
+  "summary": "Origin Feat You gain the following benefits. Two Cantrips. You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list.",
+  "text": "Origin Feat\nYou gain the following benefits.\n**Two Cantrips.** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).\n**Level 1 Spell.** Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n**Spell Change.** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n**Repeatable.** You can take this feat more than once, but you must choose a different spell list each time.",
+  "data": {}
+ },
+ {
+  "slug": "savage-attacker",
+  "title": "Savage Attacker",
+  "type": "feat",
+  "summary": "Origin Feat You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target.",
+  "text": "Origin Feat\nYou’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target.",
+  "data": {}
+ },
+ {
+  "slug": "skilled",
+  "title": "Skilled",
+  "type": "feat",
+  "summary": "Origin Feat You gain proficiency in any combination of three skills or tools of your choice. Repeatable. You can take this feat more than once.",
+  "text": "Origin Feat\nYou gain proficiency in any combination of three skills or tools of your choice.\n**Repeatable.** You can take this feat more than once.",
+  "data": {}
+ },
+ {
+  "slug": "ability-score-improvement",
+  "title": "Ability Score Improvement",
+  "type": "feat",
+  "summary": "General Feat (Prerequisite: Level 4+) Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20. Repeatable.",
+  "text": "General Feat (Prerequisite: Level 4+)\nIncrease one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.\n**Repeatable.** You can take this feat more than once.",
+  "data": {}
+ },
+ {
+  "slug": "grappler",
+  "title": "Grappler",
+  "type": "feat",
+  "summary": "General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+) You gain the following benefits. Ability Score Increase. Increase your Strength or Dexterity score by 1, to a maximum of 20. Punch and Grab.",
+  "text": "General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n**Punch and Grab.** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n**Attack Advantage.** You have Advantage on attack rolls against a creature Grappled by you.\n**Fast Wrestler.** You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller.",
+  "data": {}
+ },
+ {
+  "slug": "archery",
+  "title": "Archery",
+  "type": "feat",
+  "summary": "Fighting Style Feat (Prerequisite: Fighting Style Feature) You gain a +2 bonus to attack rolls you make with Ranged weapons.",
+  "text": "Fighting Style Feat (Prerequisite: Fighting Style Feature)\nYou gain a +2 bonus to attack rolls you make with Ranged weapons.",
+  "data": {}
+ },
+ {
+  "slug": "defense",
+  "title": "Defense",
+  "type": "feat",
+  "summary": "Fighting Style Feat (Prerequisite: Fighting Style Feature) While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+  "text": "Fighting Style Feat (Prerequisite: Fighting Style Feature)\nWhile you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class.",
+  "data": {}
+ },
+ {
+  "slug": "great-weapon-fighting",
+  "title": "Great Weapon Fighting",
+  "type": "feat",
+  "summary": "Fighting Style Feat (Prerequisite: Fighting Style Feature) When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3.",
+  "text": "Fighting Style Feat (Prerequisite: Fighting Style Feature)\nWhen you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a 3. The weapon must have the Two-Handed or Versatile property to gain this benefit.",
+  "data": {}
+ },
+ {
+  "slug": "two-weapon-fighting",
+  "title": "Two-Weapon Fighting",
+  "type": "feat",
+  "summary": "Fighting Style Feat (Prerequisite:",
+  "text": "Fighting Style Feat (Prerequisite: Fighting Style Feature)\nWhen you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-combat-prowess",
+  "title": "Boon of Combat Prowess",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Peerless Aim.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Peerless Aim.** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-dimensional-travel",
+  "title": "Boon of Dimensional Travel",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Blink Steps.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Blink Steps.** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-fate",
+  "title": "Boon of Fate",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Improve Fate.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Improve Fate.** When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can’t use it again until you roll Initiative or finish a Short or Long Rest.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-irresistible-offense",
+  "title": "Boon of Irresistible Offense",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase your Strength or Dexterity score by 1, to a maximum of 30. Overcome Defenses.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase your Strength or Dexterity score by 1, to a maximum of 30.\n**Overcome Defenses.** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n**Overwhelming Strike.** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-spell-recall",
+  "title": "Boon of Spell Recall",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+, Spellcasting Feature) You gain the following benefits. Ability Score Increase. Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30. Free Casting.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+, Spellcasting Feature)\nYou gain the following benefits.\n**Ability Score Increase.** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n**Free Casting.** Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot’s level, the slot isn’t expended.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-the-night-spirit",
+  "title": "Boon of the Night Spirit",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Merge with Shadows.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Merge with Shadows.** While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n**Shadowy Form.** While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant.",
+  "data": {}
+ },
+ {
+  "slug": "boon-of-truesight",
+  "title": "Boon of Truesight",
+  "type": "feat",
+  "summary": "Epic Boon Feat (Prerequisite: Level 19+) You gain the following benefits. Ability Score Increase. Increase one ability score of your choice by 1, to a maximum of 30. Truesight. You have Truesight with a range of 60 feet.",
+  "text": "Epic Boon Feat (Prerequisite: Level 19+)\nYou gain the following benefits.\n**Ability Score Increase.** Increase one ability score of your choice by 1, to a maximum of 30.\n**Truesight.** You have Truesight with a range of 60 feet.",
+  "data": {}
+ }
+]

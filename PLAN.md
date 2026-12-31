@@ -68,6 +68,12 @@ The wiki holds structured data as well as text, for example monsters, items and 
 - Each campaign’s notes are free-form pages, organised by the agent.
 - Campaign notes hold prepared locations, traps, secrets and plans.
 
+### Czech content
+
+- All text tools must support Czech, because many campaigns will be in Czech. This covers titles, page IDs, text and search.
+- Search finds words typed without diacritics and in other inflected forms, so "goblina" finds "goblin".
+- The rules reference stays in English. The DM looks rules up by their English terms and narrates in the players' language.
+
 ### Characters
 
 - Characters are created in the agent conversation.
