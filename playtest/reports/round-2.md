@@ -25,7 +25,8 @@ Players now type short, sloppy phone messages. The middle length fell from 45–
 | Reviewer: language | 5 / 5 | 5 / 4 | 4 / 5 |
 | Fights, rounds in each | 3 / 2 | 2, 1 / 2, 1 | 1 / 2 |
 | DM time per round | 17 s / 14 s | 19 s / 17 s | 16 s / 18 s |
-| Cost of the whole run | $3.82 / $3.36 | $3.92 / $3.61 | $3.35 / $3.65 |
+| DM cost | $1.97 / $1.67 | $2.10 / $1.74 | $1.54 / $1.68 |
+| Total cost of the whole run, with players and review | $3.82 / $3.36 | $3.92 / $3.61 | $3.35 / $3.65 |
 
 The Silent Mill was also played in round 1. It scored 4.8 for players’ fun then, with reviewer scores of 4, 3, 3, 5, 3 and 5 in the same order. The small differences may be chance.
 
