@@ -10,20 +10,28 @@
       each = f: nixpkgs.lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
     in
     {
-      # `nix develop` gives everything needed to build, test and import the SRD.
-      # Playtests also need the `claude` command, installed and logged in.
       devShells = each (pkgs: {
+        # `nix develop`: build, test and run playtests, which also need the `claude` command, installed
+        # and logged in. SQLite is compiled in, and the Python scripts here use only the standard library.
         default = pkgs.mkShell {
           packages = with pkgs; [
             cargo
             clippy
-            lld
             pre-commit
-            rust-analyzer
+            python3
             rustc
             rustfmt
-            sqlite
-            (python3.withPackages (p: [ p.pdfplumber p.pyyaml ]))
+          ];
+        };
+
+        # `nix develop .#import`: only for tools/import_srd.py, which turns the SRD's PDF into pages.
+        import = pkgs.mkShell {
+          packages = [
+            (pkgs.python3.withPackages (p: [
+              # Its tests need pandas-stubs, and with it PySpark, Geos and hundreds of other packages.
+              (p.pdfplumber.overridePythonAttrs { doCheck = false; })
+              p.pyyaml
+            ]))
           ];
         };
       });

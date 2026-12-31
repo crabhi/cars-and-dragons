@@ -33,7 +33,8 @@ only accepts connections from your own computer, and there is no login. Campaign
 
 ## Develop
 
-`nix develop` opens a shell with everything. Without Nix you need Rust, Python 3 and pre-commit.
+`nix develop` opens a shell with everything. Without Nix you need Rust, Python 3 and pre-commit. Only the import of the
+rules from the PDF needs more, and has its own shell: `nix develop .#import`.
 
 ```bash
 cargo test --workspace

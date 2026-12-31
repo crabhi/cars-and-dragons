@@ -718,7 +718,7 @@ async fn a_whole_turn_in_one_call() {
     );
     // Against AC 30 only a natural 20 hits, and a miss still hurts.
     assert!(
-        done.contains("Graze: 3 slashing damage") || done.contains("ritical"),
+        done.contains("Graze: 3 slashing damage") || done.contains("CRITICAL HIT"),
         "{done}"
     );
     assert!(done.contains("wolf hp: 1000 -> "), "{done}");
