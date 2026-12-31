@@ -674,9 +674,38 @@ def save(record, server, out):
             # Book pages are in the repository already.
             if call["tool"] in ("read_page", "search", "view_map") and len(call["result"] or "") > 1500:
                 call["result"] = call["result"][:1500] + " …"
+        for change in campaign["changes"]:
+            change["change"] = shorten(change["change"])
     write("campaign.json", dump(exported))
     if "review" in record:
         write("review.json", dump(record["review"]))
+
+
+def differences(old, new):
+    """The parts of two versions that differ, so that one lost hit point does not repeat the whole sheet twice."""
+    if not (isinstance(old, dict) and isinstance(new, dict)):
+        return old, new
+    left, right = {}, {}
+    for key in old.keys() | new.keys():
+        if key not in new:
+            left[key] = old[key]
+        elif key not in old:
+            right[key] = new[key]
+        elif old[key] != new[key]:
+            left[key], right[key] = differences(old[key], new[key])
+    return dict(sorted(left.items())), dict(sorted(right.items()))
+
+
+def shorten(change):
+    """A change to a page as {field: {from, to}}, sometimes kept as JSON text."""
+    fields = json.loads(change) if isinstance(change, str) else change
+    if not isinstance(fields, dict):
+        return change
+    for name, field in fields.items():
+        if isinstance(field, dict) and {"from", "to"} <= field.keys():
+            old, new = differences(field["from"], field["to"])
+            fields[name] = {**field, "from": old, "to": new}
+    return fields
 
 
 def untouched(page, campaign):

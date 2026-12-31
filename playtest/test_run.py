@@ -113,6 +113,12 @@ class Harness(unittest.TestCase):
         m = run.metrics(record())
         self.assertEqual((m["calls"], m["fun_average"], m["cost_usd"]["total"]), (1, 4, 0.5))
 
+    def test_shorten(self):
+        sheet = {"hp": 9, "abilities": {"str": 3}}
+        change = {"stats": {"from": sheet, "to": {**sheet, "hp": 4, "prone": True}}, "now": {"from": "", "to": "Hurt."}}
+        self.assertEqual(run.shorten(change), {
+            "stats": {"from": {"hp": 9}, "to": {"hp": 4, "prone": True}}, "now": {"from": "", "to": "Hurt."}})
+
     def test_scrub(self):
         self.assertEqual(run.scrub("me@example.com in /home/me/x.txt"), "[email] in [path]")
 
