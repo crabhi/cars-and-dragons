@@ -1,0 +1,14 @@
+# For `wrangler dev` only. There is no login yet, so this must not be deployed.
+name = "dungeon-master-trial"
+main = "build/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[build]
+command = "worker-build --release"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dungeon-master"
+database_id = "local"
+migrations_dir = "../core/migrations"

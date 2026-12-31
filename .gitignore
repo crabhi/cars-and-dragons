@@ -8,3 +8,5 @@
 result
 .direnv
 __pycache__
+/crates/worker/build
+/crates/worker/target
