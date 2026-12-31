@@ -367,19 +367,25 @@ impl Grid {
 
     /// The first square that blocks a straight line between two squares.
     pub fn blocker(&self, from: Point, to: Point) -> Option<Point> {
-        let (dx, dy) = (to.0 - from.0, to.1 - from.1);
-        let steps = dx.abs().max(dy.abs()) * 4;
-        for i in 1..steps {
-            let t = f64::from(i) / f64::from(steps);
-            let p = (
-                (f64::from(from.0) + f64::from(dx) * t).round() as i32,
-                (f64::from(from.1) + f64::from(dy) * t).round() as i32,
-            );
-            if p != from && p != to && matches!(self.get(p), '#' | 'T' | '+') {
-                return Some(p);
-            }
+        // Someone in a doorway can lean, so a line from near any corner of the square is enough.
+        let lean = [(0.0, 0.0), (-0.4, -0.4), (0.4, -0.4), (-0.4, 0.4), (0.4, 0.4)];
+        let blocked = lean.map(|by| self.blocked_line(from, by, to));
+        if blocked.iter().any(Option::is_none) {
+            return None;
         }
-        None
+        blocked[0]
+    }
+
+    fn blocked_line(&self, from: Point, by: (f64, f64), to: Point) -> Option<Point> {
+        let start = (f64::from(from.0) + by.0, f64::from(from.1) + by.1);
+        let (dx, dy) = (f64::from(to.0) - start.0, f64::from(to.1) - start.1);
+        let steps = (to.0 - from.0).abs().max((to.1 - from.1).abs()) * 4;
+        (1..steps)
+            .map(|i| {
+                let t = f64::from(i) / f64::from(steps);
+                ((start.0 + dx * t).round() as i32, (start.1 + dy * t).round() as i32)
+            })
+            .find(|p| *p != from && *p != to && matches!(self.get(*p), '#' | 'T' | '+'))
     }
 
     /// Low obstacles or creatures in the way, which may give cover.
@@ -518,6 +524,16 @@ mod tests {
         assert_eq!(feet(left, right), 25);
         assert_eq!(name(g.blocker(left, right).unwrap()), "D2");
         assert!(g.blocker(square("E2").unwrap(), right).is_none());
+        // From a doorway in the middle of a wall, diagonally into the room.
+        let mut room = Grid::new(8, 5).unwrap();
+        room.apply("fill", &json!({"from": "A1", "to": "H5", "terrain": "."}))
+            .unwrap();
+        room.apply("fill", &json!({"from": "A5", "to": "H5", "terrain": "#"}))
+            .unwrap();
+        room.apply("fill", &json!({"from": "C5", "to": "C5", "terrain": "/"}))
+            .unwrap();
+        assert_eq!(room.blocker(square("C5").unwrap(), square("G3").unwrap()), None);
+        assert!(room.blocker(square("A5").unwrap(), square("H5").unwrap()).is_some());
         // Through the door in D3, around its frame.
         assert_eq!(g.walk(left, right), Some(25));
         assert_eq!(g.walk(left, square("H1").unwrap()), None);

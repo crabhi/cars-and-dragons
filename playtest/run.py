@@ -422,7 +422,7 @@ def review(record, server, work, out):
         pages += [server.mcp("read_page", {"pages": ids})] if ids else []
     notes = [{"page": p["slug"], "type": p["type"], "summary": p["summary"], "text": p["body"],
               "stats": {k: v for k, v in p["stats"].items() if k != "map"}}
-             for c in exported for p in c["pages"] if not untouched(p, c)]
+             for c in exported for p in c["pages"] if not p["deleted"] and not untouched(p, c)]
     prompt = "\n\n".join([
         "# The ready-made story\n\n" + ("\n\n---\n\n".join(pages) or "None: the DM was free to choose or invent one."),
         "# The players\n\n" + "\n".join(f"- {p['name']}: {p['persona']}" for p in record["scenario"]["players"]),

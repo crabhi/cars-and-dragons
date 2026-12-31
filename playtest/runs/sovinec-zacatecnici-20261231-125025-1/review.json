@@ -1,0 +1,204 @@
+{
+ "story_summary": "Three beginners (Honza as the soldier Brannoc, Kuba as a second soldier Borek, Bára as the halfling thief Tilly) arrive in a storm at the inn in the ruins of Sovinec, just as the last guests flee from a \"ghost\". Innkeeper Dorota offers 20 gold and goulash for life to get rid of it. The two soldiers clank down the corridor and alert whoever is below. Tilly's lockpick snaps and the cellar door opens from inside: a tall white figure with a muddy boot. They tear off the sheet and find a frightened 14-year-old, Matěj, whose smuggler uncle Vendelín is hiding stolen goods in the cellar. Tilly's imitation of the boy's voice fails, so the gang is ready. The heroes storm down as a \"giant ghost\" (Tilly on Brannoc's shoulders under the sheet); a natural 20 terrifies the two thugs. Borek knocks one out in one blow, the other surrenders, and Brannoc, with a Heroic Inspiration re-roll, shames the fleeing Vendelín into giving up. At midnight the real ghost appears: Eliška, a girl who needs her stolen silver key to lock the long-gone castle gate. All three and the ghost turn the key together between the gateposts and she goes to sleep. Matěj stays with Dorota, the gang goes to the magistrate, the heroes reach level 2, and at dawn something knocks behind a locked cellar door.",
+ "session_summaries": [
+  "Session 1: Character choice (two players wanted Brannoc; Kuba took a second soldier, Borek). Arrival at the inn, deal with Dorota, failed Perception in the corridor alerting the cellar, failed lockpick, Matěj unmasked, failed voice bluff. One-round cellar fight as a 'giant ghost': natural 20 Intimidation, Borek knocks out one thug, the other surrenders, Brannoc's Heroic Inspiration re-roll makes Vendelín give up. Eliška appears at midnight; the heroes lock the phantom gate with her. Reward of 7 gp each, level 2, Tilly keeps the key, and a cliffhanger of knocking behind the north cellar door. All four checklist items answered; session page written."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The DM used the story as pieces, not steps: Matěj appears when the lockpick fails, Matěj's 'Strejdo? Ty jdeš beze mě?' sets up the shaming, and the key lets everyone hear Eliška. The players' own ideas (giant ghost, shaming, 'bránu kdyžtak postavím') became the turning points. Not a 5: the session still ran close to the prepared line, the DM merged two conflicting plans in 1.9 without asking (Honza wanted Tilly at the creek), and the option menus sometimes pointed at the answer ('ty umíš nahnat strach')."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Every result stood and failures bit: the 5 and 4 on Perception alerted the cellar, the snapped lockpick (#13), the failed voice bluff (#15) cost surprise, and the 12 vs 13 stayed a failure until a legitimate Heroic Inspiration re-roll. Consequences were stated before the roll. Small gaps: the second thug's surrender and the Frightened condition were decided without a save or roll, and the thugs were marked 'surprised' at #24 although the DM's own note at #16 says 'nejsou překvapení'."
+  },
+  "rules": {
+   "score": 4,
+   "reason": "Movement, ranges and Sneak Attack advice were right (Borek 25 ft, Brannoc 30 ft, 80 ft bow shot at the edge of normal range, javelin at 50 ft called 'těžší hod'). The Heroic Inspiration re-roll of one die with advantage gave the correct result (new 17 beats the kept 10). The knockout was offered correctly for a melee hit. Minor: Frightened was imposed by an Intimidation check with no save or duration, the knocked-out thug was left at 0 HP, Savage Attacker was skipped (it could not matter at 11 damage against 11 HP), and the DCs of 13 were set by feel."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "Short, funny, well-paced posts (161 words a round) with a hook for each player in every scene. A first-timer who started at fun 2 ended at 5 ('I got dragged into this expecting to be bored and now I want to know who's knocking'), and Kuba, who came to hit things, was 'a bit moved'. The natural 20 on the giant ghost, the one-point miss and the gate scene all landed. The only weakness is a fight in which no enemy ever attacked."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "Hero pages are correct (HP 20/20/17, gold 21/21/15, Action Surge, inspiration, key on Tilly) and the session page is enough to resume. But much is stale: the campaign page still says 'Stav: Začátek' and '2. úroveň… ještě neprovedeno', 'Dorota ještě nevyplatila'; the key page says both 'Leží v nejmenší bedně' and 'Kdo z nich ho nosí, se ještě neurčilo'; lapka-2 is still 'frightened, prone', lapka-1 is at 0 HP unconscious, the fight page still shows round 1 turn 4, and the battle map was not cleared. The checklist was nevertheless answered 'upraveni'."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Lively, idiomatic colloquial Czech with consistent informal address and good jokes ('Guláš je ještě teplý a knedlíky jsou čtyři. Teda tři.'). A few slips: 'letos ho ještě nedoženeš' (meant this turn), 'Tillyiných prstů', 'Tři velké a malé ruce'. The hero pages keep English ability text."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "The DM merged three different plans into one image, the giant ghost, and let the natural 20 carry it.",
+   "evidence": "„To není Matěj!“ zavyje jeden. „TO NENÍ MATĚJ!!“ (#17: 20+2 = 22 against DC 13)"
+  },
+  {
+   "what": "The DM told Kuba what Borek sees and handed the decision back instead of resolving the punch on a child or vetoing it.",
+   "evidence": "\"Ještě ji stihneš zastavit. Praštíš ho, nebo ne?\""
+  },
+  {
+   "what": "The failed lockpick moved the story forward: the fake ghost opens the door from inside, and Tilly, kneeling, is the one who sees the boot.",
+   "evidence": "#13: \"1d20+5 = 7 (dice: 2, 2)\" → \"zámek se najednou začne otáčet sám\""
+  },
+  {
+   "what": "The one-point miss became a tense, clearly explained choice for a first-time player, with a real cost to saving the re-roll.",
+   "evidence": "\"hodil jsi 12 a potřebuješ 13… Použiješ ji… Nebo si ji necháš na později? Vendelín pak bednu zase sevře\""
+  },
+  {
+   "what": "The gate scene used each player's line: Borek's joke earns Eliška's first smile, Brannoc's guess comes true, and Tilly holds her hand.",
+   "evidence": "\"Nikdo mě nedržel za ruku sto let\" / \"Zamčeno mám,“ řekne ospale Brannocovi\""
+  },
+  {
+   "what": "Matěj's interjection gave the players a non-violent lever straight from Vendelín's page ('kvůli němu se vzdá').",
+   "evidence": "\"Strejdo? Ty jdeš beze mě?\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "The end-of-session checklist was ticked although several pages were left stale or contradictory.",
+   "cause": "The DM appended dated notes instead of rewriting state, and the checklist accepts any answer without checking pages.",
+   "severity": "medium",
+   "evidence": "#60 \"Eliška, klíč, Vendelín, Matěj a Dorota upraveni\" while the key page says \"Kdo z nich ho nosí, se ještě neurčilo\" and the campaign page says \"Stav: Začátek\" and \"2. úroveň… ještě neprovedeno\""
+  },
+  {
+   "what": "Fight leftovers were never tidied: the fight page still shows an order at round 1 turn 4, lapka-2 is still frightened and prone, lapka-1 is unconscious at 0 HP, and the battle map still exists.",
+   "cause": "fight end only lists what to tidy; the DM did not follow up.",
+   "severity": "low",
+   "evidence": "#42 \"If it applies: clear conditions that ended with the fight; write what became of the creatures that remain\" — no later call touches lapka-1, lapka-2 or boj-ve-sklepe"
+  },
+  {
+   "what": "The thugs were rolled as surprised although the DM's own note said the gang was not surprised.",
+   "cause": "The DM used the 'surprised' flag to model the fright from the Intimidation success, on top of the Frightened condition.",
+   "severity": "low",
+   "evidence": "#16 \"mají tasené zbraně (nejsou překvapení)\" vs #24 \"surprised\": [\"lapka-1\", \"lapka-2\"]"
+  },
+  {
+   "what": "Frightened was imposed on two creatures from one Intimidation check, with no save, duration or end condition, and the second thug then surrendered without a roll.",
+   "cause": "An improvised ruling; the guide gives no pattern for a skill check that causes a condition.",
+   "severity": "low",
+   "evidence": "#21, #22 add \"frightened\"; #36 \"surrendered\": true with no roll"
+  },
+  {
+   "what": "The only fight carried no danger: it lasted one round and no enemy made an attack roll.",
+   "cause": "Vendelín fled and the remaining thug surrendered on his first turn; the DM leaned on the story's surrender rule early.",
+   "severity": "low",
+   "evidence": "#42 \"The fight is over after 1 rounds\"; Kuba at 1.11: \"I want to see that gold-toothed guy get skewered\""
+  },
+  {
+   "what": "Tilly's shot from Brannoc's shoulders was given half cover from barrels and a table she was above.",
+   "cause": "The map has no height or riding; the DM put her on a neighbouring square and did not pass cover: none.",
+   "severity": "low",
+   "evidence": "#33 \"5+5 = 10 against AC 14: miss. [cover adds 2 to AC… pass cover: none if it does not count]\" (a 10 misses AC 12 too)"
+  },
+  {
+   "what": "Two conflicting plans were merged without asking: Honza wanted to be the ghost alone and send Tilly with the boy to the creek.",
+   "cause": "The DM chose the funnier version to keep pace.",
+   "severity": "low",
+   "evidence": "Honza 1.9: \"borek za mnou, tilly s klukem k potoku\" vs narration \"nahoře mu na ramenou sedí Tilly\""
+  },
+  {
+   "what": "Small Czech slips in otherwise fluent narration.",
+   "cause": "Wrong word and awkward possessive.",
+   "severity": "low",
+   "evidence": "\"letos ho ještě nedoženeš\"; \"Tillyiných prstů\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Make fight end clear the fight page, remove conditions that only made sense in the fight, and ask what became of each surviving enemy (prisoner, fled, dead) as a required field, rather than printing advice.",
+   "how_often": "Once per fight; here it left 4 stale items.",
+   "evidence": "Final notes: fight page \"round\": 1, \"turn\": 4; lapka-2 \"conditions\": [\"frightened\", \"prone\"]"
+  },
+  {
+   "what": "Add a level_up call that applies a level table row to a hero and appends the new abilities, instead of one update_stats plus one write_page per hero.",
+   "how_often": "Six calls (#50 to #55) for three heroes.",
+   "evidence": "Debrief: \"Levelling up took an update_stats and a write_page per hero.\""
+  },
+  {
+   "what": "Let copy_page (or a new option) apply a guide stat block onto an existing NPC page, so the DM does not retype a monster's stats by hand.",
+   "how_often": "Once, but a long hand-typed call that is easy to get wrong.",
+   "evidence": "#20 retypes the whole bandit block into strasidlo-na-sovinci/vendelin after #19 read guide:bandit"
+  },
+  {
+   "what": "Have roll_action report hero traits it did not apply (Savage Attacker, Great Weapon Fighting, Graze), as it already does for Sneak Attack, or apply them from the page.",
+   "how_often": "Every greatsword attack; once here.",
+   "evidence": "#26 \"Damage: 11 (11 slashing from 2d6+3: 5, 3)\" with no mention of Savage Attacker; debrief: \"I had to remember Savage Attacker, Graze and Heroic Inspiration myself.\""
+  },
+  {
+   "what": "Add a re-roll option that takes the previous roll, replaces one die, keeps advantage and spends the resource, so Heroic Inspiration and Halfling Luck are done by the server.",
+   "how_often": "Once here (#40 and #41), likely every session.",
+   "evidence": "#40 plain \"1d20+2\" then #41 manual \"resources.heroic_inspiration: 1 -> 0\""
+  },
+  {
+   "what": "Support one creature carrying or riding another on the map (shared square, moves together, optional height), so cover and position are right.",
+   "how_often": "Three calls affected (#23, #32, #38).",
+   "evidence": "Debrief: \"The map has no height or riding, so I put her on a neighbouring square.\""
+  },
+  {
+   "what": "Combine move, attack and next turn into one turn call, or let roll_action take a 'move to' square.",
+   "how_often": "Each turn of the fight (#25 to #28, #38 and #39).",
+   "evidence": "Pairs: \"edit_map > roll_action\": 2, \"update_stats > fight\": 3"
+  },
+  {
+   "what": "Have the end-of-session checklist list the pages named in the session whose summary or text was not changed, and pages with fight-only conditions.",
+   "how_often": "Once per session.",
+   "evidence": "#60 answers \"upraveni\" while lapka-1, lapka-2 and the cellar page were untouched"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "A page should have one current-state section that is replaced, separate from the log, so that a reader does not meet 'Stav: Začátek' at the top of a finished session.",
+   "evidence": "Campaign page: \"Stav: Začátek. Hrdinové právě vcházejí…\" followed by four dated appends, the last saying \"ještě neprovedeno\""
+  },
+  {
+   "what": "start_campaign should not tell the DM to re-read the story when the same pages were read in the same conversation just before.",
+   "evidence": "#1 \"Read all of it with read_page\" right after read_page of \"stories:strasidlo-na-sovinci/*\""
+  },
+  {
+   "what": "When the DM sets 'surprised' or a condition that contradicts a note written minutes earlier, nothing flags it; state the intended meaning of 'surprised' in the fight tool's description (unaware at the start, not merely scared).",
+   "evidence": "#16 \"nejsou překvapení\" vs #24 surprised: lapka-1, lapka-2"
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Put bandit stats directly on Vendelín's page; now only the story page says to use them.",
+   "evidence": "#20 result: \"abilities: null -> …; ac: null -> 12\""
+  },
+  {
+   "what": "Link the level 2 table from this story's level check; the DM had to find it under another story.",
+   "evidence": "#49 read_page \"stories:vlci-zima/hrdinove-2-urovne\""
+  },
+  {
+   "what": "Give the gang one thing to do before it gives up (for example one crossbow volley or a knocked-out bung) so the 'one fight' has some bite even when the heroes scare them.",
+   "evidence": "#42 \"The fight is over after 1 rounds\", heroes at full HP, no enemy attack rolled"
+  },
+  {
+   "what": "Say what the gang does if the heroes reach the cellar door before midnight, and what frightened thugs do; the DM had to improvise both.",
+   "evidence": "Matěj appears at about 23:15 in round 1.6; #36 surrender decided by the DM"
+  },
+  {
+   "what": "Note on the inn map that the door at the end of the corridor leads to a landing with the locked cellar door, as the DM had to invent the anteroom.",
+   "evidence": "\"Za nimi je malá kamenná předsíňka a v ní druhé dveře, těžké, okované\""
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "State how Heroic Inspiration works with advantage or disadvantage (re-roll one die, keep the rule for picking), in the place where a DM will find it mid-scene.",
+   "evidence": "Debrief: \"re-rolled the whole check, though it had two dice. I didn't look the rule up\""
+  },
+  {
+   "what": "Add a short ruling for a social check that scares enemies in a fight: which condition, for how long, and whether a save applies.",
+   "evidence": "#17 reason: \"Success: the two thugs panic and start the fight frightened\" with no duration; #21, #22"
+  },
+  {
+   "what": "In running-fights, remind the DM that a knocked-out creature is at 1 HP and unconscious, and to record prisoners' final state when the fight ends.",
+   "evidence": "#27 \"hp\": 0, \"conditions\": [\"unconscious\", \"prone\"] for a creature the player chose to knock out"
+  },
+  {
+   "what": "Add advice for one hero carrying another (shared space, whose turn moves them, cover and height).",
+   "evidence": "#38 moves brannoc to H2 and tilly to G2 to imitate riding"
+  }
+ ]
+}

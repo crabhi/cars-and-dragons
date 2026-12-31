@@ -639,7 +639,8 @@ async fn opening_pages<D: Db>(
             for end in ["/", "]]", "|"] {
                 p.body = p.body.replace(&format!("[[{here}{end}"), &format!("[[{}{end}", s.slug));
             }
-            for o in p.stats["map"]["objects"].as_array_mut().into_iter().flatten() {
+            let objects = p.stats.pointer_mut("/map/objects").and_then(Value::as_array_mut);
+            for o in objects.into_iter().flatten() {
                 if let Some(rest) = o["page"].as_str().and_then(|n| n.strip_prefix(&format!("{STORIES}:")))
                     && rest.starts_with(&s.slug)
                 {

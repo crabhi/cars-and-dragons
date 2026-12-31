@@ -1,0 +1,5773 @@
+[
+ {
+  "calls": [
+   {
+    "args": {
+     "story": "stories:strasidlo-na-sovinci",
+     "summary": "Bára, Kuba a Honza (Honza hraje poprvé) přijíždějí do hospody na hradní zřícenině Sovinec, kde v noci straší. Bára hraje Tilly.",
+     "title": "Strašidlo na Sovinci"
+    },
+    "at": "2026-12-31T12:50:44Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The whole group agreed on this story.",
+    "result": "Started. The campaign's ID is ivory-toad-harbor. Pass it to every call from now on.\nThe page \"campaign\" holds what matters for the whole campaign: {\"end_of_session\":{\"changed_pages\":{\"answer\":\"\",\"check\":\"Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?\"},\"heroes\":{\"answer\":\"\",\"check\":\"Do the characters' pages have the right hit points, spell slots, conditions, items and gold?\"},\"level\":{\"answer\":\"\",\"check\":\"Pokud v hospodě přestalo strašit, ať už jakkoli, hrdinové postupují na 2. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, že postoupí, až bude na Sovinci klid.\"},\"next_time\":{\"answer\":\"\",\"check\":\"Does the session page say where the heroes are, what they want, what is unresolved and what happens next?\"}}}\nThe story is now in the campaign notes, yours to change. Read all of it with read_page, pages: [\"strasidlo-na-sovinci/*\"].\n- strasidlo-na-sovinci | Strašidlo na Sovinci (story): Lehký příběh pro začátečníky, 1. úroveň, jeden večer, 2 až 4 hráči. V hradní hospodě straší a hosté utíkají. Jedno strašidlo je falešné a druhé potřebuje pomoc. Easy, level 1, in Czech.\n- strasidlo-na-sovinci/dorota | Dorota Hrušková (npc): Hospodská na Sovinci. Rázná a pohostinná, strašidel se nebojí, ale bojí se, že přijde o hospodu.\n- strasidlo-na-sovinci/eliska | Eliška (npc): Skutečný duch na Sovinci, dcera dávného správce. Smutná a plachá. Hledá ukradený klíč, aby mohla zamknout bránu a usnout.\n- strasidlo-na-sovinci/hospoda | Hospoda na Sovinci (map): Připravená mapa hradní hospody. Vlevo výčep, vpravo chodba s pokoji pro hosty, dole kuchyně, spíž a dveře do sklepa.\n- strasidlo-na-sovinci/klic | Eliščin klíč (item): Velký stříbrný klíč od hradní brány, vždycky studený. Kdo ho drží, slyší Elišku i tehdy, když není vidět.\n- strasidlo-na-sovinci/sklep | Sklep pod Sovincem (map): Připravená mapa sklepa, kde má parta schované zboží. Sudy, bedny, stůl s kostkami a tajná chodba ven.\n- strasidlo-na-sovinci/vendelin | Vendelín Kos (npc): Pašerák a zloděj, který nechává v hospodě strašit, aby měl sklep pro sebe. Veselý chlapík, dokud vyhrává.",
+    "seq": 1,
+    "tool": "start_campaign"
+   },
+   {
+    "args": {
+     "from": "stories:heroes/brannoc",
+     "title": "Brannoc"
+    },
+    "at": "2026-12-31T12:50:57Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Honza plays Brannoc.",
+    "result": "Copied stories:heroes/brannoc to brannoc.",
+    "seq": 2,
+    "tool": "copy_page"
+   },
+   {
+    "args": {
+     "from": "stories:heroes/brannoc",
+     "title": "Borek"
+    },
+    "at": "2026-12-31T12:50:58Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Kuba plays a second soldier named Borek.",
+    "result": "Copied stories:heroes/brannoc to borek.",
+    "seq": 3,
+    "tool": "copy_page"
+   },
+   {
+    "args": {
+     "from": "stories:heroes/tilly",
+     "title": "Tilly"
+    },
+    "at": "2026-12-31T12:50:59Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Bára plays Tilly.",
+    "result": "Copied stories:heroes/tilly to tilly.",
+    "seq": 4,
+    "tool": "copy_page"
+   },
+   {
+    "args": {
+     "map": "strasidlo-na-sovinci/hospoda"
+    },
+    "at": "2026-12-31T12:51:00Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Know the layout of the inn before the first scene.",
+    "result": "    ABCDEFGHIJKLMNOPQRSTUV\n  1 ######################\n  2 #..........#...#...#.#\n  3 #.oo...oo..#...#...#.#\n  4 #..........##+###+##+#\n  5 +..........+.........#\n  6 #.oo...oo..#######+###\n  7 #..........#....#...##\n  8 #...oooo...+....+.=.##\n  9 #..........#.oo.#...##\n 10 ######################\n\nLabels:\nA5: vchod z nádvoří\nF8: pult\nN8: kuchyně\nS8: dveře do sklepa\nN2: pokoj pro hosty\nR2: pokoj pro hosty\nU2: poslední pokoj\n\nTerrain: # wall; . floor; + closed door; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 5,
+    "tool": "view_map"
+   },
+   {
+    "args": {
+     "map": "strasidlo-na-sovinci/sklep"
+    },
+    "at": "2026-12-31T12:51:00Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Know the layout of the cellar before the first scene.",
+    "result": "    ABCDEFGHIJKLMNOPQR\n  1 ########+#########\n  2 #=......,.....oo.#\n  3 #..oo.........oo.#\n  4 #..oo....oo......#\n  5 #........oo......#\n  6 #..oo............+\n  7 #..oo.....,...oo.#\n  8 #.............oo.#\n  9 ##################\n\nLabels:\nB2: schody nahoru\nD3: sudy s vínem\nJ4: stůl, lucerna a kostky\nO2: bedny s kradeným zbožím\nR6: tajná chodba k potoku\nI1: zamčené dveře, za kterými něco klepe\n\nTerrain: # wall; . floor; + closed door; , difficult ground; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 6,
+    "tool": "view_map"
+   },
+   {
+    "args": {
+     "append": "\n\n**Hráč:** Honza, hraje poprvé. **Vzhled:** velký a plešatý. Starý spolubojovník: [[borek]].",
+     "page": "brannoc",
+     "summary": "Hraje Honza (úplný začátečník). Člověk, bojovník 1. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost."
+    },
+    "at": "2026-12-31T12:51:04Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record the player and the look he chose.",
+    "result": "Changed brannoc.",
+    "seq": 7,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "page": "borek",
+     "summary": "Hraje Kuba. Člověk, bojovník 1. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády.",
+     "text": "**Hráč:** Kuba. Vysloužilý voják, starý spolubojovník [[brannoc]]a. Vzhled a minulost zatím neurčené, doplnit podle Kuby.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces."
+    },
+    "at": "2026-12-31T12:51:08Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Make Borek his own person rather than a copy of Brannoc.",
+    "result": "Changed borek.",
+    "seq": 8,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Hráčka:** Bára, má ráda legraci a trochu se bojí strašidel. **V kapse:** kus sýra a okoralý rohlík.",
+     "page": "tilly",
+     "summary": "Hraje Bára. Půlčice, tulačka 1. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová."
+    },
+    "at": "2026-12-31T12:51:09Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record the player and what Tilly has in her pocket.",
+    "result": "Changed tilly.",
+    "seq": 9,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.",
+     "page": "campaign"
+    },
+    "at": "2026-12-31T12:51:11Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record who plays whom and where the game starts.",
+    "result": "Changed campaign.",
+    "seq": 10,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "brannoc",
+       "dc": 12,
+       "kind": "check",
+       "reason": "Brannoc looks over the dark corridor. Success: he spots fresh wax drops leading to the door at the far end. Failure: he only sees the muddy footprints anyone would see.",
+       "skill": "perception"
+      },
+      {
+       "actor": "borek",
+       "dc": 12,
+       "kind": "check",
+       "reason": "Borek walks the corridor with his sword out. Success: he hears faint laughter and rattling from below, behind the far door. Failure: his own chain mail drowns it out and whoever is below hears him.",
+       "skill": "perception"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:51:43Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "1. Brannoc: perception, 2+3 = 5 against DC 12: failure.\n2. Borek: perception, 1+3 = 4 against DC 12: failure.",
+    "seq": 11,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "append": "\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.",
+     "page": "campaign"
+    },
+    "at": "2026-12-31T12:51:48Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record the deal and that the cellar gang heard the soldiers.",
+    "result": "Changed campaign.",
+    "seq": 12,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "rolls": [
+      {
+       "advantage": "advantage",
+       "dice": "1d20+5",
+       "reason": "Tilly picks the cellar lock with thieves' tools, with advantage from Sleight of Hand. Success: it opens quietly and the heroes hear the 'ghost' coming up before it sees them. Failure: the ghost opens the door from inside first and surprises them.",
+       "target": 12
+      }
+     ]
+    },
+    "at": "2026-12-31T12:52:06Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "1d20+5 = 7 (dice: 2, 2), with advantage, dropping 2. Failure against 12.",
+    "seq": 13,
+    "tool": "roll"
+   },
+   {
+    "args": {
+     "summary": "Falešné strašidlo, asi čtrnáctiletý synovec Vendelína. Bojí se tmy. Hrdinové mu strhli prostěradlo.",
+     "text": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let. Strašil v prostěradle nataženém na koštěti, s řetězem. Baryk ho zná, protože mu nosí kůrky. Nebojuje. Radši by pomáhal Dorotě v kuchyni.\n\n**Teď (před půlnocí):** Tilly a Brannoc mu ve dveřích sklepa strhli prostěradlo (vyšité jméno hospody). Dveře do sklepa jsou otevřené, klíč od sklepa je v zámku zevnitř. Vendelín na něj zdola volá a čeká odpověď.",
+     "title": "Matěj",
+     "type": "npc"
+    },
+    "at": "2026-12-31T12:52:24Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Matěj is unmasked and will matter from now on.",
+    "result": "Created matej.",
+    "seq": 14,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "tilly",
+       "dc": 12,
+       "kind": "check",
+       "reason": "Tilly imitates Matěj's voice down the stairs. Success: Vendelín believes it and comes up alone and unsuspecting. Failure: he notices the voice is wrong and the gang gets ready below with weapons drawn.",
+       "skill": "deception"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:52:37Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "Tilly: deception, 4+2 = 6 against DC 12: failure.",
+    "seq": 15,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "append": "\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.",
+     "page": "campaign"
+    },
+    "at": "2026-12-31T12:52:44Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record the failed bluff and how the gang reacts.",
+    "result": "Changed campaign.",
+    "seq": 16,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "brannoc",
+       "advantage": "advantage",
+       "dc": 13,
+       "kind": "check",
+       "reason": "Giant ghost: Tilly on Brannoc's shoulders under the sheet, with chain and sword, right behind roaring Borek. Tilly's help gives advantage. Success: the two thugs panic and start the fight frightened. Failure: the gang knows the sheet trick, laughs, and fights normally.",
+       "skill": "intimidation"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:53:08Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "Brannoc: intimidation, 20+2 (advantage, dropped 8) = 22 against DC 13: success. [advantage: the DM's call]",
+    "seq": 17,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "count": 2,
+     "from": "guide:bandit",
+     "title": "Lapka"
+    },
+    "at": "2026-12-31T12:53:09Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín's two thugs are about to fight.",
+    "result": "Copied guide:bandit to lapka-1, lapka-2.",
+    "seq": 18,
+    "tool": "copy_page"
+   },
+   {
+    "args": {
+     "pages": [
+      "guide:bandit",
+      "guide:craft/running-fights"
+     ]
+    },
+    "at": "2026-12-31T12:53:09Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín needs the bandit's stats, and a fight is starting.",
+    "result": "# Bandit (monster)\nPage: guide:bandit\nSummary: Medium or Small Humanoid, Neutral. CR 1/8, AC 12, HP 11. Attacks: Scimitar +3, Light Crossbow +3.\n\n### Actions\n**Scimitar.** Melee Attack Roll: +3, reach 5 ft. Hit: 4 (1d6 + 1) Slashing damage.\n**Light Crossbow.** Ranged Attack Roll: +3, range 80/320 ft. Hit: 5 (1d8 + 1) Piercing damage.\n\nStats: {\"abilities\":{\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":1,\"save\":1,\"score\":12},\"dex\":{\"mod\":1,\"save\":1,\"score\":12},\"int\":{\"mod\":0,\"save\":0,\"score\":10},\"str\":{\"mod\":0,\"save\":0,\"score\":11},\"wis\":{\"mod\":0,\"save\":0,\"score\":10}},\"ac\":12,\"attacks\":[{\"bonus\":3,\"damage\":[{\"dice\":\"1d6+1\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Scimitar\",\"reach\":5},{\"bonus\":3,\"damage\":[{\"dice\":\"1d8+1\",\"type\":\"piercing\"}],\"kind\":\"ranged\",\"name\":\"Light Crossbow\",\"range\":[80,320]}],\"cr\":0.125,\"gear\":\"Leather Armor, Light Crossbow, Scimitar\",\"hp\":11,\"hp_dice\":\"2d8+2\",\"initiative\":1,\"kind\":\"Medium or Small Humanoid, Neutral\",\"languages\":\"Common, Thieves’ Cant\",\"max_hp\":11,\"proficiency\":2,\"senses\":\"Passive Perception 10\",\"speed\":\"30 ft.\",\"xp\":25}\n\nLinked from: lapka-1, lapka-2, strasidlo-na-sovinci\n\n---\n\n# Running Fights (craft)\nPage: guide:craft/running-fights\nSummary: How to set up, run and end a fight so that it stays fast, fair and tied to the story.\n\n## Before\n\nAsk what each side wants. Few creatures fight to the death: beasts flee when hurt, bandits surrender, guards call for\nhelp. A fight with a goal besides killing (hold the door, grab the child, stop t …",
+    "seq": 19,
+    "tool": "read_page"
+   },
+   {
+    "args": {
+     "page": "strasidlo-na-sovinci/vendelin",
+     "set": {
+      "abilities": {
+       "cha": {
+        "mod": 0,
+        "save": 0,
+        "score": 10
+       },
+       "con": {
+        "mod": 1,
+        "save": 1,
+        "score": 12
+       },
+       "dex": {
+        "mod": 1,
+        "save": 1,
+        "score": 12
+       },
+       "int": {
+        "mod": 0,
+        "save": 0,
+        "score": 10
+       },
+       "str": {
+        "mod": 0,
+        "save": 0,
+        "score": 11
+       },
+       "wis": {
+        "mod": 0,
+        "save": 0,
+        "score": 10
+       }
+      },
+      "ac": 12,
+      "attacks": [
+       {
+        "bonus": 3,
+        "damage": [
+         {
+          "dice": "1d6+1",
+          "type": "slashing"
+         }
+        ],
+        "kind": "melee",
+        "name": "Scimitar",
+        "reach": 5
+       },
+       {
+        "bonus": 3,
+        "damage": [
+         {
+          "dice": "1d8+1",
+          "type": "piercing"
+         }
+        ],
+        "kind": "ranged",
+        "name": "Light Crossbow",
+        "range": [
+         80,
+         320
+        ]
+       }
+      ],
+      "conditions": [],
+      "hp": 11,
+      "initiative": 1,
+      "max_hp": 11,
+      "proficiency": 2,
+      "speed": "30 ft."
+     }
+    },
+    "at": "2026-12-31T12:53:18Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín fights with bandit stats.",
+    "result": "Vendelín Kos: abilities: null -> {\"cha\":{\"mod\":0,\"save\":0,\"score\":10},\"con\":{\"mod\":1,\"save\":1,\"score\":12},\"dex\":{\"mod\":1,\"save\":1,\"score\":12},\"int\":{\"mod\":0,\"save\":0,\"score\":10},\"str\":{\"mod\":0,\"save\":0,\"score\":11},\"wis\":{\"mod\":0,\"save\":0,\"score\":10}}; ac: null -> 12; attacks: null -> [{\"bonus\":3,\"damage\":[{\"dice\":\"1d6+1\",\"type\":\"slashing\"}],\"kind\":\"melee\",\"name\":\"Scimitar\",\"reach\":5},{\"bonus\":3,\"damage\":[{\"dice\":\"1d8+1\",\"type\":\"piercing\"}],\"kind\":\"ranged\",\"name\":\"Light Crossbow\",\"range\":[80,320]}]; conditions: null -> []; hp: null -> 11; initiative: null -> 1; max_hp: null -> 11; proficiency: null -> 2; speed: null -> \"30 ft.\"",
+    "seq": 20,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "add": {
+      "conditions": "frightened"
+     },
+     "page": "lapka-1"
+    },
+    "at": "2026-12-31T12:53:19Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The giant ghost terrified him.",
+    "result": "Lapka 1: conditions: [\"frightened\"]",
+    "seq": 21,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "add": {
+      "conditions": "frightened"
+     },
+     "page": "lapka-2"
+    },
+    "at": "2026-12-31T12:53:20Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The giant ghost terrified him.",
+    "result": "Lapka 2: conditions: [\"frightened\"]",
+    "seq": 22,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "changes": [
+      {
+       "height": 9,
+       "op": "new",
+       "width": 18
+      },
+      {
+       "op": "reveal",
+       "source": "strasidlo-na-sovinci/sklep"
+      },
+      {
+       "at": "C2",
+       "op": "place",
+       "page": "borek"
+      },
+      {
+       "at": "B2",
+       "op": "place",
+       "page": "brannoc"
+      },
+      {
+       "at": "B3",
+       "op": "place",
+       "page": "tilly"
+      },
+      {
+       "at": "I4",
+       "op": "place",
+       "page": "lapka-1"
+      },
+      {
+       "at": "I5",
+       "op": "place",
+       "page": "lapka-2"
+      },
+      {
+       "at": "N5",
+       "op": "place",
+       "page": "strasidlo-na-sovinci/vendelin"
+      }
+     ],
+     "map": "boj-ve-sklepe",
+     "summary": "Živá mapa boje s Vendelínovou partou ve sklepě pod Sovincem.",
+     "title": "Boj ve sklepě"
+    },
+    "at": "2026-12-31T12:53:23Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Positions matter because Vendelín will run for the tunnel.",
+    "result": "Saved boj-ve-sklepe.\n    ABCDEFGHIJKLMNOPQR\n  1 ########+#########\n  2 #21.....,.....oo.#\n  3 #3.oo.........oo.#\n  4 #..oo...4oo......#\n  5 #.......5oo..6...#\n  6 #..oo............+\n  7 #..oo.....,...oo.#\n  8 #.............oo.#\n  9 ##################\n\nObjects:\n1 = borek at C2\n2 = brannoc at B2\n3 = tilly at B3\n4 = lapka-1 at I4\n5 = lapka-2 at I5\n6 = strasidlo-na-sovinci/vendelin at N5\n\nTerrain: # wall; . floor; + closed door; , difficult ground; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 23,
+    "tool": "edit_map"
+   },
+   {
+    "args": {
+     "action": "start",
+     "surprised": [
+      "lapka-1",
+      "lapka-2"
+     ],
+     "who": [
+      "borek",
+      "brannoc",
+      "tilly",
+      "lapka-1",
+      "lapka-2",
+      "strasidlo-na-sovinci/vendelin"
+     ]
+    },
+    "at": "2026-12-31T12:53:25Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The heroes storm the cellar and the thugs are caught off guard by the giant ghost.",
+    "result": "Borek: 10+1 = 11\nBrannoc: 2+1 = 3\nTilly: 4+3 = 7\nLapka 1, Lapka 2: 3+1 = 4 with disadvantage, dropping 14\nVendelín Kos: 7+1 = 8\n\nRound 1.\n> 11 Borek (borek): HP 12/12, AC 16\n- 8 Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n- 7 Tilly (tilly): HP 10/10, AC 14\n- 4 Lapka 1 (lapka-1): HP 11/11, AC 12, frightened; Lapka 2 (lapka-2): HP 11/11, AC 12, frightened\n- 3 Brannoc (brannoc): HP 12/12, AC 16\nIt is the turn of Borek. Resolve this turn only, then call next.",
+    "seq": 24,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "changes": [
+      {
+       "at": "H3",
+       "op": "place",
+       "page": "borek"
+      }
+     ],
+     "map": "boj-ve-sklepe"
+    },
+    "at": "2026-12-31T12:53:41Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Borek runs up to the nearer thug.",
+    "result": "Saved boj-ve-sklepe.\nborek (1): C2 -> H3",
+    "seq": 25,
+    "tool": "edit_map"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "borek",
+       "apply_damage": false,
+       "attack": "Greatsword",
+       "kind": "attack",
+       "reason": "Borek swings at the nearer thug. Hit: greatsword damage with Savage Attacker and Great Weapon Fighting. Miss: Graze still deals 3.",
+       "target": "lapka-1"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:53:43Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "Borek against Lapka 1: Greatsword, 17+5 = 22 against AC 12: hit. Damage: 11 (11 slashing from 2d6+3: 5, 3). Not applied to lapka-1. [condition \"frightened\" of the target is not counted]",
+    "seq": 26,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "page": "lapka-1",
+     "set": {
+      "conditions": [
+       "unconscious",
+       "prone"
+      ],
+      "hp": 0
+     }
+    },
+    "at": "2026-12-31T12:53:51Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Borek's hit takes all 11 of his hit points; Kuba will say whether he only knocked him out.",
+    "result": "Lapka 1: conditions: [\"frightened\"] -> [\"unconscious\",\"prone\"]; hp: 11 -> 0",
+    "seq": 27,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "action": "next"
+    },
+    "at": "2026-12-31T12:53:52Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Borek's turn is done; Vendelín is next.",
+    "result": "Round 1.\n- 11 Borek (borek): HP 12/12, AC 16\n> 8 Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n- 7 Tilly (tilly): HP 10/10, AC 14\n- 4 Lapka 1 (lapka-1): HP 0/11, AC 12, unconscious, prone; Lapka 2 (lapka-2): HP 11/11, AC 12, frightened\n- 3 Brannoc (brannoc): HP 12/12, AC 16\nIt is the turn of Vendelín Kos. Resolve this turn only, then call next.",
+    "seq": 28,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "changes": [
+      {
+       "at": "R6",
+       "op": "place",
+       "page": "strasidlo-na-sovinci/vendelin"
+      },
+      {
+       "from": "R6",
+       "op": "fill",
+       "terrain": "/",
+       "to": "R6"
+      }
+     ],
+     "map": "boj-ve-sklepe"
+    },
+    "at": "2026-12-31T12:53:54Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín snatches the smallest crate and opens the tunnel door with his action.",
+    "result": "Saved boj-ve-sklepe.\n    ABCDEFGHIJKLMNOPQR\n  1 ########+#########\n  2 #2......,.....oo.#\n  3 #3.oo..1......oo.#\n  4 #..oo...4oo......#\n  5 #.......5oo......#\n  6 #..oo............6\n  7 #..oo.....,...oo.#\n  8 #.............oo.#\n  9 ##################\n\nObjects:\n1 = borek at H3\n2 = brannoc at B2\n3 = tilly at B3\n4 = lapka-1 at I4\n5 = lapka-2 at I5\n6 = strasidlo-na-sovinci/vendelin at R6\n\nTerrain: # wall; . floor; + closed door; / open door; , difficult ground; o furniture or low obstacle, difficult; = bridge or stairs. One square is 5 feet.\n",
+    "seq": 29,
+    "tool": "edit_map"
+   },
+   {
+    "args": {
+     "append": "\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.",
+     "page": "strasidlo-na-sovinci/klic"
+    },
+    "at": "2026-12-31T12:53:55Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The key is now on the move with Vendelín.",
+    "result": "Changed strasidlo-na-sovinci/klic.",
+    "seq": 30,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "action": "next"
+    },
+    "at": "2026-12-31T12:53:56Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín's turn is done; Tilly is next.",
+    "result": "Round 1.\n- 11 Borek (borek): HP 12/12, AC 16\n- 8 Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n> 7 Tilly (tilly): HP 10/10, AC 14\n- 4 Lapka 1 (lapka-1): HP 0/11, AC 12, unconscious, prone; Lapka 2 (lapka-2): HP 11/11, AC 12, frightened\n- 3 Brannoc (brannoc): HP 12/12, AC 16\nIt is the turn of Tilly. Resolve this turn only, then call next.",
+    "seq": 31,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "from": "tilly",
+     "map": "boj-ve-sklepe",
+     "to": "R6"
+    },
+    "at": "2026-12-31T12:53:57Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Check whether Tilly can shoot Vendelín in the tunnel doorway.",
+    "result": "B3 to R6: 80 feet in a straight line.\nMovement needed to walk there: 80 feet, counting difficult ground and opening doors, ignoring creatures.\nLine of sight: clear, but with possible cover: obstacle at D3, obstacle at E4, lapka-1 at I4, obstacle at J5, obstacle at K5.",
+    "seq": 32,
+    "tool": "measure"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "tilly",
+       "attack": "Shortbow",
+       "kind": "attack",
+       "reason": "Tilly shoots at Vendelín in the tunnel doorway from Brannoc's shoulders. Hit: he is wounded. Miss: he is unharmed and can flee on his next turn.",
+       "target": "strasidlo-na-sovinci/vendelin"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:54:09Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "Tilly against Vendelín Kos: Shortbow, 5+5 = 10 against AC 14: miss. [cover adds 2 to AC; not added: 1d6 piercing, if the attack roll had Advantage, or a friend is within 5 feet of the target; pass it as extra_damage if it applies; half cover from obstacle at D3, obstacle at E4, lapka-1 at I4, obstacle at J5, obstacle at K5; pass cover: none if it does not count]",
+    "seq": 33,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "append": "\n\nBorek ho jen omráčil, žije.",
+     "page": "lapka-1"
+    },
+    "at": "2026-12-31T12:54:10Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Kuba chose to knock him out.",
+    "result": "Changed lapka-1.",
+    "seq": 34,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "action": "next"
+    },
+    "at": "2026-12-31T12:54:15Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Tilly's turn is done; the remaining thug is next.",
+    "result": "Round 1.\n- 11 Borek (borek): HP 12/12, AC 16\n- 8 Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n- 7 Tilly (tilly): HP 10/10, AC 14\n> 4 Lapka 1 (lapka-1): HP 0/11, AC 12, unconscious, prone; Lapka 2 (lapka-2): HP 11/11, AC 12, frightened\n- 3 Brannoc (brannoc): HP 12/12, AC 16\nIt is the turn of Lapka 1, Lapka 2. Resolve this turn only, then call next.",
+    "seq": 35,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "page": "lapka-2",
+     "set": {
+      "conditions": [
+       "frightened",
+       "prone"
+      ],
+      "surrendered": true
+     }
+    },
+    "at": "2026-12-31T12:54:17Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "His friend is down, his boss is running and a giant ghost is coming, so he surrenders under the table.",
+    "result": "Lapka 2: conditions: [\"frightened\"] -> [\"frightened\",\"prone\"]; surrendered: null -> true",
+    "seq": 36,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "action": "next"
+    },
+    "at": "2026-12-31T12:54:17Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The thug has surrendered; Brannoc is next.",
+    "result": "Round 1.\n- 11 Borek (borek): HP 12/12, AC 16\n- 8 Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n- 7 Tilly (tilly): HP 10/10, AC 14\n- 4 Lapka 1 (lapka-1): HP 0/11, AC 12, unconscious, prone; Lapka 2 (lapka-2): HP 11/11, AC 12, frightened, prone\n> 3 Brannoc (brannoc): HP 12/12, AC 16\nIt is the turn of Brannoc. Resolve this turn only, then call next.",
+    "seq": 37,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "changes": [
+      {
+       "at": "H2",
+       "op": "place",
+       "page": "brannoc"
+      },
+      {
+       "at": "G2",
+       "op": "place",
+       "page": "tilly"
+      }
+     ],
+     "map": "boj-ve-sklepe"
+    },
+    "at": "2026-12-31T12:54:32Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Brannoc runs toward Vendelín with Tilly on his shoulders.",
+    "result": "Saved boj-ve-sklepe.\nbrannoc (2): B2 -> H2\ntilly (3): B3 -> G2",
+    "seq": 38,
+    "tool": "edit_map"
+   },
+   {
+    "args": {
+     "actions": [
+      {
+       "actor": "brannoc",
+       "advantage": "advantage",
+       "dc": 13,
+       "kind": "check",
+       "reason": "Brannoc shames Vendelín for leaving Matěj behind; Matěj's plea gives advantage. Success: Vendelín puts the crate down and gives up. Failure: he is ashamed but will run with the crate on his turn unless someone stops him.",
+       "skill": "intimidation"
+      }
+     ]
+    },
+    "at": "2026-12-31T12:54:33Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "Brannoc: intimidation, 10+2 (advantage, dropped 2) = 12 against DC 13: failure. [advantage: the DM's call]",
+    "seq": 39,
+    "tool": "roll_action"
+   },
+   {
+    "args": {
+     "rolls": [
+      {
+       "dice": "1d20+2",
+       "reason": "Brannoc re-rolls his Intimidation with Heroic Inspiration. Success: Vendelín puts the crate down and gives up. Failure: he will run with it unless Borek stops him.",
+       "target": 13
+      }
+     ]
+    },
+    "at": "2026-12-31T12:54:46Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": null,
+    "result": "1d20+2 = 19 (dice: 17). Success against 13.",
+    "seq": 40,
+    "tool": "roll"
+   },
+   {
+    "args": {
+     "page": "brannoc",
+     "set": {
+      "resources.heroic_inspiration": 0
+     }
+    },
+    "at": "2026-12-31T12:54:46Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Honza spent Brannoc's Heroic Inspiration.",
+    "result": "Brannoc: resources.heroic_inspiration: 1 -> 0",
+    "seq": 41,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "action": "end"
+    },
+    "at": "2026-12-31T12:54:49Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín has given up and both thugs are out of the fight.",
+    "result": "The fight is over after 1 rounds.\nStill in the notes:\n- Borek (borek): HP 12/12, AC 16\n- Vendelín Kos (strasidlo-na-sovinci/vendelin): HP 11/11, AC 12\n- Tilly (tilly): HP 10/10, AC 14\n- Lapka 1 (lapka-1): HP 0/11, AC 12, unconscious, prone\n- Lapka 2 (lapka-2): HP 11/11, AC 12, frightened, prone\n- Brannoc (brannoc): HP 12/12, AC 16\nIf it applies: clear conditions that ended with the fight; write what became of the creatures that remain; move those who leave the map boj-ve-sklepe.",
+    "seq": 42,
+    "tool": "fight"
+   },
+   {
+    "args": {
+     "page": "strasidlo-na-sovinci/vendelin",
+     "set": {
+      "surrendered": true
+     }
+    },
+    "at": "2026-12-31T12:54:50Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Brannoc shamed him into giving up.",
+    "result": "Vendelín Kos: surrendered: null -> true",
+    "seq": 43,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "append": "\n\n**Půlnoc:** Boj ve sklepě skončil bez zranění hrdinů. Borek omráčil lapku 1, lapka 2 se vzdal pod stolem před obřím strašidlem (Tilly na Brannocových ramenou). Vendelín chtěl utéct s nejmenší bednou, Brannoc ho kvůli Matějovi zahanbil a on se vzdal. Bedna leží u dveří tajné chodby (R6), je otevřená a je v ní stříbrný klíč se sovou. Právě se poprvé zjevila Eliška a řekla „můj klíč“. Nevyřešeno: klíč, co s partou a zbožím, Matějova budoucnost, klepání za severními dveřmi, odměna od Doroty.",
+     "page": "campaign"
+    },
+    "at": "2026-12-31T12:54:53Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record how the fight ended and that Eliška has appeared.",
+    "result": "Changed campaign.",
+    "seq": 44,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Půlnoc:** Vendelín bednu položil. Klíč leží v otevřené bedně u dveří tajné chodby a nikdo ho ještě nevzal.",
+     "page": "strasidlo-na-sovinci/klic"
+    },
+    "at": "2026-12-31T12:54:54Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The key's place has changed.",
+    "result": "Changed strasidlo-na-sovinci/klic.",
+    "seq": 45,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Konec:** Tilly ji vedla za ruku na nádvoří. Všichni tři hrdinové i Eliška otočili klíčem společně, popřáli jí dobrou noc a ona usnula a zmizela.",
+     "page": "strasidlo-na-sovinci/eliska",
+     "summary": "Duch dívky ze Sovince. Hrdinové s ní společně zamkli bránu a ona konečně usnula."
+    },
+    "at": "2026-12-31T12:55:36Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Eliška's story has ended.",
+    "result": "Changed strasidlo-na-sovinci/eliska.",
+    "seq": 46,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Po zamčení brány:** Klíč zůstal hrdinům. Už nestudí. Kdo z nich ho nosí, se ještě neurčilo.",
+     "page": "strasidlo-na-sovinci/klic",
+     "summary": "Velký stříbrný klíč se sovou, patří teď hrdinům. Potichu cinkne, když někde blízko straší."
+    },
+    "at": "2026-12-31T12:55:37Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The heroes keep the key.",
+    "result": "Changed strasidlo-na-sovinci/klic.",
+    "seq": 47,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Po půlnoci:** Eliška usnula, na Sovinci je klid. Hrdinové mají nárok na 2. úroveň (postup: stories:vlci-zima/hrdinove-2-urovne), ještě neprovedeno. Dorota ještě nevyplatila 20 zl. Hráči rozhodují, co s Vendelínem, lapky, Matějem a kradeným zbožím. Za severními dveřmi sklepa něco klepe, hráči o tom ještě nevědí.",
+     "page": "campaign"
+    },
+    "at": "2026-12-31T12:55:40Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record the ending of the ghost story and what is still open.",
+    "result": "Changed campaign.",
+    "seq": 48,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "pages": [
+      "stories:vlci-zima/hrdinove-2-urovne"
+     ]
+    },
+    "at": "2026-12-31T12:55:40Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "The heroes have earned level 2, so I need to know what they gain.",
+    "result": "# Hrdinové na 2. úrovni (story)\nPage: stories:vlci-zima/hrdinove-2-urovne\nSummary: Jak povýšit čtyři hotové hrdiny z 1. na 2. úroveň, s novými životy a schopnostmi. Raising the ready-made heroes to level 2.\n\nZkopíruj postavu z [[stories:heroes]] do kampaně a přepiš `level` na 2 a hodnoty níže. Zdatnostní bonus zůstává +2,\nkostky životů jsou dvě. Hráčům řekni jen, co nového umějí.\n\n| Postava | `hp` a `max_hp` | Další změny |\n|---|---|---|\n| [[stories:heroes/brannoc]] | 20 | `resources`: přidej `action_surge` 1 |\n| [[stories:heroes/tilly]] | 17 | žádné |\n| [[stories:heroes/ilse]] | 19 | `resources`: `slots_1` 3, přidej `channel_divinity` 2 |\n| [[stories:heroes/fenn]] | 14 | `resources`: `slots_1` 3; `skills`: `investigation` 7 |\n\n## Co je nového\n\n- **Brannoc: Action Surge.** Jednou za krátký nebo dlouhý odpočinek má ve svém tahu akci navíc (ne na kouzlo).\n  **Tactical Mind.** Když nevyjde ověření vlastnosti, může utratit Second Wind a přičíst 1k10. Pokud to nestačí,\n  použití se nespotřebuje.\n- **Tilly: Cunning Action.** Každý tah může bonusovou akcí sprintovat, odpoutat se nebo se schovat. Schovaná má na\n  útok výhodu, a tím i Sneak Attack.\n- **Ilse: Channel Divinity**, dvakrát za dlouhý odpočinek, jedno použití se vrátí i po krátkém. *Divine Spark* do 30\n  stop: 1k8 + 3 životů vyléčí, nebo tolik zraní (Odolnost SO 13, při úspěchu polovina). *Turn Undead* zažene nemrtvé. V\n  tomto příběhu žádní nejsou. Páté připravené kouzlo: [[guide:shield-of-faith]].\n- **Fenn: Scholar.** Dvo …",
+    "seq": 49,
+    "tool": "read_page"
+   },
+   {
+    "args": {
+     "add": {
+      "gold": 7
+     },
+     "page": "brannoc",
+     "set": {
+      "hp": 20,
+      "level": 2,
+      "max_hp": 20,
+      "resources.action_surge": 1,
+      "resources.heroic_inspiration": 1
+     }
+    },
+    "at": "2026-12-31T12:55:56Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Level 2, a night's rest and his share of the reward.",
+    "result": "Brannoc: hp: 12 -> 20; level: 1 -> 2; max_hp: 12 -> 20; resources.action_surge: null -> 1; resources.heroic_inspiration: 0 -> 1; gold: 14 -> 21",
+    "seq": 50,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "add": {
+      "gold": 7
+     },
+     "page": "borek",
+     "set": {
+      "hp": 20,
+      "level": 2,
+      "max_hp": 20,
+      "resources.action_surge": 1
+     }
+    },
+    "at": "2026-12-31T12:55:57Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Level 2 and his share of the reward.",
+    "result": "Borek: hp: 12 -> 20; level: 1 -> 2; max_hp: 12 -> 20; resources.action_surge: null -> 1; gold: 14 -> 21",
+    "seq": 51,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "add": {
+      "gold": 7
+     },
+     "page": "tilly",
+     "set": {
+      "hp": 17,
+      "level": 2,
+      "max_hp": 17
+     }
+    },
+    "at": "2026-12-31T12:55:58Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Level 2 and her share of the reward.",
+    "result": "Tilly: hp: 10 -> 17; level: 1 -> 2; max_hp: 10 -> 17; gold: 8 -> 15",
+    "seq": 52,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "append": "\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje.",
+     "page": "brannoc",
+     "summary": "Hraje Honza (začátečník). Člověk, bojovník 2. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost."
+    },
+    "at": "2026-12-31T12:56:00Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record his new abilities.",
+    "result": "Changed brannoc.",
+    "seq": 53,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje.",
+     "page": "borek",
+     "summary": "Hraje Kuba. Člověk, bojovník 2. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády, nejdřív řve a pak se ptá, ale děti nebije."
+    },
+    "at": "2026-12-31T12:56:03Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record his new abilities.",
+    "result": "Changed borek.",
+    "seq": 54,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**2. úroveň:** Cunning Action: každý tah může bonusovou akcí sprintovat, odpoutat se nebo se schovat. Schovaná má na útok výhodu a tím i Sneak Attack.\n\n**Nosí:** [[strasidlo-na-sovinci/klic]]. Jeden paklíč má zlomenou špičku.",
+     "page": "tilly",
+     "summary": "Hraje Bára. Půlčice, tulačka 2. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová. Nosí Eliščin klíč."
+    },
+    "at": "2026-12-31T12:56:05Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Record her new ability and that she carries the key.",
+    "result": "Changed tilly.",
+    "seq": 55,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "page": "matej",
+     "summary": "Vendelínův synovec, asi 14 let, bývalé falešné strašidlo. Zůstává u Doroty, pomáhá v kuchyni a venčí Baryka.",
+     "text": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let, bojí se tmy. Dřív strašil v prostěradle na koštěti. Hrdinové ho odhalili, neublížili mu a rozhodli, že zůstane u [[strasidlo-na-sovinci/dorota]]. Vaří, venčí Baryka, jí guláš. Hrdiny má moc rád."
+    },
+    "at": "2026-12-31T12:56:07Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Matěj has a new home.",
+    "result": "Changed matej.",
+    "seq": 56,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Teď:** Vzdal se, když ho Brannoc zahanbil kvůli Matějovi. Sedí svázaný s oběma lapky, ráno jde k rychtáři i s kradeným zbožím. Prozradil, že za tři dny si měl pro zboží přijet kupec. Jeho jméno hrdinům neřekl.",
+     "page": "strasidlo-na-sovinci/vendelin",
+     "summary": "Pašerák, který nechával v hospodě strašit. Vzdal se hrdinům, ráno ho i s oběma lapky odvede rychtář."
+    },
+    "at": "2026-12-31T12:56:10Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Vendelín is caught.",
+    "result": "Changed strasidlo-na-sovinci/vendelin.",
+    "seq": 57,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "append": "\n\n**Teď:** Vyplatila hrdinům odměnu (každému 7 zl), viděla Elišku a ujala se [[matej]]e. Hrdinové u ní mají doživotní guláš a nocleh.",
+     "page": "strasidlo-na-sovinci/dorota",
+     "summary": "Hospodská na Sovinci. Hrdinům zaplatila, dluží jim doživotní guláš a ujala se Matěje."
+    },
+    "at": "2026-12-31T12:56:12Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Dorota paid and took Matěj in.",
+    "result": "Changed strasidlo-na-sovinci/dorota.",
+    "seq": 58,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "summary": "Hrdinové odhalili falešné strašidlo, porazili Vendelínovu partu a pomohli duchu Elišce usnout. Skončilo to klepáním za zamčenými dveřmi ve sklepě.",
+     "text": "**Co se stalo:** [[tilly]], [[brannoc]] a [[borek]] odhalili [[matej]]e v prostěradle, vtrhli do sklepa (Tilly na Brannocových ramenou jako obří strašidlo) a [[strasidlo-na-sovinci/vendelin]] se vzdal. S [[strasidlo-na-sovinci/eliska]] společně zamkli bránu a ona usnula. Matěj zůstal u [[strasidlo-na-sovinci/dorota]], parta jde ráno k rychtáři i s kradeným zbožím.\n\n**Mají:** každý 7 zl odměny, doživotní guláš, Tilly nosí [[strasidlo-na-sovinci/klic]].\n\n**Nevyřešeno:** Kdo je kupec, který si za tři dny přijede pro kradené zboží. Co klepe za zamčenými dveřmi v severní zdi sklepa: klíč u nich poprvé cinkl a z druhé strany se ozvalo trojí zaklepání.\n\n**Kde jsou:** v noci v hospodě na Sovinci, právě slyšeli klepání.\n\n**Co dál:** Buď otevřou dveře (co je za nimi, si vymysli), nebo počkají na kupce. Hrdinové jsou na 2. úrovni. Pro ni se hodí i příběh stories:vlci-zima.",
+     "title": "Sezení 1: Strašidlo na Sovinci",
+     "type": "session"
+    },
+    "at": "2026-12-31T12:56:17Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Save the session so it can be picked up later.",
+    "result": "Created sezeni-1-strasidlo-na-sovinci.",
+    "seq": 59,
+    "tool": "write_page"
+   },
+   {
+    "args": {
+     "page": "campaign",
+     "set": {
+      "end_of_session.changed_pages.answer": "Sezení 1: Eliška, klíč, Vendelín, Matěj a Dorota upraveni.",
+      "end_of_session.heroes.answer": "Sezení 1: životy, zlato, schopnosti a klíč zapsány.",
+      "end_of_session.level.answer": "Sezení 1: všichni na 2. úrovni, hráčům řečeno.",
+      "end_of_session.next_time.answer": "Sezení 1: ano, klepání za dveřmi ve sklepě a kupec za tři dny."
+     }
+    },
+    "at": "2026-12-31T12:56:19Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Complete the end-of-session checklist.",
+    "result": "Strašidlo na Sovinci: end_of_session.changed_pages.answer: \"\" -> \"Sezení 1: Eliška, klíč, Vendelín, Matěj a Dorota upraveni.\"; end_of_session.heroes.answer: \"\" -> \"Sezení 1: životy, zlato, schopnosti a klíč zapsány.\"; end_of_session.level.answer: \"\" -> \"Sezení 1: všichni na 2. úrovni, hráčům řečeno.\"; end_of_session.next_time.answer: \"\" -> \"Sezení 1: ano, klepání za dveřmi ve sklepě a kupec za tři dny.\"",
+    "seq": 60,
+    "tool": "update_stats"
+   },
+   {
+    "args": {
+     "append": "\n\n**Příště začít tady:** Je ráno po klidné noci (hrdinové spali v hospodě), Tilly probudilo cinknutí klíče a trojí zaťukání zpoza severních dveří ve sklepě. Hráči chtějí příště dveře otevřít.\n\n**Co se líbilo:** všem obří strašidlo, Honzovi a Báře i Eliška u brány, Kubovi lapka složený jednou ranou. Báru ťukání děsí, ale půjde. Dát jim zase prostor pro bláznivé plány, trochu dojetí a pořádnou ránu mečem pro Borka.",
+     "page": "sezeni-1-strasidlo-na-sovinci"
+    },
+    "at": "2026-12-31T12:56:36Z",
+    "campaign": "ivory-toad-harbor",
+    "failed": 0,
+    "reason": "Save where to begin next time and what each player enjoyed.",
+    "result": "Changed sezeni-1-strasidlo-na-sovinci.",
+    "seq": 61,
+    "tool": "write_page"
+   }
+  ],
+  "campaign": {
+   "created": "2026-12-31T12:50:44Z",
+   "id": "ivory-toad-harbor",
+   "played": "2026-12-31T12:56:36Z",
+   "story": "stories:strasidlo-na-sovinci",
+   "summary": "Bára, Kuba a Honza (Honza hraje poprvé) přijíždějí do hospody na hradní zřícenině Sovinec, kde v noci straší. Bára hraje Tilly.",
+   "title": "Strašidlo na Sovinci"
+  },
+  "changes": [
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci",
+      "stats": {},
+      "summary": "Lehký příběh pro začátečníky, 1. úroveň, jeden večer, 2 až 4 hráči. V hradní hospodě straší a hosté utíkají. Jedno strašidlo je falešné a druhé potřebuje pomoc. Easy, level 1, in Czech.",
+      "text": "**Pro začátečníky.** Dvě až tři hodiny. Trocha strachu, trocha legrace a jeden boj ve sklepě, kterému se dá vyhnout jen\nchytře.\n\n## Co se doopravdy děje\n\nVe zřícenině Sovince má hospodu [[strasidlo-na-sovinci/dorota]]. Poslední dva týdny tu v noci řinčí řetězy a po\nchodbě chodí bílá postava. Hosté odjíždějí a hospoda krachuje.\n\nStraší pašerák [[strasidlo-na-sovinci/vendelin]] se svou partou. Ve sklepě mají schované kradené zboží a chtějí,\naby hospoda zavřela. Pod prostěradlem chodí jeho synovec Matěj, který se tmy sám bojí.\n\nJenže na Sovinci žije i skutečný duch, [[strasidlo-na-sovinci/eliska]]. Sto let byla tichá. Parta jí ale ukradla\n[[strasidlo-na-sovinci/klic]], a bez něj nemůže zamknout hradní bránu a jít konečně spát. Hledá ho a pláče.\n\n## Jak to může jít\n\nJsou to kousky, ne kroky. Použij je v pořadí, v jakém na ně hráči narazí.\n\n- **Příjezd.** Bouřka, poslední volný stůl a hosté, kteří právě s kufry utíkají ven. Dorota nabídne hrdinům nocleh, večeři\n  a 20 zlatých, když strašidlo vyženou. Mapa: [[strasidlo-na-sovinci/hospoda]].\n- **Půlnoc.** Řetězy, svíčky zhasnou, na chodbě bílá postava. Je to Matěj. Kouká mu bota. Když na něj někdo vybafne, zamotá\n  se do prostěradla a uteče do sklepa.\n- **Druhé strašidlo.** Hned potom, nebo když je někdo sám: zima, pláč a dívka, kterou je vidět skrz. Ta boty nemá. Ukazuje\n  na dveře do sklepa a opakuje „můj klíč“.\n- **Stopy.** Vosk na schodech, mokré blato od brány, v prostěradle vyšité jméno hospody. Pes Baryk na strašidlo vrtí ocasem,\n  protože Matěje zná.\n- **Sklep.** Bedny, sudy, parta hraje v kostky. Mapa: [[strasidlo-na-sovinci/sklep]].\n\n## Konce\n\nKdyž Eliška dostane klíč, zamkne bránu, usměje se a zmizí. Když hrdinové partu přemůžou, může ji Dorota předat rychtáři.\nMatěj by u ní radši zůstal pomáhat v kuchyni. Pokud se hrdinové s Vendelínem dohodnou a nechají ho jít, hospoda má klid, ale\nEliška pláče dál.\n\nCo zůstane: komu patří kradené zboží, kdo ho od Vendelína kupoval, a dveře, které Eliška zamkla a za kterými něco klepe.\n\n## Boje\n\n- Sklep: Vendelín a jeden další lapka na každého hrdinu kromě prvního. Všichni mají hodnoty [[guide:bandit]]. Matěj nebojuje.\n  Když padne Vendelín, nebo když zůstane jen jeden, ostatní se vzdají. Nechtějí nikoho zabít: poražené svážou a zamknou\n  mezi sudy.\n- Když se hráči chtějí prát dřív: ve spíži jsou krysy, jedna [[guide:giant-rat]] na hrdinu.\n- Eliška bojovat nechce a zranit ji nejde. Může ale zhasnout všechna světla nebo někoho vyděsit, když ji hrdinové poprosí.\n\nHotoví hrdinové: [[stories:heroes]].",
+      "title": "Strašidlo na Sovinci",
+      "type": "story"
+     }
+    },
+    "id": 1,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/dorota",
+      "stats": {
+       "map": {
+        "objects": null
+       }
+      },
+      "summary": "Hospodská na Sovinci. Rázná a pohostinná, strašidel se nebojí, ale bojí se, že přijde o hospodu.",
+      "text": "Mluví rychle, nalévá sama od sebe a nikoho nenechá odejít hladového. Čím víc se bojí, tím víc vaří.\n\n**Chce**, aby se hosté vrátili. Nabídne 20 zlatých a k tomu doživotní guláš.\n\n**Ví**, že to začalo před dvěma týdny, že se zrovna tehdy ztratil klíč od sklepa a že jí zmizelo prostěradlo. Ví také, že její\nbabička vídala na hradě smutnou dívku, ale ta prý nikdy nedělala hluk.\n\n**Neví**, že jí Vendelín, který sem chodí na pivo a vždycky radí hospodu prodat, lže.",
+      "title": "Dorota Hrušková",
+      "type": "npc"
+     }
+    },
+    "id": 2,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/dorota"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/eliska",
+      "stats": {
+       "map": {
+        "objects": null
+       }
+      },
+      "summary": "Skutečný duch na Sovinci, dcera dávného správce. Smutná a plachá. Hledá ukradený klíč, aby mohla zamknout bránu a usnout.",
+      "text": "Asi dvanáctiletá, v noční košili, průsvitná jako mlha. Když pláče, zamrzá voda ve sklenicích.\n\n**Chce** svůj [[strasidlo-na-sovinci/klic]]. Tatínek jí kdysi řekl, ať zamkne bránu, než půjde spát. Klíč tehdy nenašla.\nNašla ho až po smrti a nosila ho sto let, než jí ho vzali.\n\n**Mluví** málo a zapomíná slova. Na laskavost odpovídá. Na křik zmizí a vrátí se za hodinu.\n\n**Umí** projít zdí, zhasnout svíčky a ukázat, kde co leží. Věcí se sama nedotkne, proto potřebuje pomoc.",
+      "title": "Eliška",
+      "type": "npc"
+     }
+    },
+    "id": 3,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/eliska"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/hospoda",
+      "stats": {
+       "map": {
+        "kind": "location",
+        "labels": [
+         {
+          "at": "A5",
+          "text": "vchod z nádvoří"
+         },
+         {
+          "at": "F8",
+          "text": "pult"
+         },
+         {
+          "at": "N8",
+          "text": "kuchyně"
+         },
+         {
+          "at": "S8",
+          "text": "dveře do sklepa"
+         },
+         {
+          "at": "N2",
+          "text": "pokoj pro hosty"
+         },
+         {
+          "at": "R2",
+          "text": "pokoj pro hosty"
+         },
+         {
+          "at": "U2",
+          "text": "poslední pokoj"
+         }
+        ],
+        "objects": [],
+        "rows": [
+         "######################",
+         "#..........#...#...#.#",
+         "#.oo...oo..#...#...#.#",
+         "#..........##+###+##+#",
+         "+..........+.........#",
+         "#.oo...oo..#######+###",
+         "#..........#....#...##",
+         "#...oooo...+....+.=.##",
+         "#..........#.oo.#...##",
+         "######################"
+        ]
+       }
+      },
+      "summary": "Připravená mapa hradní hospody. Vlevo výčep, vpravo chodba s pokoji pro hosty, dole kuchyně, spíž a dveře do sklepa.",
+      "text": "Kamenné zdi, nízký strop, všude visí cibule. V krbu hučí vítr.\n\n- **Výčep.** Čtyři stoly, krb, za pultem [[strasidlo-na-sovinci/dorota]]. Pod pultem spí pes Baryk.\n- **Chodba.** Tady se o půlnoci zjeví bílá postava. Přichází od kuchyně a tam se taky vrací.\n- **Pokoje.** Tři. V posledním zůstal po hostech otevřený kufr.\n- **Kuchyně a spíž.** Dveře do sklepa jsou zamčené a klíč podle Doroty „někam zmizel“. Zlodějské náčiní, SO 12, nebo rameno,\n  Atletika SO 13, ale to uslyší celý sklep.",
+      "title": "Hospoda na Sovinci",
+      "type": "map"
+     }
+    },
+    "id": 4,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/hospoda"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/klic",
+      "stats": {
+       "map": {
+        "objects": null
+       }
+      },
+      "summary": "Velký stříbrný klíč od hradní brány, vždycky studený. Kdo ho drží, slyší Elišku i tehdy, když není vidět.",
+      "text": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.",
+      "title": "Eliščin klíč",
+      "type": "item"
+     }
+    },
+    "id": 5,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/klic"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/sklep",
+      "stats": {
+       "map": {
+        "kind": "location",
+        "labels": [
+         {
+          "at": "B2",
+          "text": "schody nahoru"
+         },
+         {
+          "at": "D3",
+          "text": "sudy s vínem"
+         },
+         {
+          "at": "J4",
+          "text": "stůl, lucerna a kostky"
+         },
+         {
+          "at": "O2",
+          "text": "bedny s kradeným zbožím"
+         },
+         {
+          "at": "R6",
+          "text": "tajná chodba k potoku"
+         },
+         {
+          "at": "I1",
+          "text": "zamčené dveře, za kterými něco klepe"
+         }
+        ],
+        "objects": [],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............+",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      },
+      "summary": "Připravená mapa sklepa, kde má parta schované zboží. Sudy, bedny, stůl s kostkami a tajná chodba ven.",
+      "text": "Zima, vůně vína, světlo jedné lucerny. Parta hraje v kostky a hádá se o výhru. Kdo jde potichu, Nenápadnost SO 12, překvapí ji.\n\n- **Sudy.** Kdo je za nimi, má poloviční kryt. Vyražená zátka udělá louži, ve které to klouže: Obratnost SO 12, nebo pád.\n- **Lucerna** na stole. Bez ní je tma, která vadí jen lidem.\n- **Bedny.** Hedvábí, stříbrné lžíce, tři kradené obrazy. V nejmenší leží [[strasidlo-na-sovinci/klic]].\n- **Tajná chodba** vede k potoku pod hradem. Tudy chce [[strasidlo-na-sovinci/vendelin]] utéct.\n- **Zamčené dveře** v severní zdi. Nikdo z party neví, kam vedou. Někdy na ně něco zaklepe.",
+      "title": "Sklep pod Sovincem",
+      "type": "map"
+     }
+    },
+    "id": 6,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/sklep"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": "stories:strasidlo-na-sovinci/vendelin",
+      "stats": {
+       "map": {
+        "objects": null
+       }
+      },
+      "summary": "Pašerák a zloděj, který nechává v hospodě strašit, aby měl sklep pro sebe. Veselý chlapík, dokud vyhrává.",
+      "text": "Zlatý zub, kostkovaná vesta, každého poplácává po rameni. Podvádí v kostkách, i když hraje o nic.\n\n**Chce** mít sklep ještě tři dny, než si pro zboží přijede kupec. Pak zmizí.\n\n**Nabídne** hrdinům 30 zlatých, když budou tvrdit, že strašidlo je pravé. Vsadí se s nimi o cokoli, hlavně v kostky.\n\n**V boji** se drží vzadu a křičí na ostatní. Když je zle, běží do tajné chodby. Synovce Matěje má svým způsobem rád a kvůli němu\nse vzdá. Opravdového ducha ještě neviděl a na strašidla nevěří. To se dá použít.",
+      "title": "Vendelín Kos",
+      "type": "npc"
+     }
+    },
+    "id": 7,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "strasidlo-na-sovinci/vendelin"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:44Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {
+       "end_of_session": {
+        "changed_pages": {
+         "answer": "",
+         "check": "Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?"
+        },
+        "heroes": {
+         "answer": "",
+         "check": "Do the characters' pages have the right hit points, spell slots, conditions, items and gold?"
+        },
+        "level": {
+         "answer": "",
+         "check": "Pokud v hospodě přestalo strašit, ať už jakkoli, hrdinové postupují na 2. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, že postoupí, až bude na Sovinci klid."
+        },
+        "next_time": {
+         "answer": "",
+         "check": "Does the session page say where the heroes are, what they want, what is unresolved and what happens next?"
+        }
+       },
+       "map": {
+        "objects": null
+       }
+      },
+      "summary": "Bára, Kuba a Honza (Honza hraje poprvé) přijíždějí do hospody na hradní zřícenině Sovinec, kde v noci straší. Bára hraje Tilly.",
+      "text": "Story: [[strasidlo-na-sovinci]].",
+      "title": "Strašidlo na Sovinci",
+      "type": "campaign"
+     }
+    },
+    "id": 8,
+    "scope": "ivory-toad-harbor",
+    "seq": 1,
+    "slug": "campaign"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:57Z",
+    "change": {
+     "created": {
+      "source": "stories:heroes/brannoc",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "summary": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+      "text": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "title": "Brannoc",
+      "type": "character"
+     }
+    },
+    "id": 9,
+    "scope": "ivory-toad-harbor",
+    "seq": 2,
+    "slug": "brannoc"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:58Z",
+    "change": {
+     "created": {
+      "source": "stories:heroes/brannoc",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "summary": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+      "text": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "title": "Borek",
+      "type": "character"
+     }
+    },
+    "id": 10,
+    "scope": "ivory-toad-harbor",
+    "seq": 3,
+    "slug": "borek"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:50:59Z",
+    "change": {
+     "created": {
+      "source": "stories:heroes/tilly",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "summary": "Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.",
+      "text": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.",
+      "title": "Tilly",
+      "type": "character"
+     }
+    },
+    "id": 11,
+    "scope": "ivory-toad-harbor",
+    "seq": 4,
+    "slug": "tilly"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:51:04Z",
+    "change": {
+     "summary": {
+      "from": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+      "to": "Hraje Honza (úplný začátečník). Člověk, bojovník 1. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost."
+     },
+     "text": {
+      "from": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "to": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**Hráč:** Honza, hraje poprvé. **Vzhled:** velký a plešatý. Starý spolubojovník: [[borek]]."
+     }
+    },
+    "id": 12,
+    "scope": "ivory-toad-harbor",
+    "seq": 7,
+    "slug": "brannoc"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:51:08Z",
+    "change": {
+     "summary": {
+      "from": "Level 1 human fighter with a greatsword. Retired soldier who cannot stand unfairness.",
+      "to": "Hraje Kuba. Člověk, bojovník 1. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády."
+     },
+     "text": {
+      "from": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "to": "**Hráč:** Kuba. Vysloužilý voják, starý spolubojovník [[brannoc]]a. Vzhled a minulost zatím neurčené, doplnit podle Kuby.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces."
+     }
+    },
+    "id": 13,
+    "scope": "ivory-toad-harbor",
+    "seq": 8,
+    "slug": "borek"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:51:09Z",
+    "change": {
+     "summary": {
+      "from": "Level 1 halfling rogue with a shortsword and bow. Cheerful burglar who is always hungry.",
+      "to": "Hraje Bára. Půlčice, tulačka 1. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová."
+     },
+     "text": {
+      "from": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.",
+      "to": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\n**Hráčka:** Bára, má ráda legraci a trochu se bojí strašidel. **V kapse:** kus sýra a okoralý rohlík."
+     }
+    },
+    "id": 14,
+    "scope": "ivory-toad-harbor",
+    "seq": 9,
+    "slug": "tilly"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:51:11Z",
+    "change": {
+     "text": {
+      "from": "Story: [[strasidlo-na-sovinci]].",
+      "to": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven."
+     }
+    },
+    "id": 15,
+    "scope": "ivory-toad-harbor",
+    "seq": 10,
+    "slug": "campaign"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:51:48Z",
+    "change": {
+     "text": {
+      "from": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.",
+      "to": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla."
+     }
+    },
+    "id": 16,
+    "scope": "ivory-toad-harbor",
+    "seq": 12,
+    "slug": "campaign"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:52:24Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Falešné strašidlo, asi čtrnáctiletý synovec Vendelína. Bojí se tmy. Hrdinové mu strhli prostěradlo.",
+      "text": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let. Strašil v prostěradle nataženém na koštěti, s řetězem. Baryk ho zná, protože mu nosí kůrky. Nebojuje. Radši by pomáhal Dorotě v kuchyni.\n\n**Teď (před půlnocí):** Tilly a Brannoc mu ve dveřích sklepa strhli prostěradlo (vyšité jméno hospody). Dveře do sklepa jsou otevřené, klíč od sklepa je v zámku zevnitř. Vendelín na něj zdola volá a čeká odpověď.",
+      "title": "Matěj",
+      "type": "npc"
+     }
+    },
+    "id": 17,
+    "scope": "ivory-toad-harbor",
+    "seq": 14,
+    "slug": "matej"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:52:44Z",
+    "change": {
+     "text": {
+      "from": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.",
+      "to": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala."
+     }
+    },
+    "id": 18,
+    "scope": "ivory-toad-harbor",
+    "seq": 16,
+    "slug": "campaign"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:53:09Z",
+    "change": {
+     "created": {
+      "source": "guide:bandit",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "summary": "Medium or Small Humanoid, Neutral. CR 1/8, AC 12, HP 11. Attacks: Scimitar +3, Light Crossbow +3.",
+      "text": "",
+      "title": "Lapka 1",
+      "type": "monster"
+     }
+    },
+    "id": 19,
+    "scope": "ivory-toad-harbor",
+    "seq": 18,
+    "slug": "lapka-1"
+   },
+   {
+    "action": "copy",
+    "at": "2026-12-31T12:53:09Z",
+    "change": {
+     "created": {
+      "source": "guide:bandit",
+      "stats": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "summary": "Medium or Small Humanoid, Neutral. CR 1/8, AC 12, HP 11. Attacks: Scimitar +3, Light Crossbow +3.",
+      "text": "",
+      "title": "Lapka 2",
+      "type": "monster"
+     }
+    },
+    "id": 20,
+    "scope": "ivory-toad-harbor",
+    "seq": 18,
+    "slug": "lapka-2"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:53:18Z",
+    "change": {
+     "stats": {
+      "from": {
+       "map": {
+        "objects": null
+       }
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [],
+       "hp": 11,
+       "initiative": 1,
+       "map": {
+        "objects": null
+       },
+       "max_hp": 11,
+       "proficiency": 2,
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 21,
+    "scope": "ivory-toad-harbor",
+    "seq": 20,
+    "slug": "strasidlo-na-sovinci/vendelin"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:53:19Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "frightened"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      }
+     }
+    },
+    "id": 22,
+    "scope": "ivory-toad-harbor",
+    "seq": 21,
+    "slug": "lapka-1"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:53:20Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "frightened"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      }
+     }
+    },
+    "id": 23,
+    "scope": "ivory-toad-harbor",
+    "seq": 22,
+    "slug": "lapka-2"
+   },
+   {
+    "action": "map",
+    "at": "2026-12-31T12:53:23Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "C2",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "N5",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............+",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      },
+      "summary": "Živá mapa boje s Vendelínovou partou ve sklepě pod Sovincem.",
+      "text": "",
+      "title": "Boj ve sklepě",
+      "type": "map"
+     }
+    },
+    "id": 24,
+    "scope": "ivory-toad-harbor",
+    "seq": 23,
+    "slug": "boj-ve-sklepe"
+   },
+   {
+    "action": "fight",
+    "at": "2026-12-31T12:53:25Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 0
+      },
+      "summary": "Turn order of the fight going on now.",
+      "text": "",
+      "title": "Fight",
+      "type": "fight"
+     }
+    },
+    "id": 25,
+    "scope": "ivory-toad-harbor",
+    "seq": 24,
+    "slug": "fight"
+   },
+   {
+    "action": "map",
+    "at": "2026-12-31T12:53:41Z",
+    "change": {
+     "stats": {
+      "from": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "C2",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "N5",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............+",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      },
+      "to": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "H3",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "N5",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............+",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      }
+     }
+    },
+    "id": 26,
+    "scope": "ivory-toad-harbor",
+    "seq": 25,
+    "slug": "boj-ve-sklepe"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:53:51Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "frightened"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "unconscious",
+        "prone"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 0,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      }
+     }
+    },
+    "id": 27,
+    "scope": "ivory-toad-harbor",
+    "seq": 27,
+    "slug": "lapka-1"
+   },
+   {
+    "action": "fight",
+    "at": "2026-12-31T12:53:52Z",
+    "change": {
+     "stats": {
+      "from": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 0
+      },
+      "to": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 1
+      }
+     }
+    },
+    "id": 28,
+    "scope": "ivory-toad-harbor",
+    "seq": 28,
+    "slug": "fight"
+   },
+   {
+    "action": "map",
+    "at": "2026-12-31T12:53:54Z",
+    "change": {
+     "stats": {
+      "from": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "H3",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "N5",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............+",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      },
+      "to": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "H3",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "R6",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............/",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      }
+     }
+    },
+    "id": 29,
+    "scope": "ivory-toad-harbor",
+    "seq": 29,
+    "slug": "boj-ve-sklepe"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:53:55Z",
+    "change": {
+     "text": {
+      "from": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.",
+      "to": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby."
+     }
+    },
+    "id": 30,
+    "scope": "ivory-toad-harbor",
+    "seq": 30,
+    "slug": "strasidlo-na-sovinci/klic"
+   },
+   {
+    "action": "fight",
+    "at": "2026-12-31T12:53:56Z",
+    "change": {
+     "stats": {
+      "from": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 1
+      },
+      "to": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 2
+      }
+     }
+    },
+    "id": 31,
+    "scope": "ivory-toad-harbor",
+    "seq": 31,
+    "slug": "fight"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:54:10Z",
+    "change": {
+     "text": {
+      "from": "",
+      "to": "Borek ho jen omráčil, žije."
+     }
+    },
+    "id": 32,
+    "scope": "ivory-toad-harbor",
+    "seq": 34,
+    "slug": "lapka-1"
+   },
+   {
+    "action": "fight",
+    "at": "2026-12-31T12:54:15Z",
+    "change": {
+     "stats": {
+      "from": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 2
+      },
+      "to": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 3
+      }
+     }
+    },
+    "id": 33,
+    "scope": "ivory-toad-harbor",
+    "seq": 35,
+    "slug": "fight"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:54:17Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "frightened"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "xp": 25
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [
+        "frightened",
+        "prone"
+       ],
+       "cr": 0.125,
+       "gear": "Leather Armor, Light Crossbow, Scimitar",
+       "hp": 11,
+       "hp_dice": "2d8+2",
+       "initiative": 1,
+       "kind": "Medium or Small Humanoid, Neutral",
+       "languages": "Common, Thieves’ Cant",
+       "max_hp": 11,
+       "proficiency": 2,
+       "senses": "Passive Perception 10",
+       "speed": "30 ft.",
+       "surrendered": true,
+       "xp": 25
+      }
+     }
+    },
+    "id": 34,
+    "scope": "ivory-toad-harbor",
+    "seq": 36,
+    "slug": "lapka-2"
+   },
+   {
+    "action": "fight",
+    "at": "2026-12-31T12:54:17Z",
+    "change": {
+     "stats": {
+      "from": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 3
+      },
+      "to": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 4
+      }
+     }
+    },
+    "id": 35,
+    "scope": "ivory-toad-harbor",
+    "seq": 37,
+    "slug": "fight"
+   },
+   {
+    "action": "map",
+    "at": "2026-12-31T12:54:32Z",
+    "change": {
+     "stats": {
+      "from": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "H3",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "B2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "B3",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "R6",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............/",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      },
+      "to": {
+       "map": {
+        "kind": "location",
+        "labels": [],
+        "objects": [
+         {
+          "at": "H3",
+          "number": 1,
+          "page": "borek"
+         },
+         {
+          "at": "H2",
+          "number": 2,
+          "page": "brannoc"
+         },
+         {
+          "at": "G2",
+          "number": 3,
+          "page": "tilly"
+         },
+         {
+          "at": "I4",
+          "number": 4,
+          "page": "lapka-1"
+         },
+         {
+          "at": "I5",
+          "number": 5,
+          "page": "lapka-2"
+         },
+         {
+          "at": "R6",
+          "number": 6,
+          "page": "strasidlo-na-sovinci/vendelin"
+         }
+        ],
+        "rows": [
+         "########+#########",
+         "#=......,.....oo.#",
+         "#..oo.........oo.#",
+         "#..oo....oo......#",
+         "#........oo......#",
+         "#..oo............/",
+         "#..oo.....,...oo.#",
+         "#.............oo.#",
+         "##################"
+        ]
+       }
+      }
+     }
+    },
+    "id": 36,
+    "scope": "ivory-toad-harbor",
+    "seq": 38,
+    "slug": "boj-ve-sklepe"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:54:46Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 0,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 37,
+    "scope": "ivory-toad-harbor",
+    "seq": 41,
+    "slug": "brannoc"
+   },
+   {
+    "action": "delete",
+    "at": "2026-12-31T12:54:49Z",
+    "change": {
+     "deleted": {
+      "source": null,
+      "stats": {
+       "order": [
+        {
+         "bonus": 1,
+         "initiative": 11,
+         "who": [
+          "borek"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 8,
+         "who": [
+          "strasidlo-na-sovinci/vendelin"
+         ]
+        },
+        {
+         "bonus": 3,
+         "initiative": 7,
+         "who": [
+          "tilly"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 4,
+         "who": [
+          "lapka-1",
+          "lapka-2"
+         ]
+        },
+        {
+         "bonus": 1,
+         "initiative": 3,
+         "who": [
+          "brannoc"
+         ]
+        }
+       ],
+       "round": 1,
+       "turn": 4
+      },
+      "summary": "Turn order of the fight going on now.",
+      "text": "",
+      "title": "Fight",
+      "type": "fight"
+     }
+    },
+    "id": 38,
+    "scope": "ivory-toad-harbor",
+    "seq": 42,
+    "slug": "fight"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:54:50Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [],
+       "hp": 11,
+       "initiative": 1,
+       "map": {
+        "objects": null
+       },
+       "max_hp": 11,
+       "proficiency": 2,
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        },
+        "int": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "str": {
+         "mod": 0,
+         "save": 0,
+         "score": 11
+        },
+        "wis": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        }
+       },
+       "ac": 12,
+       "attacks": [
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d6+1",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Scimitar",
+         "reach": 5
+        },
+        {
+         "bonus": 3,
+         "damage": [
+          {
+           "dice": "1d8+1",
+           "type": "piercing"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Light Crossbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "conditions": [],
+       "hp": 11,
+       "initiative": 1,
+       "map": {
+        "objects": null
+       },
+       "max_hp": 11,
+       "proficiency": 2,
+       "speed": "30 ft.",
+       "surrendered": true
+      }
+     }
+    },
+    "id": 39,
+    "scope": "ivory-toad-harbor",
+    "seq": 43,
+    "slug": "strasidlo-na-sovinci/vendelin"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:54:53Z",
+    "change": {
+     "text": {
+      "from": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.",
+      "to": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.\n\n**Půlnoc:** Boj ve sklepě skončil bez zranění hrdinů. Borek omráčil lapku 1, lapka 2 se vzdal pod stolem před obřím strašidlem (Tilly na Brannocových ramenou). Vendelín chtěl utéct s nejmenší bednou, Brannoc ho kvůli Matějovi zahanbil a on se vzdal. Bedna leží u dveří tajné chodby (R6), je otevřená a je v ní stříbrný klíč se sovou. Právě se poprvé zjevila Eliška a řekla „můj klíč“. Nevyřešeno: klíč, co s partou a zbožím, Matějova budoucnost, klepání za severními dveřmi, odměna od Doroty."
+     }
+    },
+    "id": 40,
+    "scope": "ivory-toad-harbor",
+    "seq": 44,
+    "slug": "campaign"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:54:54Z",
+    "change": {
+     "text": {
+      "from": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.",
+      "to": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.\n\n**Půlnoc:** Vendelín bednu položil. Klíč leží v otevřené bedně u dveří tajné chodby a nikdo ho ještě nevzal."
+     }
+    },
+    "id": 41,
+    "scope": "ivory-toad-harbor",
+    "seq": 45,
+    "slug": "strasidlo-na-sovinci/klic"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:55:36Z",
+    "change": {
+     "summary": {
+      "from": "Skutečný duch na Sovinci, dcera dávného správce. Smutná a plachá. Hledá ukradený klíč, aby mohla zamknout bránu a usnout.",
+      "to": "Duch dívky ze Sovince. Hrdinové s ní společně zamkli bránu a ona konečně usnula."
+     },
+     "text": {
+      "from": "Asi dvanáctiletá, v noční košili, průsvitná jako mlha. Když pláče, zamrzá voda ve sklenicích.\n\n**Chce** svůj [[strasidlo-na-sovinci/klic]]. Tatínek jí kdysi řekl, ať zamkne bránu, než půjde spát. Klíč tehdy nenašla.\nNašla ho až po smrti a nosila ho sto let, než jí ho vzali.\n\n**Mluví** málo a zapomíná slova. Na laskavost odpovídá. Na křik zmizí a vrátí se za hodinu.\n\n**Umí** projít zdí, zhasnout svíčky a ukázat, kde co leží. Věcí se sama nedotkne, proto potřebuje pomoc.",
+      "to": "Asi dvanáctiletá, v noční košili, průsvitná jako mlha. Když pláče, zamrzá voda ve sklenicích.\n\n**Chce** svůj [[strasidlo-na-sovinci/klic]]. Tatínek jí kdysi řekl, ať zamkne bránu, než půjde spát. Klíč tehdy nenašla.\nNašla ho až po smrti a nosila ho sto let, než jí ho vzali.\n\n**Mluví** málo a zapomíná slova. Na laskavost odpovídá. Na křik zmizí a vrátí se za hodinu.\n\n**Umí** projít zdí, zhasnout svíčky a ukázat, kde co leží. Věcí se sama nedotkne, proto potřebuje pomoc.\n\n**Konec:** Tilly ji vedla za ruku na nádvoří. Všichni tři hrdinové i Eliška otočili klíčem společně, popřáli jí dobrou noc a ona usnula a zmizela."
+     }
+    },
+    "id": 42,
+    "scope": "ivory-toad-harbor",
+    "seq": 46,
+    "slug": "strasidlo-na-sovinci/eliska"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:55:37Z",
+    "change": {
+     "summary": {
+      "from": "Velký stříbrný klíč od hradní brány, vždycky studený. Kdo ho drží, slyší Elišku i tehdy, když není vidět.",
+      "to": "Velký stříbrný klíč se sovou, patří teď hrdinům. Potichu cinkne, když někde blízko straší."
+     },
+     "text": {
+      "from": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.\n\n**Půlnoc:** Vendelín bednu položil. Klíč leží v otevřené bedně u dveří tajné chodby a nikdo ho ještě nevzal.",
+      "to": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.\n\n**Půlnoc:** Vendelín bednu položil. Klíč leží v otevřené bedně u dveří tajné chodby a nikdo ho ještě nevzal.\n\n**Po zamčení brány:** Klíč zůstal hrdinům. Už nestudí. Kdo z nich ho nosí, se ještě neurčilo."
+     }
+    },
+    "id": 43,
+    "scope": "ivory-toad-harbor",
+    "seq": 47,
+    "slug": "strasidlo-na-sovinci/klic"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:55:40Z",
+    "change": {
+     "text": {
+      "from": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.\n\n**Půlnoc:** Boj ve sklepě skončil bez zranění hrdinů. Borek omráčil lapku 1, lapka 2 se vzdal pod stolem před obřím strašidlem (Tilly na Brannocových ramenou). Vendelín chtěl utéct s nejmenší bednou, Brannoc ho kvůli Matějovi zahanbil a on se vzdal. Bedna leží u dveří tajné chodby (R6), je otevřená a je v ní stříbrný klíč se sovou. Právě se poprvé zjevila Eliška a řekla „můj klíč“. Nevyřešeno: klíč, co s partou a zbožím, Matějova budoucnost, klepání za severními dveřmi, odměna od Doroty.",
+      "to": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.\n\n**Půlnoc:** Boj ve sklepě skončil bez zranění hrdinů. Borek omráčil lapku 1, lapka 2 se vzdal pod stolem před obřím strašidlem (Tilly na Brannocových ramenou). Vendelín chtěl utéct s nejmenší bednou, Brannoc ho kvůli Matějovi zahanbil a on se vzdal. Bedna leží u dveří tajné chodby (R6), je otevřená a je v ní stříbrný klíč se sovou. Právě se poprvé zjevila Eliška a řekla „můj klíč“. Nevyřešeno: klíč, co s partou a zbožím, Matějova budoucnost, klepání za severními dveřmi, odměna od Doroty.\n\n**Po půlnoci:** Eliška usnula, na Sovinci je klid. Hrdinové mají nárok na 2. úroveň (postup: stories:vlci-zima/hrdinove-2-urovne), ještě neprovedeno. Dorota ještě nevyplatila 20 zl. Hráči rozhodují, co s Vendelínem, lapky, Matějem a kradeným zbožím. Za severními dveřmi sklepa něco klepe, hráči o tom ještě nevědí."
+     }
+    },
+    "id": 44,
+    "scope": "ivory-toad-harbor",
+    "seq": 48,
+    "slug": "campaign"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:55:56Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 0,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 21,
+       "hp": 20,
+       "level": 2,
+       "max_hp": 20,
+       "proficiency": 2,
+       "resources": {
+        "action_surge": 1,
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 45,
+    "scope": "ivory-toad-harbor",
+    "seq": 50,
+    "slug": "brannoc"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:55:57Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 14,
+       "hp": 12,
+       "level": 1,
+       "max_hp": 12,
+       "proficiency": 2,
+       "resources": {
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 4,
+         "score": 15
+        },
+        "dex": {
+         "mod": 1,
+         "save": 1,
+         "score": 13
+        },
+        "int": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "str": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 16,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "2d6+3",
+           "type": "slashing"
+          }
+         ],
+         "kind": "melee",
+         "name": "Greatsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          }
+         ],
+         "kind": "melee or ranged",
+         "name": "Javelin",
+         "range": [
+          30,
+          120
+         ],
+         "reach": 5
+        }
+       ],
+       "class": "fighter",
+       "conditions": [],
+       "gold": 21,
+       "hp": 20,
+       "level": 2,
+       "max_hp": 20,
+       "proficiency": 2,
+       "resources": {
+        "action_surge": 1,
+        "heroic_inspiration": 1,
+        "second_wind": 2
+       },
+       "skills": {
+        "athletics": 5,
+        "insight": 3,
+        "intimidation": 2,
+        "perception": 3
+       },
+       "species": "human",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 46,
+    "scope": "ivory-toad-harbor",
+    "seq": 51,
+    "slug": "borek"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:55:58Z",
+    "change": {
+     "stats": {
+      "from": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 8,
+       "hp": 10,
+       "level": 1,
+       "max_hp": 10,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      },
+      "to": {
+       "abilities": {
+        "cha": {
+         "mod": 0,
+         "save": 0,
+         "score": 10
+        },
+        "con": {
+         "mod": 2,
+         "save": 2,
+         "score": 14
+        },
+        "dex": {
+         "mod": 3,
+         "save": 5,
+         "score": 17
+        },
+        "int": {
+         "mod": 2,
+         "save": 4,
+         "score": 14
+        },
+        "str": {
+         "mod": -1,
+         "save": -1,
+         "score": 8
+        },
+        "wis": {
+         "mod": 1,
+         "save": 1,
+         "score": 12
+        }
+       },
+       "ac": 14,
+       "attacks": [
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "melee",
+         "name": "Shortsword",
+         "reach": 5
+        },
+        {
+         "bonus": 5,
+         "damage": [
+          {
+           "dice": "1d6+3",
+           "type": "piercing"
+          },
+          {
+           "dice": "1d6",
+           "type": "piercing",
+           "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+          }
+         ],
+         "kind": "ranged",
+         "name": "Shortbow",
+         "range": [
+          80,
+          320
+         ]
+        }
+       ],
+       "class": "rogue",
+       "conditions": [],
+       "gold": 15,
+       "hp": 17,
+       "level": 2,
+       "max_hp": 17,
+       "proficiency": 2,
+       "skills": {
+        "acrobatics": 5,
+        "deception": 2,
+        "investigation": 4,
+        "perception": 3,
+        "sleight of hand": 7,
+        "stealth": 7
+       },
+       "species": "halfling",
+       "speed": "30 ft."
+      }
+     }
+    },
+    "id": 47,
+    "scope": "ivory-toad-harbor",
+    "seq": 52,
+    "slug": "tilly"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:00Z",
+    "change": {
+     "summary": {
+      "from": "Hraje Honza (úplný začátečník). Člověk, bojovník 1. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost.",
+      "to": "Hraje Honza (začátečník). Člověk, bojovník 2. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost."
+     },
+     "text": {
+      "from": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**Hráč:** Honza, hraje poprvé. **Vzhled:** velký a plešatý. Starý spolubojovník: [[borek]].",
+      "to": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**Hráč:** Honza, hraje poprvé. **Vzhled:** velký a plešatý. Starý spolubojovník: [[borek]].\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje."
+     }
+    },
+    "id": 48,
+    "scope": "ivory-toad-harbor",
+    "seq": 53,
+    "slug": "brannoc"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:03Z",
+    "change": {
+     "summary": {
+      "from": "Hraje Kuba. Člověk, bojovník 1. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády.",
+      "to": "Hraje Kuba. Člověk, bojovník 2. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády, nejdřív řve a pak se ptá, ale děti nebije."
+     },
+     "text": {
+      "from": "**Hráč:** Kuba. Vysloužilý voják, starý spolubojovník [[brannoc]]a. Vzhled a minulost zatím neurčené, doplnit podle Kuby.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.",
+      "to": "**Hráč:** Kuba. Vysloužilý voják, starý spolubojovník [[brannoc]]a. Vzhled a minulost zatím neurčené, doplnit podle Kuby.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje."
+     }
+    },
+    "id": 49,
+    "scope": "ivory-toad-harbor",
+    "seq": 54,
+    "slug": "borek"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:05Z",
+    "change": {
+     "summary": {
+      "from": "Hraje Bára. Půlčice, tulačka 1. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová.",
+      "to": "Hraje Bára. Půlčice, tulačka 2. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová. Nosí Eliščin klíč."
+     },
+     "text": {
+      "from": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\n**Hráčka:** Bára, má ráda legraci a trochu se bojí strašidel. **V kapse:** kus sýra a okoralý rohlík.",
+      "to": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\n**Hráčka:** Bára, má ráda legraci a trochu se bojí strašidel. **V kapse:** kus sýra a okoralý rohlík.\n\n**2. úroveň:** Cunning Action: každý tah může bonusovou akcí sprintovat, odpoutat se nebo se schovat. Schovaná má na útok výhodu a tím i Sneak Attack.\n\n**Nosí:** [[strasidlo-na-sovinci/klic]]. Jeden paklíč má zlomenou špičku."
+     }
+    },
+    "id": 50,
+    "scope": "ivory-toad-harbor",
+    "seq": 55,
+    "slug": "tilly"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:07Z",
+    "change": {
+     "summary": {
+      "from": "Falešné strašidlo, asi čtrnáctiletý synovec Vendelína. Bojí se tmy. Hrdinové mu strhli prostěradlo.",
+      "to": "Vendelínův synovec, asi 14 let, bývalé falešné strašidlo. Zůstává u Doroty, pomáhá v kuchyni a venčí Baryka."
+     },
+     "text": {
+      "from": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let. Strašil v prostěradle nataženém na koštěti, s řetězem. Baryk ho zná, protože mu nosí kůrky. Nebojuje. Radši by pomáhal Dorotě v kuchyni.\n\n**Teď (před půlnocí):** Tilly a Brannoc mu ve dveřích sklepa strhli prostěradlo (vyšité jméno hospody). Dveře do sklepa jsou otevřené, klíč od sklepa je v zámku zevnitř. Vendelín na něj zdola volá a čeká odpověď.",
+      "to": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let, bojí se tmy. Dřív strašil v prostěradle na koštěti. Hrdinové ho odhalili, neublížili mu a rozhodli, že zůstane u [[strasidlo-na-sovinci/dorota]]. Vaří, venčí Baryka, jí guláš. Hrdiny má moc rád."
+     }
+    },
+    "id": 51,
+    "scope": "ivory-toad-harbor",
+    "seq": 56,
+    "slug": "matej"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:10Z",
+    "change": {
+     "summary": {
+      "from": "Pašerák a zloděj, který nechává v hospodě strašit, aby měl sklep pro sebe. Veselý chlapík, dokud vyhrává.",
+      "to": "Pašerák, který nechával v hospodě strašit. Vzdal se hrdinům, ráno ho i s oběma lapky odvede rychtář."
+     },
+     "text": {
+      "from": "Zlatý zub, kostkovaná vesta, každého poplácává po rameni. Podvádí v kostkách, i když hraje o nic.\n\n**Chce** mít sklep ještě tři dny, než si pro zboží přijede kupec. Pak zmizí.\n\n**Nabídne** hrdinům 30 zlatých, když budou tvrdit, že strašidlo je pravé. Vsadí se s nimi o cokoli, hlavně v kostky.\n\n**V boji** se drží vzadu a křičí na ostatní. Když je zle, běží do tajné chodby. Synovce Matěje má svým způsobem rád a kvůli němu\nse vzdá. Opravdového ducha ještě neviděl a na strašidla nevěří. To se dá použít.",
+      "to": "Zlatý zub, kostkovaná vesta, každého poplácává po rameni. Podvádí v kostkách, i když hraje o nic.\n\n**Chce** mít sklep ještě tři dny, než si pro zboží přijede kupec. Pak zmizí.\n\n**Nabídne** hrdinům 30 zlatých, když budou tvrdit, že strašidlo je pravé. Vsadí se s nimi o cokoli, hlavně v kostky.\n\n**V boji** se drží vzadu a křičí na ostatní. Když je zle, běží do tajné chodby. Synovce Matěje má svým způsobem rád a kvůli němu\nse vzdá. Opravdového ducha ještě neviděl a na strašidla nevěří. To se dá použít.\n\n**Teď:** Vzdal se, když ho Brannoc zahanbil kvůli Matějovi. Sedí svázaný s oběma lapky, ráno jde k rychtáři i s kradeným zbožím. Prozradil, že za tři dny si měl pro zboží přijet kupec. Jeho jméno hrdinům neřekl."
+     }
+    },
+    "id": 52,
+    "scope": "ivory-toad-harbor",
+    "seq": 57,
+    "slug": "strasidlo-na-sovinci/vendelin"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:12Z",
+    "change": {
+     "summary": {
+      "from": "Hospodská na Sovinci. Rázná a pohostinná, strašidel se nebojí, ale bojí se, že přijde o hospodu.",
+      "to": "Hospodská na Sovinci. Hrdinům zaplatila, dluží jim doživotní guláš a ujala se Matěje."
+     },
+     "text": {
+      "from": "Mluví rychle, nalévá sama od sebe a nikoho nenechá odejít hladového. Čím víc se bojí, tím víc vaří.\n\n**Chce**, aby se hosté vrátili. Nabídne 20 zlatých a k tomu doživotní guláš.\n\n**Ví**, že to začalo před dvěma týdny, že se zrovna tehdy ztratil klíč od sklepa a že jí zmizelo prostěradlo. Ví také, že její\nbabička vídala na hradě smutnou dívku, ale ta prý nikdy nedělala hluk.\n\n**Neví**, že jí Vendelín, který sem chodí na pivo a vždycky radí hospodu prodat, lže.",
+      "to": "Mluví rychle, nalévá sama od sebe a nikoho nenechá odejít hladového. Čím víc se bojí, tím víc vaří.\n\n**Chce**, aby se hosté vrátili. Nabídne 20 zlatých a k tomu doživotní guláš.\n\n**Ví**, že to začalo před dvěma týdny, že se zrovna tehdy ztratil klíč od sklepa a že jí zmizelo prostěradlo. Ví také, že její\nbabička vídala na hradě smutnou dívku, ale ta prý nikdy nedělala hluk.\n\n**Neví**, že jí Vendelín, který sem chodí na pivo a vždycky radí hospodu prodat, lže.\n\n**Teď:** Vyplatila hrdinům odměnu (každému 7 zl), viděla Elišku a ujala se [[matej]]e. Hrdinové u ní mají doživotní guláš a nocleh."
+     }
+    },
+    "id": 53,
+    "scope": "ivory-toad-harbor",
+    "seq": 58,
+    "slug": "strasidlo-na-sovinci/dorota"
+   },
+   {
+    "action": "create",
+    "at": "2026-12-31T12:56:17Z",
+    "change": {
+     "created": {
+      "source": null,
+      "stats": {},
+      "summary": "Hrdinové odhalili falešné strašidlo, porazili Vendelínovu partu a pomohli duchu Elišce usnout. Skončilo to klepáním za zamčenými dveřmi ve sklepě.",
+      "text": "**Co se stalo:** [[tilly]], [[brannoc]] a [[borek]] odhalili [[matej]]e v prostěradle, vtrhli do sklepa (Tilly na Brannocových ramenou jako obří strašidlo) a [[strasidlo-na-sovinci/vendelin]] se vzdal. S [[strasidlo-na-sovinci/eliska]] společně zamkli bránu a ona usnula. Matěj zůstal u [[strasidlo-na-sovinci/dorota]], parta jde ráno k rychtáři i s kradeným zbožím.\n\n**Mají:** každý 7 zl odměny, doživotní guláš, Tilly nosí [[strasidlo-na-sovinci/klic]].\n\n**Nevyřešeno:** Kdo je kupec, který si za tři dny přijede pro kradené zboží. Co klepe za zamčenými dveřmi v severní zdi sklepa: klíč u nich poprvé cinkl a z druhé strany se ozvalo trojí zaklepání.\n\n**Kde jsou:** v noci v hospodě na Sovinci, právě slyšeli klepání.\n\n**Co dál:** Buď otevřou dveře (co je za nimi, si vymysli), nebo počkají na kupce. Hrdinové jsou na 2. úrovni. Pro ni se hodí i příběh stories:vlci-zima.",
+      "title": "Sezení 1: Strašidlo na Sovinci",
+      "type": "session"
+     }
+    },
+    "id": 54,
+    "scope": "ivory-toad-harbor",
+    "seq": 59,
+    "slug": "sezeni-1-strasidlo-na-sovinci"
+   },
+   {
+    "action": "stats",
+    "at": "2026-12-31T12:56:19Z",
+    "change": {
+     "stats": {
+      "from": {
+       "end_of_session": {
+        "changed_pages": {
+         "answer": "",
+         "check": "Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?"
+        },
+        "heroes": {
+         "answer": "",
+         "check": "Do the characters' pages have the right hit points, spell slots, conditions, items and gold?"
+        },
+        "level": {
+         "answer": "",
+         "check": "Pokud v hospodě přestalo strašit, ať už jakkoli, hrdinové postupují na 2. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, že postoupí, až bude na Sovinci klid."
+        },
+        "next_time": {
+         "answer": "",
+         "check": "Does the session page say where the heroes are, what they want, what is unresolved and what happens next?"
+        }
+       },
+       "map": {
+        "objects": null
+       }
+      },
+      "to": {
+       "end_of_session": {
+        "changed_pages": {
+         "answer": "Sezení 1: Eliška, klíč, Vendelín, Matěj a Dorota upraveni.",
+         "check": "Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?"
+        },
+        "heroes": {
+         "answer": "Sezení 1: životy, zlato, schopnosti a klíč zapsány.",
+         "check": "Do the characters' pages have the right hit points, spell slots, conditions, items and gold?"
+        },
+        "level": {
+         "answer": "Sezení 1: všichni na 2. úrovni, hráčům řečeno.",
+         "check": "Pokud v hospodě přestalo strašit, ať už jakkoli, hrdinové postupují na 2. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, že postoupí, až bude na Sovinci klid."
+        },
+        "next_time": {
+         "answer": "Sezení 1: ano, klepání za dveřmi ve sklepě a kupec za tři dny.",
+         "check": "Does the session page say where the heroes are, what they want, what is unresolved and what happens next?"
+        }
+       },
+       "map": {
+        "objects": null
+       }
+      }
+     }
+    },
+    "id": 55,
+    "scope": "ivory-toad-harbor",
+    "seq": 60,
+    "slug": "campaign"
+   },
+   {
+    "action": "change",
+    "at": "2026-12-31T12:56:36Z",
+    "change": {
+     "text": {
+      "from": "**Co se stalo:** [[tilly]], [[brannoc]] a [[borek]] odhalili [[matej]]e v prostěradle, vtrhli do sklepa (Tilly na Brannocových ramenou jako obří strašidlo) a [[strasidlo-na-sovinci/vendelin]] se vzdal. S [[strasidlo-na-sovinci/eliska]] společně zamkli bránu a ona usnula. Matěj zůstal u [[strasidlo-na-sovinci/dorota]], parta jde ráno k rychtáři i s kradeným zbožím.\n\n**Mají:** každý 7 zl odměny, doživotní guláš, Tilly nosí [[strasidlo-na-sovinci/klic]].\n\n**Nevyřešeno:** Kdo je kupec, který si za tři dny přijede pro kradené zboží. Co klepe za zamčenými dveřmi v severní zdi sklepa: klíč u nich poprvé cinkl a z druhé strany se ozvalo trojí zaklepání.\n\n**Kde jsou:** v noci v hospodě na Sovinci, právě slyšeli klepání.\n\n**Co dál:** Buď otevřou dveře (co je za nimi, si vymysli), nebo počkají na kupce. Hrdinové jsou na 2. úrovni. Pro ni se hodí i příběh stories:vlci-zima.",
+      "to": "**Co se stalo:** [[tilly]], [[brannoc]] a [[borek]] odhalili [[matej]]e v prostěradle, vtrhli do sklepa (Tilly na Brannocových ramenou jako obří strašidlo) a [[strasidlo-na-sovinci/vendelin]] se vzdal. S [[strasidlo-na-sovinci/eliska]] společně zamkli bránu a ona usnula. Matěj zůstal u [[strasidlo-na-sovinci/dorota]], parta jde ráno k rychtáři i s kradeným zbožím.\n\n**Mají:** každý 7 zl odměny, doživotní guláš, Tilly nosí [[strasidlo-na-sovinci/klic]].\n\n**Nevyřešeno:** Kdo je kupec, který si za tři dny přijede pro kradené zboží. Co klepe za zamčenými dveřmi v severní zdi sklepa: klíč u nich poprvé cinkl a z druhé strany se ozvalo trojí zaklepání.\n\n**Kde jsou:** v noci v hospodě na Sovinci, právě slyšeli klepání.\n\n**Co dál:** Buď otevřou dveře (co je za nimi, si vymysli), nebo počkají na kupce. Hrdinové jsou na 2. úrovni. Pro ni se hodí i příběh stories:vlci-zima.\n\n**Příště začít tady:** Je ráno po klidné noci (hrdinové spali v hospodě), Tilly probudilo cinknutí klíče a trojí zaťukání zpoza severních dveří ve sklepě. Hráči chtějí příště dveře otevřít.\n\n**Co se líbilo:** všem obří strašidlo, Honzovi a Báře i Eliška u brány, Kubovi lapka složený jednou ranou. Báru ťukání děsí, ale půjde. Dát jim zase prostor pro bláznivé plány, trochu dojetí a pořádnou ránu mečem pro Borka."
+     }
+    },
+    "id": 56,
+    "scope": "ivory-toad-harbor",
+    "seq": 61,
+    "slug": "sezeni-1-strasidlo-na-sovinci"
+   }
+  ],
+  "pages": [
+   {
+    "body": "",
+    "deleted": 0,
+    "id": 1497,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "boj-ve-sklepe",
+    "source": null,
+    "stats": {
+     "map": {
+      "kind": "location",
+      "labels": [],
+      "objects": [
+       {
+        "at": "H3",
+        "number": 1,
+        "page": "borek"
+       },
+       {
+        "at": "H2",
+        "number": 2,
+        "page": "brannoc"
+       },
+       {
+        "at": "G2",
+        "number": 3,
+        "page": "tilly"
+       },
+       {
+        "at": "I4",
+        "number": 4,
+        "page": "lapka-1"
+       },
+       {
+        "at": "I5",
+        "number": 5,
+        "page": "lapka-2"
+       },
+       {
+        "at": "R6",
+        "number": 6,
+        "page": "strasidlo-na-sovinci/vendelin"
+       }
+      ],
+      "rows": [
+       "########+#########",
+       "#=......,.....oo.#",
+       "#..oo.........oo.#",
+       "#..oo....oo......#",
+       "#........oo......#",
+       "#..oo............/",
+       "#..oo.....,...oo.#",
+       "#.............oo.#",
+       "##################"
+      ]
+     }
+    },
+    "summary": "Živá mapa boje s Vendelínovou partou ve sklepě pod Sovincem.",
+    "title": "Boj ve sklepě",
+    "type": "map",
+    "updated": "2026-12-31T12:54:32Z"
+   },
+   {
+    "body": "**Hráč:** Kuba. Vysloužilý voják, starý spolubojovník [[brannoc]]a. Vzhled a minulost zatím neurčené, doplnit podle Kuby.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje.",
+    "deleted": 0,
+    "id": 1492,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "borek",
+    "source": "stories:heroes/brannoc",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 2,
+       "save": 4,
+       "score": 15
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 13
+      },
+      "int": {
+       "mod": -1,
+       "save": -1,
+       "score": 8
+      },
+      "str": {
+       "mod": 3,
+       "save": 5,
+       "score": 17
+      },
+      "wis": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      }
+     },
+     "ac": 16,
+     "attacks": [
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "2d6+3",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Greatsword",
+       "reach": 5
+      },
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        }
+       ],
+       "kind": "melee or ranged",
+       "name": "Javelin",
+       "range": [
+        30,
+        120
+       ],
+       "reach": 5
+      }
+     ],
+     "class": "fighter",
+     "conditions": [],
+     "gold": 21,
+     "hp": 20,
+     "level": 2,
+     "max_hp": 20,
+     "proficiency": 2,
+     "resources": {
+      "action_surge": 1,
+      "heroic_inspiration": 1,
+      "second_wind": 2
+     },
+     "skills": {
+      "athletics": 5,
+      "insight": 3,
+      "intimidation": 2,
+      "perception": 3
+     },
+     "species": "human",
+     "speed": "30 ft."
+    },
+    "summary": "Hraje Kuba. Člověk, bojovník 2. úrovně s obrovským mečem. Starý spolubojovník Brannoca z armády, nejdřív řve a pak se ptá, ale děti nebije.",
+    "title": "Borek",
+    "type": "character",
+    "updated": "2026-12-31T12:56:03Z"
+   },
+   {
+    "body": "Left the army after an order he refused. Sends most of his money to the family of a friend who followed it.\n\n- **Second Wind**, twice per long rest: as a Bonus Action, regain 1d10 + 1 hit points.\n- **Great Weapon Fighting**: treat a 1 or 2 on the greatsword's damage dice as a 3.\n- **Graze**: when a greatsword attack misses, the target still takes 3 slashing damage.\n- **Savage Attacker**: once per turn, roll the weapon's damage dice twice and use either result.\n- **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.\n- Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.\n\n**Hráč:** Honza, hraje poprvé. **Vzhled:** velký a plešatý. Starý spolubojovník: [[borek]].\n\n**2. úroveň:** Action Surge: jednou za krátký nebo dlouhý odpočinek akce navíc. Tactical Mind: při nezdařeném ověření vlastnosti může utratit Second Wind a přičíst 1k10; když to nestačí, použití se nespotřebuje.",
+    "deleted": 0,
+    "id": 1491,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "brannoc",
+    "source": "stories:heroes/brannoc",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 2,
+       "save": 4,
+       "score": 15
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 13
+      },
+      "int": {
+       "mod": -1,
+       "save": -1,
+       "score": 8
+      },
+      "str": {
+       "mod": 3,
+       "save": 5,
+       "score": 17
+      },
+      "wis": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      }
+     },
+     "ac": 16,
+     "attacks": [
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "2d6+3",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Greatsword",
+       "reach": 5
+      },
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        }
+       ],
+       "kind": "melee or ranged",
+       "name": "Javelin",
+       "range": [
+        30,
+        120
+       ],
+       "reach": 5
+      }
+     ],
+     "class": "fighter",
+     "conditions": [],
+     "gold": 21,
+     "hp": 20,
+     "level": 2,
+     "max_hp": 20,
+     "proficiency": 2,
+     "resources": {
+      "action_surge": 1,
+      "heroic_inspiration": 1,
+      "second_wind": 2
+     },
+     "skills": {
+      "athletics": 5,
+      "insight": 3,
+      "intimidation": 2,
+      "perception": 3
+     },
+     "species": "human",
+     "speed": "30 ft."
+    },
+    "summary": "Hraje Honza (začátečník). Člověk, bojovník 2. úrovně s obrovským mečem. Velký plešatý vysloužilý voják, nesnáší nespravedlnost.",
+    "title": "Brannoc",
+    "type": "character",
+    "updated": "2026-12-31T12:56:00Z"
+   },
+   {
+    "body": "Story: [[strasidlo-na-sovinci]].\n\n**Hrdinové:** [[tilly]] (Bára), [[brannoc]] (Honza, začátečník), [[borek]] (Kuba). Hrajeme česky, tykáme si, chat na telefonu, takže krátce. Nikdo neumí léčit ani kouzlit. Ve sklepě: Vendelín + 2 lapkové.\n\n**Stav:** Začátek. Hrdinové právě vcházejí za bouřky do hospody, hosté utíkají ven.\n\n**23:00:** Hrdinové přijali Dorotinu nabídku (20 zl, nocleh, guláš doživotně). Kupec s ženou odjeli, v posledním pokoji nechali druhý kufr. Kupec: bílé, vysoké, řetězy, svíčky zhasly, vždy o půlnoci. Tilly se skamarádila s Barykem (půl knedlíku). Brannoc a Borek v chodbě našli blátivé stopy bot ke dveřím na konci (za nimi schodiště a zamčený sklep). Jejich zbroj řinčela: parta ve sklepě ví, že nahoře někdo chodí, a ztichla.\n\n**Asi 23:30:** Matěj ([[matej]]) odhalen, Borek ho neuhodil. Tilly zkusila napodobit jeho hlas, nevyšlo to. Vendelín a 2 lapkové ve sklepě vědí, že nahoře někdo je, mají tasené zbraně (nejsou překvapení) a začínají stěhovat bedny k tajné chodbě. Hrdinové stojí nahoře u otevřených dveří do sklepa. Vendelín nabízí, že se domluví. Eliška se zatím neukázala.\n\n**Půlnoc:** Boj ve sklepě skončil bez zranění hrdinů. Borek omráčil lapku 1, lapka 2 se vzdal pod stolem před obřím strašidlem (Tilly na Brannocových ramenou). Vendelín chtěl utéct s nejmenší bednou, Brannoc ho kvůli Matějovi zahanbil a on se vzdal. Bedna leží u dveří tajné chodby (R6), je otevřená a je v ní stříbrný klíč se sovou. Právě se poprvé zjevila Eliška a řekla „můj klíč“. Nevyřešeno: klíč, co s partou a zbožím, Matějova budoucnost, klepání za severními dveřmi, odměna od Doroty.\n\n**Po půlnoci:** Eliška usnula, na Sovinci je klid. Hrdinové mají nárok na 2. úroveň (postup: stories:vlci-zima/hrdinove-2-urovne), ještě neprovedeno. Dorota ještě nevyplatila 20 zl. Hráči rozhodují, co s Vendelínem, lapky, Matějem a kradeným zbožím. Za severními dveřmi sklepa něco klepe, hráči o tom ještě nevědí.",
+    "deleted": 0,
+    "id": 1490,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "campaign",
+    "source": null,
+    "stats": {
+     "end_of_session": {
+      "changed_pages": {
+       "answer": "Sezení 1: Eliška, klíč, Vendelín, Matěj a Dorota upraveni.",
+       "check": "Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?"
+      },
+      "heroes": {
+       "answer": "Sezení 1: životy, zlato, schopnosti a klíč zapsány.",
+       "check": "Do the characters' pages have the right hit points, spell slots, conditions, items and gold?"
+      },
+      "level": {
+       "answer": "Sezení 1: všichni na 2. úrovni, hráčům řečeno.",
+       "check": "Pokud v hospodě přestalo strašit, ať už jakkoli, hrdinové postupují na 2. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, že postoupí, až bude na Sovinci klid."
+      },
+      "next_time": {
+       "answer": "Sezení 1: ano, klepání za dveřmi ve sklepě a kupec za tři dny.",
+       "check": "Does the session page say where the heroes are, what they want, what is unresolved and what happens next?"
+      }
+     },
+     "map": {
+      "objects": null
+     }
+    },
+    "summary": "Bára, Kuba a Honza (Honza hraje poprvé) přijíždějí do hospody na hradní zřícenině Sovinec, kde v noci straší. Bára hraje Tilly.",
+    "title": "Strašidlo na Sovinci",
+    "type": "campaign",
+    "updated": "2026-12-31T12:56:19Z"
+   },
+   {
+    "body": "",
+    "deleted": 1,
+    "id": 1498,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "fight",
+    "source": null,
+    "stats": {
+     "order": [
+      {
+       "bonus": 1,
+       "initiative": 11,
+       "who": [
+        "borek"
+       ]
+      },
+      {
+       "bonus": 1,
+       "initiative": 8,
+       "who": [
+        "strasidlo-na-sovinci/vendelin"
+       ]
+      },
+      {
+       "bonus": 3,
+       "initiative": 7,
+       "who": [
+        "tilly"
+       ]
+      },
+      {
+       "bonus": 1,
+       "initiative": 4,
+       "who": [
+        "lapka-1",
+        "lapka-2"
+       ]
+      },
+      {
+       "bonus": 1,
+       "initiative": 3,
+       "who": [
+        "brannoc"
+       ]
+      }
+     ],
+     "round": 1,
+     "turn": 4
+    },
+    "summary": "Turn order of the fight going on now.",
+    "title": "Fight",
+    "type": "fight",
+    "updated": "2026-12-31T12:54:17Z"
+   },
+   {
+    "body": "Borek ho jen omráčil, žije.",
+    "deleted": 0,
+    "id": 1495,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "lapka-1",
+    "source": "guide:bandit",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "int": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "str": {
+       "mod": 0,
+       "save": 0,
+       "score": 11
+      },
+      "wis": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      }
+     },
+     "ac": 12,
+     "attacks": [
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d6+1",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Scimitar",
+       "reach": 5
+      },
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d8+1",
+         "type": "piercing"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Light Crossbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "conditions": [
+      "unconscious",
+      "prone"
+     ],
+     "cr": 0.125,
+     "gear": "Leather Armor, Light Crossbow, Scimitar",
+     "hp": 0,
+     "hp_dice": "2d8+2",
+     "initiative": 1,
+     "kind": "Medium or Small Humanoid, Neutral",
+     "languages": "Common, Thieves’ Cant",
+     "max_hp": 11,
+     "proficiency": 2,
+     "senses": "Passive Perception 10",
+     "speed": "30 ft.",
+     "xp": 25
+    },
+    "summary": "Medium or Small Humanoid, Neutral. CR 1/8, AC 12, HP 11. Attacks: Scimitar +3, Light Crossbow +3.",
+    "title": "Lapka 1",
+    "type": "monster",
+    "updated": "2026-12-31T12:54:10Z"
+   },
+   {
+    "body": "",
+    "deleted": 0,
+    "id": 1496,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "lapka-2",
+    "source": "guide:bandit",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "int": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "str": {
+       "mod": 0,
+       "save": 0,
+       "score": 11
+      },
+      "wis": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      }
+     },
+     "ac": 12,
+     "attacks": [
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d6+1",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Scimitar",
+       "reach": 5
+      },
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d8+1",
+         "type": "piercing"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Light Crossbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "conditions": [
+      "frightened",
+      "prone"
+     ],
+     "cr": 0.125,
+     "gear": "Leather Armor, Light Crossbow, Scimitar",
+     "hp": 11,
+     "hp_dice": "2d8+2",
+     "initiative": 1,
+     "kind": "Medium or Small Humanoid, Neutral",
+     "languages": "Common, Thieves’ Cant",
+     "max_hp": 11,
+     "proficiency": 2,
+     "senses": "Passive Perception 10",
+     "speed": "30 ft.",
+     "surrendered": true,
+     "xp": 25
+    },
+    "summary": "Medium or Small Humanoid, Neutral. CR 1/8, AC 12, HP 11. Attacks: Scimitar +3, Light Crossbow +3.",
+    "title": "Lapka 2",
+    "type": "monster",
+    "updated": "2026-12-31T12:54:17Z"
+   },
+   {
+    "body": "Synovec [[strasidlo-na-sovinci/vendelin]]a. Hubený, pihovatý, asi 14 let, bojí se tmy. Dřív strašil v prostěradle na koštěti. Hrdinové ho odhalili, neublížili mu a rozhodli, že zůstane u [[strasidlo-na-sovinci/dorota]]. Vaří, venčí Baryka, jí guláš. Hrdiny má moc rád.",
+    "deleted": 0,
+    "id": 1494,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "matej",
+    "source": null,
+    "stats": {},
+    "summary": "Vendelínův synovec, asi 14 let, bývalé falešné strašidlo. Zůstává u Doroty, pomáhá v kuchyni a venčí Baryka.",
+    "title": "Matěj",
+    "type": "npc",
+    "updated": "2026-12-31T12:56:07Z"
+   },
+   {
+    "body": "**Co se stalo:** [[tilly]], [[brannoc]] a [[borek]] odhalili [[matej]]e v prostěradle, vtrhli do sklepa (Tilly na Brannocových ramenou jako obří strašidlo) a [[strasidlo-na-sovinci/vendelin]] se vzdal. S [[strasidlo-na-sovinci/eliska]] společně zamkli bránu a ona usnula. Matěj zůstal u [[strasidlo-na-sovinci/dorota]], parta jde ráno k rychtáři i s kradeným zbožím.\n\n**Mají:** každý 7 zl odměny, doživotní guláš, Tilly nosí [[strasidlo-na-sovinci/klic]].\n\n**Nevyřešeno:** Kdo je kupec, který si za tři dny přijede pro kradené zboží. Co klepe za zamčenými dveřmi v severní zdi sklepa: klíč u nich poprvé cinkl a z druhé strany se ozvalo trojí zaklepání.\n\n**Kde jsou:** v noci v hospodě na Sovinci, právě slyšeli klepání.\n\n**Co dál:** Buď otevřou dveře (co je za nimi, si vymysli), nebo počkají na kupce. Hrdinové jsou na 2. úrovni. Pro ni se hodí i příběh stories:vlci-zima.\n\n**Příště začít tady:** Je ráno po klidné noci (hrdinové spali v hospodě), Tilly probudilo cinknutí klíče a trojí zaťukání zpoza severních dveří ve sklepě. Hráči chtějí příště dveře otevřít.\n\n**Co se líbilo:** všem obří strašidlo, Honzovi a Báře i Eliška u brány, Kubovi lapka složený jednou ranou. Báru ťukání děsí, ale půjde. Dát jim zase prostor pro bláznivé plány, trochu dojetí a pořádnou ránu mečem pro Borka.",
+    "deleted": 0,
+    "id": 1499,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "sezeni-1-strasidlo-na-sovinci",
+    "source": null,
+    "stats": {},
+    "summary": "Hrdinové odhalili falešné strašidlo, porazili Vendelínovu partu a pomohli duchu Elišce usnout. Skončilo to klepáním za zamčenými dveřmi ve sklepě.",
+    "title": "Sezení 1: Strašidlo na Sovinci",
+    "type": "session",
+    "updated": "2026-12-31T12:56:36Z"
+   },
+   {
+    "body": "**Pro začátečníky.** Dvě až tři hodiny. Trocha strachu, trocha legrace a jeden boj ve sklepě, kterému se dá vyhnout jen\nchytře.\n\n## Co se doopravdy děje\n\nVe zřícenině Sovince má hospodu [[strasidlo-na-sovinci/dorota]]. Poslední dva týdny tu v noci řinčí řetězy a po\nchodbě chodí bílá postava. Hosté odjíždějí a hospoda krachuje.\n\nStraší pašerák [[strasidlo-na-sovinci/vendelin]] se svou partou. Ve sklepě mají schované kradené zboží a chtějí,\naby hospoda zavřela. Pod prostěradlem chodí jeho synovec Matěj, který se tmy sám bojí.\n\nJenže na Sovinci žije i skutečný duch, [[strasidlo-na-sovinci/eliska]]. Sto let byla tichá. Parta jí ale ukradla\n[[strasidlo-na-sovinci/klic]], a bez něj nemůže zamknout hradní bránu a jít konečně spát. Hledá ho a pláče.\n\n## Jak to může jít\n\nJsou to kousky, ne kroky. Použij je v pořadí, v jakém na ně hráči narazí.\n\n- **Příjezd.** Bouřka, poslední volný stůl a hosté, kteří právě s kufry utíkají ven. Dorota nabídne hrdinům nocleh, večeři\n  a 20 zlatých, když strašidlo vyženou. Mapa: [[strasidlo-na-sovinci/hospoda]].\n- **Půlnoc.** Řetězy, svíčky zhasnou, na chodbě bílá postava. Je to Matěj. Kouká mu bota. Když na něj někdo vybafne, zamotá\n  se do prostěradla a uteče do sklepa.\n- **Druhé strašidlo.** Hned potom, nebo když je někdo sám: zima, pláč a dívka, kterou je vidět skrz. Ta boty nemá. Ukazuje\n  na dveře do sklepa a opakuje „můj klíč“.\n- **Stopy.** Vosk na schodech, mokré blato od brány, v prostěradle vyšité jméno hospody. Pes Baryk na strašidlo vrtí ocasem,\n  protože Matěje zná.\n- **Sklep.** Bedny, sudy, parta hraje v kostky. Mapa: [[strasidlo-na-sovinci/sklep]].\n\n## Konce\n\nKdyž Eliška dostane klíč, zamkne bránu, usměje se a zmizí. Když hrdinové partu přemůžou, může ji Dorota předat rychtáři.\nMatěj by u ní radši zůstal pomáhat v kuchyni. Pokud se hrdinové s Vendelínem dohodnou a nechají ho jít, hospoda má klid, ale\nEliška pláče dál.\n\nCo zůstane: komu patří kradené zboží, kdo ho od Vendelína kupoval, a dveře, které Eliška zamkla a za kterými něco klepe.\n\n## Boje\n\n- Sklep: Vendelín a jeden další lapka na každého hrdinu kromě prvního. Všichni mají hodnoty [[guide:bandit]]. Matěj nebojuje.\n  Když padne Vendelín, nebo když zůstane jen jeden, ostatní se vzdají. Nechtějí nikoho zabít: poražené svážou a zamknou\n  mezi sudy.\n- Když se hráči chtějí prát dřív: ve spíži jsou krysy, jedna [[guide:giant-rat]] na hrdinu.\n- Eliška bojovat nechce a zranit ji nejde. Může ale zhasnout všechna světla nebo někoho vyděsit, když ji hrdinové poprosí.\n\nHotoví hrdinové: [[stories:heroes]].",
+    "deleted": 0,
+    "id": 1483,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci",
+    "source": "stories:strasidlo-na-sovinci",
+    "stats": {},
+    "summary": "Lehký příběh pro začátečníky, 1. úroveň, jeden večer, 2 až 4 hráči. V hradní hospodě straší a hosté utíkají. Jedno strašidlo je falešné a druhé potřebuje pomoc. Easy, level 1, in Czech.",
+    "title": "Strašidlo na Sovinci",
+    "type": "story",
+    "updated": "2026-12-31T12:50:44Z"
+   },
+   {
+    "body": "Mluví rychle, nalévá sama od sebe a nikoho nenechá odejít hladového. Čím víc se bojí, tím víc vaří.\n\n**Chce**, aby se hosté vrátili. Nabídne 20 zlatých a k tomu doživotní guláš.\n\n**Ví**, že to začalo před dvěma týdny, že se zrovna tehdy ztratil klíč od sklepa a že jí zmizelo prostěradlo. Ví také, že její\nbabička vídala na hradě smutnou dívku, ale ta prý nikdy nedělala hluk.\n\n**Neví**, že jí Vendelín, který sem chodí na pivo a vždycky radí hospodu prodat, lže.\n\n**Teď:** Vyplatila hrdinům odměnu (každému 7 zl), viděla Elišku a ujala se [[matej]]e. Hrdinové u ní mají doživotní guláš a nocleh.",
+    "deleted": 0,
+    "id": 1484,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/dorota",
+    "source": "stories:strasidlo-na-sovinci/dorota",
+    "stats": {
+     "map": {
+      "objects": null
+     }
+    },
+    "summary": "Hospodská na Sovinci. Hrdinům zaplatila, dluží jim doživotní guláš a ujala se Matěje.",
+    "title": "Dorota Hrušková",
+    "type": "npc",
+    "updated": "2026-12-31T12:56:12Z"
+   },
+   {
+    "body": "Asi dvanáctiletá, v noční košili, průsvitná jako mlha. Když pláče, zamrzá voda ve sklenicích.\n\n**Chce** svůj [[strasidlo-na-sovinci/klic]]. Tatínek jí kdysi řekl, ať zamkne bránu, než půjde spát. Klíč tehdy nenašla.\nNašla ho až po smrti a nosila ho sto let, než jí ho vzali.\n\n**Mluví** málo a zapomíná slova. Na laskavost odpovídá. Na křik zmizí a vrátí se za hodinu.\n\n**Umí** projít zdí, zhasnout svíčky a ukázat, kde co leží. Věcí se sama nedotkne, proto potřebuje pomoc.\n\n**Konec:** Tilly ji vedla za ruku na nádvoří. Všichni tři hrdinové i Eliška otočili klíčem společně, popřáli jí dobrou noc a ona usnula a zmizela.",
+    "deleted": 0,
+    "id": 1485,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/eliska",
+    "source": "stories:strasidlo-na-sovinci/eliska",
+    "stats": {
+     "map": {
+      "objects": null
+     }
+    },
+    "summary": "Duch dívky ze Sovince. Hrdinové s ní společně zamkli bránu a ona konečně usnula.",
+    "title": "Eliška",
+    "type": "npc",
+    "updated": "2026-12-31T12:55:36Z"
+   },
+   {
+    "body": "Kamenné zdi, nízký strop, všude visí cibule. V krbu hučí vítr.\n\n- **Výčep.** Čtyři stoly, krb, za pultem [[strasidlo-na-sovinci/dorota]]. Pod pultem spí pes Baryk.\n- **Chodba.** Tady se o půlnoci zjeví bílá postava. Přichází od kuchyně a tam se taky vrací.\n- **Pokoje.** Tři. V posledním zůstal po hostech otevřený kufr.\n- **Kuchyně a spíž.** Dveře do sklepa jsou zamčené a klíč podle Doroty „někam zmizel“. Zlodějské náčiní, SO 12, nebo rameno,\n  Atletika SO 13, ale to uslyší celý sklep.",
+    "deleted": 0,
+    "id": 1486,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/hospoda",
+    "source": "stories:strasidlo-na-sovinci/hospoda",
+    "stats": {
+     "map": {
+      "kind": "location",
+      "labels": [
+       {
+        "at": "A5",
+        "text": "vchod z nádvoří"
+       },
+       {
+        "at": "F8",
+        "text": "pult"
+       },
+       {
+        "at": "N8",
+        "text": "kuchyně"
+       },
+       {
+        "at": "S8",
+        "text": "dveře do sklepa"
+       },
+       {
+        "at": "N2",
+        "text": "pokoj pro hosty"
+       },
+       {
+        "at": "R2",
+        "text": "pokoj pro hosty"
+       },
+       {
+        "at": "U2",
+        "text": "poslední pokoj"
+       }
+      ],
+      "objects": [],
+      "rows": [
+       "######################",
+       "#..........#...#...#.#",
+       "#.oo...oo..#...#...#.#",
+       "#..........##+###+##+#",
+       "+..........+.........#",
+       "#.oo...oo..#######+###",
+       "#..........#....#...##",
+       "#...oooo...+....+.=.##",
+       "#..........#.oo.#...##",
+       "######################"
+      ]
+     }
+    },
+    "summary": "Připravená mapa hradní hospody. Vlevo výčep, vpravo chodba s pokoji pro hosty, dole kuchyně, spíž a dveře do sklepa.",
+    "title": "Hospoda na Sovinci",
+    "type": "map",
+    "updated": "2026-12-31T12:50:44Z"
+   },
+   {
+    "body": "Na oušku má vyrytou sovu. Leží v nejmenší bedně ve sklepě, protože ho [[strasidlo-na-sovinci/vendelin]] považuje za\nobyčejné stříbro za 5 zlatých.\n\nBrána, ke které patří, už dávno nestojí. Stačí ale otočit klíčem ve vzduchu mezi sloupy a je slyšet, jak zapadla závora. Pak může\nEliška usnout. Klíč zůstane hrdinům a potichu cinkne, když někde blízko straší.\n\n**Teď:** Vendelín popadl při útěku nejmenší bednu, klíč je v ní. Stojí s ní ve dveřích tajné chodby.\n\n**Půlnoc:** Vendelín bednu položil. Klíč leží v otevřené bedně u dveří tajné chodby a nikdo ho ještě nevzal.\n\n**Po zamčení brány:** Klíč zůstal hrdinům. Už nestudí. Kdo z nich ho nosí, se ještě neurčilo.",
+    "deleted": 0,
+    "id": 1487,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/klic",
+    "source": "stories:strasidlo-na-sovinci/klic",
+    "stats": {
+     "map": {
+      "objects": null
+     }
+    },
+    "summary": "Velký stříbrný klíč se sovou, patří teď hrdinům. Potichu cinkne, když někde blízko straší.",
+    "title": "Eliščin klíč",
+    "type": "item",
+    "updated": "2026-12-31T12:55:37Z"
+   },
+   {
+    "body": "Zima, vůně vína, světlo jedné lucerny. Parta hraje v kostky a hádá se o výhru. Kdo jde potichu, Nenápadnost SO 12, překvapí ji.\n\n- **Sudy.** Kdo je za nimi, má poloviční kryt. Vyražená zátka udělá louži, ve které to klouže: Obratnost SO 12, nebo pád.\n- **Lucerna** na stole. Bez ní je tma, která vadí jen lidem.\n- **Bedny.** Hedvábí, stříbrné lžíce, tři kradené obrazy. V nejmenší leží [[strasidlo-na-sovinci/klic]].\n- **Tajná chodba** vede k potoku pod hradem. Tudy chce [[strasidlo-na-sovinci/vendelin]] utéct.\n- **Zamčené dveře** v severní zdi. Nikdo z party neví, kam vedou. Někdy na ně něco zaklepe.",
+    "deleted": 0,
+    "id": 1488,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/sklep",
+    "source": "stories:strasidlo-na-sovinci/sklep",
+    "stats": {
+     "map": {
+      "kind": "location",
+      "labels": [
+       {
+        "at": "B2",
+        "text": "schody nahoru"
+       },
+       {
+        "at": "D3",
+        "text": "sudy s vínem"
+       },
+       {
+        "at": "J4",
+        "text": "stůl, lucerna a kostky"
+       },
+       {
+        "at": "O2",
+        "text": "bedny s kradeným zbožím"
+       },
+       {
+        "at": "R6",
+        "text": "tajná chodba k potoku"
+       },
+       {
+        "at": "I1",
+        "text": "zamčené dveře, za kterými něco klepe"
+       }
+      ],
+      "objects": [],
+      "rows": [
+       "########+#########",
+       "#=......,.....oo.#",
+       "#..oo.........oo.#",
+       "#..oo....oo......#",
+       "#........oo......#",
+       "#..oo............+",
+       "#..oo.....,...oo.#",
+       "#.............oo.#",
+       "##################"
+      ]
+     }
+    },
+    "summary": "Připravená mapa sklepa, kde má parta schované zboží. Sudy, bedny, stůl s kostkami a tajná chodba ven.",
+    "title": "Sklep pod Sovincem",
+    "type": "map",
+    "updated": "2026-12-31T12:50:44Z"
+   },
+   {
+    "body": "Zlatý zub, kostkovaná vesta, každého poplácává po rameni. Podvádí v kostkách, i když hraje o nic.\n\n**Chce** mít sklep ještě tři dny, než si pro zboží přijede kupec. Pak zmizí.\n\n**Nabídne** hrdinům 30 zlatých, když budou tvrdit, že strašidlo je pravé. Vsadí se s nimi o cokoli, hlavně v kostky.\n\n**V boji** se drží vzadu a křičí na ostatní. Když je zle, běží do tajné chodby. Synovce Matěje má svým způsobem rád a kvůli němu\nse vzdá. Opravdového ducha ještě neviděl a na strašidla nevěří. To se dá použít.\n\n**Teď:** Vzdal se, když ho Brannoc zahanbil kvůli Matějovi. Sedí svázaný s oběma lapky, ráno jde k rychtáři i s kradeným zbožím. Prozradil, že za tři dny si měl pro zboží přijet kupec. Jeho jméno hrdinům neřekl.",
+    "deleted": 0,
+    "id": 1489,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "strasidlo-na-sovinci/vendelin",
+    "source": "stories:strasidlo-na-sovinci/vendelin",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "dex": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      },
+      "int": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "str": {
+       "mod": 0,
+       "save": 0,
+       "score": 11
+      },
+      "wis": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      }
+     },
+     "ac": 12,
+     "attacks": [
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d6+1",
+         "type": "slashing"
+        }
+       ],
+       "kind": "melee",
+       "name": "Scimitar",
+       "reach": 5
+      },
+      {
+       "bonus": 3,
+       "damage": [
+        {
+         "dice": "1d8+1",
+         "type": "piercing"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Light Crossbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "conditions": [],
+     "hp": 11,
+     "initiative": 1,
+     "map": {
+      "objects": null
+     },
+     "max_hp": 11,
+     "proficiency": 2,
+     "speed": "30 ft.",
+     "surrendered": true
+    },
+    "summary": "Pašerák, který nechával v hospodě strašit. Vzdal se hrdinům, ráno ho i s oběma lapky odvede rychtář.",
+    "title": "Vendelín Kos",
+    "type": "npc",
+    "updated": "2026-12-31T12:56:10Z"
+   },
+   {
+    "body": "Never steals from anyone poorer than herself, and keeps a list of the people she means to pay back.\n\n- **Sneak Attack**, once per turn: 1d6 extra damage with Advantage, or when a friend is within 5 feet of the target.\n- **Luck**: re-roll a natural 1 on a d20 roll.\n- **Brave**: Advantage against being Frightened. Can move through the space of larger creatures.\n- **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.\n- Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.\n\n**Hráčka:** Bára, má ráda legraci a trochu se bojí strašidel. **V kapse:** kus sýra a okoralý rohlík.\n\n**2. úroveň:** Cunning Action: každý tah může bonusovou akcí sprintovat, odpoutat se nebo se schovat. Schovaná má na útok výhodu a tím i Sneak Attack.\n\n**Nosí:** [[strasidlo-na-sovinci/klic]]. Jeden paklíč má zlomenou špičku.",
+    "deleted": 0,
+    "id": 1493,
+    "origin": "play",
+    "scope": "ivory-toad-harbor",
+    "slug": "tilly",
+    "source": "stories:heroes/tilly",
+    "stats": {
+     "abilities": {
+      "cha": {
+       "mod": 0,
+       "save": 0,
+       "score": 10
+      },
+      "con": {
+       "mod": 2,
+       "save": 2,
+       "score": 14
+      },
+      "dex": {
+       "mod": 3,
+       "save": 5,
+       "score": 17
+      },
+      "int": {
+       "mod": 2,
+       "save": 4,
+       "score": 14
+      },
+      "str": {
+       "mod": -1,
+       "save": -1,
+       "score": 8
+      },
+      "wis": {
+       "mod": 1,
+       "save": 1,
+       "score": 12
+      }
+     },
+     "ac": 14,
+     "attacks": [
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        },
+        {
+         "dice": "1d6",
+         "type": "piercing",
+         "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+        }
+       ],
+       "kind": "melee",
+       "name": "Shortsword",
+       "reach": 5
+      },
+      {
+       "bonus": 5,
+       "damage": [
+        {
+         "dice": "1d6+3",
+         "type": "piercing"
+        },
+        {
+         "dice": "1d6",
+         "type": "piercing",
+         "when": "if the attack roll had Advantage, or a friend is within 5 feet of the target"
+        }
+       ],
+       "kind": "ranged",
+       "name": "Shortbow",
+       "range": [
+        80,
+        320
+       ]
+      }
+     ],
+     "class": "rogue",
+     "conditions": [],
+     "gold": 15,
+     "hp": 17,
+     "level": 2,
+     "max_hp": 17,
+     "proficiency": 2,
+     "skills": {
+      "acrobatics": 5,
+      "deception": 2,
+      "investigation": 4,
+      "perception": 3,
+      "sleight of hand": 7,
+      "stealth": 7
+     },
+     "species": "halfling",
+     "speed": "30 ft."
+    },
+    "summary": "Hraje Bára. Půlčice, tulačka 2. úrovně s krátkým mečem a lukem. Veselá zlodějka, věčně hladová. Nosí Eliščin klíč.",
+    "title": "Tilly",
+    "type": "character",
+    "updated": "2026-12-31T12:56:05Z"
+   }
+  ]
+ }
+]

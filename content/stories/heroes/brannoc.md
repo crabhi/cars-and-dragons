@@ -12,6 +12,13 @@ Left the army after an order he refused. Sends most of his money to the family o
 - **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.
 - Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.
 
+## At level 2
+
+`hp` and `max_hp` 20, `resources.action_surge` 1.
+
+- **Action Surge**, once per short or long rest: one more action on the same turn, but not to cast a spell.
+- **Tactical Mind**: after a failed ability check, spend a Second Wind and add 1d10. If it still fails, the use is not spent.
+
 ```yaml stats
 class: fighter
 level: 1

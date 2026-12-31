@@ -12,6 +12,13 @@ Was thrown out of an academy for reading the wrong shelf. Writes down what every
 - **Elf**: Darkvision 60 feet, Advantage against being Charmed, needs only four hours of rest.
 - Carries: quarterstaff, spellbook, robe, a scholar's pack, 8 gold pieces.
 
+## At level 2
+
+`hp` and `max_hp` 14, `resources.slots_1` 3, `skills.investigation` 7.
+
+- **Scholar**: double proficiency in Investigation.
+- Two new spells in the book. Let the player choose, or suggest [[guide:thunderwave]] and [[guide:alarm]].
+
 ```yaml stats
 class: wizard
 level: 1

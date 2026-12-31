@@ -255,7 +255,7 @@ fn attack(input: &Input) -> Result<Plan> {
         ..Plan::default()
     };
     edges.settle(input.args, &mut plan)?;
-    damage(&chosen["damage"], target, &mut plan)?;
+    damage(&chosen["damage"], target, input.args, &mut plan)?;
     Ok(plan)
 }
 
@@ -306,12 +306,15 @@ fn attack_edges(
 
 /// Damage parts that apply, with the target's resistances. Parts that depend on something the stats
 /// do not show are left out and mentioned.
-fn damage(parts: &Value, target: &Value, plan: &mut Plan) -> Result<()> {
+fn damage(parts: &Value, target: &Value, args: &Value, plan: &mut Plan) -> Result<()> {
     for part in parts.as_array().into_iter().flatten() {
         let dice = Dice::parse(part["dice"].as_str().unwrap_or(""))?;
         let kind = fold(part["type"].as_str().unwrap_or(""));
         if let Some(when) = part["when"].as_str() {
             let known = when.to_lowercase().contains("advantage") && plan.edge == Edge::Advantage;
+            if !known && args["extra_damage"].is_string() {
+                continue;
+            }
             if !known {
                 plan.notes.push(format!(
                     "not added: {dice} {kind}, {when}; pass it as extra_damage if it applies"
@@ -438,7 +441,7 @@ fn spell(input: &Input) -> Result<Plan> {
         plan.target_saves = true;
         plan.half_on_save = spell["half_on_save"] == true;
         let edge = std::mem::take(&mut plan.edge);
-        damage(&spell["damage"], target, &mut plan)?;
+        damage(&spell["damage"], target, input.args, &mut plan)?;
         plan.edge = edge;
         plan
     } else if spell["attack"].is_string() {
@@ -458,11 +461,14 @@ fn spell(input: &Input) -> Result<Plan> {
             label: "no roll needed".into(),
             ..Plan::default()
         };
-        damage(&spell["damage"], target, &mut plan)?;
+        damage(&spell["damage"], target, input.args, &mut plan)?;
         plan
     };
-    plan.notes
-        .push("not counted: the spell's range, higher slots and other effects".into());
+    plan.notes.push(if plan.needed.is_none() && plan.damage.is_empty() {
+        "nothing was rolled or saved: read the spell, then use roll for healing or other dice and update_stats for the effects".into()
+    } else {
+        "not counted: the spell's range, spell slots and other effects".into()
+    });
     Ok(plan)
 }
 
@@ -516,6 +522,7 @@ mod tests {
         let p = run(&goblin(), Some(&prone), Some(5), args).unwrap();
         assert_eq!((p.edge, p.damage.len()), (Edge::None, 2));
         assert_eq!(p.damage[1].kind, "slashing");
+        assert!(!p.notes.iter().any(|n| n.contains("not added")), "{:?}", p.notes);
     }
 
     #[test]

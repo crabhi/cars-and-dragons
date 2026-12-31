@@ -387,6 +387,7 @@ async fn a_story_becomes_the_campaigns_own() {
         .await;
     assert!(all.contains("# Reeve Hilde") && all.contains("[[silent-mill/odo]]") && all.contains("# Zombie"));
     assert!(!all.contains("[[stories:silent-mill"));
+    assert!(!all.contains("\"map\":"), "pages without a map must not get one");
     t.ok(
         "write_page",
         json!({"campaign": c, "page": "silent-mill/odo", "summary": "Confessed and sober."}),

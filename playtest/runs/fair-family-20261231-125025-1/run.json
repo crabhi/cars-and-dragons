@@ -1,0 +1,93 @@
+{
+ "scenario": {
+  "name": "fair-family",
+  "title": "A parent with two children, English, one session",
+  "language": "simple English",
+  "players": [
+   {
+    "name": "Mia",
+    "persona": "You are nine years old. You want to pet every animal and be a wizard. You spell badly. You get scared easily but would never admit it. If nothing happens for a while, you ask when the fighting starts."
+   },
+   {
+    "name": "Leo",
+    "persona": "You are twelve and want to fight. You answer in one or two words, such as \"attack\" or \"again\". You know dragons and swords from video games and expect it to work the same way."
+   },
+   {
+    "name": "Dana",
+    "persona": "You are their parent, have never played, and share one phone between cooking and playing. You answer late and briefly, often only \"ok\" or \"go on\", and sometimes ask what you are supposed to do now."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 20,
+    "opening": "Dana: Hi, me and my two kids want to try dungeons and dragons. they are 9 and 12\nLeo: i want a sword\nMia: can i be a wizzard",
+    "last_call": "Dana: dinner in 10 minutes guys",
+    "goodbye": "Dana: ok dinner. say thank you and bye"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 110,
+  "calls_per_round": 5.5,
+  "by_tool": {
+   "write_page": 28,
+   "edit_map": 16,
+   "fight": 16,
+   "roll_action": 15,
+   "update_stats": 13,
+   "read_page": 7,
+   "copy_page": 6,
+   "roll": 4,
+   "search": 2,
+   "view_map": 2,
+   "start_campaign": 1
+  },
+  "failed": [],
+  "pairs": {
+   "write_page > write_page": 14,
+   "edit_map > fight": 7,
+   "roll_action > fight": 6,
+   "fight > roll_action": 5,
+   "update_stats > update_stats": 5,
+   "edit_map > write_page": 5,
+   "copy_page > copy_page": 3,
+   "roll_action > edit_map": 3,
+   "copy_page > write_page": 2,
+   "read_page > edit_map": 2,
+   "fight > edit_map": 2,
+   "edit_map > roll_action": 2
+  },
+  "read_again": {},
+  "result_characters": {
+   "read_page": 44179,
+   "fight": 5676,
+   "edit_map": 4443,
+   "search": 2872,
+   "start_campaign": 2168,
+   "roll_action": 1971,
+   "view_map": 1167,
+   "update_stats": 1088,
+   "write_page": 543,
+   "copy_page": 257,
+   "roll": 158
+  },
+  "dm_words_per_round": 224,
+  "player_words_median": 7,
+  "player_silent_percent": 4,
+  "dm_seconds_per_round": 19,
+  "fun_average": 4.51,
+  "cost_usd": {
+   "dm": 2.1,
+   "players": 0.34,
+   "debrief": 0.05,
+   "reviewer": 1.43,
+   "total": 3.92
+  }
+ }
+}

@@ -11,6 +11,14 @@ Talks to her god aloud, mostly to complain. Has never lost a patient and is afra
 - **Dwarf**: Darkvision 120 feet, resistance to poison damage, Advantage against being Poisoned.
 - Carries: chain shirt, shield, mace, holy symbol, a priest's pack, 7 gold pieces.
 
+## At level 2
+
+`hp` and `max_hp` 19, `resources.slots_1` 3, `resources.channel_divinity` 2.
+
+- **Channel Divinity**, twice per long rest, one use back after a short rest. *Divine Spark*, up to 30 feet: heal 1d8 + 3 hit
+  points, or deal as much damage (Constitution save, DC 13, for half). *Turn Undead* makes the dead flee.
+- A fifth prepared spell. Let the player choose, or suggest [[guide:shield-of-faith]].
+
 ```yaml stats
 class: cleric
 level: 1

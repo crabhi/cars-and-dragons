@@ -1,0 +1,218 @@
+{
+ "story_summary": "A parent (Dana) and two children (Leo, 12, and Mia, 9), all first-time players, ran The Honey Fair as Tilly the halfling burglar, Brannoc the greatsword soldier and Fenn the elf wizard. Mia asked for a cat, so Fenn got a familiar called Mittens. At the Combe Hollow fair the honey tent collapsed and three giant rats rushed the children's table. Mittens scouted the tent and found the comb gone and a hole. Fenn's fire and magic darts dropped two rats, and Brannoc killed the third after two frustrating misses. Beekeeper Brindle begged for help. Her rival Corvin let slip a \"nasty hole\" nobody had mentioned. The party split: Brannoc charged underground, dodged a bee-bucket trap and caught a kobold, Button, who blurted out that the honey was for a sick baby dragon. Fenn smoked the bees to sleep with a cantrip. Above, Tilly found Corvin's rat cage, showed it to the fair and tripped him into a cream cake, winning a collector's letter offering 200 gold for a live hatchling. Her shout failed to stop the prize bell, the signal for Corvin's two hired men to smoke out the nest. Fenn and Brannoc had just befriended the hatchling Ember and her kobold guardian Tikka. Tilly and Brindle doused the straw and the men, Brannoc knocked one out and Fenn's Sleep took the other. The heroes split the comb between Ember and Brindle, refused the reward, kept the dragon secret behind an absurd cover story, and reached level 2.",
+ "session_summaries": [
+  "Session 1 (20 rounds, 110 calls): setup with ready-made heroes plus a cat familiar for Mia. A two-round rat fight at the fair followed, in which Leo missed twice (once on his Heroic Inspiration re-roll) before killing the last rat. The party then split three ways: Tilly investigated and exposed Corvin above, Brannoc chased and caught the kobold Button, and Fenn calmed the bees. The children befriended Ember without a fight. A failed Charisma check let the bell ring, which triggered the hired hands. That fight lasted one round and the enemies never acted. The heroes shared the comb, kept the secret and declined the gold. The DM completed the end-of-session checklist, wrote a session page with hooks (the mother's scale, a stranger asking about a goose) and raised everyone to level 2."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 5,
+   "reason": "The story was rebuilt around what three very terse players did. A cat request became a familiar that scouted and gave Help. The DM's own slip ('nasty hole') was turned into Dana's clue. When Tilly caught Corvin early, his arrival at the nest was replaced by the bell signal and two hired hands, so the climax survived. Three separate threads ran in parallel without anyone being dragged back together. Leo's 'can we keep ember' got a firm no with a consolation (visits, the brass button). The only blemishes are two choices made for Mia (the dart split and Sleep on one target)."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Results stood even when they hurt: Leo's two misses including the inspiration re-roll, the rat's bite for 5, Tilly's failed Insight, and the failed bell check that set off the smoke. Stakes were stated in each roll's reason before rolling. Some uncertain outcomes passed without a roll: Mittens' unseen 70-foot run, Brindle's bucket soaking both men, and the whole village believing the sock, rat king and goose story. The second fight was arranged so the enemies could hardly act."
+  },
+  "rules": {
+   "score": 4,
+   "reason": "Mostly correct: Help from the familiar giving Advantage and Sneak Attack, Graze, Second Wind capped at maximum, Sleep's two saves, surprise as Disadvantage on initiative, and level 2 numbers that match the reference page. Errors and shortcuts: Great Weapon Fighting was not applied (dice 2, 2 should give 9, not 7) and Savage Attacker was never used. The knocked-out man was left at 0 hit points instead of 1. Brindle's bucket gave Advantage outside the turn order. The trip was a flat Acrobatics check rather than a contest against Corvin. The bandits' scimitars became clubs without reading the page. None changed an outcome."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "Private scores climbed from 3-4 to straight 5s from round 11 on. Each player got a spotlight: Dana's cage and trip, Mia's bees and Ember, Leo's 14-damage BONK. Every prompt offered two or three concrete options plus 'or something else'. Marks off: the opening message was too long for Dana ('Too much to read while cooking'). Leo declared his swing in round 3 and saw it resolved in round 5, then missed twice (fun 2). The final fight had no danger at all."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "Hit points, slots, Second Wind and inspiration were updated as they changed. The session page is good enough to resume from, with location, cover story, open threads and a next-time hook. NPC summaries were updated. Leftovers: Tilly's page says she has the letter and then that she ate it. Fenn's text still says 2 slots above the '3 slots' line. The fight page still shows round 1 turn 3. Hero tokens were never removed from fair-live. The hired hands are still marked unconscious with no note of the lockup. The campaign page is an append-only log with stale lines such as 'Fenn has 1 spell slot left'."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Natural, warm English pitched at a nine-year-old without talking down. Rules were explained in plain words ('His sword is so big that even a miss hurts', 'three glowing darts that never miss') and sound effects and humour landed ('A rat king with a goose in his sock. My granny warned me about those.')."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "The DM turned its own careless wording into a clue and handed it to the quietest player, which is what hooked Dana.",
+   "evidence": "\"Corvin said \\\"nasty hole\\\" *before* Mia told anyone about it.\" Dana: 'I got a real clue of my own and I'm enjoying catching him out.' (fun 3 to 5)"
+  },
+  {
+   "what": "A failed roll became the best beat of the session. The crowd gave Advantage, the check still failed, and the deaf bell ringer rang the signal.",
+   "evidence": "#67 '9+0 (advantage, dropped 3) = 9 against DC 12: failure', then \"Ring it? Right you are, dear!\" DING! DONG! DING!"
+  },
+  {
+   "what": "The DM restructured the climax after Corvin was caught early. Instead of Corvin arriving at the nest, his men act on the bell, so the threat to Ember survived the players' success.",
+   "evidence": "#65 'two hired hands are already at the stream with wet straw, to smoke the kobolds out at his whistle or when the fair bell rings'"
+  },
+  {
+   "what": "Mia's wish for a cat was given real mechanics and used well: the familiar scouted the tent, then gave Help so Tilly's shot had Advantage and Sneak Attack.",
+   "evidence": "#32 'Mittens runs back 35 feet and distracts the rat on the table, using the Help action', then #34 '11+5 (advantage, dropped 4) = 16 against AC 15: hit'"
+  },
+  {
+   "what": "The DM handled Leo's frustration honestly, without fudging. It offered the inspiration re-roll, let the second miss stand, sympathised, and split the darts so the last rat was left for him.",
+   "evidence": "'Ugh, Leo, it really is rotten luck. Those were two horrible rolls.' Then #43 '18+5 = 23 ... hit'. Leo's fun went 2 to 5."
+  },
+  {
+   "what": "The DM offered a free cantrip alternative to Mia's Sleep idea, which kept her last slot for the finale.",
+   "evidence": "'Make puffs of smoke with a small magic trick. Beekeepers use smoke to make bees calm and dozy. It's free'"
+  },
+  {
+   "what": "The ending let each player add a silly lie and wove all three together.",
+   "evidence": "\"Ah. A rat king with a goose in his sock. My granny warned me about those.\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Leo declared his sword attack in round 3 but it was not resolved until round 5, even though all three players had already stated their actions.",
+   "cause": "The DM stopped after each initiative step to ask again (Mittens, then Fenn), following the fight tool's 'Resolve this turn only, then call next' literally instead of resolving the declared turns in one message.",
+   "severity": "medium",
+   "evidence": "Leo privately in round 4: 'A rat is chewing my boot and I have to wait for the cat and the buns and the fire before I get a go.' (fun 3)"
+  },
+  {
+   "what": "Great Weapon Fighting and Savage Attacker were never applied to Brannoc's damage.",
+   "cause": "roll_action reads the attack dice only. The traits are prose on the character page, and the result did not say they were skipped.",
+   "severity": "low",
+   "evidence": "#43 'Damage: 7 (7 slashing from 2d6+3: 2, 2)'. With 1s and 2s counted as 3 it should be 9."
+  },
+  {
+   "what": "The DM made two of Mia's spell choices for her: where the third dart went, and spending her last slot on Sleep when only one target was left.",
+   "cause": "Keeping the pace; the DM admits it in the debrief.",
+   "severity": "low",
+   "evidence": "'I sent the extra one to the table to keep the boy safe'; debrief: 'I spent her last slot on the other without asking. I should have asked.'"
+  },
+  {
+   "what": "The final fight carried no risk. The enemies were surprised, soaked and beaten before acting, and Brindle's bucket gave Advantage as a free NPC action outside the turn order.",
+   "cause": "The DM stacked surprise, an NPC assist and a pincer for a child-friendly finish. The announced three-round smoke clock was removed by Tilly's first action.",
+   "severity": "low",
+   "evidence": "#84 'The fight is over after 1 rounds.' #77 '[advantage: the DM's call]'"
+  },
+  {
+   "what": "Several uncertain outcomes were narrated without a roll.",
+   "cause": "Speed and comedy were put ahead of the dice.",
+   "severity": "low",
+   "evidence": "'Mittens runs all the way around the rats, and not one of them sees her'; 'And everyone believes it!'"
+  },
+  {
+   "what": "Stale and contradictory notes were left after the session.",
+   "cause": "Pages were only appended to, and the map and fight clean-up prompted by the fight tool was not done.",
+   "severity": "medium",
+   "evidence": "The tilly page reads 'Has the collector's letter from Corvin's coat' and then 'She has eaten the collector's letter'. The fight page still shows '\"round\": 1, \"turn\": 3'. The hired hands' conditions are still [\"unconscious\"]."
+  },
+  {
+   "what": "The opening message was too long for a parent sharing a phone while cooking.",
+   "cause": "Heroes, two stories, a safety note and three questions were all put in one message.",
+   "severity": "low",
+   "evidence": "Dana privately: 'Too much to read while cooking' (fun 3)"
+  },
+  {
+   "what": "The knocked-out hired hand was recorded at 0 hit points and unconscious, where the knock-out rule leaves the creature at 1. The men were also described with clubs although their pages list scimitars and crossbows.",
+   "cause": "Neither the knock-out rule nor the bandit page was read; the debrief says so.",
+   "severity": "low",
+   "evidence": "#77 'hired-hand-1 hp: 11 -> 0', then #79 conditions 'unconscious'; narration 'two big men with clubs and a sack'"
+  },
+  {
+   "what": "The DM picked Fenn's level 2 spells (Thunderwave, Alarm) without asking Mia, and told her only about Thunderwave.",
+   "cause": "The level-up was done in a hurry at the end, with dinner called.",
+   "severity": "low",
+   "evidence": "#98 'New spells: [[guide:thunderwave]] (prepared) and [[guide:alarm]] (as a ritual).'"
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Let roll_action apply damage-affecting traits stored on the character (Great Weapon Fighting, Savage Attacker, Graze on a miss), or at least list the traits it did not apply. Graze should take 3 off the target automatically on a greatsword miss.",
+   "how_often": "Every Brannoc attack: 4 swings, 1 manual Graze update (#28), 1 wrong damage total (#43)",
+   "evidence": "#28 update_stats 'Graze: a greatsword miss still deals 3 damage'; debrief: 'the answer never said the trait was left out'"
+  },
+  {
+   "what": "Let roll_action cast spells without an attack roll or with split targets (Magic Missile darts per target) and spend the slot itself, including save spells such as Sleep.",
+   "how_often": "Both levelled spells cast this session; 5 manual calls for Magic Missile (#37-#41), 2 for Sleep (#80-#81)",
+   "evidence": "#37 roll '2d4+2 ... Two of Fenn's magic darts', then #38, #39 and #40 update_stats by hand"
+  },
+  {
+   "what": "Add a resource-use action for healing features such as Second Wind: roll, cap at max_hp and decrement the use in one call. A heroic-inspiration re-roll option on roll_action would do the same for that resource.",
+   "how_often": "Once each this session (#44-#45, #26-#27)",
+   "evidence": "#44 roll '1d10+1 = 10' followed by #45 update_stats set hp 12, second_wind 1"
+  },
+  {
+   "what": "Give roll_action optional 'move_to' and 'end_turn' parameters, and let it remove a creature from the map when it drops to 0, so one turn is one call.",
+   "how_often": "The pairs roll_action > fight (6), edit_map > fight (7) and fight > roll_action (5) occurred in both fights",
+   "evidence": "#22 roll_action, #23 edit_map remove giant-rat-1, #24 fight next"
+  },
+  {
+   "what": "Make fight end actually clear the fight page and delete the creatures it reports as removed, or word the answer accurately. The final notes still hold the rats and a live turn order.",
+   "how_often": "Both fights",
+   "evidence": "#46 'Removed: giant-rat-1, giant-rat-2, giant-rat-3', yet giant-rat-1..3 (hp 0) and the fight page with '\"round\": 1, \"turn\": 3' are in the end notes"
+  },
+  {
+   "what": "Have copy_page return the key stats (AC, hit points, attacks, gear) of what it copied, so the DM narrates the right weapons without a second read.",
+   "how_often": "6 copy_page calls; 1 led to a wrong description",
+   "evidence": "#70 'Copied guide:bandit to hired-hand-1, hired-hand-2.' Debrief: 'I gave them clubs without reading the bandit page.'"
+  },
+  {
+   "what": "Add a level-up or long-rest helper that refills resources and applies the hero's prepared level 2 values, instead of hand-set stats across several calls.",
+   "how_often": "Once per session end; 6 calls here (#94-#99) plus a read of a Czech page from another story",
+   "evidence": "#92 read 'stories:vlci-zima/hrdinove-2-urovne' to find 'hp a max_hp 20 ... action_surge 1'"
+  },
+  {
+   "what": "Give write_page a way to replace one section or line, so status notes can be overwritten rather than appended. Appending produced contradictory pages.",
+   "how_often": "14 write_page > write_page pairs; the campaign page was appended to 7 times",
+   "evidence": "The tilly page reads 'Has the collector's letter' and then 'She has eaten the collector's letter, so it is gone.'"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "When several players have already declared actions, the fight tool's prompt should allow resolving consecutive player turns in one reply. 'Resolve this turn only, then call next' pushed the DM into one turn per message and made a child wait three rounds.",
+   "evidence": "#16 'It is the turn of Mittens. Resolve this turn only, then call next.' Leo: 'I have to wait for the cat and the buns and the fire before I get a go.'"
+  },
+  {
+   "what": "Require the fight-end clean-up to be confirmed like the end-of-session checklist (tokens left on old maps, conditions on survivors). It was listed and then ignored.",
+   "evidence": "#84 'If it applies: clear conditions that ended with the fight; write what became of the creatures that remain; move those who leave the map fair-live, tunnels-live.' None of this was done."
+  },
+  {
+   "what": "Require the DM to ask the player before spending a limited resource in a way that differs from what the player described.",
+   "evidence": "Mia: 'yes both of them!! night night bad men', then #80 'Sleep uses Fenn's last spell slot' on one target, without asking."
+  },
+  {
+   "what": "Add an end-of-session check that character page text does not contradict its stats or itself. The current check covers numbers only.",
+   "evidence": "Fenn's text says 'Prepared spells, 2 level 1 slots per long rest' while stats say slots_1: 3."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Put the level 2 changes for the ready-made heroes on stories:heroes (or each hero's page) in English and link them from the Honey Fair level check. The DM had to find them in a Czech page of another adventure.",
+   "evidence": "#92 read 'stories:vlci-zima/hrdinove-2-urovne'; debrief: 'Level 2 values for these heroes were in a Czech page of another adventure.'"
+  },
+  {
+   "what": "Say what happens to Corvin's plan if he is exposed at the fair before going underground, for example hired hands already waiting at the back door with a signal. This DM invented the bell; the story only covers 'Corvin comes' in person.",
+   "evidence": "The story has 'Corvin comes. While the heroes are in the nest... he arrives with hired hands'; the DM's #65 invented 'at his whistle or when the fair bell rings for the prize'."
+  },
+  {
+   "what": "Give DCs and effects for the bee-bucket trap and for befriending Ember, so DMs do not have to improvise them or skip the roll.",
+   "evidence": "#51 improvised 'dex save ... dc 12 ... Failure: 1d4 poison damage'; petting Ember was resolved with no roll at all."
+  },
+  {
+   "what": "Note that the hired hands may carry cudgels rather than scimitars and crossbows in this family story, or give them their own stat page. The bandit stats do not fit 'they want money, not death' at a children's table.",
+   "evidence": "The DM narrated 'two big men with clubs and a sack' while the pages list 'Scimitar +3, Light Crossbow +3'."
+  },
+  {
+   "what": "Add a line on what the village believes afterwards and whether a cover story needs a roll, since 'whether the village learns' is one of the story's two ending questions.",
+   "evidence": "'And everyone believes it!' was narrated without any check."
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/running-fights, tell the DM to resolve all already-declared player turns up to the next real decision in one message, especially with beginners and children.",
+   "evidence": "Round 3: all three players declared ('i zap the rat with fire!!', 'i hit the rat with my sword', 'i throw the hot buns'), but only the rats' turn was resolved."
+  },
+  {
+   "what": "In guide:craft/sessions, advise a short opening message for beginners: one question at a time, hero choices in one line each.",
+   "evidence": "Dana privately after the first message: 'Too much to read while cooking' (fun 3)."
+  },
+  {
+   "what": "Add a short note on knocking a creature out (it stays at 1 hit point, unconscious) and on NPC allies helping in a fight, either on their own turn or as a Help action. Both were improvised.",
+   "evidence": "Debrief: 'knocked a man out with the flat of the blade, without looking up either rule'; #77 '[advantage: the DM's call]'"
+  },
+  {
+   "what": "Add a reminder to let the player choose targets and new spells at level-up, even when the player is a child, with a one-line either/or question.",
+   "evidence": "'I sent the extra one to the table to keep the boy safe'; #98 chose Thunderwave and Alarm for Mia."
+  }
+ ]
+}

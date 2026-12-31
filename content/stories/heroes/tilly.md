@@ -11,6 +11,13 @@ Never steals from anyone poorer than herself, and keeps a list of the people she
 - **Thieves' tools**: +5 to pick locks and disarm traps, with Advantage when Sleight of Hand also applies.
 - Carries: leather armor, 2 daggers, shortsword, shortbow, 20 arrows, thieves' tools, a burglar's pack, 8 gold pieces.
 
+## At level 2
+
+`hp` and `max_hp` 17.
+
+- **Cunning Action**: every turn, Dash, Disengage or Hide as a Bonus Action. An attack from hiding has Advantage, and so
+  Sneak Attack too.
+
 ```yaml stats
 class: rogue
 level: 1

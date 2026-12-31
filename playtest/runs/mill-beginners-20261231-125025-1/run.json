@@ -1,0 +1,122 @@
+{
+ "scenario": {
+  "name": "mill-beginners",
+  "title": "Two beginners, English, two sessions",
+  "language": "English",
+  "players": [
+   {
+    "name": "Nora",
+    "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+   },
+   {
+    "name": "Tom",
+    "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 18,
+    "opening": "Tom: hi can u run dnd for us? 2 ppl\nNora: never played btw",
+    "last_call": "Tom: gotta go in like 10 min",
+    "goodbye": "Tom: ok we rly have to go. next week?"
+   },
+   {
+    "rounds": 8,
+    "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+    "last_call": "Nora: one more then bed",
+    "goodbye": "Nora: ok night!! that was fun"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 26,
+  "calls": 98,
+  "calls_per_round": 3.8,
+  "by_tool": {
+   "write_page": 40,
+   "roll_action": 17,
+   "read_page": 8,
+   "fight": 8,
+   "update_stats": 6,
+   "edit_map": 5,
+   "copy_page": 4,
+   "search": 3,
+   "list_campaigns": 2,
+   "roll": 2,
+   "start_campaign": 1,
+   "view_map": 1,
+   "measure": 1
+  },
+  "failed": [
+   {
+    "tool": "roll_action",
+    "args": {
+     "campaign": "iron-fox-cloak",
+     "actions": [
+      {
+       "kind": "spell",
+       "actor": "sister-ilse",
+       "spell": "guide:sacred-flame",
+       "target": "drowned-man",
+       "reason": "Ilse calls holy light down on the drowned man. If his save fails he burns; if it succeeds he is unharmed."
+      }
+     ]
+    },
+    "error": "Error: action 1, so nothing was rolled: on the map mill-live, drowned-man is out of sight behind G10. Move first, or pass \"cover\" if they can be hit"
+   }
+  ],
+  "pairs": {
+   "write_page > write_page": 20,
+   "roll_action > fight": 6,
+   "roll_action > write_page": 5,
+   "update_stats > write_page": 4,
+   "write_page > update_stats": 3,
+   "search > read_page": 2,
+   "copy_page > write_page": 2,
+   "fight > write_page": 2,
+   "roll_action > roll_action": 2,
+   "read_page > list_campaigns": 1,
+   "list_campaigns > search": 1,
+   "search > search": 1
+  },
+  "read_again": {
+   "guide:dungeon-mastering": 2,
+   "guide:craft/sessions": 2,
+   "campaign": 2,
+   "tilly": 2,
+   "sister-ilse": 2
+  },
+  "result_characters": {
+   "read_page": 56269,
+   "search": 5393,
+   "roll_action": 2474,
+   "start_campaign": 2255,
+   "update_stats": 2088,
+   "fight": 1719,
+   "write_page": 1249,
+   "edit_map": 1159,
+   "view_map": 674,
+   "list_campaigns": 230,
+   "copy_page": 182,
+   "measure": 174,
+   "roll": 42
+  },
+  "dm_words_per_round": 216,
+  "player_words_median": 11,
+  "player_silent_percent": 0,
+  "dm_seconds_per_round": 17,
+  "fun_average": 4.56,
+  "cost_usd": {
+   "dm": 1.97,
+   "players": 0.28,
+   "debrief": 0.07,
+   "reviewer": 1.5,
+   "total": 3.82
+  }
+ }
+}

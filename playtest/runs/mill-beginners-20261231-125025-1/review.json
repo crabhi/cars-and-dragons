@@ -1,0 +1,241 @@
+{
+ "story_summary": "Two beginners played Tilly, a hungry halfling burglar (Tom), and Sister Ilse, a dwarf healer (Nora). Arriving at Alder Ford in the rain, they found a mob blaming goblins for the disappearance of the miller's son Pip, and a mill wheel standing still in a high river. Tilly climbed in through the mill window and stole the miller's sausage while Ilse knocked kindly at the door. A drowned man climbed out of the cellar; when they spoke to him he mimed pulling a bell rope, and the miller Odo confessed he had sold the shrine's silver bell. They beat the dead man in a short fight that left Ilse on 2 hit points, and found a tobacco tin naming him as the father of the mob's leader, Garrick. In the reeds they met the polite goblin Skrit, who had been sheltering Pip, and promised him food, a home and public thanks. At the ford they stood in front of Skrit, the tin turned Garrick, the trader Vessa handed back the bell, and Tilly hung it from Ilse's shoulders. Both reached level 2.\n\nIn session two an empty boat led them upriver to Low Weir, where another bell had been sold. Ilse talked the drowned Harold into calm while Tilly and Skrit opened the lock gates. Tilly found a receipt from the collector Ansel Crane listing seven bells and the line \"When all seven are silent, she wakes.\"",
+ "session_summaries": [
+  "Session 1 (18 rounds): Setup took two rounds. At Alder Ford the heroes skipped the mob and went to the mill, where Tilly stole a sausage and Ilse failed to see through Odo. A drowned man came up; talking to him produced the bell-rope mime and Odo's confession, then a three-round fight in which Ilse missed twice (one natural 1), dropped to 2 hp, and Tilly finished him. The coat yielded Tobias Garrick's tobacco tin. In the reeds they disarmed Odo, met Skrit and Pip, and promised all three of Skrit's demands. With Tom down to ten minutes, the DM brought Vessa and the bell to the ford, the tin turned Garrick, and the bell was hung in the shrine. Level 2, 20 gold each, and a scratched warning left as a hook.",
+  "Session 2 (8 rounds, about 6 of play): Clean recap, then an empty boat marked LOW WEIR with drowned footprints and a knife. Vessa told them about lock-keeper Berrit and a collector in grey gloves. The heroes chose Berrit over the inn and took Skrit and Vessa. At Low Weir Ilse talked to the drowned Harold (natural 20) while Tilly and Skrit opened the lock gates, so the running water took the second drowned. There was no fight. Tilly found biscuits and Ansel Crane's receipt listing seven bells. The session stopped on Nora's bedtime, with Tom's plan to hide in Vessa's cart recorded for next time."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "Very strong. Tom's coat search became the tobacco tin that later turned Garrick, the players' kindness to the dead man produced the bell-rope mime, Vessa was moved to the ford to fit a ten-minute finish, and all of session 2 grew from the story's open hook and the players' choice of Berrit over the inn. It falls short of 5 because the one fight was imposed without a roll on two players who had both chosen to talk (1.7), and because the rushed ending had Vessa hand over the bell and Garrick give way with almost no player effort."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Every roll's stakes were stated beforehand in the reason field and every result stood: the failed Insight (#7) left Ilse believing Odo, the natural 1 on Guiding Bolt cost the slot, the 9-damage slam took Ilse to 2 hp, and the target was picked with 1d2 (#24). Undead Fortitude was rolled at the right DC. The gaps are uncertain social turning points decided without dice: whether the first drowned man could be talked down (1.7) and whether Garrick stops his charge (1.17). Harold got a Persuasion roll for the same thing in session 2."
+  },
+  "rules": {
+   "score": 4,
+   "reason": "Mostly correct and checked: Sneak Attack only with Ilse adjacent, Disadvantage on a ranged spell attack in melee, Undead Fortitude at DC 5+11=16 (#35), a 5-foot shove, Cure Wounds at 2d8+3, and the right level 2 numbers including a fifth prepared spell. The slips are small: the Disadvantage warning came only after the natural 1, the line-of-sight block was overridden with cover:none (#21), Help and distraction advantage were granted from memory (#75, #76), and 25 gold was split as 12 and 13 without comment so both land on 20."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "Player asides run 4 to 5 throughout, and the nervous first-timer ends with \"I didn't expect to get this into it\". Narration is short and vivid (the frogs going quiet, Skrit's \"It is a practical hat\"). Both players are addressed by name each round, terms are explained on request, and options are offered without taking over. Tom's snack-hunting keeps being rewarded with plot, and both hard stops (ten minutes, \"one more then bed\") were met with a satisfying ending."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "Hero stats are right (hp 19 and 17, slots 3, Channel Divinity 2, 19 arrows, 20 gold, items), and the session pages are good enough to resume from. But most updates are appends on top of stale text: the shrine page still describes an empty hook and a jammed wheel, Odo is \"Still barricaded\", and the tin's text still says Garrick leads the mob. The campaign page is a running log that still says \"Tom must leave soon\". Links to crane-s-receipt are broken in three pages and were patched only with a note (#89). A stale fight page and the dead drowned-man page at hp 0 remain. The campaign page says Vessa \"will miss her meeting\" while session-2 says she \"can still keep\" it."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Natural, warm English pitched at phone-reading beginners. Jargon is translated on the spot (\"A reeve is the head of the village, Nora: part mayor, part sheriff\"; hit points and \"big spells\" instead of slots), and each NPC has a distinct voice."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Tom's throwaway search of the dead man's coat was turned into the tobacco tin of Garrick's drowned father, which later defused the mob.",
+   "evidence": "#39; \"He went back for the ferry rope,\" he says. \"I was six.\" The pitchfork drops into the mud."
+  },
+  {
+   "what": "The players' instinct to talk to a zombie was rewarded with the central clue instead of being ignored.",
+   "evidence": "\"he lifts one hand, closes it on nothing, and pulls down. Again. And again. Like someone pulling a rope.\""
+  },
+  {
+   "what": "The dice were allowed to hurt: a natural 1 on the novice's big spell and then a 9-damage hit, with honest stakes and an admission of the missed warning.",
+   "evidence": "#29, #32; \"She's badly hurt: 2 hit points left out of 11.\" / \"My fault too, Nora: I should have warned you\""
+  },
+  {
+   "what": "Skrit and Pip's scene in the reeds gave the talk-first player exactly the scene she wanted and made the goblins' demands feel fair.",
+   "evidence": "\"You have put down a weapon and offered refreshments. No one from the village has done either. They have mostly done arrows.\""
+  },
+  {
+   "what": "A full, emotionally complete ending was delivered inside Tom's ten minutes by moving Vessa and the bell to the ford and ending on a physical two-player image.",
+   "evidence": "Round 1.16 to 1.18; \"Tilly scrambles up over chain mail, shoulders and finally one dwarf head, stretches, and hooks the bell onto the chain.\""
+  },
+  {
+   "what": "Session 2 was built entirely from the story's one loose end, and it let each player solve Low Weir in their own way at the same time, with no fight.",
+   "evidence": "#75 to #77; \"GO AWAY, HAROLD! I SAID I WAS SORRY!\" / \"He always sat there,\" she says."
+  },
+  {
+   "what": "Tom's biscuit hunt was turned into the campaign hook.",
+   "evidence": "#78; \"Under the biscuits is a folded paper... When all seven are silent, she wakes.\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "The only fight was started by fiat after both players tried to talk to the drowned man. No roll decided whether he could be calmed, although the same approach got a Persuasion roll in session 2.",
+   "cause": "The DM followed the story's \"they go for whoever is loudest\" and wanted a first fight; fight start (#14) was called before any check.",
+   "severity": "medium",
+   "evidence": "Nora: \"um hi are u ok?\" then \"Whatever was left of him in that moment is gone... he lurches towards the loudest voices\"; compare #75 Persuasion DC 13 on Harold."
+  },
+  {
+   "what": "The beginner was offered Guiding Bolt as \"more likely to hit him\" without being told it would be rolled at Disadvantage in melee. She spent one of two slots and rolled a natural 1.",
+   "cause": "The DM did not open the spell or the ranged-in-melee rule before listing options, and the tool reports Disadvantage only at roll time.",
+   "severity": "medium",
+   "evidence": "#29 \"1+5 (disadvantage, dropped 11)\"; \"My fault too, Nora: I should have warned you that big spell is harder to aim with an enemy right in your face.\""
+  },
+  {
+   "what": "Garrick's charge, the climax of the social plot, was resolved without a roll, and Vessa handed over the bell unasked, so the ending needed no effort from the players.",
+   "cause": "Deliberate compression after \"gotta go in like 10 min\".",
+   "severity": "low",
+   "evidence": "#45 \"Tom must leave soon: finish quickly\"; \"Garrick stops with his pitchfork a hand's width from Ilse's shield.\""
+  },
+  {
+   "what": "A second drowned was foreshadowed twice and then silently dropped.",
+   "cause": "Time pressure; the story's \"one zombie per hero\" was cut.",
+   "severity": "low",
+   "evidence": "\"Below you, the water sloshes again. A little closer.\"; #37 \"A second drowned is stirring below\"; debrief: \"I also dropped the second fight\"."
+  },
+  {
+   "what": "Page bodies contradict their own summaries and later appends after both sessions.",
+   "cause": "The DM changed summaries or appended instead of rewriting text; write_page has no cheap way to replace current state.",
+   "severity": "medium",
+   "evidence": "silent-mill/shrine text: \"a chain with an empty hook... the wheel has been jammed\" under the summary \"The bell hangs again\"; Odo: \"Still barricaded in the living room.\"; tin: \"His son leads the mob with a torch\"."
+  },
+  {
+   "what": "Three pages link to a page that does not exist (crane-s-receipt). The DM left a note on the campaign page instead of fixing the links.",
+   "cause": "The ID is made from the title only on creation (cranes-receipt), and the DM guessed it beforehand; the warning arrived after the linking pages were written.",
+   "severity": "low",
+   "evidence": "#84 \"These links lead to pages that do not exist yet: crane-s-receipt (did you mean cranes-receipt?)\"; #89 \"links written crane-s-receipt mean this page\"."
+  },
+  {
+   "what": "The notes disagree on whether Vessa can still make her meeting, and the travel times do not fit a dusk arrival at the inn.",
+   "cause": "Time and distance were held in the DM's head; Low Weir is \"half a day\" past the inn, yet the next session opens \"on the road to the inn at dusk\" from a late-afternoon start.",
+   "severity": "low",
+   "evidence": "campaign: \"Vessa will miss her meeting tonight\" against session-2: \"Vessa can still keep her meeting.\""
+  },
+  {
+   "what": "Stale combat state is left in the notes: the fight page still shows round 3, the drowned-man page remains at hp 0, and he is still on mill-live.",
+   "cause": "fight end reported \"Removed: drowned-man\" but the page and the fight page remained; the DM did not tidy up.",
+   "severity": "low",
+   "evidence": "#36; final notes: fight page \"round\": 3 and drowned-man \"hp\": 0."
+  },
+  {
+   "what": "The DM told Nora she could cast from the doorway, the map then said sight was blocked, and the DM overrode the map.",
+   "cause": "Ilse's token was placed outside the door at F11 while the narration put her in the doorway; even from F10 the tool reports the diagonal as blocked at G10.",
+   "severity": "low",
+   "evidence": "#18 error \"drowned-man is out of sight behind G10\"; #20 \"Line of sight: blocked at G10\"; #21 cover: none."
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Have roll_action roll and apply healing spells, and take the spell slot off the caster. Cure Wounds returned nothing, so the DM rolled 2d8+3 from memory and set hp and slots by hand.",
+   "how_often": "Every levelled spell cast (2 of 2 in the record: #29 with #30, and #38 with #40 and #41)",
+   "evidence": "#38 \"Sister Ilse against Sister Ilse: no roll needed.\" followed by #40 roll 2d8+3 and #41 update_stats."
+  },
+  {
+   "what": "Drop the \"not added: 1d6 ... pass it as extra_damage\" note when extra_damage was passed, or better, have the tool decide Sneak Attack itself from advantage and adjacency on the map.",
+   "how_often": "Every Tilly attack (3 of 3)",
+   "evidence": "#27 Damage shows \"3 piercing from 1d6: 3\" and still says \"[not added: 1d6 piercing ... pass it as extra_damage if it applies]\"."
+  },
+  {
+   "what": "Trigger traits such as Undead Fortitude automatically when damage takes a creature to 0, instead of leaving the DM to work out the DC and make a second call.",
+   "how_often": "Once here; every zombie kill in this story",
+   "evidence": "#34 \"drowned-man hp: 2 -> 0, saved\" then #35 a manual con save with \"DC 5 plus 11 damage\"."
+  },
+  {
+   "what": "Let roll_action end the turn (end_turn: true) or return whose turn is next, since roll_action followed by fight next is the commonest pair.",
+   "how_often": "6 times in a 3-round fight (pairs: roll_action > fight: 6)",
+   "evidence": "#16 and #17, #21 and #22, #25 and #26, #27 and #28, #32 and #33."
+  },
+  {
+   "what": "A preview or dry run that reports Disadvantage, blocked sight and adjacency before the player commits, so the DM can warn beginners when listing options.",
+   "how_often": "Twice in one fight",
+   "evidence": "#18 sight error after the DM had offered Sacred Flame \"from where you're standing\"; #29 Disadvantage discovered only at the roll."
+  },
+  {
+   "what": "Batch write_page and update_stats over several pages, and resolve links after the whole batch. Show the generated ID before others link to it, or accept near-miss IDs.",
+   "how_often": "16 calls at the end of session 1 (#47 to #62), 11 at the end of session 2 (#79 to #89)",
+   "evidence": "write_page > write_page: 20 pairs; #79 \"These links lead to pages that do not exist yet: berrit, ansel-crane, crane-s-receipt\"; #82 \"Created cranes-receipt.\""
+  },
+  {
+   "what": "A way to replace a page's current-state section (or a \"now\" field) without resending the full text, so that appends stop piling up next to outdated descriptions.",
+   "how_often": "Nearly every page update (about 20 appends or summary-only edits)",
+   "evidence": "#53 changes only the shrine's summary; the text still reads \"a chain with an empty hook\". The campaign page has grown to eleven appended paragraphs."
+  },
+  {
+   "what": "Make fight end actually delete dead creatures and clear the fight page and map tokens, or say plainly what it left behind.",
+   "how_often": "Once (the only fight)",
+   "evidence": "#36 \"Removed: drowned-man\", yet the final notes hold drowned-man at hp 0 and a fight page at round 3."
+  },
+  {
+   "what": "A single resume call that returns the campaign page, the last session page and the hero pages. The DM needed five calls and re-read two guide pages.",
+   "how_often": "Once per returning session",
+   "evidence": "Session 2 opening: list_campaigns, read_page guide:dungeon-mastering, #63, #64, #65; read_again: guide:dungeon-mastering 2, guide:craft/sessions 2."
+  },
+  {
+   "what": "Review the line-of-sight rule for a creature standing in a doorway looking diagonally into the room. The tool blocked a shot that the narration and common sense allowed.",
+   "how_often": "Once, forcing 3 extra calls (#19 to #21)",
+   "evidence": "#20 \"F10 to J8: 20 feet in a straight line... Line of sight: blocked at G10.\""
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "Before offering a beginner a ranged spell or attack as an option, the DM should state any Disadvantage or blocked sight that applies from the current position.",
+   "evidence": "\"Guiding Bolt: the big blast... It's more likely to hit him\", then #29 rolled at Disadvantage with a natural 1."
+  },
+  {
+   "what": "When a player tries to talk down a hostile creature and the outcome is not fixed by the story, call for a roll instead of starting the fight directly.",
+   "evidence": "#14 fight start right after \"um hi are u ok?\"; #75 handled the same thing with Persuasion DC 13."
+  },
+  {
+   "what": "The end-of-session checklist should require that page text, not only the summary, matches the current state, and that no link warnings remain.",
+   "evidence": "#62 answer \"Odo, Pip, Skrit, Hilde, bell, shrine and tin updated\" while the shrine text still says \"empty hook\"; #89 leaves crane-s-receipt links broken."
+  },
+  {
+   "what": "Keep the campaign page as a short current-state page and move the running log to session pages.",
+   "evidence": "The campaign page still contains \"Ilse is at 2 of 11 hp with 1 spell slot left\" and \"Tom must leave soon: finish quickly\"."
+  },
+  {
+   "what": "Record travel times and the current time of day in the notes whenever a deadline is in play.",
+   "evidence": "Debrief 2: \"the inn is an hour upriver, Low Weir half a day, and Crane's meeting is tonight... with nowhere structured to keep it\"; \"will miss her meeting\" against \"can still keep her meeting\"."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Say what a drowned one does when spoken to kindly (for example a Wisdom check or Persuasion DC, or a fixed gesture and then an attack), since talk-first players will try it.",
+   "evidence": "Round 1.7: both players address the zombie; the DM improvised the rope mime and then forced the fight. In session 2 the DM invented a Persuasion DC 13."
+  },
+  {
+   "what": "Add a short-on-time path: which pieces to cut (second zombie, the trip to the inn) and how to reach the shrine in ten minutes.",
+   "evidence": "#45 \"Tom must leave soon: finish quickly (crowd, then plank and bell)\"; the DM dropped the foreshadowed second drowned and never opened the shrine map."
+  },
+  {
+   "what": "Put the level 2 changes for the ready-made heroes on the heroes' own pages in English and link them from the story's level check.",
+   "evidence": "#47 the DM had to read stories:vlci-zima/hrdinove-2-urovne, a Czech page of another story, to level up."
+  },
+  {
+   "what": "Give a seed for the fresh warning in the shrine (who scratched it, or two or three candidates), since the story ends on it and returning players will follow it.",
+   "evidence": "session-1: \"Decide who scratched it before then\"; #66 the DM invented Berrit, Low Weir and the collector from nothing."
+  },
+  {
+   "what": "Note that one zombie hit (1d8+1) can nearly drop a level 1 hero, and suggest a helper NPC or a warning for a pair of beginners.",
+   "evidence": "#32 \"sister-ilse hp: 11 -> 2\"; the story says \"With two heroes, let Skrit or Hilde help them\", but the fight happened at the mill with neither present."
+  },
+  {
+   "what": "Suggest a physical clue on the drowned that ties them to village families, as the improvised tin did.",
+   "evidence": "#39 Tobacco Tin of Tobias Garrick, used to end the mob in round 1.17."
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/running-fights, add a pre-turn checklist for beginners: before listing options, check for a ranged attack in melee (Disadvantage), line of sight, and who is adjacent for Sneak Attack.",
+   "evidence": "Debrief 1: \"I... never opened Guiding Bolt, so I warned Nora about Disadvantage only after her natural 1.\""
+  },
+  {
+   "what": "Add a short ruling on when a distraction or a helper grants Advantage (the Help action and its conditions), so that it is not judged from memory.",
+   "evidence": "#75 and #76 \"[advantage: the DM's call]\"; debrief 2: \"I gave advantage for Ilse's distraction and Skrit's help without looking up the Help rule.\""
+  },
+  {
+   "what": "Make healing spell pages machine-readable (dice and modifier) so that roll_action can use them, or state the healing dice in the page summary.",
+   "evidence": "#38 \"no roll needed\"; debrief 1: \"I supplied 2d8+3 from memory.\""
+  },
+  {
+   "what": "In guide:craft/sessions, tell the DM to rewrite outdated page text at session end instead of appending, and to fix link warnings before closing.",
+   "evidence": "Debrief 2: \"silent-mill/* returned stale text: the shrine still has an 'empty hook', and Odo is 'still barricaded' just above a later update saying otherwise.\""
+  },
+  {
+   "what": "Add advice on social climaxes: when the players hold strong leverage, either declare automatic success openly or roll with Advantage, so that the big moment is not narrated past them.",
+   "evidence": "Round 1.17: Garrick stops and thanks Skrit with no check, after the players presented the tin."
+  }
+ ]
+}
