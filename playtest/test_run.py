@@ -11,7 +11,7 @@ STREAM = "\n".join(json.dumps(e) for e in [
     {"type": "assistant", "message": {"content": [
         {"type": "text", "text": "Checking."},
         {"type": "tool_use", "id": "a", "name": "mcp__dm__roll",
-         "input": {"campaign": "amber-fox-key", "dice": "1d20", "why": "Attack"}}]}},
+         "input": {"campaign": "amber-fox-key", "dice": "1d20", "reason": "Attack"}}]}},
     {"type": "user", "message": {"content": [
         {"type": "tool_result", "tool_use_id": "a", "content": [{"type": "text", "text": "1d20 = 7 (dice: 7)."}]}]}},
     {"type": "assistant", "message": {"content": [{"type": "text", "text": "You miss."}]}},

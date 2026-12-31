@@ -1,0 +1,27 @@
+{
+  "name": "sovinec-zacatecnici",
+  "title": "Tři začátečníci, česky, jedno sezení",
+  "language": "Czech, as friends type it on a phone: often without diacritics, with typos, \"jj\", \"nn\", \"nwm\", \"hele\"",
+  "players": [
+    {
+      "name": "Honza",
+      "persona": "Jsi muž, nikdy jsi dračák nehrál a kamarádi tě přemluvili. Odpovídáš hlavně jo, ne, nevim. Když tě něco chytne, najednou se rozjedeš."
+    },
+    {
+      "name": "Bára",
+      "persona": "Jsi žena, hrála jsi jednou. Ráda se směješ, všechno zkoušíš a bojíš se strašidel, ale stejně tam vlezeš. Píšeš rychle, bez diakritiky a s překlepy."
+    },
+    {
+      "name": "Kuba",
+      "persona": "Jsi muž, pravidla neznáš a nechceš je číst. Chceš něco praštit. Dlouhé popisy nečteš a pak se ptáš na to, co v nich bylo."
+    }
+  ],
+  "sessions": [
+    {
+      "rounds": 20,
+      "opening": "Bára: ahoj, chcem si zahrat draci doupe nebo dnd, jsme 3\nKuba: jo\nHonza: ja to nikdy nehral",
+      "last_call": "Bára: hele za 10 min musime koncit",
+      "goodbye": "Honza: tak jo my jdem. dik"
+    }
+  ]
+}

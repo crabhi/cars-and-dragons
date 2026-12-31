@@ -71,10 +71,10 @@ pub fn location(grid: &Grid) -> String {
             &format!("<title>{}</title><circle cx=26 cy=6 r=5 fill=#c33 />", esc(text)),
         );
     }
-    for (i, o) in grid.objects.iter().enumerate() {
+    for o in &grid.objects {
         let r = o.size * SIZE / 2;
         // Spread hues so that neighbors in the list differ.
-        let hue = i * 137 % 360;
+        let hue = o.number * 137 % 360;
         square(
             o.at.0,
             o.at.1,
@@ -83,13 +83,13 @@ pub fn location(grid: &Grid) -> String {
                 esc(&o.page),
                 r - 3,
                 r + 4,
-                i + 1
+                o.mark()
             ),
         );
     }
     out += "</svg><ul>";
-    for (i, o) in grid.objects.iter().enumerate() {
-        let _ = write!(out, "<li><b>{}</b> {} at {}</li>", i + 1, esc(&o.page), name(o.at));
+    for o in &grid.objects {
+        let _ = write!(out, "<li><b>{}</b> {} at {}</li>", o.mark(), esc(&o.page), name(o.at));
     }
     for (at, text) in &grid.labels {
         let _ = write!(out, "<li>{}: {}</li>", name(*at), esc(text));

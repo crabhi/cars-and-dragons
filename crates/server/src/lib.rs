@@ -10,7 +10,7 @@ use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use dm_core::store::{self, GUIDE, Page, STORIES};
-use dm_core::{Ctx, Error, Options, Result, admin, content, mcp};
+use dm_core::{Ctx, Error, Result, admin, content, mcp};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::rc::Rc;
@@ -28,12 +28,11 @@ pub fn now() -> String {
         .unwrap_or_default()
 }
 
-pub fn context(db: &Sqlite, options: Options) -> Ctx<'_, Sqlite> {
+pub fn context(db: &Sqlite) -> Ctx<'_, Sqlite> {
     Ctx {
         db,
         owner: OWNER.into(),
         now: now(),
-        options,
     }
 }
 
@@ -93,9 +92,9 @@ enum Answer {
 type Job = (Ask, oneshot::Sender<Answer>);
 
 /// Run one request at a time, so each tool call sees the finished work of the last.
-async fn work(db: Rc<Sqlite>, options: Options, mut jobs: mpsc::Receiver<Job>) {
+async fn work(db: Rc<Sqlite>, mut jobs: mpsc::Receiver<Job>) {
     while let Some((ask, reply)) = jobs.recv().await {
-        let ctx = context(&db, options);
+        let ctx = context(&db);
         let answer = match ask {
             Ask::Mcp(message) => Answer::Mcp(mcp::handle(&ctx, &message).await),
             Ask::Admin { path, query, form } => Answer::Admin(admin::handle(&ctx, &path, &query, form.as_ref()).await),
@@ -167,9 +166,9 @@ async fn admin_page(app: App, headers: HeaderMap, ask: Ask) -> Response {
 }
 
 /// The HTTP routes. Must be called inside a `LocalSet`, where the database lives.
-pub fn router(db: Sqlite, options: Options) -> Router {
+pub fn router(db: Sqlite) -> Router {
     let (tx, rx) = mpsc::channel(64);
-    tokio::task::spawn_local(work(Rc::new(db), options, rx));
+    tokio::task::spawn_local(work(Rc::new(db), rx));
     let home = |State(app): State<App>, headers: HeaderMap| {
         admin_page(
             app,
@@ -211,10 +210,10 @@ pub fn router(db: Sqlite, options: Options) -> Router {
 }
 
 pub async fn prepare(db: &Sqlite, pages: &[Page]) -> Result<usize> {
-    store::import(&context(db, Options::default()), pages).await
+    store::import(&context(db), pages).await
 }
 
-pub async fn serve(db: Sqlite, options: Options, listener: tokio::net::TcpListener) -> std::io::Result<()> {
-    let app = Arc::new(router(db, options));
+pub async fn serve(db: Sqlite, listener: tokio::net::TcpListener) -> std::io::Result<()> {
+    let app = Arc::new(router(db));
     axum::serve(listener, Arc::unwrap_or_clone(app)).await
 }

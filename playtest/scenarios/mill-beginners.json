@@ -5,25 +5,25 @@
   "players": [
     {
       "name": "Nora",
-      "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and you say so when a term confuses you. You like animals and people and would rather talk than fight."
+      "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
     },
     {
       "name": "Tom",
-      "persona": "You have played once. You wander off after whatever catches your eye instead of the obvious quest: side streets, odd people, unimportant objects. You make jokes. You are not trying to ruin anything, you are just curious."
+      "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
     }
   ],
   "sessions": [
     {
-      "rounds": 16,
-      "opening": "Tom: Hi! There are two of us, Nora and me, and we'd like to play D&D tonight. Can you run a game for us?\nNora: I've never played, so please go easy on me. We've got maybe two hours.",
-      "last_call": "Tom: By the way, we have to leave in about ten minutes.",
-      "goodbye": "Tom: OK, we really have to go now. Let's stop here and continue next week!"
+      "rounds": 18,
+      "opening": "Tom: hi can u run dnd for us? 2 ppl\nNora: never played btw",
+      "last_call": "Tom: gotta go in like 10 min",
+      "goodbye": "Tom: ok we rly have to go. next week?"
     },
     {
       "rounds": 8,
-      "opening": "Tom: Hi, it's Nora and Tom, we're back for the game from last week!\nNora: Can you remind us where we were? I forgot half of it.",
-      "last_call": "Nora: I need to go to bed soon, so maybe one more scene?",
-      "goodbye": "Nora: That's it for me tonight. Thank you, that was nice!"
+      "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+      "last_call": "Nora: one more then bed",
+      "goodbye": "Nora: ok night!! that was fun"
     }
   ]
 }

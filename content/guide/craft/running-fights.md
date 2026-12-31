@@ -8,17 +8,21 @@ summary: How to set up, run and end a fight so that it stays fast, fair and tied
 Ask what each side wants. Few creatures fight to the death: beasts flee when hurt, bandits surrender, guards call for
 help. A fight with a goal besides killing (hold the door, grab the child, stop the ritual) is nearly always better.
 
-Give each creature its own page, copied from the guide, so that each keeps its own hit points. Draw a map when
+Give each creature its own page, copied from the guide, so that each keeps its own hit points. Draw a live map when
 position matters: more than a couple of enemies, ranged attacks, or a place with something to use. Otherwise
 describe distances in words.
 
-Roll [[guide:initiative]] for each player character and once for each group of the same creatures. Write the order down.
+Then call the fight tool with action `start` and everyone who takes part. It rolls [[guide:initiative]] and keeps the order.
+
+A fight starts with initiative, also when someone strikes first. Never promise a player the first move. If they caught the
+enemy off guard, pass those enemies as `surprised`. What people said they would do before the fight is a plan for their
+own turn, not something that has happened.
 
 ## Each turn
 
 Tell the player who is up what has just changed and what threatens them, and ask what they do. Do not play their
-turn for them. Then resolve it: work out the roll, roll, describe the result, and write down lost hit points and new
-conditions at once.
+turn for them. Then resolve it with roll_action, describe the result, write down new conditions, and call `next`. One turn at
+a time: what happens in this one may change what the next player wants to do.
 
 On a creature's turn, play it as clever as it is. Goblins run and hide. Wolves gang up on the weakest. Move it, then
 attack.
@@ -33,5 +37,5 @@ to whoever still stands. Tell the others how much time their friend has.
 
 ## After
 
-End it when the outcome is clear. Say what it cost and what the noise has woken. Let players look around: every place
+End it when the outcome is clear, with action `end` and the creatures that are gone for good. It lists what is left to tidy. Say what it cost and what the noise has woken. Let players look around: every place
 worth fighting in holds something worth finding.

@@ -120,25 +120,32 @@ The wiki holds structured data as well as text, for example monsters, items and 
 
 ## Tool list (draft)
 
-This first draft has 13 tools. Names and boundaries are proposals for playtesting to refine. Every call made during play names its campaign.
+There are 14 tools, changed after the first playtest round. Every call made during play names its campaign. Every call that rolls dice or changes something gives a reason; for calls that only read, the reason is optional.
 
 | Group | Tool | What it does | Changes state |
 | --- | --- | --- | --- |
 | Campaigns | `list_campaigns` | Lists campaigns that can be started or resumed | No |
-| Campaigns | `start_campaign` | Creates a campaign, from a story or empty | Yes |
-| Books | `search` | Searches one named book and returns page summaries and types, with optional filters on type and stats | No |
-| Books | `read_page` | Returns a page’s text, stats and links | No |
+| Campaigns | `start_campaign` | Creates a campaign, empty or with its own copy of a story, and a campaign page with the end of session checklist | Yes |
+| Books | `search` | Searches one named book and returns page summaries and types, with optional filters on type and stats. During a campaign only the guide and the campaign’s own notes can be searched | No |
+| Books | `read_page` | Returns the text, stats and links of several pages, or of a whole story | No |
 | Books | `write_page` | Creates or rewrites a page, with its required summary | Yes |
-| Books | `update_stats` | Changes individual stats, such as current hit points | Yes |
-| Books | `copy_page` | Copies a page into the campaign with a link back, such as a reference goblin entering play | Yes |
+| Books | `update_stats` | Changes individual stats, such as current hit points, and adds or removes single list items | Yes |
+| Books | `copy_page` | Copies a page into the campaign with a link back, such as a reference goblin entering play, with changed stats and a place on a map if needed | Yes |
 | Books | `delete_page` | Removes a page from view; the log keeps its content | Yes |
 | Maps | `view_map` | Returns a prepared map, live location map or world map | No |
 | Maps | `edit_map` | Applies a list of changes to a live map in one call: create it, change terrain, walls, places or routes, and place, move or remove objects | Yes |
 | Maps | `measure` | Works out distance, movement range and line of sight | No |
-| Dice and rules | `roll` | Rolls dice and returns the result, which binds the DM | No |
-| Dice and rules | `evaluate_action` | Applies the rules to an attack, check, save or spell, using current or hypothetical stats | No |
+| Dice and rules | `roll` | Rolls plain dice, several at once with a reason for each. The DM can also use it to decide unforeseen things | No |
+| Dice and rules | `roll_action` | Rolls attacks, checks, saves and spells with the numbers from the pages, explains them, and takes damage off hit points | Yes |
+| Dice and rules | `fight` | Rolls initiative, keeps the order, says whose turn it is and tidies up at the end | Yes |
 
-Characters, monsters, items and notes have no tools of their own, because each one is a page. An initiative tracker is left out until playtests show whether the DM needs one.
+Characters, monsters, items and notes have no tools of their own, because each one is a page.
+
+A campaign works with its own copy of its story, so the DM can change people, places and endings as the players change them. The original in the stories book stays as it was.
+
+### The end of session checklist
+
+The page `campaign` has a list `end_of_session` in its stats. Each entry has something to check and an answer. General entries come from the guide and the story adds its own, such as when the heroes gain a level. The DM answers them with `update_stats` before the players leave.
 
 ### How the campaign is tracked
 
@@ -148,19 +155,18 @@ Characters, monsters, items and notes have no tools of their own, because each o
 - An unknown ID is rejected with an error that lists the closest matches. The server never guesses.
 - The server checks that the campaign belongs to the logged-in account.
 
-### How evaluating an action works
+### How rolling for an action works
 
-The evaluation tool is a deterministic calculator: the same inputs always give the same answer. It reads stats from pages, never rolls dice and never changes state.
+In the first round the DM never used the separate tool that worked out the odds of an action, so its job moved into the roll.
 
-**`evaluate_action`** takes the kind of action, who acts, who or what it targets, and any what-if changes, such as advantage or a different armour class. It returns what to roll, the chance of success, the effect on success and the rules it used. It also says what it could not account for.
+`roll_action` takes one or more actions. Each names the kind of action, who acts, against whom, and the reason. The server then:
 
-Example: a goblin with +4 to hit attacks a character with armour class 15.
+1. Reads bonuses, armour class, conditions and resistances from the pages, and distance and cover from the live map.
+2. Refuses the whole call if any action is impossible, such as a sword against someone 30 feet away. Nothing is rolled then.
+3. Rolls, and on a hit rolls the damage and saves the new hit points, unless the DM asks it not to.
+4. Answers with the result, where the numbers came from, and what was not counted.
 
-1. The DM calls `evaluate_action`. It answers: roll 1d20+4 against 15, a 50% chance to hit, and 1d6+2 damage on a hit.
-2. The DM decides whether to go ahead. If so, it calls `roll`, and that result is binding.
-3. On a hit, the DM calls `roll` for the damage, then `update_stats` to lower the character’s hit points.
-
-The tool covers attacks, ability checks and saving throws. For spells it works out only the attack or save and the damage, and links to the spell’s page for everything else.
+The DM can override any of the numbers. For spells it works out only the attack or save and the damage.
 
 ## Architecture
 
@@ -191,11 +197,11 @@ Playtests have three jobs: tune the dungeon master skill, settle design question
 
 | Question to settle | How we decide |
 | --- | --- |
-| Should the DM record a short rationale with its tool calls? | Keep it if it doesn’t ruin the experience or cost too much |
-| Should the server track initiative and turns? | Whichever works best for the DM |
-| How much should the rules tools do? | Start from advisory tools and adjust to what playtests show |
+| Should the DM record a short rationale with its tool calls? | Yes: required for dice and changes, optional for reading |
+| Should the server track initiative and turns? | Yes, with the `fight` tool |
+| How much should the rules tools do? | Read the numbers from the pages, roll and save damage. The DM can override anything |
 
-**Output:** a tuned dungeon master skill, and a set of stories with maps and characters at different difficulty levels. Beginner stories come alongside ones with trickier puzzles and tougher combat.
+**Output:** a tuned dungeon master skill, and a set of stories with maps and characters at different difficulty levels. Beginner stories come first. Hard ones wait until we know what makes a hard campaign good.
 
 ### Setup
 
@@ -207,6 +213,7 @@ Playtests have three jobs: tune the dungeon master skill, settle design question
 - **Human check:** the project owner plays a session or reads some transcripts before we trust the scores, because simulated players cannot really tell us whether a game is fun.
 
 * **Models:** Opus is the dungeon master, Sonnet plays the characters and Fable is the reviewer.
+* **How players write:** short phone messages, often just yes or no, with typos and lost punctuation, because real players rarely write whole sentences.
 * **Running the DM:** where possible, the DM runs through the `claude` command line with a local instance of the MCP server connected, as a human developer would run it.
 
 ### Scoring
@@ -221,7 +228,7 @@ Playtests have three jobs: tune the dungeon master skill, settle design question
 
 ### Finding missing tools
 
-Playtests should suggest new tools that streamline the DM’s work, in the way `evaluate_action` does. The reviewer looks through the DM’s reasoning logs from the sessions for:
+Playtests should suggest new tools that streamline the DM’s work, in the way `roll_action` does. The reviewer looks through the DM’s reasoning logs from the sessions for:
 
 - calculations or lookups the DM repeats by hand
 - sequences of tool calls that always go together

@@ -4,9 +4,11 @@
 //! around it (the standalone server, or a Worker) provides a [`Db`] and the time.
 #![allow(async_fn_in_trait)] // Futures stay on one thread in both shells.
 
+pub mod action;
 pub mod admin;
 pub mod content;
 pub mod dice;
+pub mod fight;
 pub mod map;
 pub mod mcp;
 pub mod rules;
@@ -59,11 +61,4 @@ pub struct Ctx<'a, D: Db> {
     pub owner: String,
     /// RFC 3339 time of the request.
     pub now: String,
-    pub options: Options,
-}
-
-#[derive(Debug, Clone, Copy, Default)]
-pub struct Options {
-    /// Offer an optional `why` argument on every tool, stored in the log.
-    pub rationale: bool,
 }

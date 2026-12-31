@@ -245,13 +245,13 @@ async fn timeline<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Response> {
     for c in &calls {
         let seq = c["seq"].as_i64();
         let failed = if c["failed"] == 1 { " class=failed" } else { "" };
-        let why = get(c, "why");
+        let reason = get(c, "reason");
         out += &format!(
             "<details><summary{failed}>#{} <b>{}</b> {} <small>{}</small></summary><pre>{}</pre>",
             seq.unwrap_or(0),
             esc(get(c, "tool")),
             esc(&get(c, "args").chars().take(160).collect::<String>()),
-            esc(why),
+            esc(reason),
             esc(get(c, "result"))
         );
         for w in changes.iter().filter(|w| w["seq"].as_i64() == seq) {

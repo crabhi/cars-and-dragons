@@ -11,7 +11,7 @@ summary: Difficulty classes for rolls, how dangerous a fight will be, and how to
 | Medium | 15 |
 | Hard | 20 |
 
-Use 12 or 13 for something a trained person usually manages. If no one would struggle, do not roll. Repeating a failed
+The dc in roll_action comes from this table. Use 12 or 13 for something a trained person usually manages. If no one would struggle, do not roll. Repeating a failed
 attempt without changing anything does not earn a new roll.
 
 ## Fights

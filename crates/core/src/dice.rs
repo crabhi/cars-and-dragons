@@ -186,16 +186,6 @@ pub fn die(sides: u32) -> Result<u32> {
     }
 }
 
-/// Chance that a d20 shows at least `needed`.
-pub fn chance(needed: i32, edge: Edge) -> f64 {
-    let p = f64::from((21 - needed).clamp(0, 20)) / 20.0;
-    match edge {
-        Edge::None => p,
-        Edge::Advantage => 1.0 - (1.0 - p) * (1.0 - p),
-        Edge::Disadvantage => p * p,
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -231,14 +221,5 @@ mod tests {
             assert_eq!(r.dice.len(), 2);
         }
         assert!(Dice::parse("2d6").unwrap().roll(Edge::Advantage).is_err());
-    }
-
-    #[test]
-    fn odds() {
-        assert!((chance(11, Edge::None) - 0.5).abs() < 1e-9);
-        assert!((chance(11, Edge::Advantage) - 0.75).abs() < 1e-9);
-        assert!((chance(11, Edge::Disadvantage) - 0.25).abs() < 1e-9);
-        assert_eq!(chance(1, Edge::None), 1.0);
-        assert_eq!(chance(21, Edge::Advantage), 0.0);
     }
 }

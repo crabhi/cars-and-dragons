@@ -26,5 +26,8 @@ chose for their character. Dice are called the same as in English, such as `d20`
 | Intelligence, Wisdom, Charisma | Inteligence, Moudrost, Charisma |
 | Fighter, Rogue, Cleric, Wizard | bojovník, tulák, klerik, kouzelník |
 | prone, grappled, poisoned | ležící, chycený, otrávený |
+| Sneak Attack, Cunning Action | záludný útok, mazaná akce |
+| Second Wind, Action Surge | druhý dech, příval akce |
+| Channel Divinity, Heroic Inspiration | usměrnění božství, hrdinská inspirace |
 | Perception, Stealth, Investigation | Vnímání, Nenápadnost, Pátrání |
 | Persuasion, Deception, Insight | Přesvědčování, Klamání, Vhled |

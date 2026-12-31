@@ -6,7 +6,10 @@ use serde_json::{Value, json};
 
 /// The database schema, one file for each released change. Each host applies
 /// them with its own migration tool.
-pub const MIGRATIONS: &[&str] = &[include_str!("../migrations/0001_initial.sql")];
+pub const MIGRATIONS: &[&str] = &[
+    include_str!("../migrations/0001_initial.sql"),
+    include_str!("../migrations/0002_reason.sql"),
+];
 
 pub const GUIDE: &str = "guide";
 pub const STORIES: &str = "stories";

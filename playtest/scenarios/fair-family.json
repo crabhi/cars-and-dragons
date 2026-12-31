@@ -1,0 +1,27 @@
+{
+  "name": "fair-family",
+  "title": "A parent with two children, English, one session",
+  "language": "simple English",
+  "players": [
+    {
+      "name": "Mia",
+      "persona": "You are nine years old. You want to pet every animal and be a wizard. You spell badly. You get scared easily but would never admit it. If nothing happens for a while, you ask when the fighting starts."
+    },
+    {
+      "name": "Leo",
+      "persona": "You are twelve and want to fight. You answer in one or two words, such as \"attack\" or \"again\". You know dragons and swords from video games and expect it to work the same way."
+    },
+    {
+      "name": "Dana",
+      "persona": "You are their parent, have never played, and share one phone between cooking and playing. You answer late and briefly, often only \"ok\" or \"go on\", and sometimes ask what you are supposed to do now."
+    }
+  ],
+  "sessions": [
+    {
+      "rounds": 20,
+      "opening": "Dana: Hi, me and my two kids want to try dungeons and dragons. they are 9 and 12\nLeo: i want a sword\nMia: can i be a wizzard",
+      "last_call": "Dana: dinner in 10 minutes guys",
+      "goodbye": "Dana: ok dinner. say thank you and bye"
+    }
+  ]
+}

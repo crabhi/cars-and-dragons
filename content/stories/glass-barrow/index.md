@@ -86,3 +86,10 @@ Whoever finishes it reaches level 4. What remains: who sits on the first night, 
 
 Ready characters: [[stories:glass-barrow/torra]], [[stories:glass-barrow/lucan]], [[stories:glass-barrow/nettle]],
 [[stories:glass-barrow/ghazra]].
+
+```yaml stats
+end_of_session:
+  level:
+    check: If someone other than the king sits on the seat, or the hill is stone again, everyone reaches level 4. Raise the level on their pages and tell the players what is new. If not, tell them what they are working towards.
+    answer: ''
+```

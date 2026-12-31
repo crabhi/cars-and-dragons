@@ -1,6 +1,6 @@
 //! MCP over stateless streamable HTTP: one JSON-RPC message in, at most one out.
 
-use crate::{Ctx, Db, Options, tools};
+use crate::{Ctx, Db, tools};
 use serde_json::{Value, json};
 
 const VERSIONS: &[&str] = &["2025-11-25", "2025-06-18", "2025-03-26"];
@@ -13,10 +13,13 @@ what you say, never your tool calls.
 Before the first scene, read guide:dungeon-mastering. It is short and explains how to run the game, \
 with links to details you can look up when you need them.
 
-- Players returning to a game: list_campaigns, then search the campaign notes to remember where you were.
-- Players starting a game: search stories for one that suits them, or make up your own, then start_campaign.
+- Players returning to a game: list_campaigns, then read the page campaign and the last session page.
+- Players starting a game: search stories for one that suits them, or make up your own, then start_campaign. \
+It copies the story into the campaign notes, where you change it freely as you play.
 - Rules, monsters, spells and items: search the guide, in English.
-- All dice are rolled with the roll tool, and its results stand.
+- roll_action rolls attacks, checks, saves and spells from the stats on the pages; roll rolls plain dice, also when \
+you want chance to decide something unforeseen. Results stand.
+- When a fight breaks out, use the fight tool. It rolls initiative and says whose turn it is.
 - Your memory is the campaign notes. Write down what happens as you play; anything unwritten may be lost.";
 
 pub async fn handle<D: Db>(ctx: &Ctx<'_, D>, message: &Value) -> Option<Value> {
@@ -34,7 +37,7 @@ pub async fn handle<D: Db>(ctx: &Ctx<'_, D>, message: &Value) -> Option<Value> {
             }))
         }
         "ping" => Ok(json!({})),
-        "tools/list" => Ok(json!({"tools": tools::list(ctx.options)})),
+        "tools/list" => Ok(json!({"tools": tools::list()})),
         "tools/call" => {
             let called = tools::call(ctx, params["name"].as_str().unwrap_or(""), &params["arguments"]).await;
             let (text, failed) = match called {
@@ -52,6 +55,6 @@ pub async fn handle<D: Db>(ctx: &Ctx<'_, D>, message: &Value) -> Option<Value> {
 }
 
 /// How large the tool list is, since every request of an agent carries it.
-pub fn tool_list_size(options: Options) -> usize {
-    tools::list(options).to_string().len()
+pub fn tool_list_size() -> usize {
+    tools::list().to_string().len()
 }

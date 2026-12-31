@@ -25,6 +25,16 @@ pub struct Object {
     pub page: String,
     pub at: Point,
     pub size: i32,
+    /// Its mark on the drawn map, kept for as long as it is there.
+    pub number: usize,
+}
+
+const MARKS: &[u8] = b"123456789ABCDEFGHIJKLMNOPQRSUVWXYZ";
+
+impl Object {
+    pub fn mark(&self) -> char {
+        MARKS.get(self.number - 1).map_or('*', |b| char::from(*b))
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -99,7 +109,11 @@ impl Grid {
             }
         }
         for o in v["objects"].as_array().into_iter().flatten() {
+            let number = o["number"]
+                .as_u64()
+                .map_or_else(|| grid.free_number(), |n| n.max(1) as usize);
             grid.objects.push(Object {
+                number,
                 page: o["page"].as_str().unwrap_or("").into(),
                 at: square(o["at"].as_str().unwrap_or(""))?,
                 size: o["size"].as_i64().unwrap_or(1).clamp(1, 6) as i32,
@@ -119,7 +133,7 @@ impl Grid {
             "kind": "location",
             "rows": self.rows.iter().map(|r| r.iter().collect::<String>()).collect::<Vec<_>>(),
             "objects": self.objects.iter().map(|o| {
-                let mut v = json!({"page": o.page, "at": name(o.at)});
+                let mut v = json!({"page": o.page, "at": name(o.at), "number": o.number});
                 if o.size > 1 { v["size"] = o.size.into(); }
                 v
             }).collect::<Vec<_>>(),
@@ -239,12 +253,21 @@ impl Grid {
     }
 
     pub fn place(&mut self, page: &str, at: Point, size: i32) {
-        self.objects.retain(|o| o.page != page);
+        if let Some(o) = self.objects.iter_mut().find(|o| o.page == page) {
+            (o.at, o.size) = (at, size);
+            return;
+        }
+        let number = self.free_number();
         self.objects.push(Object {
             page: page.into(),
             at,
             size,
+            number,
         });
+    }
+
+    fn free_number(&self) -> usize {
+        (1..).find(|n| self.objects.iter().all(|o| o.number != *n)).unwrap_or(1)
     }
 
     pub fn find(&self, page: &str) -> Option<&Object> {
@@ -261,10 +284,8 @@ impl Grid {
     pub fn draw(&self) -> String {
         let mut rows = self.rows.clone();
         let mut key = String::new();
-        for (i, o) in self.objects.iter().enumerate() {
-            let mark = b"123456789ABCDEFGHIJKLMNOPQRSUVWXYZ"
-                .get(i)
-                .map_or('*', |b| char::from(*b));
+        for o in &self.objects {
+            let mark = o.mark();
             for (x, y) in self.occupied(o) {
                 if self.inside((x, y)) {
                     rows[y as usize][x as usize] = mark;

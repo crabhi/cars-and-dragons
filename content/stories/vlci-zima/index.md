@@ -85,3 +85,10 @@ Vlk je [[guide:wolf]], pacholek [[guide:tough]], pes [[guide:mastiff]]. Lov je t
 vydrží a bijí ve skupině. Nejde ale o boj na život a na smrt, viz [[stories:vlci-zima/chata]]. Dvěma
 hrdinům bez bojovníka ať pomáhá Justýna s prakem. Mezi oběma boji dopřej
 aspoň krátký odpočinek. Vesničané nebojují. Zavřou dveře.
+
+```yaml stats
+end_of_session:
+  level:
+    check: Pokud vesnice zná pravdu o mrtvých v úvozu, hrdinové postupují na 3. úroveň. Uprav jejich stránky a řekni hráčům, co nového umějí. Pokud ne, řekni jim, o co jim jde.
+    answer: ''
+```

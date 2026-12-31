@@ -1,6 +1,6 @@
 //! The Cloudflare shell: the same core over D1.
 
-use dm_core::{Ctx, Error, Options, Result, Row, Stmt, mcp};
+use dm_core::{Ctx, Error, Result, Row, Stmt, mcp};
 use serde_json::Value;
 use wasm_bindgen::JsValue;
 use worker::{D1Database, D1PreparedStatement, Env, Request, Response, event};
@@ -49,7 +49,6 @@ async fn fetch(mut request: Request, env: Env, _: worker::Context) -> worker::Re
         db: &db,
         owner: "trial".into(),
         now: worker::Date::now().to_string(),
-        options: Options::default(),
     };
     let message: Value = request.json().await?;
     match mcp::handle(&ctx, &message).await {

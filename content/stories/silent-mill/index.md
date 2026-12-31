@@ -49,3 +49,10 @@ into the shrine last year.
 - With two heroes, let Skrit or Hilde help them.
 
 Ready characters: [[stories:heroes]].
+
+```yaml stats
+end_of_session:
+  level:
+    check: If the drowned are at rest, or the heroes ended the haunting another way, everyone reaches level 2. Raise the level on their pages and tell the players what is new. If not, tell them it comes when the dead lie still.
+    answer: ''
+```

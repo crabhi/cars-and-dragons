@@ -1,7 +1,7 @@
-//! The deterministic half of the rules: what to roll and how likely it works.
+//! The deterministic half of the rules: what to roll, against what, and why.
 //! Nothing here rolls dice or changes state.
 
-use crate::dice::{Dice, Edge, chance};
+use crate::dice::{Dice, Edge};
 use crate::text::fold;
 use crate::{Error, Result};
 use serde_json::{Value, json};
@@ -28,13 +28,49 @@ const SKILLS: &[(&str, &str)] = &[
 ];
 const ABILITIES: &[&str] = &["str", "dex", "con", "int", "wis", "cha"];
 
+/// Stats of everyone involved, and what the DM said about the action.
 pub struct Input<'a> {
     pub actor: &'a Value,
     pub target: Option<&'a Value>,
     pub spell: Option<&'a Value>,
-    /// Feet between actor and target, when both stand on the same live map.
+    /// Feet between actor and target, if known.
     pub distance: Option<i32>,
     pub args: &'a Value,
+}
+
+/// What will be rolled and what it means.
+#[derive(Debug, Default)]
+pub struct Plan {
+    pub label: String,
+    pub bonus: i64,
+    pub edge: Edge,
+    /// The total that succeeds. Without it nothing is rolled to succeed, as with Magic Missile.
+    pub needed: Option<i64>,
+    /// An attack roll, where a natural 1 misses and a natural 20 is a critical hit.
+    pub attack: bool,
+    /// The target rolls to resist, so success is good for the target.
+    pub target_saves: bool,
+    pub always_critical: bool,
+    pub always_fails: bool,
+    pub half_on_save: bool,
+    pub damage: Vec<Part>,
+    /// Where the numbers come from, and what was left out.
+    pub notes: Vec<String>,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+pub struct Part {
+    pub dice: Dice,
+    pub kind: String,
+    pub effect: Effect,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Effect {
+    Full,
+    Immune,
+    Resistant,
+    Vulnerable,
 }
 
 fn ability_key(text: &str) -> Result<&'static str> {
@@ -48,7 +84,7 @@ fn ability_key(text: &str) -> Result<&'static str> {
 }
 
 /// Accepts `{"score": 16, "mod": 3, "save": 5}` or a plain score.
-fn ability(stats: &Value, key: &str, save: bool) -> Option<i64> {
+pub fn ability(stats: &Value, key: &str, save: bool) -> Option<i64> {
     let a = &stats["abilities"][key];
     let from_score = |s: i64| (s - 10).div_euclid(2);
     let modifier = a["mod"]
@@ -85,7 +121,7 @@ fn listed(stats: &Value, field: &str, wanted: &str) -> bool {
     }
 }
 
-fn conditions(stats: &Value) -> Vec<String> {
+pub fn conditions(stats: &Value) -> Vec<String> {
     match &stats["conditions"] {
         Value::Array(items) => items.iter().filter_map(Value::as_str).map(fold).collect(),
         Value::String(s) => s.split(',').map(|c| fold(c.trim())).filter(|c| !c.is_empty()).collect(),
@@ -93,14 +129,30 @@ fn conditions(stats: &Value) -> Vec<String> {
     }
 }
 
-pub fn evaluate(input: &Input) -> Result<Value> {
-    match input.args["kind"].as_str().unwrap_or("") {
-        "attack" => attack(input),
-        "check" => check(input),
-        "save" => save(input, input.actor, None),
-        "spell" => spell(input),
-        other => Err(format!("unknown kind \"{other}\"; use attack, check, save or spell").into()),
+pub fn plan(input: &Input) -> Result<Plan> {
+    if let Some(c) = conditions(input.actor).into_iter().find(|c| {
+        ["incapacitated", "paralyzed", "petrified", "stunned", "unconscious"].contains(&c.as_str())
+            && input.args["kind"] != "save"
+    }) {
+        return Err(format!("the actor is {c} and cannot act; clear the condition first if that has ended").into());
     }
+    let mut plan = match input.args["kind"].as_str().unwrap_or("") {
+        "attack" => attack(input)?,
+        "check" => check(input)?,
+        "save" => save(input, input.actor, None)?,
+        "spell" => spell(input)?,
+        other => return Err(format!("unknown kind \"{other}\"; use attack, check, save or spell").into()),
+    };
+    if let Some(more) = input.args["extra_damage"].as_str().filter(|m| !m.trim().is_empty()) {
+        let kind = plan.damage.first().map_or(String::new(), |p| p.kind.clone());
+        let effect = plan.damage.first().map_or(Effect::Full, |p| p.effect);
+        plan.damage.push(Part {
+            dice: Dice::parse(more)?,
+            kind,
+            effect,
+        });
+    }
+    Ok(plan)
 }
 
 /// Collects reasons for advantage and disadvantage; several never add up.
@@ -111,42 +163,28 @@ struct Edges {
 }
 
 impl Edges {
-    fn result(&self) -> Edge {
-        Edge::combine(!self.good.is_empty(), !self.bad.is_empty())
-    }
-
-    fn apply_override(&mut self, args: &Value) -> Result<()> {
-        match Edge::parse(args["what_if"]["advantage"].as_str().unwrap_or(""))? {
-            Edge::Advantage => self.good.push("given in what_if".into()),
-            Edge::Disadvantage => self.bad.push("given in what_if".into()),
+    fn settle(mut self, args: &Value, plan: &mut Plan) -> Result<()> {
+        match Edge::parse(args["advantage"].as_str().unwrap_or(""))? {
+            Edge::Advantage => self.good.push("the DM's call".into()),
+            Edge::Disadvantage => self.bad.push("the DM's call".into()),
             Edge::None => {}
+        }
+        plan.edge = Edge::combine(!self.good.is_empty(), !self.bad.is_empty());
+        for (name, why) in [("advantage", self.good), ("disadvantage", self.bad)] {
+            if !why.is_empty() {
+                plan.notes.push(format!("{name}: {}", why.join(", ")));
+            }
         }
         Ok(())
     }
-
-    fn explain(&self) -> Value {
-        json!({"advantage": self.good, "disadvantage": self.bad})
-    }
-}
-
-fn odds(needed: i32, edge: Edge) -> Value {
-    json!((chance(needed, edge) * 1000.0).round() / 10.0)
-}
-
-fn roll_text(bonus: i64, edge: Edge) -> Value {
-    let mut roll = json!({"dice": Dice { groups: vec![(1, 20)], bonus: bonus as i32 }.to_string()});
-    if edge != Edge::None {
-        roll["advantage"] = edge.name().into();
-    }
-    roll
 }
 
 fn extra(args: &Value) -> i64 {
-    args["what_if"]["bonus"].as_i64().unwrap_or(0)
+    args["bonus"].as_i64().unwrap_or(0)
 }
 
-fn attack(input: &Input) -> Result<Value> {
-    let target = input.target.ok_or("an attack needs a target")?;
+fn attack(input: &Input) -> Result<Plan> {
+    let target = input.target.ok_or("an attack needs a \"target\"")?;
     let attacks = input.actor["attacks"].as_array().cloned().unwrap_or_default();
     let names: Vec<&str> = attacks.iter().filter_map(|a| a["name"].as_str()).collect();
     let wanted = input.args["attack"].as_str().unwrap_or("");
@@ -160,15 +198,18 @@ fn attack(input: &Input) -> Result<Value> {
     }
     .ok_or_else(|| {
         Error(if names.is_empty() {
-            "the actor has no attacks in its stats; add an \"attacks\" list with name, kind, bonus, reach or range, and damage".into()
+            "the actor has no attacks in its stats; add an \"attacks\" list with name, kind, bonus, reach or range, and damage, or use roll".into()
         } else {
-            format!("no attack called \"{wanted}\"; the actor has {}", names.join(", "))
+            format!("no attack called \"{wanted}\"; the actor has {}. For anything else use roll", names.join(", "))
         })
     })?;
     let bonus = chosen["bonus"].as_i64().ok_or("this attack has no \"bonus\"")?;
     let (ac, cover) = armour(input, target)?;
     let mut edges = Edges::default();
     let mut notes = vec![];
+    if cover > 0 {
+        notes.push(format!("cover adds {cover} to AC"));
+    }
     let kind = chosen["kind"].as_str().unwrap_or("melee");
     let near = input.distance.map(|d| d <= 5);
     let ranged = kind == "ranged" || (kind.contains("ranged") && near == Some(false));
@@ -180,15 +221,20 @@ fn attack(input: &Input) -> Result<Value> {
             .flatten()
             .filter_map(Value::as_i64)
             .collect();
+        let too_far = |limit: i64| {
+            Error(format!(
+                "out of reach: the target is {feet} ft away and this attack reaches {limit} ft. Move first, or pass \"distance\" if the map is wrong"
+            ))
+        };
         match range[..] {
             [normal, long] if feet > reach => {
                 if i64::from(feet) > long {
-                    notes.push(format!("out of range: {feet} ft away, long range is {long} ft"));
+                    return Err(too_far(long));
                 } else if i64::from(feet) > normal {
                     edges.bad.push(format!("long range ({feet} ft)"));
                 }
             }
-            _ if feet > reach => notes.push(format!("out of reach: {feet} ft away, reach is {reach} ft")),
+            _ if feet > reach => return Err(too_far(reach.into())),
             _ => {}
         }
         if ranged && feet <= 5 {
@@ -196,47 +242,34 @@ fn attack(input: &Input) -> Result<Value> {
         }
     }
     attack_edges(input, target, near, ranged, &mut edges, &mut notes);
-    edges.apply_override(input.args)?;
-    let edge = edges.result();
-    let bonus = bonus + extra(input.args);
-    // A natural 1 always misses and a natural 20 always hits.
-    let needed = (ac - bonus).clamp(2, 20) as i32;
-    let hits = damage(&chosen["damage"], target, edge == Edge::Advantage)?;
-    let mut out = json!({
-        "attack": chosen["name"],
-        "roll": roll_text(bonus, edge),
-        "succeeds_on_total": ac,
-        "chance_percent": odds(needed, edge),
-        "critical_on": "natural 20: roll the damage dice twice",
-        "damage": hits,
-        "because": edges.explain(),
-        "rules": ["guide:combat-making-an-attack", "guide:combat-cover"],
-    });
-    if cover > 0 {
-        out["cover_bonus_to_ac"] = cover.into();
-    }
-    if conditions(target)
-        .iter()
-        .any(|c| c == "paralyzed" || c == "unconscious")
-        && near != Some(false)
-    {
-        notes.push("a hit from within 5 ft is a critical hit".into());
-    }
-    finish(out, notes, target)
+    let mut plan = Plan {
+        label: chosen["name"].as_str().unwrap_or("attack").into(),
+        bonus: bonus + extra(input.args),
+        needed: Some(ac),
+        attack: true,
+        always_critical: near != Some(false)
+            && conditions(target)
+                .iter()
+                .any(|c| c == "paralyzed" || c == "unconscious"),
+        notes,
+        ..Plan::default()
+    };
+    edges.settle(input.args, &mut plan)?;
+    damage(&chosen["damage"], target, &mut plan)?;
+    Ok(plan)
 }
 
 fn armour(input: &Input, target: &Value) -> Result<(i64, i64)> {
-    let what_if = &input.args["what_if"];
-    let ac = what_if["target_ac"]
+    let ac = input.args["dc"]
         .as_i64()
         .or_else(|| target["ac"].as_i64())
-        .ok_or("the target has no \"ac\" in its stats; set it, or pass what_if.target_ac")?;
-    let cover = match what_if["cover"].as_str().unwrap_or("none") {
+        .ok_or("the target has no \"ac\" in its stats; set it, or pass it as \"dc\"")?;
+    let cover = match input.args["cover"].as_str().unwrap_or("none") {
         "none" | "" => 0,
         "half" => 2,
         "three-quarters" => 5,
         "total" => return Err("a target behind total cover cannot be targeted directly".into()),
-        _ => return Err("cover must be none, half, three-quarters or total".into()),
+        _ => return Err("\"cover\" must be none, half, three-quarters or total".into()),
     };
     Ok((ac + cover, cover))
 }
@@ -255,10 +288,7 @@ fn attack_edges(
                 edges.bad.push(format!("attacker is {c}"));
             }
             "invisible" => edges.good.push("attacker is invisible".into()),
-            "incapacitated" | "paralyzed" | "petrified" | "stunned" | "unconscious" => {
-                notes.push(format!("the attacker is {c} and cannot act"));
-            }
-            _ => notes.push(format!("attacker condition \"{c}\" was not accounted for")),
+            _ => notes.push(format!("condition \"{c}\" of the attacker is not counted")),
         }
     }
     for c in conditions(target) {
@@ -266,31 +296,27 @@ fn attack_edges(
             "blinded" | "paralyzed" | "petrified" | "restrained" | "stunned" | "unconscious" => {
                 edges.good.push(format!("target is {c}"));
             }
-            "invisible" | "dodging" => edges.bad.push(format!("target is {c}")),
+            "invisible" | "dodging" | "dodge" => edges.bad.push(format!("target is {c}")),
             "prone" if near.unwrap_or(!ranged) => edges.good.push("target is prone within 5 ft".into()),
             "prone" => edges.bad.push("target is prone and further than 5 ft".into()),
-            _ => notes.push(format!("target condition \"{c}\" was not accounted for")),
+            _ => notes.push(format!("condition \"{c}\" of the target is not counted")),
         }
     }
 }
 
-/// Damage parts with the target's resistances already explained.
-fn damage(parts: &Value, target: &Value, advantage: bool) -> Result<Value> {
-    let mut out = vec![];
-    let mut total = 0.0;
+/// Damage parts that apply, with the target's resistances. Parts that depend on something the stats
+/// do not show are left out and mentioned.
+fn damage(parts: &Value, target: &Value, plan: &mut Plan) -> Result<()> {
     for part in parts.as_array().into_iter().flatten() {
         let dice = Dice::parse(part["dice"].as_str().unwrap_or(""))?;
         let kind = fold(part["type"].as_str().unwrap_or(""));
-        let mut entry = json!({"dice": dice.to_string(), "type": kind});
-        let mut average = dice.average();
         if let Some(when) = part["when"].as_str() {
-            let applies = when.to_lowercase().contains("advantage");
-            if applies && !advantage {
+            let known = when.to_lowercase().contains("advantage") && plan.edge == Edge::Advantage;
+            if !known {
+                plan.notes.push(format!(
+                    "not added: {dice} {kind}, {when}; pass it as extra_damage if it applies"
+                ));
                 continue;
-            }
-            if !applies {
-                entry["only"] = when.into();
-                average = 0.0;
             }
         }
         // Damage immunities come before the semicolon, conditions after it.
@@ -298,25 +324,23 @@ fn damage(parts: &Value, target: &Value, advantage: bool) -> Result<Value> {
             || listed(target, "immunities", &kind),
             |s| fold(s.split(';').next().unwrap_or("")).contains(&kind),
         );
-        if !kind.is_empty() {
-            if immune {
-                entry["target"] = "immune: no damage".into();
-                average = 0.0;
-            } else if listed(target, "resistances", &kind) {
-                entry["target"] = "resistant: halve the damage, rounded down".into();
-                average = (average / 2.0).floor();
-            } else if listed(target, "vulnerabilities", &kind) {
-                entry["target"] = "vulnerable: double the damage".into();
-                average *= 2.0;
-            }
-        }
-        total += average;
-        out.push(entry);
+        let effect = if kind.is_empty() {
+            Effect::Full
+        } else if immune {
+            Effect::Immune
+        } else if listed(target, "resistances", &kind) {
+            Effect::Resistant
+        } else if listed(target, "vulnerabilities", &kind) {
+            Effect::Vulnerable
+        } else {
+            Effect::Full
+        };
+        plan.damage.push(Part { dice, kind, effect });
     }
-    Ok(json!({"parts": out, "average": (total * 10.0).round() / 10.0}))
+    Ok(())
 }
 
-fn check(input: &Input) -> Result<Value> {
+fn check(input: &Input) -> Result<Plan> {
     let dc = input.args["dc"]
         .as_i64()
         .ok_or("a check needs a \"dc\": 10 is easy, 15 medium, 20 hard")?;
@@ -345,31 +369,28 @@ fn check(input: &Input) -> Result<Value> {
                 .as_str()
                 .ok_or("a check needs a \"skill\" or an \"ability\"")?,
         )?;
-        (key.to_string(), ability(input.actor, key, false))
+        (format!("{key} check"), ability(input.actor, key, false))
     };
     let modifier = modifier.ok_or("the actor has no ability scores in its stats")?;
     let mut edges = Edges::default();
     for c in conditions(input.actor) {
         match c.as_str() {
             "poisoned" | "frightened" => edges.bad.push(format!("actor is {c}")),
-            _ => notes.push(format!("condition \"{c}\" was not accounted for")),
+            _ => notes.push(format!("condition \"{c}\" is not counted")),
         }
     }
-    edges.apply_override(input.args)?;
-    let edge = edges.result();
-    let bonus = modifier + extra(input.args);
-    let out = json!({
-        "check": label,
-        "roll": roll_text(bonus, edge),
-        "succeeds_on_total": dc,
-        "chance_percent": odds((dc - bonus) as i32, edge),
-        "because": edges.explain(),
-        "rules": ["guide:d20-tests-ability-checks"],
-    });
-    finish(out, notes, &Value::Null)
+    let mut plan = Plan {
+        label,
+        bonus: modifier + extra(input.args),
+        needed: Some(dc),
+        notes,
+        ..Plan::default()
+    };
+    edges.settle(input.args, &mut plan)?;
+    Ok(plan)
 }
 
-fn save(input: &Input, who: &Value, against: Option<(&'static str, i64)>) -> Result<Value> {
+fn save(input: &Input, who: &Value, against: Option<(&'static str, i64)>) -> Result<Plan> {
     let (key, dc) = match against {
         Some(x) => x,
         None => (
@@ -377,41 +398,34 @@ fn save(input: &Input, who: &Value, against: Option<(&'static str, i64)>) -> Res
             input.args["dc"].as_i64().ok_or("a save needs a \"dc\"")?,
         ),
     };
-    let mut notes = vec![];
-    let bonus =
-        ability(who, key, true).ok_or("whoever saves has no ability scores in their stats")? + extra(input.args);
+    let mut plan = Plan {
+        label: format!("{key} save"),
+        bonus: ability(who, key, true).ok_or("whoever saves has no ability scores in their stats")? + extra(input.args),
+        needed: Some(dc),
+        ..Plan::default()
+    };
     let mut edges = Edges::default();
     for c in conditions(who) {
         match (c.as_str(), key) {
             ("paralyzed" | "petrified" | "stunned" | "unconscious", "str" | "dex") => {
-                notes.push(format!("the save fails automatically: {c}"));
+                plan.always_fails = true;
+                plan.notes.push(format!("fails automatically: {c}"));
             }
             ("restrained", "dex") => edges.bad.push("restrained".into()),
-            ("dodging", "dex") => edges.good.push("dodging".into()),
-            ("poisoned" | "prone" | "frightened" | "blinded" | "restrained" | "dodging", _) => {}
-            _ => notes.push(format!("condition \"{c}\" was not accounted for")),
+            ("dodging" | "dodge", "dex") => edges.good.push("dodging".into()),
+            ("poisoned" | "prone" | "frightened" | "blinded" | "restrained" | "dodging" | "dodge", _) => {}
+            _ => plan.notes.push(format!("condition \"{c}\" is not counted")),
         }
     }
-    edges.apply_override(input.args)?;
-    let edge = edges.result();
-    let out = json!({
-        "save": key,
-        "roll": roll_text(bonus, edge),
-        "succeeds_on_total": dc,
-        "chance_percent": odds((dc - bonus) as i32, edge),
-        "because": edges.explain(),
-        "rules": ["guide:d20-tests-saving-throws"],
-    });
-    finish(out, notes, &Value::Null)
+    edges.settle(input.args, &mut plan)?;
+    Ok(plan)
 }
 
-fn spell(input: &Input) -> Result<Value> {
+fn spell(input: &Input) -> Result<Plan> {
     let spell = input
         .spell
         .ok_or("a spell needs \"spell\": a page such as guide:fireball")?;
-    let target = input
-        .target
-        .ok_or("name the creature the spell affects as \"target\"; evaluate one at a time")?;
+    let target = input.target.ok_or("name whoever the spell affects as \"target\"")?;
     let need = |key: &str| {
         input.actor[key].as_i64().ok_or_else(|| {
             Error(format!(
@@ -419,58 +433,37 @@ fn spell(input: &Input) -> Result<Value> {
             ))
         })
     };
-    let hits;
-    let mut out;
-    if let Some(key) = spell["save"].as_str() {
-        out = save(input, target, Some((ability_key(key)?, need("spell_dc")?)))?;
-        out["who_rolls"] = "the target".into();
-        hits = damage(&spell["damage"], target, false)?;
-        out["on_success"] = if spell["half_on_save"] == true {
-            "half damage"
-        } else {
-            "see the spell's page"
-        }
-        .into();
+    let mut plan = if let Some(key) = spell["save"].as_str() {
+        let mut plan = save(input, target, Some((ability_key(key)?, need("spell_dc")?)))?;
+        plan.target_saves = true;
+        plan.half_on_save = spell["half_on_save"] == true;
+        let edge = std::mem::take(&mut plan.edge);
+        damage(&spell["damage"], target, &mut plan)?;
+        plan.edge = edge;
+        plan
     } else if spell["attack"].is_string() {
-        let bonus = need("spell_attack")?;
         let as_attack = json!({"attacks": [{
-            "name": "spell attack", "kind": spell["attack"], "bonus": bonus, "damage": spell["damage"],
+            "name": "spell attack", "kind": spell["attack"], "bonus": need("spell_attack")?, "damage": spell["damage"],
             "range": [600, 600],
         }], "conditions": input.actor["conditions"]});
         let mut args = input.args.clone();
         args["attack"] = Value::Null;
-        out = attack(&Input {
+        attack(&Input {
             actor: &as_attack,
             args: &args,
             ..*input
-        })?;
-        out["who_rolls"] = "the caster".into();
-        hits = out["damage"].clone();
+        })?
     } else {
-        out = json!({"who_rolls": "nobody: this spell needs no attack roll or saving throw"});
-        hits = damage(&spell["damage"], target, false)?;
-    }
-    out["damage"] = hits;
-    let mut notes: Vec<String> = out["not_accounted_for"]
-        .as_array()
-        .into_iter()
-        .flatten()
-        .filter_map(Value::as_str)
-        .map(str::to_string)
-        .collect();
-    notes.push("range, higher spell slots and other effects: read the spell's page".into());
-    out["not_accounted_for"] = notes.into();
-    Ok(out)
-}
-
-fn finish(mut out: Value, notes: Vec<String>, target: &Value) -> Result<Value> {
-    if let Some(hp) = target["hp"].as_i64() {
-        out["target_hp"] = hp.into();
-    }
-    if !notes.is_empty() {
-        out["not_accounted_for"] = notes.into();
-    }
-    Ok(out)
+        let mut plan = Plan {
+            label: "no roll needed".into(),
+            ..Plan::default()
+        };
+        damage(&spell["damage"], target, &mut plan)?;
+        plan
+    };
+    plan.notes
+        .push("not counted: the spell's range, higher slots and other effects".into());
+    Ok(plan)
 }
 
 #[cfg(test)]
@@ -488,8 +481,8 @@ mod tests {
                  "damage": [{"dice": "1d6+2", "type": "piercing"}]}]})
     }
 
-    fn run(actor: &Value, target: Option<&Value>, distance: Option<i32>, args: Value) -> Result<Value> {
-        evaluate(&Input {
+    fn run(actor: &Value, target: Option<&Value>, distance: Option<i32>, args: Value) -> Result<Plan> {
+        plan(&Input {
             actor,
             target,
             spell: None,
@@ -499,79 +492,79 @@ mod tests {
     }
 
     #[test]
-    fn the_example_from_the_plan() {
+    fn a_plain_attack() {
         let hero = json!({"ac": 15, "hp": 12});
-        let r = run(
+        let p = run(
             &goblin(),
             Some(&hero),
             None,
             json!({"kind": "attack", "attack": "scimitar"}),
         )
         .unwrap();
-        assert_eq!(r["roll"]["dice"], "1d20+4");
-        assert_eq!(r["succeeds_on_total"], 15);
-        assert_eq!(r["chance_percent"], 50.0);
-        assert_eq!(r["damage"]["parts"], json!([{"dice": "1d6+2", "type": "slashing"}]));
-        assert_eq!(r["damage"]["average"], 5.5);
+        assert_eq!((p.bonus, p.needed, p.edge, p.attack), (4, Some(15), Edge::None, true));
+        assert_eq!(p.damage.len(), 1);
+        assert_eq!(p.damage[0].dice.to_string(), "1d6+2");
+        assert!(p.notes[0].contains("not added: 1d4 slashing"), "{:?}", p.notes);
     }
 
     #[test]
     fn advantage_adds_its_damage_and_cancels_out() {
         let prone = json!({"ac": 15, "conditions": ["prone"]});
-        let r = run(&goblin(), Some(&prone), Some(5), json!({"kind": "attack"})).unwrap();
-        assert_eq!(r["roll"]["advantage"], "advantage");
-        assert_eq!(r["chance_percent"], 75.0);
-        assert_eq!(r["damage"]["average"], 8.0);
-        let r = run(
-            &goblin(),
-            Some(&prone),
-            Some(5),
-            json!({"kind": "attack", "what_if": {"advantage": "disadvantage"}}),
-        )
-        .unwrap();
-        assert_eq!(r["chance_percent"], 50.0);
+        let p = run(&goblin(), Some(&prone), Some(5), json!({"kind": "attack"})).unwrap();
+        assert_eq!((p.edge, p.damage.len()), (Edge::Advantage, 2));
+        let args = json!({"kind": "attack", "advantage": "disadvantage", "extra_damage": "2d6"});
+        let p = run(&goblin(), Some(&prone), Some(5), args).unwrap();
+        assert_eq!((p.edge, p.damage.len()), (Edge::None, 2));
+        assert_eq!(p.damage[1].kind, "slashing");
     }
 
     #[test]
     fn range_cover_and_resistance() {
         let skeleton = json!({"ac": 13, "resistances": "Piercing", "immunities": "Poison; Slashing jokes"});
-        let r = run(
-            &goblin(),
-            Some(&skeleton),
-            Some(100),
-            json!({"kind": "attack", "attack": "bow", "what_if": {"cover": "half"}}),
-        )
-        .unwrap();
-        assert_eq!(r["roll"]["advantage"], "disadvantage");
-        assert_eq!(r["succeeds_on_total"], 15);
-        assert_eq!(r["damage"]["average"], 2.0);
-        let r = run(&goblin(), Some(&skeleton), Some(10), json!({"kind": "attack"})).unwrap();
-        assert!(r["not_accounted_for"][0].as_str().unwrap().contains("out of reach"));
-        assert_eq!(r["damage"]["average"], 5.5, "words after ; are conditions");
+        let args = json!({"kind": "attack", "attack": "bow", "cover": "half"});
+        let p = run(&goblin(), Some(&skeleton), Some(100), args).unwrap();
+        assert_eq!((p.edge, p.needed), (Edge::Disadvantage, Some(15)));
+        assert_eq!(p.damage[0].effect, Effect::Resistant);
+        let far = run(&goblin(), Some(&skeleton), Some(10), json!({"kind": "attack"}));
+        assert!(far.unwrap_err().0.contains("out of reach"));
+        let p = run(&goblin(), Some(&skeleton), Some(5), json!({"kind": "attack"})).unwrap();
+        assert_eq!(p.damage[0].effect, Effect::Full, "words after ; are conditions");
+        let asleep = json!({"ac": 10, "conditions": ["unconscious"]});
+        assert!(
+            run(&goblin(), Some(&asleep), Some(5), json!({"kind": "attack"}))
+                .unwrap()
+                .always_critical
+        );
+        assert!(run(&asleep, Some(&goblin()), Some(5), json!({"kind": "attack"})).is_err());
     }
 
     #[test]
     fn checks_and_saves() {
-        let r = run(
+        let p = run(
             &goblin(),
             None,
             None,
             json!({"kind": "check", "skill": "Stealth", "dc": 12}),
         )
         .unwrap();
-        assert_eq!(r["roll"]["dice"], "1d20+6");
-        assert_eq!(r["chance_percent"], 75.0);
+        assert_eq!((p.bonus, p.needed), (6, Some(12)));
         let hero = json!({"abilities": {"str": 17}, "skills": {"athletics": 5}, "conditions": ["poisoned"]});
-        let r = run(
+        let p = run(
             &hero,
             None,
             None,
             json!({"kind": "check", "ability": "strength", "dc": 13}),
         )
         .unwrap();
-        assert_eq!(r["roll"], json!({"dice": "1d20+3", "advantage": "disadvantage"}));
-        let r = run(&hero, None, None, json!({"kind": "save", "ability": "str", "dc": 13})).unwrap();
-        assert_eq!(r["chance_percent"], 55.0);
+        assert_eq!((p.bonus, p.edge), (3, Edge::Disadvantage));
+        let p = run(&hero, None, None, json!({"kind": "save", "ability": "str", "dc": 13})).unwrap();
+        assert_eq!((p.bonus, p.edge), (3, Edge::None));
+        let stunned = json!({"abilities": {"dex": 17}, "conditions": ["stunned"]});
+        assert!(
+            run(&stunned, None, None, json!({"kind": "save", "ability": "dex", "dc": 5}))
+                .unwrap()
+                .always_fails
+        );
         assert!(run(&hero, None, None, json!({"kind": "check", "skill": "cooking", "dc": 1})).is_err());
     }
 
@@ -588,18 +581,25 @@ mod tests {
             distance: None,
             args: &args,
         };
-        let r = evaluate(&input).unwrap();
-        assert_eq!(r["roll"]["dice"], "1d20+2");
-        assert_eq!(r["chance_percent"], 40.0);
-        assert_eq!(r["damage"]["average"], 28.0);
+        let p = plan(&input).unwrap();
+        assert_eq!(
+            (p.bonus, p.needed, p.half_on_save, p.target_saves),
+            (2, Some(15), true, true)
+        );
         let bolt = json!({"attack": "ranged", "damage": [{"dice": "1d10", "type": "fire"}]});
-        let r = evaluate(&Input {
+        let p = plan(&Input {
             spell: Some(&bolt),
             distance: Some(60),
             ..input
         })
         .unwrap();
-        assert_eq!(r["roll"]["dice"], "1d20+7");
-        assert_eq!(r["who_rolls"], "the caster");
+        assert_eq!((p.bonus, p.attack, p.target_saves), (7, true, false));
+        let missile = json!({"damage": [{"dice": "1d4+1", "type": "force"}]});
+        let p = plan(&Input {
+            spell: Some(&missile),
+            ..input
+        })
+        .unwrap();
+        assert_eq!((p.needed, p.damage.len()), (None, 1));
     }
 }

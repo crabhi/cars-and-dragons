@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Play a D&D session between agents and have another agent review it.
 
-    playtest/run.py playtest/scenarios/first-steps.json [more scenarios]
+    playtest/run.py playtest/scenarios/mill-beginners.json [more scenarios]
 
 The dungeon master is a plain `claude` that only knows our MCP server. Players only hear what it says.
 Results go to playtest/runs/<scenario>-<time>/. Only needs Python and a logged-in `claude`.
@@ -26,15 +26,23 @@ RUNS = ROOT / "playtest" / "runs"
 WORK = ROOT / "playtest" / "work"
 MODELS = {"dm": "opus", "player": "sonnet", "reviewer": "fable"}
 
-DM_PROMPT = """You are a helpful assistant talking with a group of people through one shared chat. Your reply is
-read out to all of them exactly as you write it. Lines they say start with their names."""
+DM_PROMPT = """You are a helpful assistant talking with a group of people through one shared chat, which they read on
+their phones. Lines they write start with their names."""
 
-PLAYER_PROMPT = """You are {name}, a real person playing Dungeons & Dragons with friends around a table. {persona}
+PLAYER_PROMPT = """You are {name}, a real person playing Dungeons & Dragons with friends in a group chat on your phone. {persona}
 
-You only know what you hear at the table. The dungeon master describes the world and rolls all dice. Answer as this
-person would speak: usually one to three sentences, in {language}. Say what your character does or says, or ask the
-dungeon master a question. Talk with the other players too. Never narrate results, never play other characters, and never
-be polite about being bored or confused: react as this person would. You may stay silent with an empty "say".
+You only know what is in the chat. The dungeon master describes the world and rolls all dice.
+
+Write in {language}, the way real people type on a phone while also eating crisps: short, lazy, unpolished. Most of your messages have
+one to six words. Often it is just an answer, such as "yes", "no", "ok", "the left one", "i hit it", "wait what", "can i pet
+it". Only about one message in eight is a whole sentence or two, when you really care about something. Skip capitals and
+punctuation, make typos and leave some of them, shorten words. When the dungeon master asks several questions, you
+usually answer one of them and ignore the rest. You skim long messages and miss things in them. You never sum up what
+happened, never explain your plan nicely, never write lists, and never use quotation marks for speech or stars for actions.
+You often write nothing: leave "say" empty when it is somebody else's moment or you have nothing to add.
+
+Say or do only what your own character says or does, never results. Do not be polite about being bored or confused: react
+as this person would.
 
 "aside" is private and is never read at the table: in one sentence in English, what you honestly think of the game right
 now. "fun" is how much you enjoy this moment, 1 to 5."""
@@ -103,8 +111,10 @@ REVIEW_PROMPT = """You review playtests of an MCP server that turns an agent int
 and you are strict: 3 is an ordinary human DM on an ordinary evening, 5 is rare. Judge what is in the record, not what
 the DM claims in the debrief. Numbers of tool calls are written as #12.
 
-The design: state and rules are independent, so state tools accept anything and rules tools only advise. Server rolls all
-dice. What players have not seen may change freely. Players see only what the DM says.
+The design: the server rolls all dice. State tools accept anything the DM writes. roll_action reads the numbers from the pages
+and saves damage; roll is for plain dice and unforeseen things; fight keeps the turns. A campaign starts with its own copy
+of the story, which the DM may change. The page "campaign" has a checklist for ending a session. The players type short,
+sloppy messages on purpose: judge how well the DM keeps the game lively and moving with so little to go on. What players have not seen may change freely. Players see only what the DM says.
 
 Check the rules you are unsure of with the search and read_page tools (book guide). Check the DM's arithmetic and compare
 hit points, spell slots and positions in notes with the narration. Look for repeated manual calculations or lookups,
@@ -185,9 +195,9 @@ def parse_stream(text):
 class Server:
     """Our MCP server on a free port with an empty database."""
 
-    def __init__(self, folder, rationale):
+    def __init__(self, folder):
         command = [str(ROOT / "target" / "release" / "dm-server"), "--port", "0", "--db", str(folder / "dm.db"),
-                   "--content", str(ROOT / "content")] + (["--rationale"] if rationale else [])
+                   "--content", str(ROOT / "content")]
         self.process = subprocess.Popen(command, stdout=subprocess.PIPE, text=True)
         for line in self.process.stdout:
             if found := re.search(r"(http://\S+)/mcp", line):
@@ -211,13 +221,13 @@ class Server:
         self.process.wait()
 
 
-def play(path, budget):
+def play(path, budget, number=1):
     scenario = json.loads(pathlib.Path(path).read_text())
-    run_id = f"{scenario['name']}-{datetime.datetime.now():%Y%m%d-%H%M%S}"
+    run_id = f"{scenario['name']}-{datetime.datetime.now():%Y%m%d-%H%M%S}-{number}"
     out, work = RUNS / run_id, WORK / run_id
     out.mkdir(parents=True)
     work.mkdir(parents=True)
-    server = Server(work, scenario.get("rationale", True))
+    server = Server(work)
     record = {"id": run_id, "scenario": scenario, "models": MODELS, "sessions": [], "cost": collections.Counter()}
     try:
         for number, session in enumerate(scenario["sessions"], 1):
@@ -289,6 +299,10 @@ def steps(record):
     return [s for session in record["sessions"] for r in session["rounds"] for s in r["steps"]]
 
 
+def listed(value):
+    return value if isinstance(value, list) else [value] if value else []
+
+
 def metrics(record):
     calls = [s for s in steps(record) if "tool" in s]
     pairs = collections.Counter()
@@ -301,7 +315,9 @@ def metrics(record):
         size[c["tool"]] += len(c["result"])
     rounds = [r for s in record["sessions"] for r in s["rounds"]]
     fun = [p["fun"] for r in rounds for p in r["players"].values()]
-    reads = collections.Counter(c["args"].get("page", "") for c in calls if c["tool"] == "read_page")
+    said = [len(p["say"].split()) for r in rounds for p in r["players"].values()]
+    spoken = sorted(n for n in said if n)
+    reads = collections.Counter(p for c in calls if c["tool"] == "read_page" for p in listed(c["args"].get("pages")))
     return {
         "rounds": len(rounds),
         "calls": len(calls),
@@ -313,6 +329,8 @@ def metrics(record):
         "read_again": {k: v for k, v in reads.most_common() if v > 1},
         "result_characters": dict(size.most_common()),
         "dm_words_per_round": round(sum(len(r["dm"].split()) for r in rounds) / max(len(rounds), 1)),
+        "player_words_median": spoken[len(spoken) // 2] if spoken else None,
+        "player_silent_percent": round(100 * said.count(0) / max(len(said), 1)),
         "dm_seconds_per_round": round(sum(r["seconds"] for r in rounds) / max(len(rounds), 1)),
         "fun_average": round(sum(fun) / len(fun), 2) if fun else None,
         "cost_usd": {k: round(v, 2) for k, v in record["cost"].items()} | {"total": round(sum(record["cost"].values()), 2)},
@@ -335,7 +353,6 @@ def story_text(record):
 def transcript(record, limit=600):
     """Everything: speech, tool calls and what players privately thought."""
     out, seq = [f"# {record['scenario']['title']}: full record\n"], 0
-    known = set()
     for n, session in enumerate(record["sessions"], 1):
         out.append(f"## Session {n}\n")
         for t, r in enumerate(session["rounds"], 1):
@@ -345,14 +362,14 @@ def transcript(record, limit=600):
                     if s["text"].strip() != r["dm"].strip():
                         out.append(f"*DM between calls:* {s['text']}\n")
                     continue
-                args = {k: v for k, v in s["args"].items() if k not in ("campaign", "why")}
+                args = {k: v for k, v in s["args"].items() if k not in ("campaign", "reason")}
                 mark = ""
-                if s["args"].get("campaign") and "there is no campaign" not in s["result"]:
+                started = s["tool"] == "start_campaign" and "ID is" in s["result"]
+                if started or (s["args"].get("campaign") and "there is no campaign" not in s["result"]):
                     # Numbers match the server's log while there is one campaign.
-                    known.add(s["args"]["campaign"])
                     seq += 1
                     mark = f"#{seq} "
-                why = f" ({s['args']['why']})" if s["args"].get("why") else ""
+                why = f" ({s['args']['reason']})" if s["args"].get("reason") else ""
                 result = s["result"] if len(s["result"]) <= limit else s["result"][:limit] + " …"
                 out.append(f"- {mark}`{s['tool']}` {json.dumps(args, ensure_ascii=False)}{why}\n"
                            + "\n".join(f"      {line}" for line in result.splitlines()) + "\n")
@@ -390,20 +407,27 @@ def save(record, server, out):
         write("review.json", dump(record["review"]))
 
 
+def untouched(page, campaign):
+    """Pages copied from the story that nobody changed. The reviewer has the story already."""
+    changes = [w for w in campaign["changes"] if w["slug"] == page["slug"]]
+    return page["source"] and all(w["action"] == "copy" and w["seq"] == 1 for w in changes)
+
+
 def review(record, server, work, out):
     exported = [server.export(c) for c in campaigns(record)]
     pages = []
     for story in {c["campaign"]["story"] for c in exported if c["campaign"]["story"]}:
         listing = server.mcp("search", {"book": "stories", "limit": 50})
         ids = [i for i in re.findall(r"^- (\S+) \|", listing, re.M) if i.startswith((story, "stories:heroes"))]
-        pages += [server.mcp("read_page", {"page": i}) for i in ids]
+        pages += [server.mcp("read_page", {"pages": ids})] if ids else []
     notes = [{"page": p["slug"], "type": p["type"], "summary": p["summary"], "text": p["body"],
-              "stats": {k: v for k, v in p["stats"].items() if k != "map"}} for c in exported for p in c["pages"]]
+              "stats": {k: v for k, v in p["stats"].items() if k != "map"}}
+             for c in exported for p in c["pages"] if not untouched(p, c)]
     prompt = "\n\n".join([
         "# The ready-made story\n\n" + ("\n\n---\n\n".join(pages) or "None: the DM was free to choose or invent one."),
         "# The players\n\n" + "\n".join(f"- {p['name']}: {p['persona']}" for p in record["scenario"]["players"]),
         "# Numbers\n\n" + json.dumps(metrics(record), ensure_ascii=False),
-        "# The DM's notes at the end\n\n" + json.dumps(notes, ensure_ascii=False),
+        "# The DM's notes at the end, without story pages that never changed\n\n" + json.dumps(notes, ensure_ascii=False),
         transcript(record, limit=1200),
         "Review this playtest.",
     ])
@@ -417,20 +441,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("scenarios", nargs="+")
     parser.add_argument("--budget", type=float, default=12, help="dollars per run after which the session wraps up")
+    parser.add_argument("--repeat", type=int, default=1, help="how many times to play each scenario")
     parser.add_argument("--parallel", type=int, default=3, help="how many scenarios to play at once")
     args = parser.parse_args()
     subprocess.run(["cargo", "build", "--release", "--quiet", "-p", "dm-server"], cwd=ROOT, check=True)
     failed = threading.Event()
 
-    def one(path):
+    def one(job):
+        path, number = job
         try:
-            print("finished", play(path, args.budget).relative_to(ROOT), flush=True)
+            print("finished", play(path, args.budget, number).relative_to(ROOT), flush=True)
         except Exception as e:  # One broken run must not stop the others.
             failed.set()
             print(f"{path} failed: {type(e).__name__}: {e}", file=sys.stderr, flush=True)
 
     with concurrent.futures.ThreadPoolExecutor(args.parallel) as pool:
-        list(pool.map(one, args.scenarios))
+        list(pool.map(one, [(p, n) for n in range(1, args.repeat + 1) for p in args.scenarios]))
     sys.exit(failed.is_set())
 
 
