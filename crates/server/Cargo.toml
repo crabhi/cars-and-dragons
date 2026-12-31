@@ -1,0 +1,18 @@
+[package]
+name = "dm-server"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+description = "Standalone dungeon master MCP server for one person's own computer"
+
+[[bin]]
+name = "dm-server"
+path = "src/main.rs"
+
+[dependencies]
+axum = { version = "0.8", default-features = false, features = ["form", "http1", "json", "query", "tokio"] }
+dm-core = { path = "../core" }
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde_json = { workspace = true }
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1", features = ["macros", "net", "rt"] }
