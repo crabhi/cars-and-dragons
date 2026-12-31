@@ -1,7 +1,7 @@
 ---
 title: The King's Seat
 type: map
-summary: Prepared map of the round cave under the barrow: an island with the stone seat, a fast channel and four glass bridges. The last talk or fight.
+summary: 'Prepared map of the round cave under the barrow: an island with the stone seat, a fast channel and four glass bridges. The last talk or fight.'
 ---
 The spring comes up here, in a ring around a small island. On it stands a plain stone chair, its arms worn smooth.
 Three hundred rows of scratches cover the wall. He is polite: he has kept the visitors' side swept.

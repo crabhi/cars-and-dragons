@@ -1,15 +1,14 @@
-//! Reads the guide and story files that ship with the server.
+//! Reads the guide and story files that ship with the server, one Markdown file for each page.
 //!
-//! A Markdown page starts with `title:`, `type:` and `summary:` lines between
-//! `---` markers. A fenced `stats` block holds JSON. A fenced `map` block holds
-//! the grid, then lines such as `label C4: cold hearth` or `object D5: stories:mill/rat`.
+//! The file starts with YAML between `---` markers: `title`, `type` and `summary`. A fenced
+//! `yaml stats` block holds stats. A fenced `map` block holds the grid, then lines such as
+//! `label C4: cold hearth` or `object D5: stories:mill/rat`.
 
 use crate::map::{Grid, square};
 use crate::store::Page;
 use crate::text::slug;
 use crate::{Error, Result};
 use serde_json::{Value, json};
-use std::collections::HashSet;
 
 pub fn markdown(scope: &str, name: &str, text: &str) -> Result<Page> {
     let bad = |what: &str| Error(format!("{scope}/{name}: {what}"));
@@ -18,19 +17,20 @@ pub fn markdown(scope: &str, name: &str, text: &str) -> Result<Page> {
         .strip_prefix("---\n")
         .and_then(|t| t.split_once("\n---\n"))
         .ok_or_else(|| bad("the page must start with a --- block"))?;
+    let head: Value = serde_saphyr::from_str(head).map_err(|e| bad(&format!("the --- block is not YAML: {e}")))?;
     let field = |key: &str| {
-        head.lines()
-            .find_map(|l| l.strip_prefix(key)?.strip_prefix(':'))
-            .map(|v| v.trim().to_string())
-            .filter(|v| !v.is_empty())
-            .ok_or_else(|| bad(&format!("missing {key}")))
+        let value = head[key].as_str().map(str::trim).filter(|v| !v.is_empty());
+        value.map(str::to_string).ok_or_else(|| bad(&format!("missing {key}")))
     };
-    let (body, stats) = cut_block(body, "stats");
+    let (body, stats) = cut_block(body, "yaml stats");
     let (body, map) = cut_block(&body, "map");
     let mut stats: Value = match stats {
-        Some(s) => serde_json::from_str(&s).map_err(|e| bad(&format!("stats are not JSON: {e}")))?,
+        Some(s) => serde_saphyr::from_str(&s).map_err(|e| bad(&format!("stats are not YAML: {e}")))?,
         None => json!({}),
     };
+    if !stats.is_object() {
+        return Err(bad("stats must be names with values"));
+    }
     if let Some(m) = map {
         stats["map"] = grid(&m).map_err(|e| bad(&e.0))?;
     }
@@ -83,46 +83,6 @@ fn grid(text: &str) -> Result<Value> {
     Ok(grid.to_json())
 }
 
-/// A generated JSON file: a list of pages.
-pub fn json_pages(scope: &str, text: &str) -> Result<Vec<Page>> {
-    let items: Vec<Value> = serde_json::from_str(text).map_err(|e| format!("bad content file: {e}"))?;
-    let get = |v: &Value, k: &str| v[k].as_str().unwrap_or("").to_string();
-    Ok(items
-        .iter()
-        .map(|v| Page {
-            scope: scope.into(),
-            slug: slug(&get(v, "title")),
-            title: get(v, "title"),
-            kind: get(v, "type"),
-            summary: get(v, "summary"),
-            body: get(v, "text"),
-            stats: if v["data"].is_object() {
-                v["data"].clone()
-            } else {
-                json!({})
-            },
-            source: None,
-        })
-        .collect())
-}
-
-/// Pages that share a title, such as the Shield spell and the shield, keep the
-/// plain ID for the first and get their type appended after that.
-pub fn unique(pages: &mut [Page]) {
-    let mut seen = HashSet::new();
-    for page in pages {
-        let plain = page.slug.clone();
-        let mut n = 1;
-        while !seen.insert((page.scope.clone(), page.slug.clone())) {
-            page.slug = match n {
-                1 => format!("{plain}-{}", slug(&page.kind)),
-                _ => format!("{plain}-{}-{n}", slug(&page.kind)),
-            };
-            n += 1;
-        }
-    }
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -132,11 +92,12 @@ mod tests {
         let p = markdown(
             "stories",
             "mlyn/sklep",
-            "---\ntitle: Sklep\ntype: map\nsummary: Vlhký sklep.\n---\nText.\n\n```stats\n{\"dc\": 12}\n```\n\n```map\n####\n#..#\n####\nlabel B2: studna\nobject C2: stories:mlyn/krysa\n```\n",
+            "---\ntitle: Sklep\ntype: map\nsummary: Vlhký sklep.\n---\nText.\n\n```yaml stats\ndc: 12\nattacks:\n- {name: Kousnutí, bonus: 4}\n```\n\n```map\n####\n#..#\n####\nlabel B2: studna\nobject C2: stories:mlyn/krysa\n```\n",
         )
         .unwrap();
         assert_eq!((p.slug.as_str(), p.body.as_str()), ("mlyn/sklep", "Text."));
         assert_eq!(p.stats["dc"], 12);
+        assert_eq!(p.stats["attacks"], json!([{"name": "Kousnutí", "bonus": 4}]));
         assert_eq!(p.stats["map"]["labels"][0]["text"], "studna");
         assert_eq!(p.stats["map"]["objects"][0]["at"], "C2");
         assert!(markdown("stories", "x", "no front matter").is_err());

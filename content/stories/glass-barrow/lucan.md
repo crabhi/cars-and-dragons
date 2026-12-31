@@ -21,6 +21,42 @@ gravestones.
 
 **Why here:** collects versions of the Harry Heath rhyme, and this village is said to have the oldest.
 
-```stats
-{"class": "bard", "level": 3, "species": "tiefling", "ac": 13, "hp": 21, "max_hp": 21, "speed": "30 ft.", "proficiency": 2, "spell_dc": 13, "spell_attack": 5, "resistances": "Necrotic", "abilities": {"str": {"score": 8, "mod": -1, "save": -1}, "dex": {"score": 14, "mod": 2, "save": 4}, "con": {"score": 12, "mod": 1, "save": 1}, "int": {"score": 14, "mod": 2, "save": 2}, "wis": {"score": 10, "mod": 0, "save": 0}, "cha": {"score": 17, "mod": 3, "save": 5}}, "skills": {"persuasion": 7, "insight": 4, "performance": 5, "deception": 5, "religion": 4, "history": 4, "investigation": 4, "perception": 2}, "attacks": [{"name": "Dagger", "kind": "melee or ranged", "bonus": 4, "reach": 5, "range": [20, 60], "damage": [{"dice": "1d4+2", "type": "piercing"}]}, {"name": "Chill Touch", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "1d10", "type": "necrotic"}]}], "resources": {"slots_1": 4, "slots_2": 2, "bardic_inspiration": 3, "free_bless": 1, "free_false_life": 1}, "gold": 27, "conditions": []}
+```yaml stats
+class: bard
+level: 3
+species: tiefling
+ac: 13
+hp: 21
+max_hp: 21
+speed: 30 ft.
+proficiency: 2
+spell_dc: 13
+spell_attack: 5
+resistances: Necrotic
+abilities:
+  str: {score: 8, mod: -1, save: -1}
+  dex: {score: 14, mod: 2, save: 4}
+  con: {score: 12, mod: 1, save: 1}
+  int: {score: 14, mod: 2, save: 2}
+  wis: {score: 10, mod: 0, save: 0}
+  cha: {score: 17, mod: 3, save: 5}
+skills: {persuasion: 7, insight: 4, performance: 5, deception: 5, religion: 4, history: 4, investigation: 4,
+  perception: 2}
+attacks:
+- name: Dagger
+  kind: melee or ranged
+  bonus: 4
+  reach: 5
+  range: [20, 60]
+  damage:
+  - {dice: 1d4+2, type: piercing}
+- name: Chill Touch
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 1d10, type: necrotic}
+resources: {slots_1: 4, slots_2: 2, bardic_inspiration: 3, free_bless: 1, free_false_life: 1}
+gold: 27
+conditions: []
 ```

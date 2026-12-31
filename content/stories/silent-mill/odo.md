@@ -13,6 +13,17 @@ through him is a DC 12 Insight check.
 
 He will not fight. He will come down to the cellar if it is for Pip.
 
-```stats
-{"ac": 10, "hp": 9, "max_hp": 9, "speed": "30 ft.", "abilities": {"str": 14, "dex": 9, "con": 12, "int": 10, "wis": 9, "cha": 10}, "attacks": [{"name": "Shovel", "kind": "melee", "bonus": 4, "reach": 5, "damage": [{"dice": "1d6+2", "type": "bludgeoning"}]}]}
+```yaml stats
+ac: 10
+hp: 9
+max_hp: 9
+speed: 30 ft.
+abilities: {str: 14, dex: 9, con: 12, int: 10, wis: 9, cha: 10}
+attacks:
+- name: Shovel
+  kind: melee
+  bonus: 4
+  reach: 5
+  damage:
+  - {dice: 1d6+2, type: bludgeoning}
 ```

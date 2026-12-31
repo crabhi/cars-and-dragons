@@ -12,7 +12,8 @@ path = "src/main.rs"
 [dependencies]
 axum = { version = "0.8", default-features = false, features = ["form", "http1", "json", "query", "tokio"] }
 dm-core = { path = "../core" }
-rusqlite = { version = "0.37", features = ["bundled"] }
+rusqlite = { version = "0", features = ["bundled"] }
+rusqlite_migration = "2"
 serde_json = { workspace = true }
 time = { version = "0.3", features = ["formatting"] }
 tokio = { version = "1", features = ["macros", "net", "rt"] }

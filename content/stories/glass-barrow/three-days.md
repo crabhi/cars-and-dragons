@@ -1,7 +1,7 @@
 ---
 title: Three Days at the Glass Barrow
 type: scene
-summary: Part of The Glass Barrow: the clock. What each side does on each day if nobody stops them, and what rests cost.
+summary: 'Part of The Glass Barrow: the clock. What each side does on each day if nobody stops them, and what rests cost.'
 ---
 Move an event when the heroes force it. Tell the players openly how many strokes are left on the glass.
 

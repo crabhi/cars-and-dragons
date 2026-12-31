@@ -4,32 +4,9 @@ use crate::text::{closest, fold, fts_query, links, slug, stems};
 use crate::{Ctx, Db, Error, Result, Row, Stmt, stmt};
 use serde_json::{Value, json};
 
-pub const SCHEMA: &[&str] = &[
-    "CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
-    "CREATE TABLE IF NOT EXISTS campaigns (
-        id TEXT PRIMARY KEY, owner TEXT NOT NULL, title TEXT NOT NULL, summary TEXT NOT NULL,
-        story TEXT, created TEXT NOT NULL, played TEXT NOT NULL)",
-    // `scope` is the campaign's ID, or the name of a shared book.
-    "CREATE TABLE IF NOT EXISTS pages (
-        id INTEGER PRIMARY KEY, scope TEXT NOT NULL, slug TEXT NOT NULL, title TEXT NOT NULL,
-        type TEXT NOT NULL, summary TEXT NOT NULL, body TEXT NOT NULL, stats TEXT NOT NULL DEFAULT '{}',
-        source TEXT, origin TEXT NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, updated TEXT NOT NULL,
-        UNIQUE (scope, slug))",
-    "CREATE INDEX IF NOT EXISTS pages_type ON pages (scope, type)",
-    "CREATE VIRTUAL TABLE IF NOT EXISTS pages_fts USING fts5 (
-        title, summary, body, title_stems, stems, tokenize = \"unicode61 remove_diacritics 2\")",
-    "CREATE TABLE IF NOT EXISTS links (
-        page INTEGER NOT NULL, target TEXT NOT NULL, PRIMARY KEY (page, target)) WITHOUT ROWID",
-    "CREATE INDEX IF NOT EXISTS links_target ON links (target)",
-    "CREATE TABLE IF NOT EXISTS wiki_log (
-        id INTEGER PRIMARY KEY, scope TEXT NOT NULL, slug TEXT NOT NULL, seq INTEGER, action TEXT NOT NULL,
-        change TEXT NOT NULL, at TEXT NOT NULL)",
-    "CREATE INDEX IF NOT EXISTS wiki_log_page ON wiki_log (scope, slug)",
-    "CREATE TABLE IF NOT EXISTS call_log (
-        campaign TEXT NOT NULL, seq INTEGER NOT NULL, tool TEXT NOT NULL, args TEXT NOT NULL,
-        why TEXT, result TEXT, failed INTEGER NOT NULL DEFAULT 0, at TEXT NOT NULL,
-        PRIMARY KEY (campaign, seq)) WITHOUT ROWID",
-];
+/// The database schema, one file for each released change. Each host applies
+/// them with its own migration tool.
+pub const MIGRATIONS: &[&str] = &[include_str!("../migrations/0001_initial.sql")];
 
 pub const GUIDE: &str = "guide";
 pub const STORIES: &str = "stories";
@@ -101,10 +78,6 @@ pub fn resolve(campaign: &str, page: &str) -> Result<(String, String)> {
         return Err("name the campaign, or start the page with \"guide:\" or \"stories:\"".into());
     }
     Ok((scope.to_string(), slug(name)))
-}
-
-pub async fn migrate<D: Db>(db: &D) -> Result<()> {
-    db.batch(SCHEMA.iter().map(|s| stmt(s, vec![])).collect()).await
 }
 
 pub async fn load<D: Db>(db: &D, scope: &str, slug: &str) -> Result<Option<Page>> {

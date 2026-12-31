@@ -19,6 +19,33 @@ under all of it, and breaks off with anyone who burns a paper.
 Will not fight to the death or let anyone die for her. She surrenders when blade meets blade. Reference:
 [[guide:noble]].
 
-```stats
-{"abilities": {"str": {"score": 11, "mod": 0, "save": 0}, "dex": {"score": 12, "mod": 1, "save": 1}, "con": {"score": 11, "mod": 0, "save": 0}, "int": {"score": 12, "mod": 1, "save": 1}, "wis": {"score": 14, "mod": 2, "save": 2}, "cha": {"score": 16, "mod": 3, "save": 3}}, "ac": 15, "initiative": 1, "hp": 9, "max_hp": 9, "hp_dice": "2d8", "speed": "30 ft.", "skills": "Deception +5, Insight +4, Persuasion +5", "gear": "Breastplate, Rapier", "senses": "Passive Perception 12", "languages": "Common plus two other languages", "cr": 0.125, "xp": 25, "proficiency": 2, "attacks": [{"name": "Rapier", "kind": "melee", "bonus": 3, "damage": [{"dice": "1d8+1", "type": "piercing"}], "reach": 5}], "kind": "Medium or Small Humanoid, Neutral"}
+```yaml stats
+abilities:
+  str: {score: 11, mod: 0, save: 0}
+  dex: {score: 12, mod: 1, save: 1}
+  con: {score: 11, mod: 0, save: 0}
+  int: {score: 12, mod: 1, save: 1}
+  wis: {score: 14, mod: 2, save: 2}
+  cha: {score: 16, mod: 3, save: 3}
+ac: 15
+initiative: 1
+hp: 9
+max_hp: 9
+hp_dice: 2d8
+speed: 30 ft.
+skills: Deception +5, Insight +4, Persuasion +5
+gear: Breastplate, Rapier
+senses: Passive Perception 12
+languages: Common plus two other languages
+cr: 0.125
+xp: 25
+proficiency: 2
+attacks:
+- name: Rapier
+  kind: melee
+  bonus: 3
+  damage:
+  - {dice: 1d8+1, type: piercing}
+  reach: 5
+kind: Medium or Small Humanoid, Neutral
 ```

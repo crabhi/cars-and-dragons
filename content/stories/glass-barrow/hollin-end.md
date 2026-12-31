@@ -1,7 +1,7 @@
 ---
 title: Hollin End
 type: place
-summary: The village under the glass hill: sixty roofs, one well, and everyone standing in a queue. Who is where, and what can be found.
+summary: 'The village under the glass hill: sixty roofs, one well, and everyone standing in a queue. Who is where, and what can be found.'
 ---
 The well is as wide as a cottage and has never been low. Now the bucket scrapes. It smells of wet stone. All the dogs
 face the hill.

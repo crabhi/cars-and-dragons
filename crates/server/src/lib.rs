@@ -41,6 +41,7 @@ pub fn context(db: &Sqlite, options: Options) -> Ctx<'_, Sqlite> {
 pub fn read_content(dir: &std::path::Path) -> Result<Vec<Page>> {
     let io = |e: std::io::Error| Error(format!("reading {}: {e}", dir.display()));
     let mut pages = vec![];
+    let mut seen = std::collections::HashSet::new();
     for scope in [GUIDE, STORIES] {
         let root = dir.join(scope);
         let mut files = vec![];
@@ -55,39 +56,23 @@ pub fn read_content(dir: &std::path::Path) -> Result<Vec<Page>> {
                 }
             }
         }
-        // Monsters get the plain ID when names clash, and glossary entries come last.
-        let rank = |p: &std::path::Path| {
-            let order = [
-                "monsters",
-                "spells",
-                "weapons",
-                "magic-items",
-                "rules",
-                "classes",
-                "origins",
-                "glossary",
-            ];
-            let stem = p.file_stem().and_then(|s| s.to_str()).unwrap_or("").to_string();
-            let json = p.extension().is_some_and(|e| e == "json");
-            (json, order.iter().position(|o| json && *o == stem), p.to_path_buf())
-        };
-        files.sort_by_key(|p| rank(p));
-        for path in files {
-            let text = || std::fs::read_to_string(&path).map_err(io);
-            match path.extension().and_then(|e| e.to_str()) {
-                Some("json") => pages.extend(content::json_pages(scope, &text()?)?),
-                Some("md") => {
-                    let name = path.strip_prefix(&root).unwrap_or(&path).with_extension("");
-                    // A story's own page is named after its folder.
-                    let name = name.to_string_lossy().replace('\\', "/");
-                    let name = name.strip_suffix("/index").unwrap_or(&name);
-                    pages.push(content::markdown(scope, name, &text()?)?);
-                }
-                _ => {}
+        for path in files.iter().filter(|p| p.extension().is_some_and(|e| e == "md")) {
+            let name = path.strip_prefix(&root).unwrap_or(path).with_extension("");
+            let name = name.to_string_lossy().replace('\\', "/");
+            // A story's own page is named after its folder, and rules after the file alone.
+            let name = name.strip_suffix("/index").unwrap_or(&name);
+            let name = if name.starts_with("srd/") {
+                name.rsplit('/').next().unwrap_or(name)
+            } else {
+                name
+            };
+            let page = content::markdown(scope, name, &std::fs::read_to_string(path).map_err(io)?)?;
+            if !seen.insert(page.reference()) {
+                return Err(format!("two files make the page {}", page.reference()).into());
             }
+            pages.push(page);
         }
     }
-    content::unique(&mut pages);
     Ok(pages)
 }
 
@@ -226,7 +211,6 @@ pub fn router(db: Sqlite, options: Options) -> Router {
 }
 
 pub async fn prepare(db: &Sqlite, pages: &[Page]) -> Result<usize> {
-    store::migrate(db).await?;
     store::import(&context(db, Options::default()), pages).await
 }
 

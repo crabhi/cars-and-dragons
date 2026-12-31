@@ -1,8 +1,9 @@
 //! The storage interface over a local SQLite file.
 
-use dm_core::{Db, Error, Result, Row, Stmt};
+use dm_core::{Db, Error, Result, Row, Stmt, store};
 use rusqlite::types::{Value as Sql, ValueRef};
 use rusqlite::{Connection, params_from_iter};
+use rusqlite_migration::{M, Migrations};
 use serde_json::Value;
 use std::cell::RefCell;
 
@@ -36,9 +37,12 @@ fn from_sql(v: ValueRef) -> Value {
 
 impl Sqlite {
     pub fn open(path: &str) -> Result<Sqlite> {
-        let db = Connection::open(path).map_err(err)?;
+        let mut db = Connection::open(path).map_err(err)?;
         db.execute_batch("PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA busy_timeout = 5000;")
             .map_err(err)?;
+        Migrations::from_iter(store::MIGRATIONS.iter().map(|sql| M::up(sql)))
+            .to_latest(&mut db)
+            .map_err(|e| Error(format!("updating the database: {e}")))?;
         Ok(Sqlite(RefCell::new(db)))
     }
 }
@@ -47,7 +51,7 @@ impl Db for Sqlite {
     async fn query(&self, s: Stmt) -> Result<Vec<Row>> {
         let db = self.0.borrow();
         let mut prepared = db.prepare_cached(&s.sql).map_err(err)?;
-        let names: Vec<String> = prepared.column_names().into_iter().map(str::to_string).collect();
+        let names: Vec<String> = prepared.column_names().map(str::to_string).collect();
         let mut rows = prepared
             .query(params_from_iter(s.params.iter().map(to_sql)))
             .map_err(err)?;

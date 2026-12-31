@@ -116,6 +116,10 @@ class Failed(Exception):
     pass
 
 
+# The CLI reports what a session has cost since it began, so each turn is the difference.
+SPENT = {}
+
+
 def claude(message, *, model, system, cwd, resume=None, mcp=None, allowed=(), schema=None, log=None, timeout=1500):
     """One turn of an agent. Returns its text, structured answer, tool calls, session and cost."""
     command = ["claude", "-p", "--model", model, "--system-prompt", system, "--output-format", "stream-json", "--verbose",
@@ -141,6 +145,9 @@ def claude(message, *, model, system, cwd, resume=None, mcp=None, allowed=(), sc
                 f.write(done.stdout)
         turn = parse_stream(done.stdout)
         if turn and not turn["error"] and (not schema or turn["data"] is not None):
+            total = turn["cost"]
+            turn["cost"] = max(total - SPENT.get(resume, 0), 0) if resume else total
+            SPENT[turn["session"]] = total
             return turn
         problem = (turn or {}).get("text", "") or done.stderr[-500:] or done.stdout[-500:]
         print(f"  {model} failed, trying again: {problem[:200]}", file=sys.stderr)

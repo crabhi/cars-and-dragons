@@ -18,6 +18,26 @@ ale lže až do konce. Uteče-li, vrátí se ve chvíli, kdy je sýpka bez hlíd
 
 Má schopnosti zvěda ([[guide:scout]]) s nejvyšším možným počtem životů. Za akci útočí dvakrát.
 
-```stats
-{"ac": 13, "hp": 27, "max_hp": 27, "speed": "30 ft.", "cr": 0.5, "xp": 100, "skills": {"nature": 4, "perception": 5, "stealth": 6, "survival": 5}, "abilities": {"str": 11, "dex": 14, "con": 12, "int": 11, "wis": 13, "cha": 11}, "attacks": [{"name": "Shortsword", "kind": "melee", "bonus": 4, "reach": 5, "damage": [{"dice": "1d6+2", "type": "piercing"}]}, {"name": "Longbow", "kind": "ranged", "bonus": 4, "range": [150, 600], "damage": [{"dice": "1d8+2", "type": "piercing"}]}]}
+```yaml stats
+ac: 13
+hp: 27
+max_hp: 27
+speed: 30 ft.
+cr: 0.5
+xp: 100
+skills: {nature: 4, perception: 5, stealth: 6, survival: 5}
+abilities: {str: 11, dex: 14, con: 12, int: 11, wis: 13, cha: 11}
+attacks:
+- name: Shortsword
+  kind: melee
+  bonus: 4
+  reach: 5
+  damage:
+  - {dice: 1d6+2, type: piercing}
+- name: Longbow
+  kind: ranged
+  bonus: 4
+  range: [150, 600]
+  damage:
+  - {dice: 1d8+2, type: piercing}
 ```

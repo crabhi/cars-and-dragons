@@ -12,6 +12,38 @@ Left the army after an order he refused. Sends most of his money to the family o
 - **Resourceful**: starts each day with Heroic Inspiration, a re-roll of one die.
 - Carries: chain mail, greatsword, 6 javelins, a dungeoneer's pack, 14 gold pieces.
 
-```stats
-{"class": "fighter", "level": 1, "species": "human", "ac": 16, "hp": 12, "max_hp": 12, "speed": "30 ft.", "proficiency": 2, "abilities": {"str": {"score": 17, "mod": 3, "save": 5}, "dex": {"score": 13, "mod": 1, "save": 1}, "con": {"score": 15, "mod": 2, "save": 4}, "int": {"score": 8, "mod": -1, "save": -1}, "wis": {"score": 12, "mod": 1, "save": 1}, "cha": {"score": 10, "mod": 0, "save": 0}}, "skills": {"athletics": 5, "intimidation": 2, "perception": 3, "insight": 3}, "attacks": [{"name": "Greatsword", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "2d6+3", "type": "slashing"}]}, {"name": "Javelin", "kind": "melee or ranged", "bonus": 5, "reach": 5, "range": [30, 120], "damage": [{"dice": "1d6+3", "type": "piercing"}]}], "resources": {"second_wind": 2, "heroic_inspiration": 1}, "gold": 14, "conditions": []}
+```yaml stats
+class: fighter
+level: 1
+species: human
+ac: 16
+hp: 12
+max_hp: 12
+speed: 30 ft.
+proficiency: 2
+abilities:
+  str: {score: 17, mod: 3, save: 5}
+  dex: {score: 13, mod: 1, save: 1}
+  con: {score: 15, mod: 2, save: 4}
+  int: {score: 8, mod: -1, save: -1}
+  wis: {score: 12, mod: 1, save: 1}
+  cha: {score: 10, mod: 0, save: 0}
+skills: {athletics: 5, intimidation: 2, perception: 3, insight: 3}
+attacks:
+- name: Greatsword
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 2d6+3, type: slashing}
+- name: Javelin
+  kind: melee or ranged
+  bonus: 5
+  reach: 5
+  range: [30, 120]
+  damage:
+  - {dice: 1d6+3, type: piercing}
+resources: {second_wind: 2, heroic_inspiration: 1}
+gold: 14
+conditions: []
 ```

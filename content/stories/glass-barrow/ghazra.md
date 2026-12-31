@@ -24,6 +24,48 @@ people's.
 
 **Why here:** carries a court letter for the village: someone has asked who really owns this valley.
 
-```stats
-{"class": "paladin", "level": 3, "species": "orc", "ac": 19, "hp": 28, "max_hp": 28, "speed": "30 ft.", "proficiency": 2, "spell_dc": 12, "spell_attack": 4, "abilities": {"str": {"score": 17, "mod": 3, "save": 3}, "dex": {"score": 10, "mod": 0, "save": 0}, "con": {"score": 14, "mod": 2, "save": 2}, "int": {"score": 8, "mod": -1, "save": -1}, "wis": {"score": 12, "mod": 1, "save": 3}, "cha": {"score": 14, "mod": 2, "save": 4}}, "skills": {"athletics": 5, "intimidation": 4, "persuasion": 4, "insight": 3}, "attacks": [{"name": "Longsword", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "1d8+3", "type": "slashing"}, {"dice": "2d8", "type": "radiant", "when": "if casting Divine Smite; 3d8 against Fiends and Undead"}]}, {"name": "Javelin", "kind": "melee or ranged", "bonus": 5, "reach": 5, "range": [30, 120], "damage": [{"dice": "1d6+3", "type": "piercing"}]}, {"name": "Shortbow", "kind": "ranged", "bonus": 2, "range": [80, 320], "damage": [{"dice": "1d6", "type": "piercing"}]}], "resources": {"slots_1": 3, "lay_on_hands": 15, "channel_divinity": 2, "free_smite": 1, "relentless_endurance": 1, "adrenaline_rush": 2}, "gold": 23, "conditions": []}
+```yaml stats
+class: paladin
+level: 3
+species: orc
+ac: 19
+hp: 28
+max_hp: 28
+speed: 30 ft.
+proficiency: 2
+spell_dc: 12
+spell_attack: 4
+abilities:
+  str: {score: 17, mod: 3, save: 3}
+  dex: {score: 10, mod: 0, save: 0}
+  con: {score: 14, mod: 2, save: 2}
+  int: {score: 8, mod: -1, save: -1}
+  wis: {score: 12, mod: 1, save: 3}
+  cha: {score: 14, mod: 2, save: 4}
+skills: {athletics: 5, intimidation: 4, persuasion: 4, insight: 3}
+attacks:
+- name: Longsword
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 1d8+3, type: slashing}
+  - {dice: 2d8, type: radiant, when: if casting Divine Smite; 3d8 against Fiends and Undead}
+- name: Javelin
+  kind: melee or ranged
+  bonus: 5
+  reach: 5
+  range: [30, 120]
+  damage:
+  - {dice: 1d6+3, type: piercing}
+- name: Shortbow
+  kind: ranged
+  bonus: 2
+  range: [80, 320]
+  damage:
+  - {dice: 1d6, type: piercing}
+resources: {slots_1: 3, lay_on_hands: 15, channel_divinity: 2, free_smite: 1, relentless_endurance: 1,
+  adrenaline_rush: 2}
+gold: 23
+conditions: []
 ```

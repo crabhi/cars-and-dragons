@@ -23,7 +23,7 @@
             rustc
             rustfmt
             sqlite
-            (python3.withPackages (p: [ p.pdfplumber ]))
+            (python3.withPackages (p: [ p.pdfplumber p.pyyaml ]))
           ];
         };
       });

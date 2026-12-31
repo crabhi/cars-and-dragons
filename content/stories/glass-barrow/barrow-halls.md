@@ -1,7 +1,7 @@
 ---
 title: The Glass Halls
 type: map
-summary: Prepared map of the upper barrow: shield hall, gallery and treasure room in clear glass, with thin panes and slick floors.
+summary: 'Prepared map of the upper barrow: shield hall, gallery and treasure room in clear glass, with thin panes and slick floors.'
 ---
 Everything is glass, green at the edges and clear in the middle. From anywhere you see everyone. Steps ring like a wet
 finger on a cup. The [[guide:animated-armor]] guards, suits of mail turned to glass with nobody inside, stand at C4,

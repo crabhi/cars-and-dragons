@@ -15,6 +15,20 @@ Nikdo. Zhaslo.“ Kdo jí podá věc po mrtvých, toho dovede, kam potřebuje.
 Vychází z [[guide:dire-wolf]]. Má výhodu k útoku, když vedle cíle stojí jiný vlk, a koho kousne, toho povalí. Couvne,
 jakmile má 11 životů nebo méně. Zabijí-li ji hrdinové, smečka se rozuteče a Justýna jim to neodpustí.
 
-```stats
-{"ac": 14, "hp": 22, "max_hp": 22, "speed": "50 ft.", "cr": 1, "xp": 200, "skills": {"perception": 5, "stealth": 4}, "abilities": {"str": 17, "dex": 15, "con": 15, "int": 3, "wis": 12, "cha": 7}, "attacks": [{"name": "Bite", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "1d10+3", "type": "piercing"}]}]}
+```yaml stats
+ac: 14
+hp: 22
+max_hp: 22
+speed: 50 ft.
+cr: 1
+xp: 200
+skills: {perception: 5, stealth: 4}
+abilities: {str: 17, dex: 15, con: 15, int: 3, wis: 12, cha: 7}
+attacks:
+- name: Bite
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 1d10+3, type: piercing}
 ```

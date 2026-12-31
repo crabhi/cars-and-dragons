@@ -15,6 +15,18 @@ to řekne nahlas před celou vesnicí. Vyhrožování ji zažene do lesa.
 
 V boji se drží u Šedivky a střílí z praku. Na Rouse zaútočí, i kdyby neměla.
 
-```stats
-{"ac": 12, "hp": 7, "max_hp": 7, "speed": "30 ft.", "skills": {"stealth": 4, "survival": 3}, "abilities": {"str": 9, "dex": 14, "con": 12, "int": 11, "wis": 13, "cha": 12}, "attacks": [{"name": "Sling", "kind": "ranged", "bonus": 4, "range": [30, 120], "damage": [{"dice": "1d4+2", "type": "bludgeoning"}]}]}
+```yaml stats
+ac: 12
+hp: 7
+max_hp: 7
+speed: 30 ft.
+skills: {stealth: 4, survival: 3}
+abilities: {str: 9, dex: 14, con: 12, int: 11, wis: 13, cha: 12}
+attacks:
+- name: Sling
+  kind: ranged
+  bonus: 4
+  range: [30, 120]
+  damage:
+  - {dice: 1d4+2, type: bludgeoning}
 ```

@@ -21,6 +21,45 @@ nobody.
 
 **Why here:** followed a dying stream uphill.
 
-```stats
-{"class": "druid", "level": 3, "species": "gnome", "ac": 14, "hp": 24, "max_hp": 24, "speed": "30 ft.", "proficiency": 2, "spell_dc": 13, "spell_attack": 5, "abilities": {"str": {"score": 8, "mod": -1, "save": -1}, "dex": {"score": 12, "mod": 1, "save": 1}, "con": {"score": 14, "mod": 2, "save": 2}, "int": {"score": 14, "mod": 2, "save": 4}, "wis": {"score": 17, "mod": 3, "save": 5}, "cha": {"score": 10, "mod": 0, "save": 0}}, "skills": {"arcana": 7, "nature": 7, "history": 4, "perception": 5}, "attacks": [{"name": "Quarterstaff with Shillelagh", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "1d8+3", "type": "force"}]}, {"name": "Quarterstaff", "kind": "melee", "bonus": 1, "reach": 5, "damage": [{"dice": "1d6-1", "type": "bludgeoning"}]}, {"name": "Starry Wisp", "kind": "ranged", "bonus": 5, "range": [60, 60], "damage": [{"dice": "1d8", "type": "radiant"}]}], "resources": {"slots_1": 4, "slots_2": 2, "wild_shape": 2, "free_speak_with_animals": 2, "free_magic_missile": 1}, "gold": 17, "conditions": []}
+```yaml stats
+class: druid
+level: 3
+species: gnome
+ac: 14
+hp: 24
+max_hp: 24
+speed: 30 ft.
+proficiency: 2
+spell_dc: 13
+spell_attack: 5
+abilities:
+  str: {score: 8, mod: -1, save: -1}
+  dex: {score: 12, mod: 1, save: 1}
+  con: {score: 14, mod: 2, save: 2}
+  int: {score: 14, mod: 2, save: 4}
+  wis: {score: 17, mod: 3, save: 5}
+  cha: {score: 10, mod: 0, save: 0}
+skills: {arcana: 7, nature: 7, history: 4, perception: 5}
+attacks:
+- name: Quarterstaff with Shillelagh
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 1d8+3, type: force}
+- name: Quarterstaff
+  kind: melee
+  bonus: 1
+  reach: 5
+  damage:
+  - {dice: 1d6-1, type: bludgeoning}
+- name: Starry Wisp
+  kind: ranged
+  bonus: 5
+  range: [60, 60]
+  damage:
+  - {dice: 1d8, type: radiant}
+resources: {slots_1: 4, slots_2: 2, wild_shape: 2, free_speak_with_animals: 2, free_magic_missile: 1}
+gold: 17
+conditions: []
 ```

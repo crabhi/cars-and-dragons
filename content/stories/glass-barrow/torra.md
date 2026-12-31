@@ -20,6 +20,48 @@ Stood by when a quarry owner cheated thirty families, and has not stood by since
 
 **Why here:** hired to say how thick the glass is. The maul does double damage to it.
 
-```stats
-{"class": "barbarian", "level": 3, "species": "goliath", "ac": 13, "hp": 32, "max_hp": 32, "speed": "35 ft.", "proficiency": 2, "abilities": {"str": {"score": 17, "mod": 3, "save": 5}, "dex": {"score": 13, "mod": 1, "save": 1}, "con": {"score": 15, "mod": 2, "save": 4}, "int": {"score": 10, "mod": 0, "save": 0}, "wis": {"score": 12, "mod": 1, "save": 1}, "cha": {"score": 8, "mod": -1, "save": -1}}, "skills": {"athletics": 5, "intimidation": 1, "perception": 3, "survival": 3, "nature": 2}, "attacks": [{"name": "Maul", "kind": "melee", "bonus": 5, "reach": 5, "damage": [{"dice": "2d6+3", "type": "bludgeoning"}, {"dice": "2", "type": "bludgeoning", "when": "while raging"}, {"dice": "2d6", "type": "bludgeoning", "when": "while raging and attacking recklessly, first hit of the turn"}]}, {"name": "Handaxe", "kind": "melee or ranged", "bonus": 5, "reach": 5, "range": [20, 60], "damage": [{"dice": "1d6+3", "type": "slashing"}, {"dice": "2", "type": "slashing", "when": "while raging"}, {"dice": "2d6", "type": "slashing", "when": "while raging and attacking recklessly, first hit of the turn"}]}, {"name": "Shortbow", "kind": "ranged", "bonus": 3, "range": [80, 320], "damage": [{"dice": "1d6+1", "type": "piercing"}]}], "resources": {"rage": 3, "stones_endurance": 2}, "gold": 49, "conditions": []}
+```yaml stats
+class: barbarian
+level: 3
+species: goliath
+ac: 13
+hp: 32
+max_hp: 32
+speed: 35 ft.
+proficiency: 2
+abilities:
+  str: {score: 17, mod: 3, save: 5}
+  dex: {score: 13, mod: 1, save: 1}
+  con: {score: 15, mod: 2, save: 4}
+  int: {score: 10, mod: 0, save: 0}
+  wis: {score: 12, mod: 1, save: 1}
+  cha: {score: 8, mod: -1, save: -1}
+skills: {athletics: 5, intimidation: 1, perception: 3, survival: 3, nature: 2}
+attacks:
+- name: Maul
+  kind: melee
+  bonus: 5
+  reach: 5
+  damage:
+  - {dice: 2d6+3, type: bludgeoning}
+  - {dice: '2', type: bludgeoning, when: while raging}
+  - {dice: 2d6, type: bludgeoning, when: 'while raging and attacking recklessly, first hit of the turn'}
+- name: Handaxe
+  kind: melee or ranged
+  bonus: 5
+  reach: 5
+  range: [20, 60]
+  damage:
+  - {dice: 1d6+3, type: slashing}
+  - {dice: '2', type: slashing, when: while raging}
+  - {dice: 2d6, type: slashing, when: 'while raging and attacking recklessly, first hit of the turn'}
+- name: Shortbow
+  kind: ranged
+  bonus: 3
+  range: [80, 320]
+  damage:
+  - {dice: 1d6+1, type: piercing}
+resources: {rage: 3, stones_endurance: 2}
+gold: 49
+conditions: []
 ```

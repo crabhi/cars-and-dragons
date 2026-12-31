@@ -1,51 +1,15 @@
-//! Czech-aware text helpers: folding, slugs, stems and close matches.
+//! Czech-aware text helpers. Libraries do the folding, slugs and distances.
 
-/// Lowercase and strip the diacritics used in Czech and its neighbours.
+/// Lowercase ASCII, so that `Šťastná` and `stastna` compare equal.
 pub fn fold(text: &str) -> String {
-    let mut out = String::with_capacity(text.len());
-    for c in text.chars().flat_map(char::to_lowercase) {
-        match c {
-            'á' | 'ä' | 'à' | 'â' | 'ã' | 'å' | 'ą' => out.push('a'),
-            'č' | 'ć' | 'ç' => out.push('c'),
-            'ď' => out.push('d'),
-            'é' | 'ě' | 'ë' | 'è' | 'ê' | 'ę' => out.push('e'),
-            'í' | 'ï' | 'ì' | 'î' => out.push('i'),
-            'ľ' | 'ĺ' | 'ł' => out.push('l'),
-            'ň' | 'ń' | 'ñ' => out.push('n'),
-            'ó' | 'ö' | 'ô' | 'ò' | 'õ' | 'ő' | 'ø' => out.push('o'),
-            'ř' | 'ŕ' => out.push('r'),
-            'š' | 'ś' => out.push('s'),
-            'ß' => out.push_str("ss"),
-            'ť' => out.push('t'),
-            'ú' | 'ů' | 'ü' | 'ù' | 'û' | 'ű' => out.push('u'),
-            'ý' | 'ÿ' => out.push('y'),
-            'ž' | 'ź' | 'ż' => out.push('z'),
-            // Combining marks from decomposed (NFD) input.
-            '\u{300}'..='\u{36f}' => {}
-            _ => out.push(c),
-        }
-    }
-    out
+    deunicode::deunicode(text).to_lowercase()
 }
 
 /// An ASCII page ID. `/` separates a story from its parts.
 pub fn slug(text: &str) -> String {
-    let mut out = String::new();
-    for c in fold(text).chars() {
-        if c.is_ascii_alphanumeric() {
-            out.push(c);
-        } else if c == '/' {
-            while out.ends_with('-') {
-                out.pop();
-            }
-            if !out.is_empty() && !out.ends_with('/') {
-                out.push('/');
-            }
-        } else if c != '\'' && c != '’' && !out.is_empty() && !out.ends_with(['-', '/']) {
-            out.push('-');
-        }
-    }
-    out.trim_end_matches(['-', '/']).to_string()
+    let text = text.replace(['\'', '’', '\u{300}', '\u{301}', '\u{30a}', '\u{30c}'], "");
+    let parts: Vec<String> = text.split('/').map(slug::slugify).filter(|p| !p.is_empty()).collect();
+    parts.join("/")
 }
 
 pub fn words(text: &str) -> Vec<String> {
@@ -64,6 +28,10 @@ const ENDINGS: &[&str] = &[
     "ej", "a", "e", "i", "o", "u", "y", "s",
 ];
 
+/// The ready-made Czech stemmers (`tantivy-stemmers`) were tried and give
+/// different stems for vlk/vlci, kniha/knize, zamek/zamku and goblin/goblinem.
+/// The tests below hold those cases.
+///
 /// Reduce a word to a stem shared by its inflected forms. It is applied to both
 /// the indexed text and the query, so it only has to be consistent. English
 /// text goes through it too, which is harmless and folds plurals.
@@ -148,21 +116,6 @@ pub fn links(text: &str) -> Vec<String> {
     out
 }
 
-pub fn distance(a: &str, b: &str) -> usize {
-    let b: Vec<char> = b.chars().collect();
-    let mut row: Vec<usize> = (0..=b.len()).collect();
-    for (i, ca) in a.chars().enumerate() {
-        let mut diagonal = row[0];
-        row[0] = i + 1;
-        for (j, cb) in b.iter().enumerate() {
-            let cost = diagonal + usize::from(ca != *cb);
-            diagonal = row[j + 1];
-            row[j + 1] = cost.min(diagonal + 1).min(row[j] + 1);
-        }
-    }
-    row[b.len()]
-}
-
 /// The closest few candidates, for "did you mean" messages.
 pub fn closest<'a>(wanted: &str, candidates: &'a [String], limit: usize) -> Vec<&'a str> {
     let wanted = fold(wanted);
@@ -171,7 +124,14 @@ pub fn closest<'a>(wanted: &str, candidates: &'a [String], limit: usize) -> Vec<
         .map(|c| {
             let folded = fold(c);
             let contains = folded.contains(&wanted) || wanted.contains(&folded);
-            (if contains { 0 } else { distance(&wanted, &folded) }, c.as_str())
+            (
+                if contains {
+                    0
+                } else {
+                    strsim::levenshtein(&wanted, &folded)
+                },
+                c.as_str(),
+            )
         })
         .filter(|(d, c)| *d <= wanted.len().max(c.len()) / 2)
         .collect();

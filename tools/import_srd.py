@@ -4,16 +4,17 @@
 Usage: import_srd.py SRD_CC_v5.2.1.pdf content/guide/srd
 
 The PDF is https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf
-(CC-BY-4.0, see NOTICE.md). Only pdfplumber is needed. Output is deterministic,
+(CC-BY-4.0, see NOTICE.md). Needs pdfplumber and PyYAML. Output is deterministic,
 so a change to this script shows up as a reviewable diff of the content.
 """
-import json
 import re
+import shutil
 import sys
 from multiprocessing import Pool
 from pathlib import Path
 
 import pdfplumber
+import yaml
 
 GUTTER = 303
 ORIGINS = ("Acolyte Criminal Sage Soldier Dragonborn Dwarf Elf Gnome Goliath Halfling Human Orc "
@@ -143,7 +144,7 @@ def render(line):
 
 
 def slug(text):
-    text = text.lower().replace("’", "").replace("'", "").replace("+", "plus-")
+    text = text.lower().replace("’", "").replace("'", "")
     return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
 
 
@@ -415,8 +416,12 @@ def main():
                           if t.strip() in ORIGINS]
                          + [rule(t, ls, "feat") for t, ls in split(chapter("feats"), 12)])
 
+    # Page IDs are file names, so they must differ across folders. Monsters and spells come first and keep
+    # the plain name; the shield that is not a spell becomes shield-weapon or the like.
+    order = ["monsters", "spells", "weapons", "magic-items", "rules", "classes", "origins", "glossary"]
     seen = set()
-    for name, items in result.items():
+    for name in order:
+        items = result[name]
         dropped = sum(i is None for i in items)
         items = [i for i in items if i]
         for i in items:
@@ -428,9 +433,21 @@ def main():
                 i["slug"] = f"{base}-{i['type']}-{n}"
                 n += 1
             seen.add(i["slug"])
-        (out / f"{name}.json").write_text(
-            json.dumps(items, ensure_ascii=False, indent=1) + "\n")
+        shutil.rmtree(out / name, ignore_errors=True)
+        (out / name).mkdir(parents=True)
+        for i in items:
+            (out / name / f"{i['slug']}.md").write_text(markdown(i))
         print(f"{name}: {len(items)} pages, {dropped} fragments skipped")
+
+
+def markdown(item):
+    """A page as crates/core/src/content.rs reads it."""
+    def dump(value, flow):
+        return yaml.safe_dump(value, sort_keys=False, allow_unicode=True, width=1000, default_flow_style=flow)
+    head = dump({k: item[k] for k in ("title", "type", "summary")}, False)
+    text = f"---\n{head}---\n{item['text'].strip()}\n"
+    # None writes simple values line by line and the innermost groups inline.
+    return text + (f"\n```yaml stats\n{dump(item['data'], None)}```\n" if item["data"] else "")
 
 
 def sections(lines):

@@ -1,7 +1,7 @@
 ---
 title: Fights at the Glass Barrow
 type: scene
-summary: Part of The Glass Barrow: every fight with exact numbers for 3 and 4 heroes, its goal, its tactics and how it ends early.
+summary: 'Part of The Glass Barrow: every fight with exact numbers for 3 and 4 heroes, its goal, its tactics and how it ends early.'
 ---
 Budget at level 3 for three heroes: low 450, moderate 675, high 1,200. For four: 600, 900, 1,600.
 
