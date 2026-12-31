@@ -1,0 +1,98 @@
+{
+ "scenario": {
+  "name": "mill-beginners",
+  "title": "Two beginners, English, two sessions",
+  "language": "English",
+  "players": [
+   {
+    "name": "Nora",
+    "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+   },
+   {
+    "name": "Tom",
+    "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 18,
+    "opening": "Tom: hi can u run dnd for us? 2 ppl\nNora: never played btw",
+    "last_call": "Tom: gotta go in like 10 min",
+    "goodbye": "Tom: ok we rly have to go. next week?"
+   },
+   {
+    "rounds": 8,
+    "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+    "last_call": "Nora: one more then bed",
+    "goodbye": "Nora: ok night!! that was fun"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 26,
+  "calls": 74,
+  "calls_per_round": 2.8,
+  "by_tool": {
+   "write_page": 36,
+   "read_page": 9,
+   "roll_action": 6,
+   "fight": 5,
+   "update_stats": 5,
+   "copy_page": 4,
+   "search": 3,
+   "view_map": 3,
+   "list_campaigns": 2,
+   "start_campaign": 1
+  },
+  "failed": [],
+  "pairs": {
+   "write_page > write_page": 15,
+   "copy_page > write_page": 3,
+   "roll_action > write_page": 3,
+   "write_page > update_stats": 3,
+   "read_page > search": 2,
+   "search > read_page": 2,
+   "read_page > copy_page": 2,
+   "update_stats > write_page": 2,
+   "search > list_campaigns": 1,
+   "list_campaigns > search": 1,
+   "start_campaign > read_page": 1,
+   "copy_page > copy_page": 1
+  },
+  "read_again": {
+   "campaign": 3,
+   "guide:dungeon-mastering": 2,
+   "guide:craft/sessions": 2,
+   "tilly": 2,
+   "sister-ilse": 2
+  },
+  "result_characters": {
+   "read_page": 69099,
+   "search": 5061,
+   "start_campaign": 2262,
+   "view_map": 1678,
+   "update_stats": 1534,
+   "fight": 1205,
+   "write_page": 816,
+   "roll_action": 707,
+   "list_campaigns": 292,
+   "copy_page": 157
+  },
+  "dm_words_per_round": 229,
+  "player_words_median": 11,
+  "player_silent_percent": 0,
+  "dm_seconds_per_round": 14,
+  "fun_average": 4.65,
+  "cost_usd": {
+   "dm": 1.67,
+   "players": 0.27,
+   "debrief": 0.08,
+   "total": 2.03
+  }
+ }
+}

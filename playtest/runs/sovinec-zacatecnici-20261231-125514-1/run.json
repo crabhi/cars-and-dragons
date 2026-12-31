@@ -1,0 +1,96 @@
+{
+ "scenario": {
+  "name": "sovinec-zacatecnici",
+  "title": "Tři začátečníci, česky, jedno sezení",
+  "language": "Czech, as friends type it on a phone: often without diacritics, with typos, \"jj\", \"nn\", \"nwm\", \"hele\"",
+  "players": [
+   {
+    "name": "Honza",
+    "persona": "Jsi muž, nikdy jsi dračák nehrál a kamarádi tě přemluvili. Odpovídáš hlavně jo, ne, nevim. Když tě něco chytne, najednou se rozjedeš."
+   },
+   {
+    "name": "Bára",
+    "persona": "Jsi žena, hrála jsi jednou. Ráda se směješ, všechno zkoušíš a bojíš se strašidel, ale stejně tam vlezeš. Píšeš rychle, bez diakritiky a s překlepy."
+   },
+   {
+    "name": "Kuba",
+    "persona": "Jsi muž, pravidla neznáš a nechceš je číst. Chceš něco praštit. Dlouhé popisy nečteš a pak se ptáš na to, co v nich bylo."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 20,
+    "opening": "Bára: ahoj, chcem si zahrat draci doupe nebo dnd, jsme 3\nKuba: jo\nHonza: ja to nikdy nehral",
+    "last_call": "Bára: hele za 10 min musime koncit",
+    "goodbye": "Honza: tak jo my jdem. dik"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 89,
+  "calls_per_round": 4.5,
+  "by_tool": {
+   "write_page": 26,
+   "update_stats": 14,
+   "edit_map": 13,
+   "roll_action": 8,
+   "fight": 8,
+   "read_page": 5,
+   "copy_page": 4,
+   "search": 3,
+   "roll": 3,
+   "view_map": 2,
+   "list_campaigns": 1,
+   "start_campaign": 1,
+   "measure": 1
+  },
+  "failed": [],
+  "pairs": {
+   "write_page > write_page": 13,
+   "edit_map > roll_action": 4,
+   "edit_map > write_page": 4,
+   "write_page > update_stats": 4,
+   "update_stats > update_stats": 4,
+   "fight > edit_map": 3,
+   "update_stats > write_page": 3,
+   "write_page > edit_map": 2,
+   "write_page > roll_action": 2,
+   "edit_map > fight": 2,
+   "roll_action > update_stats": 2,
+   "update_stats > fight": 2
+  },
+  "read_again": {},
+  "result_characters": {
+   "read_page": 26201,
+   "search": 5137,
+   "fight": 3058,
+   "edit_map": 2954,
+   "start_campaign": 2170,
+   "update_stats": 1357,
+   "view_map": 1090,
+   "roll_action": 915,
+   "copy_page": 649,
+   "write_page": 594,
+   "measure": 236,
+   "roll": 84,
+   "list_campaigns": 60
+  },
+  "dm_words_per_round": 150,
+  "player_words_median": 8,
+  "player_silent_percent": 5,
+  "dm_seconds_per_round": 18,
+  "fun_average": 4.23,
+  "cost_usd": {
+   "dm": 1.68,
+   "players": 0.35,
+   "debrief": 0.05,
+   "total": 2.08
+  }
+ }
+}
