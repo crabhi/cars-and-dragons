@@ -1,0 +1,1056 @@
+# What the pictures show. tools/art_prompts.py turns this file into art/prompts.json.
+#
+# One [[picture]] is one subject: a place, person, creature or thing.
+#   scene   the illustration
+#   tokens  one text for every map token (two or three for creatures that come in groups)
+#   ground  the flat colour behind the tokens, when the usual one for the kind would swallow the figure
+#   aspect  only when it differs from the usual one for the kind
+#   later   true: the picture gives something away, show it when the players have found out
+
+[style]
+illustration = "Drawn by hand in pen and ink with loose, uneven lines and light watercolour washes on warm off-white paper, with visible brush marks and cross-hatching, like a page from an old storybook."
+token = "Drawn by hand in pen and ink with a thick, uneven dark outline, light watercolour washes and a few hatching marks. Few details, a strong simple silhouette that stays readable when very small."
+framing = "Square picture, the figure in the centre and filling about two thirds of it, with empty space on every side. The background is one plain, flat, even colour: {ground}."
+no = "No text, no letters, no watermark, no signature, no frame, not pixel art, not a 3D render, not a photo, not anime."
+
+[lead]
+location = "Hand-drawn wide storybook scene, seen from the eye level of someone standing there."
+hero = "Hand-drawn storybook portrait of an adventurer, tall format."
+extra = "Hand-drawn storybook portrait of an adventurer, tall format."
+npc = "Hand-drawn storybook character picture."
+monster = "Hand-drawn storybook creature picture."
+item = "Hand-drawn storybook study of a single object, square format."
+token = "Hand-drawn picture of a single figure."
+
+[negative]
+all = "pixel art, 3D render, photo, photorealistic, anime, manga, glossy digital painting, neon colours, text, letters, caption, watermark, signature, frame, border, blood, gore"
+location = "close-up faces, portrait, floor plan, top-down map, modern objects"
+figure = "extra fingers, extra limbs, extra heads, revealing clothing, second person, modern objects"
+item = "hands, people, several copies, busy background"
+token = "scenery, detailed background, gradient background, ring, circle, checkerboard, cropped head, tiny details"
+
+[ground]
+hero = "warm sand yellow"
+extra = "warm sand yellow"
+npc = "soft sage green"
+monster = "dusty brick red"
+
+[aspect]
+location = "3:2"
+hero = "3:4"
+extra = "3:4"
+npc = "3:4"
+monster = "3:4"
+item = "1:1"
+
+[size]
+"3:2" = "1536x1024"
+"3:4" = "1152x1536"
+"4:3" = "1536x1152"
+"1:1" = "1024x1024"
+
+[stories.silent-mill]
+title = "The Silent Mill"
+palette = "Muted palette of river green, wet slate grey and brown, with small touches of amber lamplight."
+
+[stories.honey-fair]
+title = "The Honey Fair"
+palette = "Warm muted palette of honey yellow, clover green, cream and faded berry red."
+
+[stories.strasidlo-na-sovinci]
+title = "Strašidlo na Sovinci"
+palette = "Muted palette of old stone grey, plum shadow and moonlit blue, with warm candle amber."
+
+[stories.vlci-zima]
+title = "Vlčí zima"
+palette = "Cold muted palette of pale blue, grey and bone white, with very small touches of lantern orange."
+
+[stories.glass-barrow]
+title = "The Glass Barrow"
+palette = "Muted palette of bottle green, lichen grey and dull gold, with a little pale dawn pink."
+
+[stories.heroes]
+title = "Ready-Made Heroes"
+palette = "Muted palette of earth brown, ochre, moss green and faded blue."
+
+
+# --- The Silent Mill --------------------------------------------------------
+
+[[picture]]
+id = "ford"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill"
+title = "The ford at Alder Ford"
+scene = "A shallow river crossing in steady rain at the edge of a small village of thatched cottages. The brown water is high and fast, yet the big wooden wheel of the timber mill on the far bank stands completely still. Alder trees bend over the water. On the near bank a few small villagers in hoods, seen from behind, argue beside a cart, some with pitchforks on their shoulders. Puddles, low clouds, one lit window."
+
+[[picture]]
+id = "mill"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill/mill"
+title = "The mill: millroom"
+scene = "The ground floor of an old timber mill, empty of people. Two heavy round millstones lie one on the other under a wooden hopper, with big idle cogwheels in the shadows above. Flour sacks lean against the plank wall, one of them split, and pale flour dust lies over everything and hangs in the grey light of a small window. A broom has fallen on the floor. The room looks as if work stopped in the middle of a day."
+
+[[picture]]
+id = "mill-living-room"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill/mill"
+title = "The mill: living room"
+scene = "A miller's cramped living room by the light of one oil lamp. A sturdy table has been shoved up against the front door as a barricade, with empty bottles and a dirty plate still on it. In the corner stands a child's small bed with a patchwork blanket, and on the shelf above it a big glass jar in which a few frogs sit in wet grass. Muddy smears cross the floorboards towards the bed. Nobody is there."
+
+[[picture]]
+id = "mill-cellar"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill/mill"
+title = "The mill: cellar"
+scene = "A low stone cellar under a mill, seen from the foot of a wooden ladder. Still, dark water covers the floor and mirrors the light of a lantern hanging from the ladder. A few barrels stand with their feet in the water. In the far corner the paving has been dug up with a spade that still leans there, and worn old steps lead down into blackness. Damp stains climb the walls. Quiet, cold and uneasy."
+
+[[picture]]
+id = "reeds"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill"
+title = "The reeds"
+scene = "Tall reeds in evening mist beside a slow river. A narrow trodden path leads over a stepping stone in a little stream to a hidden camp on the other side: low shelters woven from reeds, patched with sacking and an old curtain, around a tiny smoking fire with a dented soup pot. Washing hangs on a string. A single plain arrow stands upright in the mud beside the path. Shy rather than threatening, with nobody in sight."
+
+[[picture]]
+id = "shrine"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill/shrine"
+title = "The drowned shrine"
+later = true
+scene = "A small, very old underground shrine, flooded knee deep with black water. A dry stone walkway runs down the middle to a plain altar. Above the altar an empty iron hook hangs from a chain that disappears through the ceiling beside a wooden rod. Tall empty niches line both walls. Behind the altar a weathered relief shows villagers with raised arms and people lying asleep in water. Drops fall, rings spread, and one lantern on the walkway gives the only light."
+
+[[picture]]
+id = "inn"
+story = "silent-mill"
+kind = "location"
+page = "stories:silent-mill"
+title = "The inn upriver"
+scene = "A crooked riverside inn at dusk just after rain, with a mossy roof, a leaning chimney and warm light behind small panes. A trader's covered cart stands in the yard, hung with pans, ribbons, dried herbs and lucky horseshoes, while its shaggy brown horse drinks from a trough. A wooden landing stage and a rowing boat lie at the water's edge. The river road, full of puddles, leads the eye to the open door."
+
+[[picture]]
+id = "skrit"
+story = "silent-mill"
+kind = "npc"
+page = "stories:silent-mill/skrit"
+title = "Skrit"
+ground = "pale sand"
+scene = "Whole figure of a small, thin goblin leader with olive green skin, long drooping ears and tired yellow eyes. A battered tin colander sits on the head as a helmet, tied under the chin with string, ears poking out below it. They wear a carefully buttoned, much too large old waistcoat over patched leather and carry a short bow on the back. They stand very straight in the mud among reeds, one hand on the heart as if beginning a formal speech, proud and exhausted."
+tokens = ["Head and shoulders of a thin goblin with olive green skin, long drooping ears and tired yellow eyes, wearing a battered tin colander as a helmet, tied under the chin with string. A buttoned old waistcoat. Chin raised, dignified, turned slightly to the left."]
+
+[[picture]]
+id = "pip"
+story = "silent-mill"
+kind = "npc"
+page = "stories:silent-mill/pip"
+title = "Pip"
+scene = "Whole figure of a lively nine-year-old boy with a round, freckled face, a gap between his front teeth and straw-blond hair full of bits of reed. He wears a flour-stained shirt, rolled-up trousers and no shoes, with mud up to his knees. He is in the middle of telling a story, mouth open and eyes shining, and carries a fat green frog against his chest. Behind him are reeds and soft evening light."
+tokens = ["Head and shoulders of a cheerful nine-year-old boy with freckles, a gap between his front teeth and straw-blond hair with bits of reed in it, wearing a flour-stained shirt. A fat green frog sits on his shoulder. Mouth open, talking, turned slightly to the right."]
+
+[[picture]]
+id = "odo"
+story = "silent-mill"
+kind = "npc"
+page = "stories:silent-mill/odo"
+title = "Odo the Miller"
+scene = "A big, heavy miller of about forty-five, shown to the knees, with a soft unshaven face, red-rimmed eyes and thin straw-blond hair. Flour dusts his eyebrows, his forearms and his long apron. He sits slumped on a sack in a dim room beside an empty bottle, his large hands hanging between his knees, and looks up sideways with a guilty attempt at a smile. Lamplight from the left, millstones faint behind him."
+tokens = ["Head and shoulders of a big, soft-faced miller of about forty-five, unshaven, with thin straw-blond hair, red-rimmed eyes and flour on his eyebrows and apron. Broad round shoulders. A guilty, uncertain look, turned slightly to the left."]
+
+[[picture]]
+id = "hilde"
+story = "silent-mill"
+kind = "npc"
+page = "stories:silent-mill/hilde"
+title = "Reeve Hilde"
+scene = "Whole figure of a sturdy village leader in her late fifties with brown, wind-lined skin and iron-grey hair in a short thick plait. She wears an oiled rain cape over a plain wool dress, a wide belt and heavy boots, and leans with both hands on a tall boat hook. Her mouth is tight and her eyebrows are raised, as if she were silently counting to ten. Rain, a wet river bank and thatched roofs are hinted at behind her."
+tokens = ["Head and shoulders of a sturdy woman in her late fifties with brown, wind-lined skin and iron-grey hair in a short thick plait, wearing an oiled rain cape. The iron tip of a boat hook rises beside her head. Stern, out of patience, turned slightly to the right."]
+
+[[picture]]
+id = "vessa"
+story = "silent-mill"
+kind = "npc"
+page = "stories:silent-mill/bell"
+title = "Vessa the trader"
+scene = "A travelling trader of about thirty-five, shown to the knees, lanky, with light brown skin, dark shadows under her eyes and black hair wrapped in a faded red scarf. Strings of lucky charms hang round her neck: a horseshoe nail, a clover in glass, a rabbit made of wood. She wears a long patched travelling coat and glances nervously over her shoulder, one hand closed round the charms. Behind her is the lantern of a covered cart in wet dusk."
+tokens = ["Head and shoulders of a lanky trader of about thirty-five with light brown skin, shadows under her eyes and black hair wrapped in a faded red scarf. A thick bunch of lucky charms round her neck. Nervous sideways glance, turned slightly to the left."]
+
+[[picture]]
+id = "goblin"
+story = "silent-mill"
+kind = "monster"
+page = "guide:goblin-minion"
+title = "Goblin of the reeds"
+scene = "Whole figure of a small, skinny goblin sentry crouching at the edge of tall reeds. Mossy green skin, big ragged ears laid back in fright, round yellow eyes, a long nose. Clothes are sewn from sacking and a stolen curtain with a faded flower pattern, and reeds are stuck in the belt as camouflage. A small dagger is held low and unsurely. The knees knock together. More scared than fierce, funny and a little touching, in evening mist."
+tokens = [
+  "Head and shoulders of a skinny goblin with mossy green skin, a long nose, round frightened yellow eyes and big ragged ears laid flat back. A sacking hood has slipped down behind the neck. Turned slightly to the left.",
+  "Head and shoulders of a stout goblin with grey-green skin, a broad flat nose and short wide ears that stick straight out to the sides. A bundle of reeds tied on top of the head as camouflage. Suspicious squint, turned slightly to the right.",
+  "Head and shoulders of a very young goblin with light green skin, enormous upright ears and one missing tooth, wearing a wooden soup bowl as a helmet. Trying hard to look dangerous, turned slightly to the left.",
+]
+
+[[picture]]
+id = "drowned"
+story = "silent-mill"
+kind = "monster"
+page = "guide:zombie"
+title = "The drowned"
+later = true
+scene = "Whole figure of a long-dead villager climbing slowly out of dark water into a cellar. The body seems made of grey river mud, smooth and dripping, with water weed for hair and old-fashioned clothes that have turned the colour of the riverbed. The face is calm and blurred, like that of a sleepwalker, with pale unfocused eyes. The arms hang heavily. Ripples spread round the knees, lit by one weak lantern. Sad and eerie, with whole, unwounded skin."
+tokens = [
+  "Head and shoulders of a drowned man made of smooth grey river mud, with long water weed for hair and beard and pale, sleepwalking eyes. Water drips from his chin. Head tilted, turned slightly to the left.",
+  "Head and shoulders of a drowned woman made of smooth grey-green river mud, wearing an old-fashioned bonnet heavy with water weed. Pale empty eyes, a calm blurred face, turned slightly to the right.",
+  "Head and shoulders of a broad drowned ferryman made of dark river mud, wearing a wide-brimmed hat that has gone soft and drips on all sides. Small freshwater shells on his coat, pale eyes, facing slightly left.",
+]
+
+[[picture]]
+id = "bell"
+story = "silent-mill"
+kind = "item"
+page = "stories:silent-mill/bell"
+title = "The Drowned Bell"
+scene = "A small old silver bell, about as big as a fist, lying slightly tilted on a folded piece of dark cloth. It is wet: beads of water cover the metal and a little puddle spreads beneath it. The silver is tarnished blue-grey in the hollows and bright where hands have touched it. A band of worn wavy lines, like flowing water, runs round the rim, and a sturdy loop sits on top. Soft cool light from the left, a faint reflection in the puddle."
+
+
+# --- The Honey Fair ---------------------------------------------------------
+
+[[picture]]
+id = "fair-morning"
+story = "honey-fair"
+kind = "location"
+page = "stories:honey-fair"
+title = "The honey fair begins"
+scene = "A sunny village fair on a green meadow between soft hills. Colourful bunting swings between poles, and a large cream and yellow striped tent stands on the right. A fiddler plays on an upturned crate, small figures of all ages dance or pull at a tug of war rope, and a cake stall shows golden honey cakes. In front is a long low table with benches set for children. Bees drift over the clover. Cheerful, busy and warm."
+
+[[picture]]
+id = "fair"
+story = "honey-fair"
+kind = "location"
+page = "stories:honey-fair/fair"
+title = "The fair meadow after the crash"
+scene = "A village fair meadow on a sunny day, a moment after something went wrong. On the right the big cream and yellow striped honey tent has fallen in on itself, poles sticking up through sagging canvas. A cider barrel rolls away, cakes lie scattered round a long children's table, and a string of lanterns has come down across the grass. An old apple tree stands on the left and wooden beehives at the far edge. Tiny villagers have climbed onto carts and barrels in the distance."
+
+[[picture]]
+id = "tunnels"
+story = "honey-fair"
+kind = "location"
+page = "stories:honey-fair/tunnels"
+title = "Under the meadow"
+scene = "A low, round earth tunnel under a meadow, only as high as a child, seen from just inside. Grass roots hang from the ceiling and golden drops of honey shine on the trodden floor between small three-toed footprints. Little lamps made from walnut shells and jam jars glow in hollows in the wall. The tunnel bends away to the right into warm amber light. Cosy, sticky and slightly mysterious, with nobody there."
+
+[[picture]]
+id = "store"
+story = "honey-fair"
+kind = "location"
+page = "stories:honey-fair/tunnels"
+title = "The kobolds' store"
+scene = "A small round earth cave that somebody has lovingly filled with worthless treasure. Shelves made of roots hold rows of buttons sorted by colour, bent spoons, a teapot without a lid, thimbles and marbles. Half of a broken church window leans at the back, and a candle behind it throws patches of red, blue and gold over the clay walls. Everything is polished and carefully arranged, like a tiny museum. No people."
+
+[[picture]]
+id = "nest"
+story = "honey-fair"
+kind = "location"
+page = "stories:honey-fair/tunnels"
+title = "The warm cave"
+scene = "A wide, low cave under the earth with a round pit of fine golden sand in the middle, still pressed into the shape of something small that slept there. Patched blankets, shiny buttons and a chipped honey pot lie round the edge. Flat stones warmed by a small bed of embers give off a soft copper glow, and thin rings of smoke float under the root-covered ceiling. Tender and quiet, like an improvised nursery, with nobody in view."
+
+[[picture]]
+id = "brindle"
+story = "honey-fair"
+kind = "npc"
+page = "stories:honey-fair/brindle"
+title = "Brindle Moss"
+scene = "A round, soft-hearted beekeeper of about fifty, shown to the knees, with a sunburnt face, a peeling nose and fluffy ginger hair going grey. She wears a wide straw beekeeper's hat with the veil thrown up over the brim, a linen smock with honey stains and a bunch of clover in the pocket. A few bees rest on her sleeve as if they were old friends. Her eyes are wet and she smiles anyway. A row of straw hives and a sunny meadow behind her."
+tokens = ["Head and shoulders of a round, sunburnt beekeeper of about fifty with fluffy ginger-grey hair and a wide straw hat, its pale veil thrown up over the brim. One large bee sits on the hat. Wet eyes and a warm smile, turned slightly to the left."]
+
+[[picture]]
+id = "corvin"
+story = "honey-fair"
+kind = "npc"
+page = "stories:honey-fair/corvin"
+title = "Corvin Sharrow"
+scene = "Whole figure of a thin, very well brushed man of about fifty-five with neat silver hair parted in the middle, a narrow clean-shaven face and polished shoes. He wears a spotless dove-grey coat with a small enamel bee on the collar and holds a cherrywood pipe with a thin curl of smoke. He leans forward a little with his head to one side, the very picture of polite sympathy. A sunny fair with bunting is hinted at behind him."
+tokens = ["Head and shoulders of a thin, well-groomed man of about fifty-five with neat silver hair parted in the middle and a narrow clean-shaven face, in a spotless dove-grey coat with a high collar. A cherrywood pipe in the corner of his mouth. Polite smile, turned slightly to the right."]
+
+[[picture]]
+id = "tikka"
+story = "honey-fair"
+kind = "npc"
+page = "stories:honey-fair/tikka"
+title = "Tikka"
+later = true
+scene = "Whole figure of a tiny, wiry kobold, a small upright lizard-like creature with rust-red scales, a narrow snout, two short backward horns and dark rings of tiredness under big amber eyes. A shiny sewing thimble sits on her head as a helmet, held by a thread. She wears an apron cut from a flour sack with a honey spoon stuck in the belt, and spreads both arms wide to block the way into a warm glowing cave. Fierce, frightened and motherly at once."
+tokens = ["Head and shoulders of a tiny kobold, a lizard-like creature with rust-red scales, a narrow snout, two short horns and tired amber eyes, wearing a shiny sewing thimble as a helmet between the horns. Fierce frown, turned slightly to the left."]
+
+[[picture]]
+id = "ember"
+story = "honey-fair"
+kind = "npc"
+page = "stories:honey-fair/ember"
+title = "Ember"
+aspect = "4:3"
+later = true
+scene = "A baby dragon no bigger than a cat, curled up in a hollow of golden sand. Her scales are soft copper, her belly is cream, her crumpled little wings are folded close and her eyes are enormous, green and a bit feverish. She has just hiccuped a tiny flame and looks surprised by it, while a small ring of smoke rises from her nose. Honey sticks to her chin. A patched blanket lies over her tail. Sweet, sickly and very lovable."
+tokens = ["Whole small body of a baby dragon sitting up like a cat, with soft copper scales, a cream belly, crumpled little wings and enormous green eyes. One tiny ring of smoke above her nose. Curious look, turned slightly to the right."]
+
+[[picture]]
+id = "giant-rat"
+story = "honey-fair"
+kind = "monster"
+page = "guide:giant-rat"
+title = "Giant rat"
+aspect = "4:3"
+scene = "A rat as big as a medium-sized dog, whole body from the side, racing across a meadow with a stolen honey cake in its mouth. Shaggy grey-brown fur stands up in tufts, the ears are notched, the long pink tail curves behind it, and cream is smeared on the whiskers. Its eyes are bright, greedy and slightly panicked. Crumbs fly, and a tipped-over cake plate lies in the grass. Wild and hungry, but comical enough for a children's book."
+ground = "dusty teal"
+tokens = [
+  "Whole body of a giant shaggy grey-brown rat, hunched and ready to jump, with notched ears, long whiskers and a pink tail curled round its feet. Big front teeth showing, turned to the left.",
+  "Head and front paws of a fat, dark brown giant rat holding a honey cake, cheeks bulging, round ears wide apart, cream on the whiskers. Greedy little eyes, turned slightly to the right.",
+  "Whole body of a lean, pale grey giant rat standing up on its hind legs and sniffing, with one ear bent over and its long pink tail making an S shape behind it. Turned to the left.",
+]
+
+[[picture]]
+id = "kobold"
+story = "honey-fair"
+kind = "monster"
+page = "guide:kobold-warrior"
+title = "Kobold of the meadow"
+later = true
+scene = "Whole figure of a knee-high kobold guard, a small upright lizard-like creature with sandy yellow scales, brown speckles, a blunt snout and short horns. A dented tin mug serves as a helmet and a jam jar lid as a breastplate, tied on with ribbon. One clawed hand holds a little dagger the wrong way up, and the tail is wrapped anxiously round one leg. It stands at a round tunnel door made from a barrel lid, trying to look big."
+tokens = [
+  "Head and shoulders of a small kobold, a lizard-like creature with sandy yellow scales, brown speckles, a blunt snout and short horns, wearing a dented tin mug as a helmet with the handle at the side. Nervous scowl, turned slightly to the left.",
+  "Head and shoulders of a small kobold with olive yellow scales, one broken horn and a long thin snout, wearing a necklace of bent spoons. Teeth bared in an uncertain grin, turned slightly to the right.",
+  "Head and shoulders of a very small young kobold with pale yellow scales, tiny bumps instead of horns and huge frightened eyes. A single big brass button hangs on a string round its neck. Shy, turned slightly to the left.",
+]
+
+[[picture]]
+id = "hired-hand"
+story = "honey-fair"
+kind = "monster"
+page = "guide:bandit"
+title = "Corvin's hired hand"
+later = true
+scene = "Whole figure of a broad-shouldered woman of about thirty who takes any job that pays. Light brown skin, a crooked nose, short dark hair under a knitted cap. She wears a scuffed leather jerkin over a farm shirt, with a curved short sword at her belt, and has a bundle of wet, smoking straw under one arm and an empty sack over her shoulder. She looks bored and a little uncomfortable about the whole business. A stream bank in evening light behind her."
+tokens = [
+  "Head and shoulders of a broad woman of about thirty with light brown skin, a crooked nose and short dark hair under a knitted cap, wearing a scuffed leather jerkin. Bored look, turned slightly to the right.",
+  "Head and shoulders of a lanky young man with a long pale face, sticking-out ears and a wispy ginger moustache, wearing a leather hood pushed back. A coil of rope over one shoulder. Unsure, turned slightly to the left.",
+]
+
+[[picture]]
+id = "mittens"
+story = "honey-fair"
+kind = "npc"
+title = "Mittens, a wizard's cat"
+aspect = "4:3"
+scene = "A small black cat with four white feet, whole body, tiptoeing through long meadow grass with her tail held low and her golden eyes wide and clever. A single curl of silver light trails from the tip of her tail, the only sign that she is a magical companion. Behind her, soft and out of focus, are bunting and the edge of a striped tent. Brave, vain and delighted to be sneaking."
+tokens = ["Whole small body of a black cat with four white feet, sitting very upright with her tail curled round her paws and golden eyes wide open. Pointed ears, clear silhouette, head turned slightly to the left."]
+
+[[picture]]
+id = "gary"
+story = "honey-fair"
+kind = "npc"
+title = "Gary the goat"
+aspect = "4:3"
+scene = "A scruffy white goat with one brown ear, a wispy beard and curved horns, whole body, standing on a fairground bench as if it belonged to him. A long string of colourful bunting hangs from his mouth, half eaten, and he chews slowly with a look of calm superiority. Sideways pupils, knobbly knees, burrs in his coat. Honey cakes and green meadow are hinted at behind him. Funny and full of character."
+tokens = ["Head and shoulders of a scruffy white goat with one brown ear, curved horns and a wispy beard, a little red and yellow flag sticking out of his chewing mouth. Calm, superior look, turned slightly to the right."]
+
+
+# --- Strasidlo na Sovinci ---------------------------------------------------
+
+[[picture]]
+id = "sovinec"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci"
+title = "Příjezd na Sovinec"
+scene = "A half-ruined Central European hilltop castle in a thunderstorm at nightfall. One broken round tower stands against racing clouds, and tucked into the surviving wing is a small inn with a steep shingle roof and warm yellow windows. A muddy road climbs towards it between wet beech trees. A few tiny travellers with suitcases and wind-torn cloaks hurry downhill, away from the light. A distant flash behind the tower, rain in slanting strokes. Spooky and inviting at once."
+
+[[picture]]
+id = "hospoda"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci/hospoda"
+title = "Hospoda: výčep"
+scene = "The taproom of an inn inside an old castle: thick stone walls, a very low vaulted ceiling and strings of onions hanging everywhere. A big fire roars in the hearth, its smoke bent by the wind in the chimney. A few heavy wooden tables stand empty, one with an overturned chair and a supper somebody left in a hurry. Behind the dark wooden counter are beer mugs and a steaming goulash pot. Candle stubs, storm-wet window panes, no guests."
+
+[[picture]]
+id = "chodba"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci/hospoda"
+title = "Hospoda: chodba o půlnoci"
+scene = "A long, narrow stone corridor of an old castle inn at midnight. The candles in the wall holders have just gone out, and thin threads of smoke rise from their wicks. Blue moonlight falls through one small window and lies in a slanted patch on worn floorboards. Low guest room doors stand on one side, one of them ajar with an open travelling trunk behind it. The far end is lost in darkness. A held-breath silence, with nobody to be seen."
+
+[[picture]]
+id = "kuchyne"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci/hospoda"
+title = "Hospoda: kuchyně a spíž"
+scene = "A crowded castle kitchen late in the evening. A huge pot bubbles on a tiled stove, bread cools on the table beside peeled potatoes, and copper pans, garlic and dried mushrooms hang from the beams. Through an open door on the right is a dim pantry with shelves of preserves and, in its back wall, a heavy oak door with iron bands and a big old lock. Steam, crumbs, the glow of the stove against cool stone. No people."
+
+[[picture]]
+id = "sklep"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci/sklep"
+title = "Sklep pod Sovincem"
+scene = "A vaulted wine cellar under a castle, seen from the bottom of the stairs. Rows of big old barrels stand along the left wall and stacks of wooden crates under a tarpaulin on the right. In the middle a rough table carries one lantern, a few dice and some mugs, with stools pushed back as if the players had just got up. The lantern makes a small warm pool of light; behind it the arches fade into cold blue dark. Dust and cobwebs."
+
+[[picture]]
+id = "brana"
+story = "strasidlo-na-sovinci"
+kind = "location"
+page = "stories:strasidlo-na-sovinci"
+title = "Kde stávala brána"
+scene = "The entrance to a ruined castle courtyard on a clear night after a storm. Two tall, mossy stone pillars still stand on either side of the road, but the gate between them is long gone, only rusty hinges are left. Moonlit puddles reflect stars, wet grass shines, and the dark outline of a broken tower rises on one side. A small owl sits on top of one pillar. Peaceful, a little sad, no people."
+
+[[picture]]
+id = "dorota"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci/dorota"
+title = "Dorota Hrušková"
+scene = "A brisk innkeeper of about fifty, shown to the knees, strong-armed and generously built, with flushed cheeks, a snub nose and chestnut hair escaping from a blue headscarf with white dots. Rolled-up sleeves, a big white apron with goulash stains, a tea towel over her shoulder. She holds a wooden ladle like a sceptre and leans towards the viewer in the middle of a sentence, warm and bossy, with worry only in her eyes. Hanging onions and firelight behind her."
+tokens = ["Head and shoulders of a strong, generously built innkeeper of about fifty with flushed cheeks, a snub nose and chestnut hair escaping from a blue headscarf with white dots. A wooden ladle over her shoulder. Lively, bossy smile, turned slightly to the left."]
+
+[[picture]]
+id = "vendelin"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci/vendelin"
+title = "Vendelín Kos"
+scene = "A jolly, thickset man of about forty-five, shown to the knees, with a curly black moustache, thinning hair combed over and one gold tooth flashing in a huge grin. He wears a loud checked waistcoat in mustard and plum over a loose shirt, and leans one elbow on an inn table beside a mug of beer. His free arm is spread wide as if greeting an old friend. Candlelight, stone wall, dangling onions. Charming, the loudest guest in the room."
+tokens = ["Head and shoulders of a jolly, thickset man of about forty-five with a curly black moustache, thinning combed-over hair and one gold tooth in a huge grin, wearing a loud checked waistcoat in mustard and plum. Turned slightly to the right."]
+
+[[picture]]
+id = "eliska"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci/eliska"
+title = "Eliška"
+ground = "deep dusk blue"
+later = true
+scene = "Whole figure of the ghost of a girl of about twelve, standing barefoot in a dark stone corridor. She is as translucent as morning mist, pale blue-white, so that the wall shows faintly through her long old-fashioned nightshirt. Two loose plaits float as if under water. She has a shy, tearful face with large eyes and holds one empty hand open in a silent request. Frost flowers spread over the stones round her feet. Gentle and lonely, not frightening."
+tokens = ["Head and shoulders of the ghost of a girl of about twelve, pale blue-white and slightly see-through, with two loose plaits floating in the air and an old-fashioned nightshirt collar. Large sad eyes, shy and gentle, edges fading softly like mist, turned slightly to the left."]
+
+[[picture]]
+id = "bila-postava"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci"
+title = "Bílá postava"
+ground = "deep dusk blue"
+scene = "A tall, lopsided white figure at the end of a dark castle corridor at midnight: something under a big bed sheet, with two uneven dark eye holes and a raised, pointed top. A rusty chain trails over the floorboards behind it. Moonlight from a small window catches the folds. At the hem, very small and easy to miss, the tip of one scuffed boot peeks out. Spooky at first glance and a bit silly at the second."
+tokens = ["Upper half of a lopsided ghost figure made of a white bed sheet with a pointed top and two uneven dark eye holes, a rusty chain hung round it like a scarf. Deep folds, clear pale silhouette, leaning slightly to the right."]
+
+[[picture]]
+id = "matej"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci"
+title = "Matěj"
+later = true
+scene = "Whole figure of a skinny, freckled boy of about fourteen with untidy light brown hair and big ears, sitting on a stone step. A crumpled white bed sheet is bunched round his shoulders, a broom lies across his knees and an old chain at his feet. He wears a patched jacket with sleeves that are too short and scuffed boots with trailing laces, and holds a lantern very close to himself. He looks up with an embarrassed, hopeful half smile."
+tokens = ["Head and shoulders of a skinny, freckled boy of about fourteen with untidy light brown hair and big ears, a crumpled white bed sheet bunched round his neck like a huge scarf. Embarrassed half smile, turned slightly to the right."]
+
+[[picture]]
+id = "baryk"
+story = "strasidlo-na-sovinci"
+kind = "npc"
+page = "stories:strasidlo-na-sovinci/hospoda"
+title = "Pes Baryk"
+aspect = "4:3"
+scene = "A big, shaggy, elderly inn dog of no particular breed, whole body, lying under a wooden counter with his chin on his paws. Rough brown and grey fur, a white muzzle, one ear up and one down, and eyebrows that make him look permanently concerned. His tail has just begun to wag and blurs a little. A gnawed crust of bread lies in front of him, firelight falls across the stone floor. Loyal, sleepy, no use at all as a guard."
+tokens = ["Head and shoulders of a big, shaggy, elderly brown and grey dog with a white muzzle, one ear up and one ear down, and expressive eyebrows. Tongue hanging out, friendly, turned slightly to the left."]
+
+[[picture]]
+id = "lapka"
+story = "strasidlo-na-sovinci"
+kind = "monster"
+page = "guide:bandit"
+title = "Lapka z Vendelínovy party"
+later = true
+scene = "Whole figure of a tall, stooping smuggler of about sixty who has carried too many crates in his life. Weathered face, drooping grey moustache, a flat felt hat and a scarf up to his chin. He wears a long leather waistcoat with many pockets, has a curved short sword stuck in his sash and holds a lantern up beside barrels in a dark cellar. He squints into the shadows as if he had heard a ghost. More grumpy than dangerous."
+tokens = [
+  "Head and shoulders of an old smuggler of about sixty with a drooping grey moustache and a weathered face, wearing a flat felt hat and a thick scarf up to his chin. Grumpy squint, turned slightly to the left.",
+  "Head and shoulders of a stocky smuggler woman of about thirty with dark skin, tight black curls tied up with a yellow kerchief and a large ring in one ear. Leather collar turned up, sceptical look, turned slightly to the right.",
+  "Head and shoulders of a huge, round-faced young smuggler with a shaved head, no neck and a small fluffy chin beard, in a tight leather vest. Eyes wide with fear of ghosts, turned slightly to the left.",
+]
+
+[[picture]]
+id = "klic"
+story = "strasidlo-na-sovinci"
+kind = "item"
+page = "stories:strasidlo-na-sovinci/klic"
+title = "Eliščin klíč"
+later = true
+scene = "A large, old silver gate key, longer than a hand, lying diagonally on a weathered plank. The round bow at its end is engraved with a little sitting owl with big eyes. The shaft is slightly bent and the bit has two plain teeth. The metal is so cold that frost flowers grow on the wood all round it and a trace of mist rises from it. Tarnished hollows, worn bright edges, soft blue moonlight from above."
+
+
+# --- Vlci zima --------------------------------------------------------------
+
+[[picture]]
+id = "brana"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima"
+title = "Před branou Jedlovce"
+scene = "The closed gate of a mountain village at dusk in a blizzard, seen by someone standing outside in the deep snow. A palisade of rough logs disappears left and right into the whirling white. Above the heavy double gate an empty iron hook sticks out of the beam, with nothing hanging on it. A tiny window glows weakly in the little room over the gate. In the drifts to one side are several paw prints. Cold, unwelcoming, deeply quiet under the wind."
+
+[[picture]]
+id = "jedlovec"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/jedlovec"
+title = "Jedlovec"
+scene = "A tiny mountain village inside a log palisade on a grey winter morning. Low timber cottages are buried in snow up to their windows, with narrow trenches dug from door to door. Smoke rises straight from the chimneys. In the middle stand a larger house with a jug-shaped wooden inn sign and a tall wooden granary on stone feet. One small bundled-up villager hurries past and looks at the ground. Dark fir forest and white slopes close in all round."
+
+[[picture]]
+id = "rychta"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/jedlovec"
+title = "Rychta s krčmou"
+scene = "The inside of a mountain village inn that is also the mayor's house, on a winter evening. Dark log walls, a big whitewashed stove with a bench round it, long scrubbed tables. On the nearest table lies a freshly cut loaf of very white bread next to thin soup in wooden bowls. Snow is piled up to the middle of the small windows and gives a pale blue light against the glow of the stove. A row of wet coats hangs by the door. No people."
+
+[[picture]]
+id = "sypka"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/jedlovec"
+title = "Sýpka"
+scene = "The dim interior of a wooden granary in winter. Full grain sacks are stacked high along both walls, each stamped with a simple picture of one ear of wheat inside a circle. A wooden shovel stands in a small heap of spilled grain. Thin blades of cold daylight fall through gaps between the boards and make the floating dust shine. A little snow has blown in under the door. Dry, still and full, almost like a chapel, with nobody inside."
+
+[[picture]]
+id = "svetnicka"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/jedlovec"
+title = "Světnička nad branou"
+scene = "A very small, tidy room above a village gate in winter. A straight-backed chair stands close to the only window, turned to the snowy road outside, as if someone sits there every night. Rows of short white chalk strokes cover the dark window sill. There is a narrow bed with a striped blanket, a little iron stove, a shelf with an oil can and a clean rag. Blue snow light from the window, one candle. Lonely and watchful, nobody present."
+
+[[picture]]
+id = "kameny"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/jedlovec"
+title = "Hraniční kameny"
+scene = "Old waist-high boundary stones standing in a wide curve across a snowfield at the edge of a fir forest, at blue dusk. The nearest stone is carved with a simple lantern above a wolf's head, both worn by weather and capped with snow. A single line of wolf tracks passes between two stones and leads towards the far lights of a village behind a palisade. Snowflakes fall slowly. Ancient, solemn, no living thing in sight."
+
+[[picture]]
+id = "uvoz"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/uvoz"
+title = "Úvoz se saněmi"
+scene = "A narrow sunken road between steep, rocky, fir-covered banks, filled with bluish snow. Two big wooden cargo sledges are stuck in the drifts, the nearer one tipped on its side with its shaft sticking up into the air. Both are empty, ropes and a torn tarpaulin half buried beside them. Further along lies a long, neat heap of cut fir branches under fresh snow. A bare rock overlooks the road. Absolute silence, pale sun behind cloud."
+
+[[picture]]
+id = "chata"
+story = "vlci-zima"
+kind = "location"
+page = "stories:vlci-zima/chata"
+title = "Uhlířská chata"
+scene = "A forest clearing in deep snow with an abandoned charcoal burners' hut. The log walls lean, the roof has sagged under the snow, and a thin thread of smoke rises from it although the place looks deserted. To the left is the round, overgrown mound of an old charcoal kiln. On the right a pile of logs is stacked above a path that comes up between the firs. Small footprints and paw prints lead to the door. Low winter sun, long blue shadows."
+
+[[picture]]
+id = "apolena"
+story = "vlci-zima"
+kind = "npc"
+page = "stories:vlci-zima/apolena"
+title = "Apolena Vrbová"
+scene = "A tiny, upright woman of nearly eighty, shown to the knees, almost lost in her late husband's huge sheepskin coat with the sleeves turned back. A thin wrinkled face, clear grey eyes, white hair under a dark wool shawl. She stands in a half-open wooden gate with snow blowing past her and holds a candle behind her cupped hand. She looks straight at the viewer, ashamed and determined at once. The light warms only her face."
+tokens = ["Head and shoulders of a tiny woman of nearly eighty with a thin wrinkled face, clear grey eyes and white hair under a dark wool shawl, almost lost in a huge sheepskin coat with a big shaggy collar. Determined look, turned slightly to the left."]
+
+[[picture]]
+id = "kalina"
+story = "vlci-zima"
+kind = "npc"
+page = "stories:vlci-zima/kalina"
+title = "Rychtář Matouš Kalina"
+scene = "A broad, careful man of about fifty-five, shown to the knees, mayor and innkeeper of a snowbound village. A square face with grey stubble, deep shadows of sleeplessness under the eyes, brown hair cut short. He wears a neatly mended dark wool waistcoat, a clean shirt and an apron, and his big hands are white with flour. He stands behind a table with bread and looks past the viewer as if counting the people in the room. Stove light, blue window."
+tokens = ["Head and shoulders of a broad man of about fifty-five with a square face, grey stubble, short brown hair and deep shadows under his eyes, in a dark wool waistcoat and white shirt. Flour on one cheek. Worried and stubborn, turned slightly to the right."]
+
+[[picture]]
+id = "justyna"
+story = "vlci-zima"
+kind = "npc"
+page = "stories:vlci-zima/justyna"
+title = "Justýna z Lhoty"
+later = true
+scene = "Whole figure of a serious fifteen-year-old girl with wind-chapped cheeks, dark eyes and tangled black hair, wrapped in her father's far too large brown travelling coat that reaches the snow. Two fingers of one hand are bandaged with strips of cloth. The other hand rests deep in the neck fur of a grey wolf standing calmly beside her. A leather sling is tucked in her belt. Fir trunks and soft falling snow behind them. Quiet, hurt and stubborn."
+tokens = ["Head and shoulders of a serious fifteen-year-old girl with wind-chapped cheeks, dark eyes and tangled black hair, wrapped in a far too large brown travelling coat with the collar turned up to her ears. Guarded look, turned slightly to the left."]
+
+[[picture]]
+id = "rous"
+story = "vlci-zima"
+kind = "npc"
+page = "stories:vlci-zima/rous"
+title = "Hynek Rous"
+scene = "Whole figure of a lean, cheerful wolf hunter of about forty on wide snowshoes with iron-shod tips. A narrow, frost-reddened face with laughing lines, a short fair beard and a sprig of juniper in his fur hat. He wears a belted coat of grey and brown pelts, a longbow over his shoulder and a quiver at his hip. He lifts one mitten in a friendly greeting as he comes out of the firs into a snowy clearing. Everybody's friend at first sight."
+tokens = ["Head and shoulders of a lean, cheerful hunter of about forty with a narrow frost-reddened face, laughing lines and a short fair beard, in a fur hat with a sprig of juniper. The tip of a longbow behind his shoulder. Friendly grin, turned slightly to the right."]
+
+[[picture]]
+id = "sedivka"
+story = "vlci-zima"
+kind = "npc"
+page = "stories:vlci-zima/sedivka"
+title = "Šedivka"
+aspect = "4:3"
+ground = "dusty plum"
+scene = "A gigantic old she-wolf, as high at the shoulder as a pony, whole body, standing on a snow-covered rock above a forest road. Thick silver-grey fur, paler round the muzzle, one ear torn long ago, amber eyes. Her mouth is closed. She neither snarls nor crouches but simply waits and looks at the viewer with grave, almost human attention. Snowflakes settle on her back. Bare rock, dark firs and a pale winter sky. Majestic and sad."
+tokens = ["Head and thick-furred shoulders of a gigantic old silver-grey she-wolf with a pale muzzle, one torn ear and calm amber eyes. Mouth closed, a grave and dignified look, turned slightly to the left."]
+
+[[picture]]
+id = "wolf"
+story = "vlci-zima"
+kind = "monster"
+page = "guide:wolf"
+title = "Vlk ze smečky"
+aspect = "4:3"
+scene = "A lean winter wolf, whole body from the side, stepping out between snowy fir trees. Dense grey-brown fur with a dark stripe along the back, long legs, breath steaming in the cold. It pauses with one front paw lifted and its head low, ears forward, watching instead of attacking. Behind it, half hidden among the trunks, the faint shapes of two others. Blue evening shadows on untouched snow. Wild and wary, not a monster."
+tokens = [
+  "Head and shoulders of a lean winter wolf with grey-brown fur, a dark forehead and upright pointed ears. Yellow eyes, mouth closed, alert, turned slightly to the left.",
+  "Whole body of a dark, almost black wolf walking with its head held low and its tail straight behind it, a white patch on its chest. Watchful, turned to the right.",
+  "Head and shoulders of a young, pale cream and grey wolf howling, with its muzzle pointing steeply upwards, eyes closed and thick fluffy neck fur. Turned to the left.",
+]
+
+[[picture]]
+id = "pacholek"
+story = "vlci-zima"
+kind = "monster"
+page = "guide:tough"
+title = "Rousův pacholek"
+scene = "Whole figure of a heavy, bearded farmhand hired for a wolf hunt, about thirty-five, trudging through knee-deep snow. Frost in his brown beard, a red nose, a sheepskin cap with ear flaps. He wears a quilted coat with a leather jerkin over it, thick mittens and foot wrappings, a rough iron-studded club over his shoulder and a large crossbow on his back. He looks cold, strong and not very sure why he is here. Winter forest behind him."
+tokens = [
+  "Head and shoulders of a heavy farmhand of about thirty-five with frost in his big brown beard and a red nose, wearing a sheepskin cap with ear flaps sticking out sideways. Dull, cold look, turned slightly to the left.",
+  "Head and shoulders of a tall, bony farmhand of about fifty with a long clean-shaven jaw and a scarf tied over his head and under his chin, a tall felt hat on top. Sour mouth, turned slightly to the right.",
+  "Head and shoulders of a strong young farmhand woman with broad cheekbones and two thick blond plaits under a round fur cap, the head of an iron-studded club beside her ear. Steady look, turned slightly to the left.",
+]
+
+[[picture]]
+id = "mastiff"
+story = "vlci-zima"
+kind = "monster"
+page = "guide:mastiff"
+title = "Rousův pes"
+aspect = "4:3"
+ground = "pale ice blue"
+scene = "A powerful, short-haired hunting mastiff, whole body from the side, straining forward on a rope whose other end is outside the picture. Fawn coat, black face mask, folded ears, a wide leather collar with blunt studs. Its nose is down on a trail in the snow, but it looks up sideways with a hint of doubt and the tail is tucked low. Fir trunks and trampled snow behind it. Strong, obedient and secretly afraid of wolves."
+tokens = [
+  "Head and shoulders of a powerful fawn mastiff with a black face mask, folded ears, heavy wrinkled cheeks and a wide leather collar. Alert, turned slightly to the left.",
+  "Head and shoulders of a brindled dark brown hunting dog with a narrower head, one white cheek and a rope tied round its neck. Ears pricked, nervous eyes, turned slightly to the right.",
+]
+
+[[picture]]
+id = "lucerna"
+story = "vlci-zima"
+kind = "item"
+page = "stories:vlci-zima/lucerna"
+title = "Poutnická lucerna"
+scene = "A large, heavy old lantern of hand-forged iron, standing on snow-dusted boards. It has a peaked roof with a big ring for hanging, thick panes gone milky with age and a hammered iron band with a worn pattern round the middle. A small steady flame burns inside and throws a wide golden circle that seems to push the blue winter darkness away. Dents, rust and soot show long use. Simple, solid and comforting."
+
+
+# --- The Glass Barrow -------------------------------------------------------
+
+[[picture]]
+id = "glass-hill"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow"
+title = "The hill at sunrise"
+scene = "A round, grass-topped hill at sunrise whose whole side has turned overnight into clear green glass. The low sun shines through it, and halls, stairs and pillars are faintly visible inside, like things frozen in ice. Deep within stands the small dark outline of a lean man with a crown. In the foreground a scattering of tiny villagers in nightshirts and coats stare up from a dewy field. Long shadows, pink sky, green light spilled over the grass. Beautiful and deeply strange."
+
+[[picture]]
+id = "hollin-end"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/hollin-end"
+title = "Hollin End: the well"
+scene = "The square of a stone-built valley village with slate roofs, gathered round an enormous round well as wide as a cottage, with a low wall, a wooden winch and a single empty chair beside it. A patient queue of small villagers with buckets and jugs winds away between the houses. Several dogs sit facing the same way, towards a hill of green glass that glitters behind the rooftops. Dry dust, a cloudless pale morning, tension under the calm."
+
+[[picture]]
+id = "village-hall"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/hollin-end"
+title = "Hollin End: the village hall"
+scene = "The inside of a plain village hall with oak beams and whitewashed walls. A long table and a sturdy high-backed chair stand at the far end. On the wall over the chair three old painted shields hang side by side: one with a cup, one with a key, one with a candle, the last more faded than the others. Water barrels fill half the room, with chalk ticks on them. Greenish light falls through the windows. Empty and orderly."
+
+[[picture]]
+id = "canons-camp"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/hollin-end"
+title = "The Canons' camp"
+scene = "A tidy camp of white tents beside a path that climbs a green glass hill. Pale yellow pennants with a plain rising sun flutter in the wind. A big soup kettle steams over a fire, with stacks of wooden bowls and baskets of bread on a trestle table. A few small figures in white and yellow robes carry buckets, seen from behind. Early light, dew on the canvas, boots set out neatly in a row. Friendly, disciplined and slightly too bright."
+
+[[picture]]
+id = "silk-tent"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/hollin-end"
+title = "The silk tent"
+scene = "An elegant but travel-worn tent of dark red silk, mended in several places, pitched right against the smooth wall of a hill made of green glass. The glass reflects it like a dark mirror. Through the open flap a folding desk with papers, an inkwell and a lit lamp can be seen. Outside are a camp stool, a stack of measuring rods and a couple of saddled horses. Late afternoon light, long grass, no people."
+
+[[picture]]
+id = "queens-grave"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/hollin-end"
+title = "The queen's grave"
+scene = "A single old grave under a hawthorn tree at the edge of a village, lovingly kept. The low headstone is weathered smooth and spotted with lichen, its surface blank with age, and fresh wild flowers stand before it in a clay jug. The grass is neatly cut and a small bench faces the grave. In the distance, through the branches, the green glass hill catches the evening sun. Quiet, tender and full of waiting. No people."
+
+[[picture]]
+id = "stewards-tomb"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/stewards-tomb"
+title = "The Stewards' Tomb: outside"
+scene = "A low, heavy stone doorway in a small mound, almost swallowed by old holly trees with dark shiny leaves and red berries. The door is of iron-bound oak, grey with age, and nobody has opened it for a very long time: moss fills the hinges and dry leaves lie against the threshold. A narrow path ends here. A little cold evening light falls between the trunks. Neglected, secretive, a place people have been told to avoid."
+
+[[picture]]
+id = "stewards-tomb-inside"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/stewards-tomb"
+title = "The Stewards' Tomb: inside"
+later = true
+scene = "A round stone burial chamber seen from the foot of a stair by torchlight. Tall stone coffins stand upright round the wall like open cupboards, their insides in deep shadow. In the middle of the floor lies one more coffin, closed and plain. Dust and dry holly leaves cover the paving. A weathered carving on the wall shows three men before a seated king, with the space above his head chiselled rough. Whispering stillness, no living person."
+
+[[picture]]
+id = "barrow-halls"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/barrow-halls"
+title = "The Glass Halls"
+scene = "The inside of a royal burial hall made entirely of glass, green at the edges and clear in the middle. Glass pillars, glass benches with round shields leaning on them, and wall behind transparent wall, so that room after room shimmers into the distance. Sunlight breaks into pale rainbows on the mirror-smooth floor. Far away on a stone table lies a dark sword. Outside, blurred through the wall, are grass and sky. Cold, dazzling and soundless, nobody there."
+
+[[picture]]
+id = "gallery"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/barrow-halls"
+title = "The Glass Halls: the gallery"
+scene = "A long glass gallery with four slim pillars, in greenish underwater light. Old pictures in faded earth colours seem to float inside the thick glass wall: first a cracked, dry valley with thin cattle and people holding empty bowls, then the same valley green, with a stream and full fields. At the far end a flight of glass steps goes down into darkness, where faint light moves as if on water. Silent as a museum at night, empty."
+
+[[picture]]
+id = "kings-seat"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/kings-seat"
+title = "The King's Seat"
+later = true
+scene = "A large round cave deep under a hill. A fast, dark ring of spring water rushes round a small island, crossed by narrow bridges of clear glass. On the island stands a plain stone chair with its arms worn smooth, empty. Countless short scratches in rows cover the curved walls. From a round glass window high in the ceiling one shaft of noon light falls exactly on the chair. A stone lamp burns at the near side. Lonely, solemn, spotlessly swept."
+
+[[picture]]
+id = "barrow-crown"
+story = "glass-barrow"
+kind = "location"
+page = "stories:glass-barrow/barrow-crown"
+title = "The Crown of the Hill"
+scene = "A windy hilltop just before sunrise. Rough standing stones rise in a loose ring from wet grass, a few of them sunk almost to their tips. In the middle of the ring the ground is a round window of clear glass that glows faintly from below. On the left a great bowl-shaped bronze mirror stands on a wheeled timber frame between sandbags. The whole valley with its tiny village lies far below in mist. The eastern edge of the sky is turning pink."
+
+[[picture]]
+id = "king-hareth"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/king-hareth"
+title = "King Hareth"
+scene = "Whole figure of a very old, undead king, lean and upright, with dry grey skin, a short white beard and pale, patient eyes. His gold crown has become too big for him and sits low on his brow. He wears rusted mail under a faded green cloak, a plain sword at his side, and lays one flat hand against the inside of a thick green glass wall, looking out at the viewer. Dignified, tired and exact. Eerie, but with sorrow instead of horror."
+tokens = ["Head and shoulders of a very old undead king with dry grey skin, hollow cheeks, a short white beard and pale patient eyes. A gold crown that is too big sits low on his brow. Rusted mail and a faded green cloak. Grave, turned slightly to the left."]
+ground = "dull wine red"
+
+[[picture]]
+id = "maud-tarrant"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/maud-tarrant"
+title = "Reeve Maud Tarrant"
+scene = "A practical village leader of about fifty, shown to the knees, compact and strong, with dark brown skin, close-cropped greying hair and rolled-up sleeves. A key hangs on a cord round her neck, half tucked into her collar. She holds a pewter cup filled to the brim, perfectly level, and gives the viewer a look that adds up the cost of everything. Water barrels marked with chalk ticks stand behind her in greenish window light."
+tokens = ["Head and shoulders of a compact, strong woman of about fifty with dark brown skin and close-cropped greying hair, in a plain work shirt with an old iron key on a cord round her neck. Calculating, worried look, turned slightly to the right."]
+
+[[picture]]
+id = "prior-sunniva"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/prior-sunniva"
+title = "Prior Sunniva Orme"
+scene = "Whole figure of a tireless religious leader of about forty-five, tall and big-boned, with a kind open face, a sunburned peeling nose and cropped sandy hair. She wears a white and pale yellow robe with rolled sleeves over a chain shirt, a mace at her belt and a ring with a tiny candle emblem on one finger. She is handing a steaming bowl of soup towards the viewer and smiles warmly. Behind her are white tents and a glass hill at first light."
+tokens = ["Head and shoulders of a tall, big-boned woman of about forty-five with a kind open face, a sunburned nose and cropped sandy hair, wearing a white and pale yellow robe over a chain shirt. A bronze sun disc on her chest. Warm smile, turned slightly to the left."]
+
+[[picture]]
+id = "isaura-vane"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/isaura-vane"
+title = "Lady Isaura Vane"
+scene = "A noblewoman of about thirty, shown to the knees, slim, with light olive skin, a long straight nose and black hair pinned up in a hurry. Her dark red silk riding coat is beautifully cut but stained by travel and carefully mended, worn over a simple steel breastplate, with a rapier at her side. Ink marks her fingertips. She holds a folded old document against her chest and looks politely stubborn, and a little lonely. Lamplit silk tent behind her."
+tokens = ["Head and shoulders of a slim noblewoman of about thirty with light olive skin, a long straight nose and black hair pinned up in a hurry, a quill pen stuck in it. Dark red silk collar over a steel breastplate. Proud, tired look, turned slightly to the right."]
+
+[[picture]]
+id = "captain-dorrick"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/captain-dorrick"
+title = "Captain Dorrick"
+scene = "Whole figure of a small, very neat mercenary captain of about fifty with brown skin, a trimmed black and grey beard and thin wire spectacles: a glass lens on one side, only an empty rim on the other. He wears a studded leather coat brushed clean, a curved sword and a large flintlock pistol in his belt, and stands with his hands behind his back as if inspecting a building site. Calm, courteous, already looking for the exits. Green glass wall behind him."
+tokens = ["Head and shoulders of a small, very neat man of about fifty with brown skin, a trimmed black and grey beard and round wire spectacles with a shining lens on one side and an empty rim on the other. High studded leather collar. Cool half smile, turned slightly to the left."]
+
+[[picture]]
+id = "old-wren"
+story = "glass-barrow"
+kind = "npc"
+page = "stories:glass-barrow/old-wren"
+title = "Old Wren"
+scene = "Whole figure of a tiny woman of seventy-one with a brown, deeply wrinkled face, bright black eyes and white hair in an untidy knot. She sits bolt upright on a wooden chair beside a huge stone well, wrapped in several shawls, her feet not quite touching the ground. A long grey piece of knitting lies in her lap and trails down to a ball of wool. She looks at the viewer, not at the wool, wide awake and daring them to say something."
+tokens = ["Head and shoulders of a tiny woman of seventy-one with a brown, deeply wrinkled face, bright black eyes and white hair in an untidy knot with two knitting needles stuck through it, wrapped in thick grey shawls. Wide awake, cheeky look, turned slightly to the right."]
+
+[[picture]]
+id = "osbern-tarrant"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:specter"
+title = "Osbern Tarrant and his son"
+later = true
+ground = "deep dusk blue"
+scene = "The ghost of a tidy old steward floating above a stone coffin in a dark round tomb. He is translucent grey-green, with a neat pointed beard, a buttoned old-fashioned coat and a chain of office with a small cup on it. Below the knees he dissolves into drifting mist. His long hands are spread protectively over the coffin lid, his lips count silently and his eyes are wide with old guilt. Dry holly leaves whirl round him. Haunting and pitiful rather than cruel."
+tokens = [
+  "Head and shoulders of the ghost of a tidy old man, translucent pale grey-green, with a neat pointed beard, a buttoned high collar and a chain of office. Wide guilty eyes, shoulders dissolving into mist, turned slightly to the left.",
+  "Head and shoulders of the ghost of a young man of about twenty, translucent pale grey-green, with shoulder-length hair floating upwards, a soft beardless face and an open old-fashioned collar. Ashamed, lowered eyes, chest dissolving into mist, turned slightly to the right.",
+]
+
+[[picture]]
+id = "skeleton"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:skeleton"
+title = "Archer of the tomb"
+later = true
+scene = "Whole figure of an ancient skeleton stepping out of an upright stone coffin. The clean, yellowed bones are held together by scraps of a steward's livery, a rusty belt and cobwebs. A short bow is raised in one bony hand and a quiver hangs at the hip. Dry holly leaves are caught between the ribs and a faint green glimmer sits deep in the eye sockets. The posture is dutiful, like an old servant called back to work. Torchlit dust in the air."
+tokens = [
+  "Skull and shoulders of an ancient skeleton in a rusty kettle helmet with a wide brim, faint green lights in the eye sockets, a scrap of faded cloth at the neck. Turned slightly to the left.",
+  "Skull and shoulders of an ancient skeleton with a hood of torn grey cloth and cobwebs, the curve of a short bow rising behind one shoulder. Faint green lights in the eye sockets, turned slightly to the right.",
+  "Bare skull and shoulders of an ancient skeleton with a crooked jaw, a crown of dry holly leaves and red berries caught on the bone, and a rusty chain across the collarbones. Tilted head, turned slightly to the left.",
+]
+
+[[picture]]
+id = "glass-guard"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:animated-armor"
+title = "Glass guard"
+scene = "Whole figure of an empty suit of old-fashioned armour turned entirely to green glass, standing guard in a doorway of a glass hall. Mail rings, plates and closed helmet are all transparent, bottle green at the edges and clear in the middle, and there is plainly nobody inside. One broad glass hand is raised, palm outwards, to say stop. Light bends through the chest and scatters on the floor. Still, courteous and very heavy. No face, only an empty visor."
+tokens = [
+  "Helmet and shoulders of an empty suit of armour made of clear green glass, with a rounded closed helmet and a narrow dark visor slit. Bright highlights, bottle-green edges, nobody inside, turned slightly to the left.",
+  "Helmet and shoulders of an empty suit of armour made of clear green glass, with a tall pointed helmet, a nose guard and glass mail round the neck. White highlights, nobody inside, turned slightly to the right.",
+  "Helmet and shoulders of an empty suit of armour made of clear green glass, with small glass wings on the sides of the helmet and one long crack across the shoulder plate. Nobody inside, turned slightly to the left.",
+]
+
+[[picture]]
+id = "dorricks-tough"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:tough"
+title = "Dorrick's soldier"
+scene = "Whole figure of a hired soldier of about thirty-five, a tall muscular woman with dark skin and a scar through one eyebrow, her black hair in tight rows under a padded cap. She wears a leather coat with mismatched iron plates, wool rags wrapped thickly round her boots, a mace at her belt and a heavy crossbow resting on her shoulder. She waits at a green glass wall with the patience of somebody paid by the day. Night, lantern light."
+tokens = [
+  "Head and shoulders of a tall muscular woman of about thirty-five with dark skin, a scar through one eyebrow and black hair in tight rows under a padded cap. Leather coat with an iron shoulder plate. Patient look, turned slightly to the left.",
+  "Head and shoulders of a bull-necked man of about forty with pale skin, a broken nose and a big red moustache, wearing a round iron cap. Heavy leather collar, bored look, turned slightly to the right.",
+  "Head and shoulders of a wiry dwarf soldier with light brown skin, a forked black beard and a wide-brimmed iron hat, a crossbow behind one shoulder. Sharp sideways look, turned slightly to the left.",
+]
+
+[[picture]]
+id = "canon"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:priest-acolyte"
+title = "Canon of the Clear Morning"
+scene = "Whole figure of a young canon of a sun-worshipping order, about twenty-five, slight and earnest, with golden-brown skin, a shaved head and round cheeks. He wears a white robe with a pale yellow hem over a chain shirt, muddy sandals and a bronze sun disc on a cord, with a small mace hanging unused at his belt. He shades his eyes with one hand and looks towards the rising sun on a windy hilltop. Hopeful, devout, very short of sleep."
+tokens = [
+  "Head and shoulders of a slight young man of about twenty-five with golden-brown skin, a shaved head and round cheeks, in a white robe with a pale yellow collar and a bronze sun disc on a cord. Earnest look, turned slightly to the left.",
+  "Head and shoulders of a stout woman of about sixty with pale freckled skin, a white hood with a pale yellow edge and round rosy cheeks, a bronze sun disc on her chest. Firm, motherly look, turned slightly to the right.",
+  "Head and shoulders of a tall man of about forty with very dark skin, a short beard and a yellow cloth band round his forehead, in a white robe over a chain shirt. Solemn, turned slightly to the left.",
+]
+
+[[picture]]
+id = "canons-scout"
+story = "glass-barrow"
+kind = "monster"
+page = "guide:scout"
+title = "Scout of the Canons"
+scene = "Whole figure of a weathered pathfinder of about fifty who guides a group of pilgrims, a lean elf with light brown skin, long ears and grey-streaked hair tied back. They wear a faded green hooded cloak over leather, with a strip of pale yellow cloth round one arm, a short sword at the hip and a longbow in the hand, its tip resting on the ground. They kneel on one knee behind a standing stone in wet grass and watch the slope. Calm, quiet, dawn wind."
+tokens = [
+  "Head and shoulders of a lean elf of about fifty with light brown skin, long ears and grey-streaked hair tied back, in a faded green cloak with a pale yellow armband. The tip of a longbow behind the shoulder. Watchful, turned slightly to the right.",
+  "Head and shoulders of a young human scout with pale freckled skin and a short red plait, a green hood drawn up to a point and a pale yellow scarf. Feathered arrows behind one shoulder. Keen look, turned slightly to the left.",
+]
+
+[[picture]]
+id = "stillwater"
+story = "glass-barrow"
+kind = "item"
+page = "stories:glass-barrow/stillwater"
+title = "Stillwater"
+scene = "A queen's longsword lying diagonally on a rough stone table. The straight blade is dark blue-green and so smooth that it looks like the surface of a deep pool, with soft ripples of light inside the steel. The hilt is simple and elegant: a slim, slightly curved silver crossguard, a grip wrapped in worn grey leather and a round pommel like a drop of water. Pale light from above, a faint green reflection on the stone. No scabbard."
+
+[[picture]]
+id = "dawn-mirror"
+story = "glass-barrow"
+kind = "item"
+page = "stories:glass-barrow/dawn-mirror"
+title = "The Dawn Mirror"
+scene = "A huge bowl-shaped mirror of polished bronze and glass, taller than a person, mounted on a sturdy timber frame with two cart wheels. The frame shows ropes, wedges and the mud of a long journey. The bronze rim carries a band of fine worn engraving, too small to make out. The first sunlight strikes the bowl and gathers into one narrow golden beam that leaves the picture on the right. Wet grass under the wheels, otherwise an empty pale background."
+
+[[picture]]
+id = "deed"
+story = "glass-barrow"
+kind = "item"
+page = "stories:glass-barrow/deed"
+title = "The Deed of the Seat"
+later = true
+scene = "A heavy sheet of dull grey lead, as large as a serving tray, once folded across the middle and now half opened like a book, lying on dusty stone. Rows of shallow, worn scratches cover the inside, too old and faint to be more than texture. Three small seals are pressed into the lower edge: a cup, a key and a candle. The soft metal is dented and has a whitish bloom. Slanting torchlight, a few dry holly leaves beside it."
+
+
+# --- Ready-made heroes ------------------------------------------------------
+
+[[picture]]
+id = "brannoc"
+story = "heroes"
+kind = "hero"
+page = "stories:heroes/brannoc"
+title = "Brannoc"
+scene = "Whole figure of a big, broad retired soldier of about fifty, human, with weathered light brown skin, a bald head, a short grey beard and steady dark eyes. He wears chain mail under a faded blue army coat on which a darker patch shows where a badge has been torn off. An enormous plain two-handed sword rests point down before him, both hands on the pommel. Heavy boots, a bedroll on his back. He frowns like someone who has just seen something unfair. An open country road behind him."
+tokens = ["Head and shoulders of a big, broad human soldier of about fifty with weathered light brown skin, a bald head and a short grey beard, wearing chain mail and a faded blue coat collar. The hilt of a huge sword rises behind one shoulder. Steady frown, turned slightly to the left."]
+
+[[picture]]
+id = "tilly"
+story = "heroes"
+kind = "hero"
+page = "stories:heroes/tilly"
+title = "Tilly"
+scene = "Whole figure of a cheerful halfling burglar of about twenty-five, as short as a child but clearly a grown woman, sturdy, with freckles, bright hazel eyes and thick dark brown curls under a flat green cap. She wears soft brown leather armour with many pockets, a short sword and a small bow on her back. One cheek bulges and she has a half-eaten bread roll in her hand. She leans on a garden wall with crossed ankles and winks. Evening rooftops behind her."
+tokens = ["Head and shoulders of a cheerful, sturdy halfling woman of about twenty-five with freckles, hazel eyes and thick dark brown curls under a flat green cap, a half-eaten bread roll between her teeth. Brown leather collar. Mischievous wink, turned slightly to the right."]
+
+[[picture]]
+id = "ilse"
+story = "heroes"
+kind = "hero"
+page = "stories:heroes/ilse"
+title = "Sister Ilse"
+scene = "Whole figure of a stocky dwarf healer of about sixty with warm dark brown skin, strong eyebrows and two thick silver-black plaits. She wears a chain shirt over an undyed wool habit with bandages and small bottles at the belt, a round wooden shield on one arm and a short mace at her side. A bronze disc in the shape of a flame hangs round her neck. She glares up at the sky with one hand on her hip, clearly in the middle of an argument with her god. Clouds, one sunbeam."
+tokens = ["Head and shoulders of a stocky dwarf woman of about sixty with warm dark brown skin, strong eyebrows and two thick silver-black plaits, wearing a chain shirt and a bronze flame pendant. Stubborn, one eyebrow raised, looking slightly upwards, turned slightly to the left."]
+
+[[picture]]
+id = "fenn"
+story = "heroes"
+kind = "hero"
+page = "stories:heroes/fenn"
+title = "Fenn"
+scene = "Whole figure of a slender young elf wizard with light golden-brown skin, long pointed ears, short untidy black hair and ink on his chin. His plum-coloured robe is too big and its pockets overflow with folded notes. A thick, strapped spellbook is clamped under one arm, a plain wooden staff leans in the crook of the other, and a pencil sits behind his ear. A tiny orange flame floats over one shoulder as a reading light. He stares at the viewer with frank curiosity. Crowded bookshelves behind him."
+tokens = ["Head and shoulders of a slender young elf man with light golden-brown skin, long pointed ears, short untidy black hair with a pencil behind one ear and ink on his chin, in a plum-coloured robe with a big collar. A tiny flame floats beside his head. Curious look, turned slightly to the right."]
+
+[[picture]]
+id = "ghazra"
+story = "glass-barrow"
+kind = "hero"
+page = "stories:glass-barrow/ghazra"
+title = "Ghazra"
+scene = "Whole figure of a tall, solid orc paladin of about forty with grey-green skin, two short lower tusks and black hair in a strict, tidy bun. She wears well-kept chain mail with a plain white surcoat, a longsword at her side and a large undecorated steel shield on one arm. A sealed letter and a small notebook are tucked into her belt. She stands as straight as a court official at a door, stern, but with kind attentive eyes. A valley road and a distant green hill behind her."
+tokens = ["Head and shoulders of a solid orc woman of about forty with grey-green skin, two short lower tusks and black hair in a strict tidy bun, wearing chain mail and a plain white surcoat. The curved edge of a steel shield in front. Stern and fair, turned slightly to the left."]
+
+[[picture]]
+id = "lucan"
+story = "glass-barrow"
+kind = "hero"
+page = "stories:glass-barrow/lucan"
+title = "Lucan"
+scene = "Whole figure of a slim tiefling bard of about thirty with dusky wine-red skin, short curved horns, wavy black hair to the collar, golden eyes and a thin tail. He wears an old white choir robe cut down into a jacket, over soft leather, with a prayer book in the pocket and a well-used lute on his back. He bends to a mossy gravestone, whose surface is worn blank, and studies it with one raised eyebrow like a teacher correcting homework. Soft morning light in a churchyard."
+tokens = ["Head and shoulders of a slim tiefling man of about thirty with dusky wine-red skin, short curved horns, wavy black hair to the collar and golden eyes, in a white choir jacket with a high collar. The neck of a lute behind one shoulder. One raised eyebrow, turned slightly to the right."]
+
+[[picture]]
+id = "nettle"
+story = "glass-barrow"
+kind = "hero"
+page = "stories:glass-barrow/nettle"
+title = "Nettle"
+scene = "Whole figure of a tiny gnome druid of about seventy with tanned, deeply lined skin, a big nose, sharp blue eyes and a wild cloud of white hair with twigs in it. She wears a moss-green coat of many patches over leather, a sickle in the belt and a small round wooden shield on her back, and grips a knobbly staff taller than she is. She crouches beside a nearly dry stream and frowns at the last trickle as if it owed her an answer. A badger looks out of the ferns."
+tokens = ["Head and shoulders of a tiny gnome woman of about seventy with tanned, deeply lined skin, a big nose, sharp blue eyes and a wild cloud of white hair with twigs and one green leaf in it. Moss-green patched collar. Blunt, curious stare, turned slightly to the left."]
+
+[[picture]]
+id = "torra"
+story = "glass-barrow"
+kind = "hero"
+page = "stories:glass-barrow/torra"
+title = "Torra"
+scene = "Whole figure of a towering goliath woman of about thirty-five, more than two metres tall, with stone-grey skin, darker natural markings like veins in rock over her brow and arms, and a thick brown braid. She wears a sleeveless quarry worker's shirt, a heavy leather apron and dusty boots, no armour. A huge iron-headed maul rests on one shoulder. With the knuckles of her free hand she knocks on a wall of green glass, head tilted, listening. Calm, strong, hard to fool."
+tokens = ["Head and broad shoulders of a powerful goliath woman of about thirty-five with stone-grey skin, dark markings like veins in rock across her brow, and a thick brown braid over one shoulder. The block-shaped iron head of a maul behind her. Calm, sceptical look, turned slightly to the right."]
+
+
+# --- Extra heroes for players who want another look --------------------------
+
+[[picture]]
+id = "orc-monk"
+story = "heroes"
+kind = "extra"
+title = "Orc monk, old and light on his feet"
+scene = "Whole figure of a thin, wiry orc monk of about seventy with faded green skin, one chipped tusk, a long white beard in a single braid and laughing wrinkles. He wears a simple rust-orange wrap tunic, loose trousers and bare feet with cloth bands round the ankles. He balances easily on one leg on top of a wooden fence post, arms loosely spread, eyes half closed, a sparrow sitting on his head. Early mist over a kitchen garden behind him. Serene and playful."
+tokens = ["Head and shoulders of a thin orc man of about seventy with faded green skin, one chipped tusk, a bald crown and a long white beard in a single braid, in a rust-orange wrap tunic. A sparrow sits on his head. Serene smile, turned slightly to the left."]
+
+[[picture]]
+id = "dwarf-ranger"
+story = "heroes"
+kind = "extra"
+title = "Dwarf ranger, a young pathfinder"
+scene = "Whole figure of a young dwarf ranger, a lean, muscular woman of about twenty-five with tawny skin, a broad nose, a short copper-red beard with one bead in it and hair shaved at the sides. She wears a dark green hooded cloak, laced leather and climbing boots, with a longbow in her hand that is taller than she is and a rope over her shoulder. She stands on a mountain ledge, one foot on a boulder, and grins into the wind. Pine slopes far below."
+tokens = ["Head and shoulders of a lean young dwarf woman of about twenty-five with tawny skin, a broad nose, a short copper-red beard with one bead in it and red hair shaved at the sides. Dark green cloak, longbow tip behind her shoulder. Bold grin, turned slightly to the right."]
+
+[[picture]]
+id = "dragonborn-sorcerer"
+story = "heroes"
+kind = "extra"
+title = "Dragonborn sorcerer, a baker with a temper"
+scene = "Whole figure of a stout, middle-aged dragonborn sorcerer, an upright dragon-headed woman with dull turquoise scales, a cream throat, a short blunt snout and a crest of soft spines. She wears a flour-dusted baker's apron over a thick wine-red dress, a rolling pin through the belt like a sword. Small blue sparks crackle round her raised hand and she looks at them, half annoyed and half amused. The glowing mouth of a bread oven is behind her. Motherly and formidable."
+tokens = ["Head and shoulders of a stout dragonborn woman, dragon-headed, with dull turquoise scales, a cream throat, a short blunt snout and a crest of soft spines, in a wine-red dress with white apron straps. One blue spark beside her cheek. Amused look, turned slightly to the left."]
+
+[[picture]]
+id = "human-warlock"
+story = "heroes"
+kind = "extra"
+title = "Human warlock, guided by a lantern"
+scene = "Whole figure of a plump, soft-spoken human warlock of about twenty with very dark skin, round cheeks and short black curls. He wears a long midnight-blue coat with mismatched silver buttons and a thick knitted scarf. He holds up an old brass lantern in which a small violet flame has the hint of two watching eyes, and he listens to it with his head bent, as if it were giving directions. A foggy crossroads at night. Gentle, slightly spooky, trusting."
+tokens = ["Head and shoulders of a plump young human man of about twenty with very dark skin, round cheeks and short black curls, in a midnight-blue coat with a thick knitted scarf. A small violet flame floats beside his face. Gentle, thoughtful look, turned slightly to the right."]
+
+[[picture]]
+id = "elf-fighter"
+story = "heroes"
+kind = "extra"
+title = "Elf fighter, a veteran guard captain"
+scene = "Whole figure of an old elf fighter, a tall, bony woman with pale olive skin, long ears, a deeply lined face, a leather patch over one eye and short steel-grey hair. She wears a dented breastplate over a quilted ochre jacket, a round shield on her back, and leans on a long spear like a shepherd on a crook. Her other hand holds a steaming tin cup. She stands night watch on a town wall at first light, unimpressed by everything. Rooftops and chimney smoke behind her."
+tokens = ["Head and shoulders of a tall, bony old elf woman with pale olive skin, long ears, a lined face, a leather patch over one eye and short steel-grey hair, in a dented breastplate over an ochre collar. A spear tip rises beside her head. Dry half smile, turned slightly to the left."]
+
+[[picture]]
+id = "gnome-bard"
+story = "heroes"
+kind = "extra"
+title = "Gnome bard, a travelling drummer"
+scene = "Whole figure of a round little gnome bard of about forty with light brown skin, a huge curled black moustache, a shiny bald head and gold-rimmed goggles pushed up on it. He wears a patchwork coat of red, mustard and green with tails that nearly touch the floor. A big drum is strapped to his belly and he has both arms thrown up with a drumstick in each fist, singing at the top of his voice on an inn table. Tiny, loud and overjoyed. Warm tavern light."
+tokens = ["Head and shoulders of a round little gnome man of about forty with light brown skin, a huge curled black moustache and gold-rimmed goggles pushed up on his shiny bald head, in a red and mustard patchwork coat. Singing with a wide open mouth, turned slightly to the right."]
+
+[[picture]]
+id = "goliath-druid"
+story = "heroes"
+kind = "extra"
+title = "Goliath druid, gentle and very tall"
+scene = "Whole figure of a very tall, slender young goliath druid with pale grey skin, darker swirling markings on the cheeks, long loose white-blond hair and a shy smile. They wear an undyed wool tunic embroidered with leaves and a shaggy brown cloak. One leg below the knee is a finely carved wooden prosthesis with fresh green shoots growing from it. They hold a sleeping hedgehog in two enormous cupped palms. A sunny birch wood behind them. Tender and quiet."
+tokens = ["Head and shoulders of a slender young goliath with pale grey skin, darker swirling markings on the cheeks and long loose white-blond hair with a wreath of green leaves. Shaggy brown cloak, a small hedgehog on one shoulder. Shy smile, turned slightly to the left."]
+
+[[picture]]
+id = "tiefling-rogue"
+story = "heroes"
+kind = "extra"
+title = "Tiefling rogue, a retired locksmith"
+scene = "Whole figure of a middle-aged tiefling rogue, a sturdy woman of about fifty-five with slate-blue skin, thick ram-like horns, silver-streaked dark hair in a loose bun and half-moon spectacles on her nose. She wears a sensible grey cardigan over dark leather, a big ring of old keys at her belt and a coil of thin rope at her hip. Leaning against an ornate door that stands slightly open, she lifts a finger to her lips. Her tail curls into a question mark. Quiet moonlit hallway."
+tokens = ["Head and shoulders of a sturdy tiefling woman of about fifty-five with slate-blue skin, thick ram-like horns, silver-streaked dark hair in a loose bun and half-moon spectacles, in a grey cardigan over dark leather. Knowing smile, turned slightly to the right."]
