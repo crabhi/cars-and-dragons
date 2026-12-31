@@ -1,0 +1,220 @@
+{
+ "scenario": {
+  "name": "mohyla-hlasem",
+  "title": "Three friends, a long campaign in Czech, by voice",
+  "voice": true,
+  "language": "Czech, as friends talk: informal, \"jo\", \"hele\", \"jako\", \"nevim\"",
+  "players": [
+   {
+    "name": "Honza",
+    "persona": "Jsi muž, dračák jsi hrál dvakrát. Odpovídáš hlavně jo, ne, nevim. Zajímá tě, kdo lže a proč, a když tě něco chytne, najednou se rozjedeš. Pamatuješ si drobnosti z minula a ptáš se na ně."
+   },
+   {
+    "name": "Bára",
+    "persona": "Jsi žena, hrála jsi jednou. Ráda se směješ, všechno zkoušíš, s každým se chceš kamarádit a dáváš sliby, na které pak zapomeneš. Často řekneš dopředu, co uděláš, až na tebe přijde řada."
+   },
+   {
+    "name": "Kuba",
+    "persona": "Jsi muž, pravidla neznáš a nechceš je slyšet. V boji tě baví vymýšlet, kam se postavit a co na koho shodit. Dlouhé popisy neposloucháš a pak se ptáš na to, co v nich bylo."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 16,
+    "opening": "Bára: ahoj chcem hrát dračí doupě jsme tři a chcem něco delšího na víc večerů ať je tam i pořádnej boj\nKuba: jo a hlavně rychle prosimtě dej nám hotový postavy a rovnou začni",
+    "last_call": "Honza: hele za deset minut musim jít",
+    "goodbye": "Bára: tak zase příště jo ahoj"
+   },
+   {
+    "rounds": 14,
+    "opening": "Kuba: čau tak jsme zpátky\nBára: kde jsme to skončili",
+    "last_call": "Honza: ještě chvilku a dem",
+    "goodbye": "Kuba: tak čau příště",
+    "shared_microphone": true
+   },
+   {
+    "rounds": 14,
+    "opening": "Honza: ahoj tak pokračujem\nBára: jo a co ten člověk co jsem mu něco slíbila",
+    "last_call": "Bára: já už brzo musim",
+    "goodbye": "Honza: dobrý tak příště"
+   },
+   {
+    "rounds": 14,
+    "opening": "Bára: ahoj jsme tu všichni\nKuba: hele dneska chci boj",
+    "last_call": "Kuba: máme tak čtvrt hodiny",
+    "goodbye": "Bára: ahoj bylo to super"
+   },
+   {
+    "rounds": 12,
+    "opening": "Honza: ahoj dneska bysme to chtěli dohrát\nKuba: jo ať to má pořádnej konec",
+    "last_call": "Bára: tak poslední věc a dem",
+    "goodbye": "Honza: díky to bylo dobrý ahoj"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 70,
+  "calls": 351,
+  "calls_per_round": 5.0,
+  "by_tool": {
+   "update_stats": 77,
+   "roll_action": 60,
+   "read_page": 45,
+   "save_event": 39,
+   "fight": 33,
+   "edit_map": 30,
+   "write_page": 22,
+   "roll": 13,
+   "search": 12,
+   "copy_page": 7,
+   "view_map": 4,
+   "list_campaigns": 4,
+   "measure": 4,
+   "start_campaign": 1
+  },
+  "failed": [
+   {
+    "tool": "edit_map",
+    "args": {
+     "campaign": "gentle-lynx-needle",
+     "map": "vchod-do-kopce",
+     "title": "Vchod do kopce",
+     "summary": "Skleněné dveře na jižní straně kopce, chodba za nimi a galerie s obrazy.",
+     "changes": [
+      {
+       "op": "new",
+       "width": 26,
+       "height": 16
+      },
+      {
+       "op": "reveal",
+       "source": "glass-barrow/barrow-halls",
+       "from": "A1",
+       "to": "Z13"
+      },
+      {
+       "op": "fill",
+       "from": "A14",
+       "to": "Z16",
+       "terrain": "."
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/torra",
+       "at": "K13"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/lucan",
+       "at": "I11"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/king-hareth",
+       "at": "I9"
+      }
+     ],
+     "reason": "A fight at the front door is about to start, and everyone can see through the glass."
+    },
+    "error": "Error: change 2 failed, so nothing was saved: that is the whole story map; reveal only the room or area that comes into view"
+   }
+  ],
+  "pairs": {
+   "update_stats > update_stats": 24,
+   "roll_action > update_stats": 18,
+   "read_page > read_page": 17,
+   "update_stats > fight": 14,
+   "fight > roll_action": 10,
+   "update_stats > roll_action": 10,
+   "fight > save_event": 9,
+   "roll_action > roll_action": 8,
+   "roll_action > read_page": 7,
+   "edit_map > fight": 7,
+   "roll_action > roll": 7,
+   "read_page > search": 6
+  },
+  "read_again": {
+   "guide:craft/speaking": 6,
+   "guide:craft/playing-in-czech": 6,
+   "guide:craft/sessions": 6,
+   "guide:craft/running-fights": 6,
+   "glass-barrow/torra": 6,
+   "glass-barrow/lucan": 6,
+   "glass-barrow/nettle": 6,
+   "guide:dungeon-mastering": 5,
+   "glass-barrow/king-hareth": 5,
+   "glass-barrow/maud-tarrant": 5,
+   "glass-barrow/old-wren": 5,
+   "glass-barrow/captain-dorrick": 5,
+   "glass-barrow/stillwater": 5,
+   "glass-barrow/hollin-end": 4,
+   "glass-barrow/deed": 4,
+   "campaign": 4,
+   "glass-barrow/prior-sunniva": 4,
+   "glass-barrow": 3,
+   "glass-barrow/three-days": 3,
+   "glass-barrow/fights": 3,
+   "guide:wolf": 3,
+   "glass-barrow/isaura-vane": 3,
+   "sklenena-straz-1": 3,
+   "sklenena-straz-2": 3,
+   "dorrickuv-zoldner-1": 3,
+   "glass-barrow/barrow-halls": 2,
+   "glass-barrow/barrow-crown": 2,
+   "glass-barrow/kings-seat": 2,
+   "glass-barrow/stewards-tomb": 2,
+   "vecer-prvni-smlouva-v-hrobce": 2,
+   "osbernova-hrobka": 2,
+   "vchod-do-kopce": 2,
+   "guide:dissonant-whispers": 2,
+   "fight": 2,
+   "dorrickuv-zoldner-2": 2,
+   "guide:craft/difficulty": 2,
+   "guide:invisibility": 2
+  },
+  "result_characters": {
+   "read_page": 369484,
+   "search": 39640,
+   "roll_action": 36842,
+   "fight": 27278,
+   "update_stats": 17948,
+   "save_event": 11474,
+   "edit_map": 7810,
+   "start_campaign": 4760,
+   "view_map": 3617,
+   "copy_page": 855,
+   "list_campaigns": 732,
+   "measure": 727,
+   "write_page": 652,
+   "roll": 525
+  },
+  "dm_words_per_round": 124,
+  "dm_words_median": 125,
+  "dm_answers_over_120_words": 40,
+  "dm_answers_with_formatting": 0,
+  "dm_answers_ending_with_a_question": 61,
+  "player_words_median": 11,
+  "player_silent_percent": 9,
+  "dm_seconds_per_round": 22,
+  "wait_seconds": {
+   "median": 20.3,
+   "longest": 53.8
+  },
+  "first_words_seconds_median": 19.8,
+  "background_agents": [],
+  "changed_by_two_agents": [],
+  "fun_average": 4.27,
+  "cost_usd": {
+   "dm": 9.82,
+   "players": 1.25,
+   "debrief": 0.24,
+   "reviewer": 4.74,
+   "total": 16.05
+  }
+ }
+}

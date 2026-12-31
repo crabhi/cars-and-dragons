@@ -15,6 +15,7 @@ works on a phone screen too.
 - **Say names clearly and often.** "She" is hard to follow when three women are in the scene.
 - **Expect misheard words.** Speech recognition gets names and game words wrong. Guess what fits the scene and carry on.
   Ask only if a wrong guess would cost something, such as an item, a spell or somebody's life.
-- **Ask who is speaking when it matters.** Several people may share one microphone.
+- **Ask who is speaking when it matters.** Several people may share one microphone. Before you roll something risky, be
+  sure which hero does it. Never give the action to the hero with the better bonus.
 - **Do not leave silence.** If you need a longer look at the rules or the notes, say something short first, such as what
   they hear while they wait.

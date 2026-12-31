@@ -1,0 +1,30 @@
+{
+  "name": "mill-helpers",
+  "title": "Two beginners by voice, two short sessions, to see background agents at work",
+  "language": "English",
+  "players": [
+    {
+      "name": "Nora",
+      "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+    },
+    {
+      "name": "Tom",
+      "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+    }
+  ],
+  "sessions": [
+    {
+      "rounds": 12,
+      "opening": "Tom: hi can you run D and D for us, two of us, just give us characters and start\nNora: never played by the way",
+      "last_call": "Tom: gotta go in like 10 min",
+      "goodbye": "Tom: ok we rly have to go. next week?"
+    },
+    {
+      "rounds": 8,
+      "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+      "last_call": "Nora: one more then bed",
+      "goodbye": "Nora: ok night!! that was fun"
+    }
+  ],
+  "voice": true
+}

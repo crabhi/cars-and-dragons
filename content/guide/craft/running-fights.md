@@ -29,7 +29,7 @@ already said what they do, in the same answer. Stop at the first player who has 
 makes sense after what has just happened.
 
 On a creature's turn, play it as clever as it is. Goblins run and hide. Wolves gang up on the weakest. Move it, then
-attack. The fight tool reminds you of its traits.
+attack. The fight tool reminds you of its traits. Check its page for Multiattack: many creatures attack twice.
 
 Casting a spell with roll_action takes the slot and starts concentration, and heals or sets a condition where the spell's
 page says so. Everything else a spell does is up to you.

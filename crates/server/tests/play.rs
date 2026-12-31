@@ -880,3 +880,37 @@ async fn the_first_load_as_sql_gives_the_same_books() {
         let _ = std::fs::remove_file(format!("{path}{end}"));
     }
 }
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_long_read_is_split_and_shows_each_event_once() {
+    let t = Table::new().await;
+    let started = t
+        .ok(
+            "start_campaign",
+            json!({"title": "Mohyla", "summary": "Tři přátelé.", "story": "stories:glass-barrow", "reason": "start"}),
+        )
+        .await;
+    let c = started.split("ID is ").nth(1).unwrap().split('.').next().unwrap();
+    let who = json!(["glass-barrow/torra", "glass-barrow/nettle"]);
+    t.ok(
+        "save_event",
+        json!({"campaign": c, "what": "Torra a Nettle vyrazily skleněné dveře.", "involved": who, "reason": "door"}),
+    )
+    .await;
+    let both = t.ok("read_page", json!({"campaign": c, "pages": who})).await;
+    assert_eq!(both.matches("vyrazily skleněné").count(), 1, "{both}");
+    assert!(both.contains("1 more, already listed above"), "{both}");
+
+    let all = t
+        .ok("read_page", json!({"campaign": c, "pages": ["glass-barrow/*"]}))
+        .await;
+    assert!(all.len() < 45_000, "{}", all.len());
+    let left = all
+        .split("in another call: ")
+        .nth(1)
+        .expect("too long for one answer")
+        .trim();
+    let rest: Vec<&str> = left.split(", ").collect();
+    let more = t.ok("read_page", json!({"campaign": c, "pages": rest})).await;
+    assert!(more.contains(&format!("Page: {}\n", rest[0])), "{left}");
+}

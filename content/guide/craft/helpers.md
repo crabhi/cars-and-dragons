@@ -14,6 +14,9 @@ Three jobs are worth handing over:
   in it, the rules likely to come up. It can copy the monsters in, and make the live map without showing it to anyone.
 - **Writing up the session and tidying.** Say goodbye first, then let a helper write the session page and tidy the notes.
 
+Start the helper and answer the players in the same turn. Never wait for it: carry on with the game, and use its work
+when it reports back.
+
 ## What to tell a helper
 
 It knows nothing about your game. Give it the campaign's ID, the exact job, the page IDs involved, everything that

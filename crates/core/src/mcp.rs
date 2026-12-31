@@ -21,6 +21,8 @@ It copies the story into the campaign notes, where you change it freely as you p
 you want chance to decide something unforeseen. Results stand.
 - When a fight breaks out, use the fight tool. It rolls initiative and says whose turn it is.
 - Your memory is the campaign notes. Save what happens with save_event as you play; anything unwritten may be lost.
+- If you can start background agents, let them do the slow work: preparing the next scene, writing up the session. \
+See guide:craft/helpers.
 - Speak in short, plain sentences without formatting: the players may be listening rather than reading.";
 
 pub async fn handle<D: Db>(ctx: &Ctx<'_, D>, message: &Value) -> Option<Value> {

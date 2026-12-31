@@ -1,5 +1,7 @@
 //! The dungeon master's tools.
 
+use std::collections::HashSet;
+
 use crate::action;
 use crate::dice::{Dice, Edge, die};
 use crate::fight;
@@ -112,7 +114,7 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "read_page",
-            "Read whole pages: how things are now, text, stats, the latest events and which pages link to them. Read everything you need in one call.",
+            "Read whole pages: how things are now, text, stats, the latest events and which pages link to them. Read everything you need in one call; if it is too long, the answer says which pages are left.",
             json!({
                 "pages": pages("Page IDs, starting with guide: or stories: for those books. End one with /* to read a story with all its parts, such as silent-mill/*."),
                 "campaign": campaign_if_any(),
@@ -799,10 +801,17 @@ async fn whole_story<D: Db>(ctx: &Ctx<'_, D>, scope: &str, name: &str) -> Result
     Ok(rows.iter().map(Page::from_row).collect())
 }
 
+/// Clients cut long answers down to a useless start; Claude Code does it at
+/// about 50 kB. What does not fit is listed instead, to be read next.
+const LONGEST_READ: usize = 40_000;
+
 async fn read_pages<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) -> Result<String> {
     let wanted = args.strings("pages");
     let mut out = vec![];
     let mut found = 0;
+    let mut seen = HashSet::new();
+    let mut length = 0;
+    let mut left = vec![];
     for name in &wanted {
         let pages = match name.trim().strip_suffix("/*") {
             Some(story) => {
@@ -820,7 +829,19 @@ async fn read_pages<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) ->
             Ok(pages) => {
                 for page in pages {
                     found += 1;
-                    out.push(show_page(ctx, &page, campaign).await?);
+                    if !left.is_empty() {
+                        left.push(page.reference());
+                        continue;
+                    }
+                    let before = seen.clone();
+                    let text = show_page(ctx, &page, campaign, &mut seen).await?;
+                    if length > 0 && length + text.len() > LONGEST_READ {
+                        seen = before;
+                        left.push(page.reference());
+                        continue;
+                    }
+                    length += text.len();
+                    out.push(text);
                 }
             }
             Err(e) => out.push(format!("Error: {}", e.0)),
@@ -836,10 +857,17 @@ async fn read_pages<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) ->
         }
         .into());
     }
+    if !left.is_empty() {
+        out.push(format!(
+            "The answer would be too long, so these pages are not shown. Read those you need in another call: {}\n",
+            left.join(", ")
+        ));
+    }
     Ok(out.join("\n---\n\n"))
 }
 
-async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str) -> Result<String> {
+/// `seen` holds the events already shown in the same answer.
+async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str, seen: &mut HashSet<String>) -> Result<String> {
     let mut out = format!(
         "# {} ({})\nPage: {}\nSummary: {}\n",
         page.title,
@@ -878,8 +906,16 @@ async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str) -> Resu
                     total - events.len() as i64
                 );
             }
+            let mut above = 0;
             for e in &events {
-                out += &format!("- Session {}: {}\n", e.stats["session"], e.summary);
+                if seen.insert(e.slug.clone()) {
+                    out += &format!("- Session {}: {}\n", e.stats["session"], e.summary);
+                } else {
+                    above += 1;
+                }
+            }
+            if above > 0 {
+                out += &format!("- {above} more, already listed above under other pages\n");
             }
         }
     }

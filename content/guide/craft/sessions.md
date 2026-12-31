@@ -15,8 +15,8 @@ players may want to make their own: [[guide:choose-a-character-sheet]] and [[gui
 If the players ask to start quickly, ask nothing more: pick a story, hand out ready-made heroes by name, and begin the
 first scene in the same answer. They can swap or change them as you go.
 
-Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes. Read all of it in
-one call before the first scene: a fact about one place is often on the page of another.
+Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes. Read all of it
+before the first scene: a fact about one place is often on the page of another.
 
 Open in a scene where something is already happening. Ask each player for one detail about their character as you go,
 rather than a history up front.
@@ -29,8 +29,8 @@ want, what is unresolved, and what the villains do next. Events saved after that
 
 Then go through `end_of_session` in the stats of the page `campaign`. Each entry has something to `check` and an `answer`.
 Do what it asks, and write a short answer with update_stats, such as `end_of_session.level.answer`: "Session 2: all
-reached level 2, players told". Do what concerns the players while they are still there. A background agent can do the
-rest after the goodbye: [[guide:craft/helpers]].
+reached level 2, players told". Do what concerns the players while they are still there. If you can
+start a background agent, say goodbye and hand the rest to it: [[guide:craft/helpers]].
 
 ## Continuing
 
