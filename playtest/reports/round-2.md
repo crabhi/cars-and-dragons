@@ -82,21 +82,36 @@ The code fixes pass the automated tests, but no game has been played with any of
 
 ### Suggestions
 
-1. **Separate “how things are now” from “what happened”.** The DM added to the end of a page in 132 of 187 writes, so old facts stay above new ones. After the miller confessed to everyone, his page still said “The village doesn’t know any of this yet.” I would give each page a short “now” part that is replaced each time.
-2. **Let the server check the end of session answers.** The DM ticked “pages updated” while hero summaries still said level 1. The server can list pages whose stats changed but whose text did not, and names that have no page.
-3. **Hide secrets when a prepared map is revealed.** In Sovinec the secret door was copied to the live map before anyone found it.
-4. **Cloudflare next steps are unchanged.** Google login comes first, then loading the rules pages into D1 and a test on the real service. None of these has been tried.
+1. **Separate “how things are now” from “what happened”.** The DM added to the end of a page in 132 of 187 writes, so old facts stay above new ones. After the miller confessed to everyone, his page still said “The village doesn’t know any of this yet.” Agreed: each page gets a short “now” part that is replaced each time, and events are written once, as described under Tool shape.
+2. **Agreed: keep stat values out of summaries.** The DM ticked “pages updated” while hero summaries still said level 1. The guide and the description of write\_page will both tell the DM to leave values such as level, hit points and gold in the stats, so a summary cannot contradict them.
+3. **Agreed: an optional check for contradictions when a page is saved.** The server saves the page first. If a key for the decision model Jev is set, it then asks Jev whether the new text contradicts the page’s summary. If so, the answer to the DM says so, and the DM decides what to fix. Without a key, or if Jev fails or is slow, the save succeeds as it does today. With a key, the page’s text is sent to Jev’s service. The debug pages show the result next to each save: a checkmark, a warning, or “not checked”. Clicking it shows what was asked, Jev’s answer and its confidence, how long it took and any error. How good the warnings are will be judged in production.
+4. **Agreed: keep story maps and live maps apart.** In both Sovinec games the DM copied the whole cellar to the live map, including a secret door nobody had found. Every map will be marked as a story map or a live map. The story map stays in the campaign’s copy of the story as a reference. The live map grows only as players see more, and it does not have to match the story map exactly. A creature’s position will be kept with its own stats, so it can be in only one place. Maps will still show who is there, and the server will refuse to put anyone on a story map.
+5. **Cloudflare next steps are unchanged.** Google login comes first, then loading the rules pages into D1 and a test on the real service. None of these has been tried. Agreed: the pages are first loaded by a migration generated from the Markdown files, and CI checks that the two match. Later changes to rules or monsters are future work. Pages may have been edited in production by then, so an update will export the production database, merge three ways and write only the affected pages.
 
 ## Requirements
 
 ### Suggested changes
 
-1. **Keep messages to beginners short.** The DM wrote 150–229 words a round to players who answered with about 9. Dana, half listening while cooking, thought: “That was a long message and I only caught the bit about my god and grumbling.” I would try a limit of about 120 words and three options.
-2. **Start playing by the second round.** Choosing heroes took up to three rounds and had the lowest fun scores. Kuba thought: “now can we please start and hit something.”
-3. **Ask before spending what a player has only a few of.** The DM used Bron’s reaction for a free swing without asking Leo, and chose new spells for Luna and Ilse.
-4. **An action against someone who can resist gets a roll, even when time is short.** Leo’s kick that ended the last fight in The Honey Fair had no dice, although he had wanted to fight for several rounds.
-5. **Say the stakes aloud before the roll.** The DM writes them in the reason field, but in The Silent Mill the players did not always hear them.
-6. **Let a waiting player’s declared action go through.** One turn at a time made Leo wait three rounds in one fight. If the next players have already said what they do, the DM could resolve those turns in the same message.
+1. **Agreed: keep messages short, and make them work by voice.** The DM wrote 150–229 words a round to players who answered with about 9. Dana, half listening while cooking, thought: “That was a long message and I only caught the bit about my god and grumbling.” The rules are under Playing by voice below.
+2. **Agreed: setup can be quick when players ask.** Choosing heroes took up to three rounds and had the lowest fun scores. Kuba thought: “now can we please start and hit something.” Setup keeps its normal pace by default. If players want to start right away, the DM will hand out ready-made heroes with names and begin the first scene.
+3. **Agreed: ask before acting for a player.** The DM used Bron’s reaction for a free swing without asking Leo, and chose new spells for Luna and Ilse. The DM will ask first, unless the player has said to do it automatically.
+4. **Decided: the DM chooses when to roll.** Leo’s kick that ended the last fight in The Honey Fair had no dice, although he had wanted to fight for several rounds. There will be no fixed rule. The DM guide now says that a roll takes almost no time, so saving time is no reason to skip one, but repeated failed tries do cost time.
+5. **Dropped: say the stakes aloud before the roll.** The DM writes them in the reason field, but in The Silent Mill the players did not always hear them. They do not need to. The guide already tells the DM to warn them before something deadly or foolish.
+6. **Agreed: let a waiting player’s declared action go through.** One turn at a time made Leo wait three rounds in one fight. If the next players have already said what they do, the DM will resolve those turns in the same message. It stops and asks if something has changed so that the action no longer makes sense.
+
+### Playing by voice
+
+Players may dictate their messages and have the answers read aloud. A listener cannot skim or scroll back, so the DM guide will get these rules. They apply to typed games too, so there is only one style to follow.
+
+- **Keep it short, except when a scene opens.** Aim for about 80 words, or half a minute of speech, in ordinary turns. A new place, a big reveal or an ending may take longer, often a minute or more. The question still comes last. Voice guides ask for [one to three sentences](https://docs.livekit.io/agents/start/prompting), but a story needs a little more. The word counts are my estimate.
+- **Write plain sentences.** Headings, bullets, bold and emoji are [read out as symbols](https://developers.deepgram.com/docs/prompting-voice-agents) or lost.
+- **End with one question,** and say first whose turn it is. Offer at most three choices, inside a sentence, because long spoken menus [strain memory](https://w3c.github.io/coga/research-modules/Conversational-Voice-Systems.html).
+- **Say numbers the way people do.** “You have six hit points left”, not “HP 6/12”.
+- **Expect misheard words.** Guess from the scene, and check only when a mistake would cost something, such as a spell or an attack on a friend.
+- **Ask who is speaking** when several players share one microphone and it matters.
+- **Do not leave silence.** The DM took 14–19 seconds a round. Before a longer pause it can say a short line, such as “Let’s see if that hits.”
+
+In round 3, players’ messages will include dictation mistakes, and the harness will count words and formatting marks in the DM’s answers. It cannot judge how a game sounds, so a person needs to listen to one.
 
 ### Evidence for the open questions
 
@@ -107,7 +122,7 @@ Both questions in the design document stay open.
 
 ## Tool shape
 
-The new tools are used and calls repeat less. The next two changes I would make are one call for a whole turn in a fight, and saving several pages at once.
+The new tools are used and calls repeat less. The next two changes I would make are one call for a whole turn in a fight, and writing each event only once.
 
 The DM made 534 calls in 132 rounds. 120 of them directly followed a call to the same tool, or 22%, compared with 44% in round 1. One call failed, and that was the doorway fault that is now fixed.
 
@@ -124,19 +139,19 @@ The DM made 534 calls in 132 rounds. 120 of them directly followed a call to the
 
 ### New suggestions
 
-1. **One call for a whole turn.** `roll_action` could also move the hero, warn if the path is too long, and pass the turn on.
+1. **Agreed: one call for a whole turn.** `roll_action` will also be able to move the hero, warn if the path is too long, and pass the turn on.
    - Seen in: almost every turn of the second Sovinec fight, as `edit_map`, `roll_action`, then `fight`.
    - DM: “I counted squares by hand.”
-2. **Save several pages in one call,** with text and stats together.
-   - Seen in: 91 page writes that followed another page write. The end of one session took 11.
-3. **Remind the DM of traits that change a roll.** I would start with a line in the result, not automatic rules.
+2. **Agreed: write each event once.** What happened is saved as a short event that links to everyone involved. Their pages and the session page show it automatically. How things are now goes into the “now” part of a page, and numbers and abilities go into stats. One call saves an event together with the new “now” of each page it changes. This will be built first. The DM guide also tells the DM to have badly organized notes tidied by a background agent, or at the end of the session if it cannot start one.
+   - Seen in: all six games. The DM wrote the same event on the campaign page, on the page of each person involved, and again on the session page. Of 187 page writes, 53 added to the campaign page as a diary, and 91 directly followed another page write.
+3. **Agreed: remind the DM of traits that change a roll.** Each trait is listed in the creature’s stats with a name and a note in the DM’s own words, so the DM can invent any trait, however strange. A trait can also say when it matters, such as “attack”. When a turn starts, the server shows the notes of that creature’s traits. It shows them after a roll only if the choice comes after the dice. For simple dice maths, such as “treat 1 and 2 as 3”, a trait can include an optional effect that the server applies.
    - Seen in: greatsword hits in two games. Great Weapon Fighting should have made a critical hit 18, not 15. No result changed.
-4. **Finish casting a spell.** The call would spend the spell slot, heal up to the maximum, and set conditions and concentration.
+4. **Agreed: finish casting a spell in one call.** The call will spend the spell slot, heal up to the maximum, set conditions and concentration, and report what changed. It starts with the spells of the ready-made heroes. For any other spell it only takes the slot and leaves the rest to the DM. It will be built after writing each event once and the whole turn in one call.
    - Seen in: all three slot spells in the second Honey Fair, with 3 to 5 calls each.
-5. **Level up in one call.**
-   - Seen in: every game. In the second Sovinec game, three heroes took six calls and their summaries still said level 1.
-6. **Bring a second story into a running campaign.**
-   - Seen in: The Silent Mill game 2, which moved on to the honey fair. The DM could only link to that story, so changes to it have nowhere to go.
+5. **Dropped: level up in one call.**
+   - Seen in: every game. In the second Sovinec game, three heroes took six calls and their summaries still said level 1. Levelling up is rare, and summaries will no longer contain stat values, so this is not needed.
+6. **Dropped for now: bring a second story into a running campaign.**
+   - Seen in: The Silent Mill game 2, which moved on to the honey fair. The DM only linked to that story and copied none of its pages. It can already copy them one at a time, but links inside the copies still lead to the story book.
 
 ### Changes made from round 1
 
@@ -165,8 +180,8 @@ All eight changes to existing tools are in.
 
 ### Decisions for our review
 
-1. Should pages get a “now” part that is replaced each time? I recommend doing this first, because stale notes appeared in every game.
-2. Which of the six new tool suggestions should I build? I recommend the whole turn in one call and saving several pages at once.
-3. Should the server apply hero traits itself, or only remind the DM? I recommend a reminder first, because it is simpler and works for any trait.
-4. Should the guide limit message length for beginners? I recommend trying about 120 words in the next round.
-5. What should round 3 test? I recommend one campaign of four or five sessions, because notes matter most there.
+1. Agreed: pages get a “now” part that is replaced each time. This comes first, because stale notes appeared in every game.
+2. Which of the six new tool suggestions should I build? The whole turn in one call, writing each event once, trait reminders and casting a spell in one call are agreed. Levelling up in one call is dropped, and so is bringing in a second story for now.
+3. Agreed: the server reminds the DM of traits, and the DM can invent any trait. Only simple dice maths can be applied by the server.
+4. Agreed: messages are short and work when read aloud. The rules are under Playing by voice.
+5. What should round 3 test? I recommend one campaign of four or five sessions, because notes matter most there. Agreed: in round 3 the DM may start background agents to save notes during play, to prepare while players think, to write up the session at the end, and to tidy notes. The playtests will show whether this saves time and whether it causes missing or conflicting notes.
