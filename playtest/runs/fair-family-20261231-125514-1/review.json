@@ -1,0 +1,219 @@
+{
+ "story_summary": "A parent (Dana) and two children (Leo, 12, and Mia, 9), all first-timers, played The Honey Fair in one sitting. Leo's soldier Bron, Mia's purple-haired wizard Luna with her cat Pickles, and Dana's dwarf healer Sister Ilse were at a village fair when the honey tent collapsed and three giant rats charged the children's table. Bron killed two, Luna's Sleep made the third woozy, Ilse healed Bron's bite, and after Mia and Dana pleaded, Bron knocked the last rat out instead of killing it; Luna adopted it as Sir Nibbles. The prize honeycomb was gone. The rat's fur smelled of cherry pipe smoke, which led to the rival beekeeper Corvin. Bron's sword-pointing backfired, but Ilse saw Corvin glance at his cart. Pickles and Bron uncovered a rat cage there; Corvin fled by cart with the cat aboard, Ilse stopped the pony with a rolled cider barrel (natural 20) and Bron jumped on and grabbed him. A letter in his coat revealed a collector paying 200 gold for a baby dragon under the meadow, to be fetched that night. The heroes went down the hole, spotted a bee trap, won over kobold guards with cake and met Tikka and the sick hatchling Ember. They dropped the bee bucket on the collector's two men, Luna faked a mother dragon's roar, and the men were booted into the stream. Brindle was told the truth and gave Ember the comb; Ember stayed with the kobolds. Everyone reached level 2.",
+ "session_summaries": [
+  "Session 1 (20 rounds, the whole story): character pick and setup, rat fight at the fair (two killed, one knocked out and adopted as Sir Nibbles), accusing Corvin, the cage in the cart and the cart chase, the collector's letter, the tunnels and bee trap, befriending the kobolds and Ember, the bee-bucket ambush and illusory dragon roar against the collector's two men, telling Brindle the truth, level 2 and a tidy session page. Ended on time for dinner with all three players at fun 5 and asking to play again."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The story bent well to what the players did. Corvin was caught far earlier than written, so the DM invented the letter's deadline and made the collector's men the new threat at the back door (#51, #53). The spared rat became a pet and a clue, Bron's dragon scar was pointed at Ember, Dana's 'im a nurse' was folded into the Medicine check, and Pickles got a scouting job. Not a 5: many of the best ideas were planted in the DM's menus ('even a great big MUMMY DRAGON', the barrels, the bee bucket), and the kids' disagreement with Dana over keeping Ember was decided by the DM for the parent without any table moment. The kobold guards were also disarmed with no roll although Bron came in 'sword out', which the story says triggers a fight, and Leo privately wished they would fight."
+  },
+  "dice": {
+   "score": 3,
+   "reason": "Failures stood and mattered: Bron's natural 1 on Intimidation turned the crowd against him, Ilse's failed Persuasion gave Corvin a head start, and Corvin's 18 burned Luna's last slot. Stakes were stated before each roll. But Advantage was wrongly given on the knock-out swing (#35), and the dropped die was a 2, so a miss (graze for 3, Sleep broken, rat still up) became a hit. Bron's kick and Ilse's shield whack in round 1.18 were resolved with no roll and the fight was simply ended (#72). The illusion's flee saves were an invented mechanic, though rolled honestly. The kobold guards were talked round without a roll."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "Much was right: Sleep's range was measured and its first save handled correctly, the knock-out rule was looked up (#36), Cure Wounds was capped at maximum, surprise gave Disadvantage on initiative, Pack Tactics was correctly applied, and the level 2 numbers match the guide's table. Errors: Incapacitated does not give attackers Advantage (#35). Great Weapon Fighting was not applied (#21: dice 2 and 3 should give 9, not 8) and Savage Attacker was never used. Bron's Reaction was spent without asking Leo. Minor Illusion has no save and no fear effect, so the Wisdom save to flee was a house ruling the DM never opened the spell to check. The shoves into the stream skipped the save. The bee bucket was resolved before initiative."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "Private scores rose from 3/3/2 during setup to 5/5/5 for the last five rounds, and all three asked to play again. Every message addressed each player by name with something made for them: fights for Leo, animals and magic for Mia, the whodunnit and the nursing for Dana ('I only meant to half play and ended up loving it'). The sibling row over the rat was defused with the knock-out rule, the natural 20 was celebrated, and the two men stuck in the door was the hit of the night for all three. The DM also landed the ending inside Dana's ten-minute dinner limit. The only weak spot was the opening: long setup messages that Dana and Mia admitted they skimmed."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "Stats at the end are right: hit points, slots, gold (14+7, 8+7, 7+6), level 2 resources, Sir Nibbles healed, concentration cleared. The session page says where they are, what they want and what is open, and NPC summaries were updated. Gaps: the heroes' 'Carries' text still says 14, 8 and 7 gold and '2 level 1 slots' beside the new values; the campaign page is an append-only log with stale 'Next:' lines; a stale 'fight' page and four dead or fled creature pages remain; no live map of the tunnels was made; Pim, Dot and the collector have no pages of their own; the honey reward and the gold split were never recorded as told to the players."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Warm, simple, native English pitched well at a nine-year-old: sound effects, short sentences, 'two big spells' instead of slots, 'bonk' for a non-lethal hit. It loses a point for length and density on phones: about 227 words a round, with headers, emoji and bulleted menus, despite the DM's own note to 'keep messages short'. Dana said 'That was a long message and I only caught the bit about my god', and Mia 'didn't read much after the wizard part'."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Turned a sibling conflict into a rules lesson: Leo wanted to kill the sleeping rat, Mia and Dana begged him not to, and the DM offered the knock-out rule as a real choice that stayed Leo's. The rat became a pet and a living clue.",
+   "evidence": "\"Leo, you can hit it without killing it... BONK!\" / Leo: \"ugh fine bonk it\""
+  },
+  {
+   "what": "Re-plotted on the fly when Corvin was caught before the tunnels: the letter gained a deadline and the collector's men replaced Corvin as the night's threat.",
+   "evidence": "#53: \"The collector's men replace Corvin as the threat at the back door.\""
+  },
+  {
+   "what": "Failures had teeth but kept the story moving: the natural 1 on Intimidation turned the fair against Bron, and Ilse's failed distraction still exposed the cage but started a cart chase with the cat aboard.",
+   "evidence": "\"Put the sword down, scar man,\" says the baker. \"You can't point that at people just because they smell!\""
+  },
+  {
+   "what": "Wove one-line player details into the plot: the dragon scar meets Ember, Dana's nursing becomes Ilse's diagnosis, Pickles scouts the cart.",
+   "evidence": "\"She doesn't mind his scar at all. Leo, a dragon likes you!\""
+  },
+  {
+   "what": "The bee bucket, the mother-dragon roar and two men wedged in the door: the funniest moment for all three players.",
+   "evidence": "Dana privately: \"Two grown men wedged in a door with bees is the funniest thing that's happened all evening.\""
+  },
+  {
+   "what": "Landed the ending inside the real-world time limit, with the choice, the reward, the level-up in plain words and a hook, then closed the checklist and session page.",
+   "evidence": "Dana: \"dinner in 10 minutes guys\" → #73 \"Last choice before the end... Then level 2, the 20 gold and the session page.\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Advantage wrongly given on Bron's knock-out swing, and it changed the result. The kept die was 9; the dropped die was 2, which would have missed AC 13, grazed for 3, broken Sleep and left the rat awake at 4 hit points.",
+   "cause": "The DM assumed Incapacitated gives attackers Advantage and passed advantage by hand; the tool warned that the condition was not counted but accepted the override.",
+   "severity": "medium",
+   "evidence": "#35: \"9+5 (advantage, dropped 2) = 14 against AC 13: hit... [condition \"incapacitated\" of the target is not counted; advantage: the DM's call]\""
+  },
+  {
+   "what": "The end of the second fight had no dice. Bron's kick and Ilse's shield whack sent both men into the stream and the fight was closed with no attack, check or save. Leo, who had asked to attack since round 1.16, never rolled in that fight.",
+   "cause": "Time pressure from 'dinner in 10 minutes', and enemies already fleeing; the DM treated it as plainly working.",
+   "severity": "medium",
+   "evidence": "#72 fight end comes straight after Leo's \"kick their bums into the water haha\", with no roll_action between #71 and #72."
+  },
+  {
+   "what": "Minor Illusion was given a made-up fear effect: Wisdom saves against the spell DC, one with Disadvantage, with failure meaning flight. The spell has no save; a creature may only Study it. The DM also proposed this use in the menu.",
+   "cause": "The DM did not open the spell before offering it; admitted in the debrief (\"made up the Wisdom saves\").",
+   "severity": "low",
+   "evidence": "#68: \"Luna's Minor Illusion roars like a mother dragon... Failure: he runs for his life.\""
+  },
+  {
+   "what": "Bron's greatsword damage ignored Great Weapon Fighting, and Savage Attacker was never rolled. No outcome changed.",
+   "cause": "roll_action reads only the damage dice from the attack; the features live in the page text.",
+   "severity": "low",
+   "evidence": "#21: \"Damage: 8 (8 slashing from 2d6+3: 2, 3)\" – should be 9 with 1s and 2s counted as 3."
+  },
+  {
+   "what": "Bron's Reaction (the opportunity attack) was taken for Leo without asking, and the rats' and men's turns were mostly narrated: only one of the two live rats acted with a roll, and the men 'got stuck in the door' by fiat.",
+   "cause": "Speed, and a wish to give Leo a second kill.",
+   "severity": "low",
+   "evidence": "#21 reason: \"Opportunity attack as rat 3 dashes past Bron\"; debrief: \"I took it without asking Leo, for speed.\""
+  },
+  {
+   "what": "The armed kobold meeting was resolved without a roll and without the fight the story ties to weapons drawn. Leo was left wishing for one.",
+   "cause": "The DM judged cake plus 'we got pipe man' as plainly working for a young table.",
+   "severity": "low",
+   "evidence": "Leo privately, round 1.13: \"I kind of wish the yellow eyes would fight instead of just being scared.\""
+  },
+  {
+   "what": "The children's wish to keep Ember was overruled in narration in favour of Dana's answer, with no moment for them to react or bargain.",
+   "cause": "Three conflicting answers and ten minutes left.",
+   "severity": "low",
+   "evidence": "Mia: \"can she come live with me and pickles?? pleeease\" / Leo: \"i wanna keep her!!\" → \"For now she stays in her warm sand with Tikka\""
+  },
+  {
+   "what": "Opening messages were too long for players on phones; the DM's own note to keep things short was not followed (227 words a round on average).",
+   "cause": "Per-player prompts plus bulleted option menus in every message.",
+   "severity": "low",
+   "evidence": "Dana privately, round 1.2 (fun 2): \"That was a long message and I only caught the bit about my god and grumbling, so I need telling what to do.\""
+  },
+  {
+   "what": "Notes left stale or inconsistent: heroes' text still lists old gold and '2 level 1 slots'; a 'fight' page with the fled men in the order remains; dead rats and fled men still have pages although fight end said 'Removed'; no live tunnel map, and the back door was narrated as opening into the nest, which the prepared map contradicts.",
+   "cause": "Level-up and rewards changed stats only, text was appended rather than rewritten, and fight end did not clear everything.",
+   "severity": "low",
+   "evidence": "bron text: \"Carries: ... 14 gold pieces\" with stats \"gold\": 21; final notes include page \"fight\" with \"round\": 1, \"turn\": 2 and collectors-man-1/2."
+  },
+  {
+   "what": "The gold split (7, 7, 6) and the honey reward were never told to the players, and Luna's and Ilse's new spells were chosen for them without asking.",
+   "cause": "End-of-session rush.",
+   "severity": "low",
+   "evidence": "#87: \"They hold 7, 7 and 6 gold of the reward (already added)\"; the final narration says only \"she still pays you the 20 gold\"."
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Let roll_action cast spells completely: spend the slot, set concentration, apply the resulting condition on a failed save, and roll and apply healing capped at max_hp. Each cast needed 3 to 5 hand-made calls.",
+   "how_often": "All three slot spells cast in the session (#25-27, #30-33, #48+#50)",
+   "evidence": "#25 result: \"[not counted: the spell's range, higher slots and other effects]\", followed by #26 slots -1 and concentration, #27 condition; Cure Wounds needed #30 roll, #32 slot, #33 \"Healed 11, capped at his maximum of 12.\""
+  },
+  {
+   "what": "Have roll_action apply damage features stored on the character (Great Weapon Fighting, Savage Attacker, Graze), or at least say in the result that they were not counted, as it already does for conditions.",
+   "how_often": "Every greatsword hit: 3 of 3",
+   "evidence": "#21: \"Damage: 8 (8 slashing from 2d6+3: 2, 3)\"; debrief: \"roll_action ignored Bron's Great Weapon Fighting... I didn't notice during play.\""
+  },
+  {
+   "what": "When the DM passes advantage for a reason the rules do not support, say so plainly. The current note reports that the condition is 'not counted' and that advantage is 'the DM's call', which the DM read as no objection. Something like 'Incapacitated does not grant Advantage' would have prevented the error.",
+   "how_often": "Once, but it changed an outcome",
+   "evidence": "#35: \"[condition \"incapacitated\" of the target is not counted; advantage: the DM's call]\""
+  },
+  {
+   "what": "When a creature drops to 0, take it off the live map and out of the turn display automatically, or mark it as down, instead of needing a separate edit_map remove and still listing it in the turn.",
+   "how_often": "Both kills (#20, #22), and every fight next after",
+   "evidence": "#18: \"It is the turn of Giant Rat 1, Giant Rat 2, Giant Rat 3\" with Giant Rat 1 at \"HP 0/7\"; #20 reason \"The first rat is dead.\""
+  },
+  {
+   "what": "fight end should really delete, or clearly archive, the creatures it reports as removed, and clear the 'fight' page. The final notes still hold all four and a stale turn order.",
+   "how_often": "Both fights",
+   "evidence": "#72: \"Removed: collectors-man-1, collectors-man-2.\" yet the final notes contain collectors-man-1, collectors-man-2, giant-rat-1, giant-rat-3 and page \"fight\" with \"round\": 1, \"turn\": 2."
+  },
+  {
+   "what": "A level-up or rest helper: one call that sets the level 2 numbers from the story's table and restores resources for a long rest, instead of an update_stats and a write_page per hero.",
+   "how_often": "Six calls at session end (#75-80)",
+   "evidence": "#75-77 all with reason \"Level 2, a night's rest and a share of the reward.\", then #78-80 \"Record level 2.\""
+  },
+  {
+   "what": "Allow roll_action for story NPCs without a stat block by naming a guide monster as stand-in, so the DM does not fall back on a plain roll with an assumed modifier.",
+   "how_often": "Once",
+   "evidence": "#48: \"Corvin's Wisdom save (+0) against Luna's Sleep\" rolled with roll; debrief: \"his copied page has no stats, so I assumed +0\"."
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "State that a fleeing or helpless enemy still needs a roll when a player attacks or shoves it during a fight, and that fight end should not be called on a turn where a player's declared action was never rolled.",
+   "evidence": "#72 fight end directly after \"kick their bums into the water haha\" with no roll."
+  },
+  {
+   "what": "Require the DM to ask the player before spending a hero's Reaction or other limited resource, and to offer once-per-turn features and Heroic Inspiration, which was never mentioned even on Bron's natural 1.",
+   "evidence": "#21 opportunity attack taken unasked; #44 \"Bron: intimidation, 1+2 = 3\" with heroic_inspiration: 1 untouched all session."
+  },
+  {
+   "what": "Set a length limit for narration when players are beginners on phones (for example under about 120 words, at most three options), since the DM wrote the rule down itself and did not follow it.",
+   "evidence": "#5: \"They read on phones, so keep messages short and words simple.\" against 227 DM words per round."
+  },
+  {
+   "what": "The end-of-session check for heroes should also ask whether rewards and their split were said aloud to the players, and whether page text agrees with the stats.",
+   "evidence": "Debrief: \"Gold: I split it 7, 7 and 6 in the notes, but never told the players.\"; bron text \"14 gold pieces\" against stats gold 21."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Give Corvin a stat line (or a link the tools can read) on his page; the story says he uses bandit stats but the copied page has none.",
+   "evidence": "#48 used a plain roll with an assumed +0; honey-fair/corvin \"stats\": {}"
+  },
+  {
+   "what": "Add a fallback for Corvin being caught at the fair, which is likely once the cage is found: who comes for Ember instead. The DM had to invent the collector's men and the letter's deadline.",
+   "evidence": "#51: \"Corvin was caught early, so the threat to Ember changes.\""
+  },
+  {
+   "what": "Put the level 2 table for the ready-made heroes in English next to stories:heroes; the DM had to find and read a Czech page from another story.",
+   "evidence": "#74 read \"stories:vlci-zima/hrdinove-2-urovne\" – \"Zkopíruj postavu z [[stories:heroes]] do kampaně a přepiš `level` na 2\""
+  },
+  {
+   "what": "Give the bee trap numbers (save, DC, damage) and note what happens if the players turn it on someone else; the DM improvised Dex DC 12 and 1d4 poison.",
+   "evidence": "#63: \"The bucket of bees tips over the first man. Success: he ducks clear. Failure: 1d4 poison damage and very loud.\""
+  },
+  {
+   "what": "For tables with a child who wants to fight, add a late optional fight that does not hurt sympathetic creatures (for example the hired hands standing their ground for one round), since every enemy after the rats gave up without a blow.",
+   "evidence": "Leo privately: \"I kind of wish the yellow eyes would fight instead of just being scared.\""
+  },
+  {
+   "what": "Say what the rats do if the last one cannot run for the hole, and that a spared rat can be a clue; this happened by luck here.",
+   "evidence": "Story: \"They run into the hole when only one is left\"; in play the last rat stayed \"snarling right in front of Bron\" and became Sir Nibbles."
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In running-fights, list which conditions give Advantage to attackers (Unconscious, Paralysed, Restrained, Stunned, Prone within 5 feet) and say plainly that Incapacitated alone does not.",
+   "evidence": "#35 advantage against an Incapacitated rat; debrief: \"I gave Bron advantage without checking whether Incapacitated grants it.\""
+  },
+  {
+   "what": "Add advice on improvised uses of illusions and tricks to scare enemies: use a check by the caster or a morale-style roll decided beforehand, and read the spell first, rather than inventing a save against the spell DC.",
+   "evidence": "Debrief: \"I offered Minor Illusion without opening its page and made up the Wisdom saves that sent the men running.\""
+  },
+  {
+   "what": "In dungeon-mastering or sessions, add a short note on young or first-time players on phones: message length, at most two or three options, and how to settle a disagreement between players (ask the table, or let each character's choice stand) rather than deciding in narration.",
+   "evidence": "Dana privately: \"That was a long message and I only caught the bit about my god\"; the Ember decision in round 1.19 went to Dana's answer with no exchange."
+  },
+  {
+   "what": "In sessions, under ending a session: when levelling up or giving rewards, rewrite the hero's text lines that the new stats contradict, not only append.",
+   "evidence": "luna text keeps \"2 level 1 slots per long rest\" and \"8 gold pieces\" above the appended \"Level 2. Three level 1 slots.\" with stats gold 15."
+  }
+ ]
+}

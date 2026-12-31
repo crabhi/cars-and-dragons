@@ -1,0 +1,240 @@
+{
+ "story_summary": "Two beginners played Tilly, a hungry halfling burglar (Tom), and Sister Ilse, a dwarf healer (Nora), in The Silent Mill. Arriving at Alder Ford in the rain, Ilse talked a mob out of burning the goblins' reeds while Tilly found the mill wheel jammed with a plank bearing floury handprints. Kindness got the miller Odo to confess that he had sold a shrine's silver bell, the thing that kept the flood's drowned asleep. When the first drowned woman climbed out of the cellar, Ilse promised her the bell back; she mimed what was needed and pointed them to the reeds. There the heroes laid down their weapons, gave the goblin leader Skrit half a sausage roll and got the boy Pip back. They ran back to stop a villager waving a torch in flour dust, had the village thank the goblins aloud, and split up. Tilly and Skrit bought the bell back for 12 gold, while Ilse sang to the drowned. One fisherman attacked her; she dodged while Tilly hung the bell from Skrit's shoulders. Both reached level 2 without striking a blow. In a short second session they won the goblins a barn and winter flour, spoke for Odo, learned who scratched the shrine's warning, and followed a cherry-smoke stranger to the honey fair. They named a goat Gary and stopped as the honey tent collapsed.",
+ "session_summaries": [
+  "Session 1 (18 rounds): The whole Silent Mill in one evening. Mob calmed, plank found, Odo's confession, a truce with the drowned woman, Pip recovered from the goblins, the flour-dust torch scene, public thanks and confession, a split party (bell purchase and lullaby), a two-round 'fight' in which nobody attacked except the fisherman, the bell hung. Level 2 and a thorough save, rushed because Tom had to leave.",
+  "Session 2 (5 real rounds): Clean recap, village breakfast. One Persuasion roll settles the goblins' winter work and home; the players decide Odo stays and ask Skrit's view. A new NPC, Old Marta, answers the scratched warning and bridges to The Honey Fair. Arrival at the fair, goat named Gary, cliffhanger as the tent falls. Saved with a good next-time note, but the new story was not copied into the campaign."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 5,
+   "reason": "The story bent to what the players did almost everywhere. Nora's 'can i talk to it??' became a rolled truce with a zombie and reshaped the night into a non-violent scenario without losing tension. Tom's guess about the wheel was made half right ('The wheel makes them drowsy... they need the bell'). The party split ran as cross-cut scenes, and Tom's 'ask skrit tho' turned Skrit into the judge of Odo. The story's leftover question (who carved the warning) became the bridge to the story Tom originally wanted. Minor marks against: the DM sometimes handed over the solution ('Ilse can also do magic: for example, she can make any object glow') and picked the mill on 'Tom had the last word' though both had yielded."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Every roll that was made stood, including the one that hurt: the lullaby at 12 against DC 13 failed, and the stake written beforehand ('the fisherman keeps coming and grabs for Ilse') was delivered exactly. Stakes were set in the reason field before each roll. Gaps: stakes were never told to the players beforehand; Tilly running past the fisherman and through the cellar was uncertain but not rolled; pulling the plank (Tilly has Strength -1) was automatic. Vessa's price and Odo's confession needed no roll according to their pages."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "Correct: Dodge giving Disadvantage (#36), Light as a slotless cantrip lasting an hour, initiative via the fight tool, level-2 values (HP 17 and 19, 3 slots, Channel Divinity 2, a fifth prepared spell). Wrong or skipped: Tilly, level 1 with no Cunning Action, left the fisherman's reach with no opportunity attack and no Disengage. In one turn she covered the millroom, the ladder, a flooded cellar (difficult terrain) and about 55 feet of shrine walkway, well over 100 feet. The fight was closed in round 2 without the remaining turns. The Stealth check used a flat DC 15 instead of the zombie's passive Perception 8. No live map and no measuring."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "Player asides sit at 5 from round 1.6 to the end of session 1 and end session 2 with 'I'd definitely play again'. Both players got spotlight every round, matched to who they are: Nora talking and singing, Tom poking the wheel, the frogs, the torch and the cake. Skrit ('That was the polite arrow') and the miming drowned woman are memorable. Tension came from the flour-dust torch and the split party rather than combat, and Tom's 10-minute deadline was met with a real ending. The only drag is length: about 229 DM words per round against 11-word player messages."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "The session pages are good enough to resume from, and the level-ups, the purse arithmetic (25 - 12 = 13) and Skrit's three promises were tracked correctly. But the notes carry stale and wrong state. Odo's page still says 'The village doesn't know any of this yet' under a summary saying he confessed. The fight page still shows round 2 with the fisherman in the order, and the drowned-fisherman page is still in the final notes although #39 said 'Removed'. One log line is garbled ('The mill's alarm bell... none; instead'). Garrick and Vessa have no pages despite the checklist answer 'up to date'. The purse lives only in prose. The honey fair was not copied in and the level check still talks about the drowned. Gary's position after the save is unrecorded."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Natural, warm, idiomatic English with distinct voices: Skrit's manners-book formality, Hilde counting fools, Pip's run-on sentences. Rules were explained to the beginner in plain words at the moment they mattered ('it makes him roll twice and keep the worse one. The other roll would have hit!')."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "A first-time player asks to talk to the undead; the DM sets a real DC, it lands exactly, and the answer is a wordless mime that doubles as the adventure's puzzle.",
+   "evidence": "#12 'persuasion, 10+3 = 13 against DC 13: success'; 'She lifts one dripping hand and shakes it gently, as if ringing a little bell. Then she draws a big, slow circle in the air'"
+  },
+  {
+   "what": "A failed roll was honored and used for drama: the lullaby fails by one, the fisherman lunges just as the cart returns, and that brings both halves of the split party back together.",
+   "evidence": "#27 '9+3 ... = 12 against DC 13: failure'; 'just as cart wheels rattle up outside, he shudders, and his eyes fix on the singer'"
+  },
+  {
+   "what": "The throwaway snack question from character creation pays off as the key to the goblin negotiation.",
+   "evidence": "'He ... accepts it with a small bow, removes one piece of fluff, and divides the rest into three exactly equal parts. \"This is the first kind thing anyone has given us here\"'"
+  },
+  {
+   "what": "The DM taught Dodge to a beginner who refused to attack, then showed her the dropped die so the choice visibly mattered.",
+   "evidence": "#36 'Slam, 7+3 (disadvantage, dropped 19) = 10 against AC 15: miss'; 'Nora, dodging saved you there... The other roll would have hit!'"
+  },
+  {
+   "what": "The story's leftover question became a bridge to the story the other player had wanted, through an NPC who had already been in the scene.",
+   "evidence": "#60 Old Marta: 'a thin, well-brushed man who smelled of sweet cherry smoke'; 'the old woman who passed you the butter sits down across from you'"
+  },
+  {
+   "what": "The real-life time limit was respected with a full, emotional ending rather than a cut-off.",
+   "evidence": "Tom: 'gotta go in like 10 min'; two rounds later: '\"Miss Tilly,\" he says. \"My shoulders are at your disposal.\"'"
+  }
+ ],
+ "problems": [
+  {
+   "what": "Tilly ran out of the fisherman's reach, down a ladder, through a flooded cellar and the length of the shrine in one turn, with no opportunity attack, no Disengage, no Dash accounting and no roll.",
+   "cause": "The DM put pace ahead of rules because Tom was leaving; there was no live map, so nothing prompted distance or reach. The debrief admits it: 'without my considering an opportunity attack or measuring the distance'.",
+   "severity": "medium",
+   "evidence": "#34 reason: 'Tilly spent her turn running for the shrine with Skrit, so the fisherman is up'; next narration already has her 'before the altar'."
+  },
+  {
+   "what": "The fight was ended at the top of round 2 without resolving the turns; the bell-hanging was narrated as simultaneous with Ilse's turn.",
+   "cause": "Time pressure. Acceptable as a scene, but it skipped the fisherman's second attack on an 11 HP character.",
+   "severity": "low",
+   "evidence": "#37 'Round 2. > 17 Sister Ilse' then #39 fight end 'The fight is over after 2 rounds'."
+  },
+  {
+   "what": "The final notes still hold a drowned-fisherman page and a fight page showing round 2 with him in the order, although the fight tool reported him removed.",
+   "cause": "Either fight end does not actually delete the page and clear the fight page, or the state was restored; the DM never checked.",
+   "severity": "medium",
+   "evidence": "#39 'Removed: drowned-fisherman.' against the final notes: page 'drowned-fisherman' hp 15, and page 'fight' with '\"round\": 2, \"turn\": 0'."
+  },
+  {
+   "what": "Odo's page contradicts itself after his public confession.",
+   "cause": "The DM appended and updated the summary but did not replace the old 'Now' text; write_page append encourages layering.",
+   "severity": "medium",
+   "evidence": "Summary: 'Sold the shrine's bell and confessed' against text: 'The village doesn't know any of this yet.' The stale '**Wants** ... for nobody to learn what he did' also remains."
+  },
+  {
+   "what": "The end-of-session checklist was answered 'up to date' while named NPCs (Garrick, Vessa, the drowned boy; later Brindle and the baker) have no pages.",
+   "cause": "The checklist is free text the DM answers on trust; nothing verifies it.",
+   "severity": "low",
+   "evidence": "#50 'Odo, Pip, Skrit, Hilde, the bell and the drowned woman are up to date'; the debrief admits 'Garrick, Vessa and the drowned boy have no pages'."
+  },
+  {
+   "what": "The campaign moved into The Honey Fair without copying that story into the notes, and the level checklist still refers to the drowned.",
+   "cause": "start_campaign copies only one story; there is no call to add a second, so the DM only linked to stories:honey-fair.",
+   "severity": "medium",
+   "evidence": "#61 'run [[stories:honey-fair]]'; final campaign stats level check: 'If the drowned are at rest... everyone reaches level 2'."
+  },
+  {
+   "what": "The shared purse and the money flow exist only in prose; Tilly's gold stat stayed 8 and no stat records the 13 gp.",
+   "cause": "There is no party or shared-inventory concept; the DM wrote it into both hero texts and the bell page.",
+   "severity": "low",
+   "evidence": "tilly stats '\"gold\": 8'; text 'the purse she shares with [[sister-ilse]]: 13 gold pieces, not yet split'."
+  },
+  {
+   "what": "A garbled, half-edited line was left in the campaign log.",
+   "cause": "Append-only writing in a hurry; never reread.",
+   "severity": "low",
+   "evidence": "#19 'The mill's alarm bell... none; instead shouting has started at the mill'"
+  },
+  {
+   "what": "The DM often suggested the solution before the players had tried anything, and never said the stakes aloud before rolling.",
+   "cause": "Over-helping a beginner. It worked for fun, but it took away the players' chance to find the Light or torch-grab ideas themselves.",
+   "severity": "low",
+   "evidence": "'Nora, Ilse can also do magic: for example, she can make any object glow bright as a torch, with no fire at all. Tom, Tilly is quick, quiet and has very clever fingers.'"
+  },
+  {
+   "what": "The Stealth check used an arbitrary DC 15 rather than the watcher's passive Perception.",
+   "cause": "The DC was set before the zombie's page was read (#13 came after #12).",
+   "severity": "low",
+   "evidence": "#12 'stealth, dc 15'; zombie page: 'Passive Perception 8'."
+  },
+  {
+   "what": "Narration runs long compared with the guide's own loop, and after two sessions Nora has still not played a real fight turn in which she attacks or casts.",
+   "cause": "Rich scenes plus option menus in every message; the peaceful play is the players' choice, but the next-time note rightly flags 'It is Nora's first fight'.",
+   "severity": "low",
+   "evidence": "Numbers: 'dm_words_per_round: 229, player_words_median: 11'; guide: 'Describe the situation in two to five sentences'."
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "A single resume call that returns the current situation, the last session page, the heroes' sheets, open threads and only the NPCs linked from them.",
+   "how_often": "Once per returning session; here it took 5 calls and most of the 69,099 characters that read_page returned.",
+   "evidence": "Session 2: list_campaigns, read guide, #51, #52 search, #53 read of 11 pages. Debrief: 'Resuming took three rounds... One resume call could do it.'"
+  },
+  {
+   "what": "A replaceable 'current scene' record (place, time, who is where, open promises, party purse), separate from the append-only history, so that state is overwritten rather than layered.",
+   "how_often": "Nearly every round: 17 or more appends to the campaign page across the two sessions.",
+   "evidence": "Pairs: 'roll_action > write_page: 3', 'write_page > write_page: 15'. Stale result: Odo's 'The village doesn't know any of this yet'. Debrief: 'Separate \"current state\" (replaced) from \"history\" (appended)'."
+  },
+  {
+   "what": "Let write_page or update_stats take several pages in one call, with text and stats together.",
+   "how_often": "At every session end (11 writes in session 1, 4 in session 2) and after most scenes that changed an NPC.",
+   "evidence": "#41 to #50: ten consecutive write and update calls; '#41 update_stats tilly' immediately followed by '#42 write_page tilly'."
+  },
+  {
+   "what": "A level-up call, or level-up values on each hero's own page, instead of a table on a Czech page inside another story.",
+   "how_often": "Once per level per hero; 5 calls here.",
+   "evidence": "#40 read 'stories:vlci-zima/hrdinove-2-urovne', then #41 to #44. Debrief: 'Level 2 values... turned up only on a Czech page inside another story. I found it through \"Linked from\".'"
+  },
+  {
+   "what": "Check fight end: it reported the fisherman removed, but his page and a live fight page with round 2 are still in the final notes. End should delete the listed pages and clear or archive the fight page.",
+   "how_often": "Once here, but it would happen at the end of every fight.",
+   "evidence": "#39 'Removed: drowned-fisherman.' against final notes: page 'fight' '\"round\": 2, \"turn\": 0' and page 'drowned-fisherman'."
+  },
+  {
+   "what": "A way to add a second story to a running campaign: copy its pages and replace or extend the end_of_session level check.",
+   "how_often": "Once per story change; without it every later change to that story has nowhere to go.",
+   "evidence": "#58 read 'stories:honey-fair/*', #63 view_map 'stories:honey-fair/fair'. Debrief: 'I didn't copy the honey fair into the notes. They only link to stories:'."
+  },
+  {
+   "what": "Have the end-of-session check, or write_page for session pages, list proper names used in the log or session text that have no page, and flag pages whose summary changed but whose text did not.",
+   "how_often": "Each session end.",
+   "evidence": "The missing-link warning already fired once and was useful: #64 'These links lead to pages that do not exist yet: gary-the-goat'. Garrick and Vessa were never linked, so they were never caught."
+  },
+  {
+   "what": "When a fight starts with no live map, have fight start say so, or offer to reveal the prepared map and place the combatants, so that reach, movement and opportunity attacks are prompted by the tool rather than by memory.",
+   "how_often": "Each fight; one here.",
+   "evidence": "#31 fight start with no map; positions exist only as prose: 'Tilly is at the mill door, Ilse by the millstones, the fisherman within reach of her'. by_tool has no edit_map or measure calls."
+  },
+  {
+   "what": "A party or shared-inventory stat, so that shared gold is a number rather than a sentence duplicated on three pages.",
+   "how_often": "Whenever a reward is paid or spent; twice here.",
+   "evidence": "'Shares a purse of 13 gold pieces with [[tilly]]' on sister-ilse, 'the purse she shares' on tilly, 'The shared purse holds 13 gp' on the bell page."
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "Require the DM to tell the players, before a roll, what is at stake in a few words. The roll's reason field already contains it.",
+   "evidence": "#27 reason: 'Failure: the woman and the boy settle, but the fisherman keeps coming and grabs for Ilse', never said to Nora beforehand. Debrief of session 2: 'I also didn't tell the players the stakes before rolling.'"
+  },
+  {
+   "what": "State that when a session must end mid-fight, the DM either finishes the round or records that it was cut short on purpose, and that leaving a hostile creature's reach always gets an explicit ruling.",
+   "evidence": "#34 'Tilly spent her turn running for the shrine' with no opportunity attack; #39 fight end at the start of round 2."
+  },
+  {
+   "what": "Require that when state changes, the old statement on the page is replaced rather than appended beneath, at least for the 'Now' sections of NPC pages.",
+   "evidence": "silent-mill/odo: '## Now ... The village doesn't know any of this yet.' followed by '## After the breakfast meeting ... He stays.'"
+  },
+  {
+   "what": "For beginners, ask first and offer options only if the player stalls, so that explanation does not turn into handing over the solution.",
+   "evidence": "'Ilse can also do magic: for example, she can make any object glow bright as a torch' given before Nora had tried anything; she then did exactly that."
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Add guidance for the fully peaceful route. The story says the dead 'go for whoever is loudest' but nothing about whether they can be reasoned with, so the DM had to invent that the drowned understand promises and that the wheel alone makes them drowsy.",
+   "evidence": "#12 'Success: it understands, stops and answers in its way'; #16 'Alone it only makes the drowned drowsy and slow; they need the bell on its hook too.'"
+  },
+  {
+   "what": "Say what happens if the heroes remove the plank before they have the bell, and how many goblins are in the band; both were improvised.",
+   "evidence": "'Tom, you're half right!'; debrief: 'I invented eleven goblins, which matches the eleven drowned by accident.'"
+  },
+  {
+   "what": "Give the carver of the warning a suggested answer or two, and a hook to another story. The DM's Old Marta and Corvin link worked very well and could be offered as an option.",
+   "evidence": "Story: 'who carved a fresh warning into the shrine last year' left open; #60 Old Marta: 'the man is Corvin of [[stories:honey-fair]]'."
+  },
+  {
+   "what": "Name the torch-bearing villager and give the trader Vessa a short NPC page. Both became significant characters and have no page to hang state on.",
+   "evidence": "The DM invented 'Garrick' in #21; Vessa exists only inside the bell page."
+  },
+  {
+   "what": "Put level-2 values for the ready-made heroes on the heroes' own pages or on stories:heroes, in the campaign's language, since this story's checklist promises level 2.",
+   "evidence": "#40 had to read 'stories:vlci-zima/hrdinove-2-urovne' (Czech) to find 'Tilly | 17 | žádné'."
+  },
+  {
+   "what": "On the Honey Fair map, note that the 'honey tent, fallen in' label describes the state after the opening event, or provide a before-state.",
+   "evidence": "#63 'Q3: honey tent, fallen in'; debrief: 'The fair map shows the tent already fallen, which I had to notice myself.'"
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/sessions, add a short section on continuing into a second story: copy it, replace the level check, and adjust difficulty for the higher level with a concrete pointer to encounter-building.",
+   "evidence": "Debrief: 'planned three or four rats, without opening the difficulty page'; the level check still reads 'If the drowned are at rest'."
+  },
+  {
+   "what": "In the running-fights page, add a line on theatre-of-the-mind fights: even without a map, check reach and opportunity attacks when someone leaves melee, and how far one turn can take a character.",
+   "evidence": "Round 1.17: Tilly 'shoots past the fisherman's knees and down the ladder' and reaches the altar in the same turn; the DM had read guide:craft/running-fights at #13."
+  },
+  {
+   "what": "Note that hiding from a creature is rolled against its passive Perception rather than a flat DC.",
+   "evidence": "#12 'stealth ... 25 against DC 15' against the zombie's 'Passive Perception 8'."
+  },
+  {
+   "what": "Give explicit advice on message length for chat play with terse players: a rough word budget and 'at most two suggested options'. The guide's 'two to five sentences' was consistently exceeded.",
+   "evidence": "'dm_words_per_round: 229' against 'player_words_median: 11'; most DM messages end with three or four bulleted options."
+  },
+  {
+   "what": "Say that the stakes should be spoken to the players before the roll, not only written in the tool's reason field.",
+   "evidence": "Guide loop step 3: 'ask for a roll'; all six roll_action calls had stakes in the reason only, and the results were announced afterwards ('Nora, I rolled Ilse's Persuasion: 18, a clear success!')."
+  }
+ ]
+}

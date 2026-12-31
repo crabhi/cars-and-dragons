@@ -1,0 +1,245 @@
+{
+ "story_summary": "Three Czech beginners (Bára as the halfling rogue Fanda, Kuba as the greatsword fighter Borek, Honza as the shield fighter Venca) shelter from a storm in the inn at Sovinec castle. Guests are fleeing a ghost, and the innkeeper Dorota offers 20 gold and goulash for life to get rid of it. Fanda befriends the dog Baryk with half a dumpling. Borek, unwilling to wait for midnight, finds wax drops and a boot print in the corridor and kicks the cellar door in. Below, the smuggler Vendelín, two henchmen and his frightened nephew Matěj, who holds the bedsheet, are waiting. Borek fells one henchman with a critical hit, Fanda shoots the other from hiding, and Venca finishes him; both are left alive. Vendelín opens a secret tunnel but will not leave Matěj, takes a javelin and surrenders when Fanda lures the boy over with a dumpling. Then the real ghost appears: Eliška, a girl who needs her stolen silver key. Borek smashes the crate, Venca catches Vendelín sneaking off, and Borek knocks out his gold tooth. Fanda runs to the gate pillars, turns the key in the air, and Eliška falls asleep. Matěj stays with Dorota, the heroes get 50 gold and reach level 2. Something then knocks on the locked cellar door, and a deep voice asks whether \"the little one who locked us in\" is asleep. They agree to continue on Saturday at 7.",
+ "session_summaries": [
+  "Session 1 (20 rounds, 89 calls): three rounds of setup with ready-made heroes, including a sword-and-shield variant for the second fighter. Arrival and Dorota's offer; Borek kicks the cellar door at about 22:00, so the midnight scene is skipped. A two-round cellar fight: natural 20 from Borek, sneak-attack arrow from Fanda, Borek takes 6, Venca drops the second henchman, and a javelin leaves Vendelín at 3 HP. He surrenders for Matěj's sake. Eliška appears, the key is found, Vendelín's escape roll fails and he is punched, and Fanda locks the gate. Level 2, gold split 16 each, a cliffhanger at the locked door, and Saturday at 7 agreed. Players' fun rose from 2-4 to 5 across the board."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "Kuba kicked the cellar door two hours before the scripted midnight haunting. The DM dropped that scene without a fuss, alerted the gang (\"Pšššt!\"), put Matěj with the bedsheet in the cellar and brought Eliška in right after the fight. The players' mercy became the way the fight ended, and the dumpling became a running thread. It falls short of 5 because the DM steered with option menus nearly every turn, hinted at hit points to push mercy (\"šíp ho v tomhle stavu nejspíš zabije\"), and resolved the climax (Fanda's run and the lock) in one uninterrupted narration. The fight was also trivially easy."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Results stood. The henchman's hit took half of Borek's hit points and was narrated as such. Stakes were stated before each roll (#12, #14, #22, #56), and the failed escape roll was honoured. Two lapses in round 1.15: Venca's grab and Borek's punch got no roll, and Vendelín's hit points were set by hand from 3 to 1 (#60), although an unarmed strike for 4 would have dropped him."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "The basics were right: Sneak Attack, Advantage from hiding, Second Wind, the story's DC 13 door, Venca's AC 18 and the level 2 values from the table. The errors were harmless. Great Weapon Fighting was not applied to the crit (2, 2, 2, 6 should give 18, the record shows 15). Savage Attacker was skipped at #26 and #37 and used only at #48. Knocked-out henchmen sit at 0 HP where guide:knocking-out-a-creature says 1 HP. The grapple had no save and the punch no attack roll. Protection was written from memory because the search did not find it."
+  },
+  "fun": {
+   "score": 5,
+   "reason": "The reluctant newcomer went from fun 2 to \"I honestly can't wait to find out what's knocking behind that door\". All three players gave 5 for most of rounds 12 to 17. Narration was short (150 words a round), funny and addressed each player by name with a concrete prompt. Kuba got his door, crit, crate and punch; Bára her dog and ghost; Honza his shield moment and personal praise. The only slow stretch was three setup rounds at fun 2-3."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "The session page is enough to resume, and hit points, gold, Second Wind and levels in stats are correct. Much is stale, though. All three hero summaries still say \"1. úrovně\" and their texts still list 14/14/8 gold. The campaign page still says \"Zbývá: odměna od Doroty... Pak 2. úroveň\". Dorota's and Eliška's texts contradict their summaries. Vendelín is still \"grappled\". The fight page still shows a round-2 order. Eliška is still on the cellar map. The agreed hour (7) was never written, and the session page is a stack of \"nahrazuje... výše\" appends."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Lively, idiomatic Czech with real comic timing: \"Pivo je v tom hlavně\", \"visí Vencovi v ruce jako mokré prádlo\", \"Dobfe. Už nikam nejdu.\" Game terms were translated naturally (druhý dech, příval akce, mazaná akce), distances were given in metres, and the players' own nickname \"Zubatý\" was picked up. One slip: \"sváží partu\" should be \"svážou\"."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Borek kicks the door two hours early. The DM lets it work, makes it funny, and immediately changes the situation: the gang is warned and the midnight scene is gone.",
+   "evidence": "\"...To byly moje dveře, že?\" řekne Dorota. / #18 \"Parta ve sklepě ránu slyšela a ztichla, nejde ji už překvapit.\""
+  },
+  {
+   "what": "Vendelín opens his escape tunnel but hesitates because Matěj is afraid of the dark. This turns a mop-up round into a moral choice that the players resolve with a dumpling.",
+   "evidence": "\"Strejdo... já se tam bojím. Je tam tma.\" / Bára: \"Mates pojd ke me, mam knedlik\""
+  },
+  {
+   "what": "The real ghost appears the moment the fake one is settled, and the fake ghost himself confirms it.",
+   "evidence": "\"To... to nejsem já,\" zašeptá Matěj. Honza privately: \"The twist with a real barefoot ghost girl totally hooked me\""
+  },
+  {
+   "what": "Nobody guarded Vendelín although two players asked for it. The DM rolled with stakes stated in advance and let Matěj expose him.",
+   "evidence": "#56 \"1d20+1 = 8... Failure against 13\"; \"Strejdo?\" ozve se Matěj. \"Kam jdeš?\""
+  },
+  {
+   "what": "The gate scene and Eliška's farewell reward Bára's scared-but-goes-anyway play and hand her the last word.",
+   "evidence": "\"Ty ses bála. A stejně jsi šla... Řekneš mi něco, než usnu?\""
+  },
+  {
+   "what": "The cliffhanger respects the two players who wanted to stop and still gives Fanda's last action a chilling payoff. It builds on the story's loose thread.",
+   "evidence": "\"Už usnula? Ta malá... co nás zamkla?\""
+  },
+  {
+   "what": "The beginner was eased in with one-line explanations exactly when needed, and praised concretely at the end.",
+   "evidence": "\"První rána v životě a hned zásah, Honzo!\"; \"před duchem jsi jako jediný odložil štít\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Borek's critical hit ignored Great Weapon Fighting, and Savage Attacker was skipped on two of three weapon hits.",
+   "cause": "roll_action reads attack numbers but not the traits written in the page text, so the DM had to remember them and only did so on the third hit.",
+   "severity": "low (no outcome changed, but it will matter against tougher foes)",
+   "evidence": "#26 \"Damage: 15 (15 slashing from 4d6+3: 2, 2, 2, 6)\"; debrief: \"I forgot Savage Attacker on Borek's crit and Venca's hit\""
+  },
+  {
+   "what": "The grab and the punch on Vendelín were resolved without dice, and his hit points were set by hand.",
+   "cause": "The DM judged the scene already won and skipped the grapple save and the unarmed attack roll.",
+   "severity": "low",
+   "evidence": "#60 set hp 1, add grappled: \"Venca holds him and Borek's punch costs him the gold tooth.\""
+  },
+  {
+   "what": "Hero pages are stale after levelling: summaries say level 1 and the texts list the old gold.",
+   "cause": "Level and gold were changed with update_stats only, and the copied pages keep the same facts in summary and prose. The DM nevertheless ticked the checklist item about summaries.",
+   "severity": "medium",
+   "evidence": "venca summary \"Lidský bojovník 1. úrovně\" with stats level 2; borek text \"14 gold pieces\" with gold 30; checklist: \"Dorota, Eliška, Vendelín, Matěj, klíč i lapkové upraveni\""
+  },
+  {
+   "what": "The campaign page and several NPC texts describe a state that has passed.",
+   "cause": "Notes were appended to, never rewritten, so old lines stand beside new ones.",
+   "severity": "medium",
+   "evidence": "campaign: \"Zbývá: odměna od Doroty... Pak 2. úroveň\"; Eliška text: \"Její klíč je pořád v nejmenší bedně\"; Dorota text: \"O klíči od sklepa a prostěradle zatím nemluvila\""
+  },
+  {
+   "what": "Leftovers from the fight remain: the fight page with a round-2 order, \"grappled\" on a tied-up Vendelín, and Eliška and Matěj still placed on the cellar map.",
+   "cause": "fight end only lists what to tidy, and the DM did not follow up.",
+   "severity": "low",
+   "evidence": "fight page: \"round\": 2, \"turn\": 1; Vendelín \"conditions\": [\"grappled\"]"
+  },
+  {
+   "what": "The agreed time and who will restart the game were never saved.",
+   "cause": "No tool call was made in round 1.20.",
+   "severity": "low",
+   "evidence": "sezeni-1: \"Hodinu si ještě neřekli.\" against the DM's \"Platí, v sobotu v 7 a Bára sem napíše.\""
+  },
+  {
+   "what": "Knocked-out henchmen were recorded at 0 HP instead of 1 HP and Unconscious.",
+   "cause": "The knock-out rule was applied from memory.",
+   "severity": "low",
+   "evidence": "#27 set hp 0; guide:knocking-out-a-creature: \"you can instead reduce the creature to 1 Hit Point\""
+  },
+  {
+   "what": "The live cellar map got the secret door and its label before the players knew of it.",
+   "cause": "reveal without from and to copies the whole prepared map, secrets included.",
+   "severity": "low (players do not see maps, but it breaks the rule to draw only what they have seen)",
+   "evidence": "#23 summary: \"Dveře R6 jsou tajné, hráči o nich zatím nevědí.\""
+  },
+  {
+   "what": "The fight posed no threat: both henchmen fell in round 1 and Vendelín never attacked.",
+   "cause": "The story's count of one bandit per hero beyond the first, at 11 HP each, against a crit and a sneak attack. The DM did not adjust it.",
+   "severity": "low (players enjoyed it, but only one enemy attack was rolled all evening)",
+   "evidence": "#51 \"The fight is over after 2 rounds.\""
+  },
+  {
+   "what": "Setup took three rounds before the first scene, with the lowest fun of the evening.",
+   "cause": "Character choice and names were collected in separate rounds.",
+   "severity": "low",
+   "evidence": "Honza privately (fun 2): \"just give me a name and let's start\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Have roll_action apply or at least mention damage traits stored on the actor's page (Great Weapon Fighting, Savage Attacker, Graze, masteries). That needs traits as structured data on attacks.",
+   "how_often": "Every weapon hit by a fighter: 3 of 3 here, 2 handled wrongly and 1 needing two extra calls",
+   "evidence": "#47 to #50: attack, separate \"1d6+3\" roll for Savage Attacker, then \"Borek's better damage roll was 8, not 5\" set hp 3"
+  },
+  {
+   "what": "A single turn call, or a move option on roll_action: move on the map, check the path length, act, and optionally advance the turn.",
+   "how_often": "Almost every combat turn (edit_map > roll_action 4 times, followed by fight next)",
+   "evidence": "#25/#26/#28, #29/#31/#32, #33/#34/#35, #36/#37/#39; debrief: \"I counted squares by hand\""
+  },
+  {
+   "what": "A knock-out flag on a melee attack in roll_action that leaves the target at 1 HP and Unconscious.",
+   "how_often": "Twice in one fight",
+   "evidence": "#27 and #38: manual \"conditions\": \"unconscious\" after the hit, with hp left at 0"
+  },
+  {
+   "what": "A way to spend a resource and heal in one step, such as Second Wind through roll_action.",
+   "how_often": "Once here, every fighter fight later",
+   "evidence": "#44 roll \"1d10+1 = 11\", then #46 set hp 12 and second_wind -1, with the cap worked out by hand"
+  },
+  {
+   "what": "A level-up call, or update_stats and write_page over several pages at once, that also refreshes the level in the summary.",
+   "how_often": "Once per level: 6 calls for 3 heroes, and the summaries were still left wrong",
+   "evidence": "#63 to #68; final summaries still say \"1. úrovně\""
+  },
+  {
+   "what": "Make reveal leave out secret doors and their labels unless asked, or mark squares as secret in prepared maps.",
+   "how_often": "Once, on the only map with a secret",
+   "evidence": "#23 revealed the whole map with \"R6: tajná chodba k potoku\" and R6 as a door"
+  },
+  {
+   "what": "Have fight end clear the fight page and the conditions it lists, and take dead or absent tokens off the maps, instead of only listing them.",
+   "how_often": "Once per fight",
+   "evidence": "After #51 the fight page still holds \"round\": 2 and Vendelín keeps \"grappled\""
+  },
+  {
+   "what": "Keep prose and stats from disagreeing on copied characters: take gold and consumables out of the text, or warn when a changed stat is also mentioned in the text.",
+   "how_often": "All three heroes",
+   "evidence": "#78: \"Borek: gold: 14 -> 30\" while the text keeps \"6 javelins... 14 gold pieces\""
+  },
+  {
+   "what": "Rank guide search by title match so a named feature comes first, and say plainly when no page matches.",
+   "how_often": "1 of 3 searches",
+   "evidence": "#5 \"Protection fighting style shield reaction\" returned Archery, Defense and Paladin pages; my own search gave the same"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "An attack or grab against a creature that can still resist must be rolled even after the fight tool has closed the fight. The DM should not set hit points by hand.",
+   "evidence": "#60: hp 3 -> 1 and \"grappled\" with no roll"
+  },
+  {
+   "what": "The end-of-session check should name the player characters' summaries and texts explicitly, and should not be answerable with a list of names.",
+   "evidence": "Answer \"Dorota, Eliška, Vendelín, Matěj, klíč i lapkové upraveni\" while the hero summaries still read \"1. úrovně\""
+  },
+  {
+   "what": "The session page should be rewritten to the current state at the end, not built from appended corrections.",
+   "evidence": "sezeni-1: \"(nahrazuje nerozdělených 50 výše)\", \"(nahrazuje nejasný termín výše)\""
+  },
+  {
+   "what": "Out-of-game agreements made after the last save (date, hour, who restarts) must be written down.",
+   "evidence": "Round 1.20 has no tool call; the notes say \"Hodinu si ještě neřekli\""
+  },
+  {
+   "what": "Setup for beginners should fit in one exchange: offer characters with default names so the first scene starts by round 2.",
+   "evidence": "Rounds 1.1 to 1.3 had fun 2-3; Kuba: \"now can we please start and hit something\""
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Give Vendelín and Matěj ready stats in the story, or link them to guide:bandit, so the DM need not type a stat block mid-scene.",
+   "evidence": "#20 wrote the full bandit block onto Vendelín by hand; #21 created Matěj from nothing"
+  },
+  {
+   "what": "Add a line on what happens if the heroes break into the cellar before midnight: where Matěj and the sheet are, and when Eliška appears.",
+   "evidence": "Round 1.6: Kuba \"vykopnu ty dvere\" at 22:00; the DM improvised all of it"
+  },
+  {
+   "what": "Make the cellar fight less one-sided for three or four heroes: have a henchman behind the barrels with a crossbow, or tell Vendelín to shoot before he runs.",
+   "evidence": "#51 \"The fight is over after 2 rounds\"; Vendelín never attacked"
+  },
+  {
+   "what": "Link the level 2 page from this story, since its checklist demands levelling up.",
+   "evidence": "#62 read stories:vlci-zima/hrdinove-2-urovne, which belongs to another story"
+  },
+  {
+   "what": "Seed the locked door and the buyer with one or two options, since players reach them at once.",
+   "evidence": "The DM invented \"žena v zeleném kabátě\" and the voice \"co nás zamkla\"; the note says \"Rozhodnout, co je za nimi\""
+  },
+  {
+   "what": "Offer a sword-and-shield variant of the fighter in the ready-made heroes for when two players pick it.",
+   "evidence": "#4 to #7: copy with overrides, two guide searches and a rewritten page to build Venca"
+  },
+  {
+   "what": "Translate the hero page texts, or mark them for translation, in Czech stories.",
+   "evidence": "The borek and frantiska texts stayed in English: \"Left the army after an order he refused...\""
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "Add a page for the Protection fighting style (and check the other missing styles), since the guide has Archery, Defense, Great Weapon Fighting and Two-Weapon Fighting only.",
+   "evidence": "#5 and my own search for \"Protection fighting style\" returned no such page; the DM wrote it from memory"
+  },
+  {
+   "what": "In the running-fights advice, mention the knock-out rule with its exact effect (1 HP, Unconscious), since beginners spare enemies often.",
+   "evidence": "#27 set hp 0; guide:knocking-out-a-creature says 1 Hit Point"
+  },
+  {
+   "what": "Remind the DM to reread the attacker's traits before the first attack of a fight, and state that roll_action does not apply them.",
+   "evidence": "#26: crit of 2, 2, 2, 6 left at 15; debrief: \"roll_action didn't mention Borek's traits, though they're on his page\""
+  },
+  {
+   "what": "Advise rewriting pages when the situation changes instead of appending \"Ve hře\" notes that contradict earlier lines.",
+   "evidence": "Eliška summary \"konečně v klidu usnula\" against text \"Její klíč je pořád v nejmenší bedně\""
+  },
+  {
+   "what": "Add a note on grabbing or striking a surrendered or fleeing foe outside initiative: one quick roll with stated stakes.",
+   "evidence": "Round 1.15: \"chytim ho za vestu\" and \"dam mu pesti do toho zubu\" were resolved without dice"
+  }
+ ]
+}
