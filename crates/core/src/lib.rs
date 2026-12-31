@@ -11,6 +11,7 @@ pub mod map;
 pub mod mcp;
 pub mod rules;
 pub mod store;
+mod svg;
 pub mod text;
 pub mod tools;
 

@@ -1,7 +1,8 @@
 //! Debug pages for the developer: books, campaigns, maps and the combined log.
 
+use crate::map::Grid;
 use crate::store::{self, GUIDE, Page, STORIES};
-use crate::{Ctx, Db, Error, Result, Row, stmt, tools};
+use crate::{Ctx, Db, Error, Result, Row, stmt, svg, tools};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
@@ -135,8 +136,16 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str) -> Result<Respon
     allowed(ctx, scope).await?;
     let p = store::load(ctx.db, scope, slug).await?.ok_or("no such page")?;
     let mut out = String::new();
+    if p.stats["map"]["kind"] == "world" {
+        out += &svg::world(&p.stats["map"]);
+    } else if let Ok(grid) = Grid::from_json(&p.stats["map"]) {
+        out += &svg::location(&grid);
+    }
     if let Ok(map) = tools::draw(&p) {
-        out += &format!("<pre class=map>{}</pre>", esc(&map));
+        out += &format!(
+            "<details><summary>As the agent sees it</summary><pre class=map>{}</pre></details>",
+            esc(&map)
+        );
     }
     let stats = serde_json::to_string_pretty(&p.stats).unwrap_or_default();
     out += &format!(

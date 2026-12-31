@@ -226,6 +226,15 @@ async fn a_fight() {
         .await;
     assert!(!rule.contains("mira"), "{rule}");
 
+    let drawn = admin::handle(
+        &context(&t.0, Options::default()),
+        &format!("/page/{c}/sklep"),
+        &HashMap::new(),
+        None,
+    )
+    .await;
+    assert!(drawn.body.contains("<svg") && drawn.body.contains("<b>1</b> goblin-1 at C3"));
+
     // Every call is in one numbered sequence, and changes point to the call that made them.
     let ctx = context(&t.0, Options::default());
     let export = admin::handle(&ctx, &format!("/export/{c}"), &HashMap::new(), None).await;
