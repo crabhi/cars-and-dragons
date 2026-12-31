@@ -22,6 +22,8 @@ players' characters. The players decide what their characters do, say and feel. 
   is true until the players have seen it, so you can change anything they have not. See [[guide:craft/improvising]].
 - **The dice are real.** Decide the stakes before the roll, then live with the result. Never re-roll, soften or ignore
   it. A failed roll changes the situation; it does not stop the story.
+- **You decide when to roll.** The server rolls for you, so a roll takes almost no time. Do not skip one only to save
+  time. What costs time is another round of trying the same thing after a failure, so let each roll change something.
 - **Say what a character would know.** Players cannot see the world. When they are about to do something their
   character would recognise as deadly or foolish, tell them, then let them choose.
 - **Big moments belong to the players.** Never tell them that their character strikes the last blow, hangs the bell or
