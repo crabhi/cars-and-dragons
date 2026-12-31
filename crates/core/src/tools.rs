@@ -487,7 +487,23 @@ async fn start_campaign<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>) -> Result<Stri
             .await?;
         let mut out = format!("Started. The campaign's ID is {id}. Pass it to every call from now on.");
         if let Some(s) = story {
-            out += &format!(" It is based on {}.", s.reference());
+            let parts = ctx
+                .db
+                .query(stmt(
+                    "SELECT * FROM pages WHERE scope = ? AND substr(slug, 1, ?) = ? AND deleted = 0 ORDER BY slug",
+                    vec![
+                        STORIES.into(),
+                        (s.slug.chars().count() + 1).into(),
+                        format!("{}/", s.slug).into(),
+                    ],
+                ))
+                .await?;
+            let parts: Vec<Page> = parts.iter().map(Page::from_row).collect();
+            out += &format!(
+                " It is based on {}, whose other pages are:\n{}",
+                s.reference(),
+                listing(&parts)
+            );
         }
         return Ok(out);
     }
@@ -808,6 +824,9 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
     ctx.db.batch(stmts).await?;
     let stats = shown_stats(&from);
     let mut out = format!("Copied {} to {}.", from.reference(), made.join(", "));
+    if !from.body.is_empty() {
+        out += &format!("\n\n{}\n", from.body);
+    }
     if !stats.is_empty() {
         out += &format!("\nStats: {stats}");
     }

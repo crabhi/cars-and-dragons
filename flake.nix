@@ -1,7 +1,8 @@
 {
   description = "Dungeon master MCP server";
 
-  inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+  # The channel server rather than GitHub, because some networks only allow the former.
+  inputs.nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
 
   outputs = { self, nixpkgs }:
     let

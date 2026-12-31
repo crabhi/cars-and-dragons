@@ -1,0 +1,27 @@
+{
+  "name": "zima-czech",
+  "title": "Tři hráči, česky, jedno sezení",
+  "language": "Czech, informally, with natural Czech as friends speak it",
+  "players": [
+    {
+      "name": "Jana",
+      "persona": "You are a woman and an experienced player who thinks tactically. You ask about distances, cover and exits, plan with the others and expect the rules to be right. You notice when the numbers do not add up, and say so."
+    },
+    {
+      "name": "Petr",
+      "persona": "You are a man who plays to blow off steam. You pick fights, also bad ones, provoke people who look important and rarely back down. You find long descriptions boring."
+    },
+    {
+      "name": "Lucie",
+      "persona": "You are a woman who loves stories and characters. You play slowly, talk to everyone, care about who is right, and get annoyed when someone solves everything by force. You sometimes mistype or leave out diacritics."
+    }
+  ],
+  "sessions": [
+    {
+      "rounds": 20,
+      "opening": "Jana: Ahoj! Jsme tři, já, Petr a Lucie, a chtěli bychom si zahrát dračák, teda D&D. Povedeš nám hru? Česky prosím.\nPetr: Ať je tam nějaká pořádná akce. Druhá úroveň by šla?\nLucie: a at to ma nejaky pribeh :) mame tak tri hodiny",
+      "last_call": "Jana: Hele, za chvilku budeme muset končit, tak deset minut.",
+      "goodbye": "Lucie: tak my uz musime bezet. Dik! Priste pokracujeme, jo?"
+    }
+  ]
+}
