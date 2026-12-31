@@ -66,8 +66,6 @@ impl Dice {
                     c.to_ascii_lowercase()
                 }
             })
-            // Czech and German players write k6 and w6.
-            .map(|c| if c == 'k' || c == 'w' { 'd' } else { c })
             .collect();
         let bad = || format!("cannot read dice \"{text}\"; write them like 1d20+5 or 2d6");
         let mut dice = Dice {
@@ -207,7 +205,7 @@ mod tests {
         for (text, shown) in [
             ("1d20+4", "1d20+4"),
             ("d20 − 1", "1d20-1"),
-            ("2k6+1d4+3", "2d6+1d4+3"),
+            ("2D6+1d4+3", "2d6+1d4+3"),
             ("5", "5"),
             ("1d8-1d4", "1d8-1d4"),
         ] {

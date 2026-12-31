@@ -210,6 +210,22 @@ async fn a_fight() {
         .contains("copy_page")
     );
 
+    // Looking up a rule during a campaign lists the campaign's own pages about it, and nobody else's.
+    t.ok(
+        "write_page",
+        json!({"campaign": c, "page": "mira", "text": "Bojí se [[guide:goblin-warrior|goblinů]]."}),
+    )
+    .await;
+    let rule = t
+        .ok("read_page", json!({"campaign": c, "page": "guide:goblin-warrior"}))
+        .await;
+    assert!(rule.contains("Linked from: goblin-1, goblin-2, mira"), "{rule}");
+    let other = t.start().await;
+    let rule = t
+        .ok("read_page", json!({"campaign": other, "page": "guide:goblin-warrior"}))
+        .await;
+    assert!(!rule.contains("mira"), "{rule}");
+
     // Every call is in one numbered sequence, and changes point to the call that made them.
     let ctx = context(&t.0, Options::default());
     let export = admin::handle(&ctx, &format!("/export/{c}"), &HashMap::new(), None).await;

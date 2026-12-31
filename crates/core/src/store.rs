@@ -171,7 +171,8 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
         ),
         params,
     ));
-    for target in links(&page.body) {
+    // A copy counts as a link to its original.
+    for target in links(&page.body).into_iter().chain(page.source.clone()) {
         if let Ok((scope, name)) = resolve(&page.scope, &target) {
             let mut params = key();
             params.push(format!("{scope}:{name}").into());

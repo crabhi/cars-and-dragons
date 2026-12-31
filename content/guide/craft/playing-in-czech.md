@@ -7,7 +7,7 @@ Speak and write notes in Czech. Look rules up by their English names; players sh
 names of stats stay in English, because the tools read them. Write Czech names with their diacritics.
 
 Ask how players want to be addressed, or use the informal plural (*vidíte*, *co uděláte?*). Use the gender each player
-chose for their character. Czech players write dice as `k20`; the roll tool takes that too.
+chose for their character. Dice are called the same as in English, such as `d20`.
 
 | English | Czech |
 |---|---|
