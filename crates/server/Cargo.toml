@@ -17,3 +17,4 @@ rusqlite_migration = "2"
 serde_json = { workspace = true }
 time = { version = "0.3", features = ["formatting"] }
 tokio = { version = "1", features = ["macros", "net", "rt"] }
+ureq = "3"

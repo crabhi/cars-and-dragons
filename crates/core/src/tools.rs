@@ -3,13 +3,18 @@
 use crate::action;
 use crate::dice::{Dice, Edge, die};
 use crate::fight;
+use crate::jev;
 use crate::map::{self, Grid};
-use crate::store::{self, CAMPAIGN, GUIDE, Page, STORIES};
+use crate::place::{self, Table, is_story_map};
+use crate::rules;
+use crate::store::{self, CAMPAIGN, EVENT, GUIDE, Page, SESSION, STORIES};
 use crate::text::{closest, fold, slug};
 use crate::{Ctx, Db, Error, Result, stmt};
 use serde_json::{Map, Value, json};
 
 const CAMPAIGN_ARG: &str = "The campaign's ID from list_campaigns or start_campaign, such as amber-fox-lantern.";
+const NOW_ARG: &str = "How things are now, in one to three sentences: where they are, what they want, what they know. It replaces the last one. No history, which events keep, and no numbers, which stats keep.";
+const SUMMARY_NOTE: &str = "No values from the stats, such as level, hit points or gold, since those change.";
 const PAGE_ARG: &str = "A page ID. Start it with guide: or stories: for those books; campaign notes need no prefix.";
 
 fn text(about: &str) -> Value {
@@ -107,7 +112,7 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "read_page",
-            "Read whole pages: text, stats, and which pages link to them. Read everything you need in one call.",
+            "Read whole pages: how things are now, text, stats, the latest events and which pages link to them. Read everything you need in one call.",
             json!({
                 "pages": pages("Page IDs, starting with guide: or stories: for those books. End one with /* to read a story with all its parts, such as silent-mill/*."),
                 "campaign": campaign_if_any(),
@@ -116,24 +121,41 @@ fn plain_definitions() -> Vec<Definition> {
             true,
         ),
         (
+            "save_event",
+            "Save one thing that happened, once, with links to everyone and everything involved: it then shows on all their pages and in the session's record, so do not repeat it anywhere. In the same call, say how things are now on the pages it changed. Save what will matter later: a promise, a discovery, a death, a deal, a clue found or missed.",
+            json!({
+                "campaign": campaign(),
+                "what": text("What happened, in one to three sentences, in the players' language."),
+                "involved": pages("The campaign pages of everyone and everything it concerns: people, creatures, places, items, plot threads."),
+                "changes": list_of(json!({"type": "object", "properties": {
+                    "page": text("The page's ID."),
+                    "now": text(NOW_ARG),
+                    "summary": text(&format!("A new summary, only if the old one is no longer true. {SUMMARY_NOTE}")),
+                }, "required": ["page", "now"], "additionalProperties": false}), "Pages whose situation this changes, if any."),
+            }),
+            vec!["campaign", "what", "involved"],
+            false,
+        ),
+        (
             "write_page",
-            "Create or change a page in the campaign notes. Keep a page for every character, creature, place, item or plot thread worth remembering, and link them with [[page-id]], [[guide:page-id]] or [[stories:page-id]]. To change a page, pass its ID and only the fields that change. Write in the players' language.",
+            "Create or change a page in the campaign notes. Keep a page for every character, creature, place, item or plot thread worth remembering, and link them with [[page-id]], [[guide:page-id]] or [[stories:page-id]]. A page has four parts: the summary says who or what it is, now says how things are at the moment, the text holds what stays true, and stats hold the numbers. What happened goes into save_event instead. To change a page, pass its ID and only the fields that change. Write in the players' language.",
             json!({
                 "campaign": campaign(),
                 "page": text("The ID of the page to change. Leave it out to create a page; its ID is then made from the title."),
                 "title": text("The page's name. Required for a new page."),
                 "type": text("A short type in English, such as character, npc, monster, place, item, thread or session. Required for a new page."),
-                "summary": text("One or two sentences shown in search results. Required for a new page."),
+                "summary": text(&format!("One or two sentences shown in search results. Required for a new page. {SUMMARY_NOTE}")),
+                "now": text(NOW_ARG),
                 "text": text("The full text, replacing what was there."),
                 "append": text("Text to add at the end of what is there, instead of replacing it."),
-                "stats": object("Structured data, replacing what was there. Creatures use the same names as guide monsters: ac, hp, max_hp, speed, abilities, skills, attacks, conditions."),
+                "stats": object("Structured data, replacing what was there. Creatures use the same names as guide monsters: ac, hp, max_hp, speed, abilities, skills, attacks, conditions, traits."),
             }),
             vec!["campaign"],
             false,
         ),
         (
             "update_stats",
-            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1.",
+            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, both applied for you.",
             json!({
                 "campaign": campaign(),
                 "page": text(PAGE_ARG),
@@ -168,17 +190,18 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "view_map",
-            "Draw a map as text, with everything on it. Works for prepared maps in stories and for live maps in the campaign notes.",
+            "Draw a map as text, with everyone on it. A story map shows how a place was written, for you only; a live map shows the game as the players know it.",
             json!({"map": text(PAGE_ARG), "campaign": campaign_if_any()}),
             vec!["map"],
             true,
         ),
         (
             "edit_map",
-            "Create or change a live map in the campaign notes with a list of changes, applied in order or not at all. Moving things returns only what moved; use view_map for the whole map. Only draw what the players have seen. Changes for a location map: {op: new, width, height}; {op: reveal, source: a prepared map's page, from, to} copies an area (all of it without from and to); {op: room, from, to}; {op: fill, from, to, terrain}; {op: rows, at, rows: [text]}; {op: label, at, text}; {op: place, page, at, size} puts or moves a creature or object, size in squares; {op: remove, page}. Squares are named like C4. Terrain: # wall, . floor, + closed door, / open door, ~ water, comma difficult ground, T tree or pillar, o low obstacle, = bridge or stairs. Changes for a world map: {op: new_world}; {op: add_place, name, text, page}; {op: add_route, from, to, travel}; {op: remove_place, name}; {op: remove_route, from, to}.",
+            "Create or change a map in the campaign notes with a list of changes, applied in order or not at all. A live map is the one you play on: it grows as the players see more, and it need not match the story map. Creatures can only be on live maps, each on one at a time. Moving them returns only what moved; use view_map for the whole map. Changes for a location map: {op: new, width, height}; {op: reveal, source: a story map's page, from, to} copies the room or area that comes into view; {op: room, from, to}; {op: fill, from, to, terrain}; {op: rows, at, rows: [text]}; {op: label, at, text}; {op: place, page, at, size} puts or moves a creature or object, size in squares; {op: remove, page}. Squares are named like C4. Terrain: # wall, . floor, + closed door, / open door, ~ water, comma difficult ground, T tree or pillar, o low obstacle, = bridge or stairs. Changes for a world map: {op: new_world}; {op: add_place, name, text, page}; {op: add_route, from, to, travel}; {op: remove_place, name}; {op: remove_route, from, to}.",
             json!({
                 "campaign": campaign(),
-                "map": text("The live map's page ID. A new page is created if there is none."),
+                "map": text("The map's page ID. A new page is created if there is none."),
+                "use": choice(&["live", "story"], "For a new map: live, the default, or story for one you prepare ahead, to reveal parts of later."),
                 "title": text("Name for a new map."),
                 "summary": text("Summary for a new map."),
                 "changes": {"type": "array", "items": {"type": "object", "properties": {"op": {"type": "string"}}, "required": ["op"]}},
@@ -215,16 +238,18 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "roll_action",
-            "Roll for what a creature does: an attack, check, save or spell. Bonuses, Armor Class, conditions, resistances, distance and cover come from the pages and the live map, and the answer explains them. A hit also rolls its damage and takes it off the target's hit points. Roll several together only if none of them could change another, such as the same save for a group. The results are final.",
+            "Do what a creature does in its turn: move, attack, check, save or cast a spell. One call can take a whole turn, with next_turn to pass the turn on. Bonuses, Armor Class, conditions, resistances, distance and cover come from the pages and the live map, and the answer explains them. A hit also rolls its damage and takes it off the target's hit points. A spell takes its slot, heals, sets its condition and starts concentration where its page says so; the rest is up to you. Roll several together only if none of them could change another, such as the same save for a group. The results are final.",
             json!({
                 "campaign": campaign(),
                 "actions": list_of(json!({"type": "object", "properties": {
                     "reason": text("What is being tried, and what success and failure mean."),
-                    "kind": choice(&["attack", "check", "save", "spell"], "What kind of roll it is."),
+                    "kind": choice(&["attack", "check", "save", "spell", "move"], "What it is. move is for moving without anything else."),
                     "actor": text("The page of whoever attacks, tries, saves or casts."),
+                    "move_to": text("A square such as C4 to move to first, on the live map the actor is on. You are told if it is too far."),
                     "target": {"type": ["string", "array"], "items": {"type": "string"}, "description": "The page of whoever is attacked or affected; a list for a spell that affects several."},
                     "attack": text("Which of the actor's attacks to use; the first by default."),
                     "spell": text("The spell's page, such as guide:fireball."),
+                    "slot": number("The level of the spell slot; the spell's own by default. 0 for a ritual or another free casting."),
                     "skill": text("The skill for a check, in English, such as stealth."),
                     "ability": text("The ability for a save or a plain check, such as dex."),
                     "dc": number("The difficulty of a check or save: 10 easy, 15 medium, 20 hard. For an attack it replaces the Armor Class."),
@@ -235,13 +260,14 @@ fn plain_definitions() -> Vec<Definition> {
                     "extra_damage": text("Extra damage dice such as 1d6, for Sneak Attack and the like."),
                     "apply_damage": {"type": "boolean", "description": "false to only roll the damage, when something may still change it."}
                 }, "required": ["reason", "kind", "actor"], "additionalProperties": false}), "One or more actions."),
+                "next_turn": {"type": "boolean", "description": "true to end the turn in the fight after these actions. The answer then says whose turn comes next."},
             }),
             vec!["campaign", "actions"],
             false,
         ),
         (
             "fight",
-            "Keep the turns of a fight. start rolls initiative for everyone in who, the same creatures together, and says whose turn it is. next goes on to the next turn; resolve one turn at a time. join and leave change who takes part. show repeats the order. end closes the fight, deletes the creatures in who that are dead or gone for good, and lists what is left to tidy up.",
+            "Keep the turns of a fight. start rolls initiative for everyone in who, the same creatures together, and says whose turn it is. next ends the turn and says who follows, with their traits. The rules apply to each turn in order, but one answer to the players can cover several turns, up to the next player who has not said what they do. join and leave change who takes part. show repeats the order. end closes the fight, deletes the creatures in who that are dead or gone for good, and lists what is left to tidy up.",
             json!({
                 "campaign": campaign(),
                 "action": choice(&["start", "next", "join", "leave", "show", "end"], "What to do."),
@@ -424,6 +450,7 @@ async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &st
         "start_campaign" => start_campaign(ctx, args).await,
         "search" => search(ctx, args, campaign).await,
         "read_page" => read_pages(ctx, args, campaign).await,
+        "save_event" => save_event(ctx, args, campaign, seq).await,
         "write_page" => write_page(ctx, args, campaign, seq).await,
         "update_stats" => update_stats(ctx, args, campaign, seq).await,
         "copy_page" => copy_page(ctx, args, campaign, seq).await,
@@ -438,7 +465,8 @@ async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &st
         }
         "roll_action" => {
             let actions: Vec<Value> = args.items("actions")?.into_iter().map(|a| a.0.clone().into()).collect();
-            action::run(ctx, campaign, seq, &actions).await
+            let next = args.0.get("next_turn").is_some_and(|v| *v == true || *v == "true");
+            action::run(ctx, campaign, seq, &actions, next).await
         }
         "fight" => {
             let call = fight::Call {
@@ -667,6 +695,7 @@ async fn opening_pages<D: Db>(
         kind: "campaign".into(),
         summary: args.need("summary")?.into(),
         body,
+        now: String::new(),
         stats,
         source: None,
     };
@@ -821,6 +850,9 @@ async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str) -> Resu
     if let Some(source) = &page.source {
         out += &format!("Copied from: {source}\n");
     }
+    if !page.now.is_empty() {
+        out += &format!("Now: {}\n", page.now);
+    }
     if !page.body.is_empty() {
         out += &format!("\n{}\n", page.body);
     }
@@ -829,37 +861,33 @@ async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str) -> Resu
         out += &format!("\nStats: {stats}\n");
     }
     if !page.stats["map"].is_null() {
-        out += "\nThis page has a map; use view_map to see it.\n";
+        out += &format!(
+            "\nThis page has a {} map; use view_map to see it.\n",
+            if is_story_map(page) { "story" } else { "live" }
+        );
+    }
+    if !store::is_shared(&page.scope) && page.kind != EVENT {
+        // A session's record is whole; elsewhere the latest are enough.
+        let limit = if page.kind == SESSION { 100 } else { 10 };
+        let (events, total) = store::events(ctx.db, page, limit).await?;
+        if !events.is_empty() {
+            out += "\nWhat happened, oldest first:\n";
+            if total > events.len() as i64 {
+                out += &format!(
+                    "({} earlier ones not shown; search the campaign with type: event)\n",
+                    total - events.len() as i64
+                );
+            }
+            for e in &events {
+                out += &format!("- Session {}: {}\n", e.stats["session"], e.summary);
+            }
+        }
     }
     let back = store::backlinks(ctx.db, campaign, page).await?;
     if !back.is_empty() {
         out += &format!("\nLinked from: {}\n", back.join(", "));
     }
     Ok(out)
-}
-
-/// Put or move something on a map, with a note if the square is odd.
-fn put(grid: &mut Grid, name: &str, at: &str, size: Option<i64>, notes: &mut Vec<String>) -> Result<()> {
-    let at = grid.check(at)?;
-    let old = grid.find(name).map(|o| (o.at, o.size));
-    let size = size.map(|s| s.clamp(1, 6) as i32).or(old.map(|o| o.1)).unwrap_or(1);
-    if matches!(grid.get(at), '#' | 'T') {
-        notes.push(format!("Note: {} is inside a wall or pillar.", map::name(at)));
-    }
-    let taken = grid
-        .objects
-        .iter()
-        .find(|o| o.page != name && grid.occupied(o).contains(&at));
-    if let Some(o) = taken {
-        notes.push(format!("Note: {} was already at {}.", o.page, map::name(at)));
-    }
-    grid.place(name, at, size);
-    let mark = grid.find(name).map_or('*', map::Object::mark);
-    notes.push(match old {
-        Some((from, _)) => format!("{name} ({mark}): {} -> {}", map::name(from), map::name(at)),
-        None => format!("{name} ({mark}) at {}", map::name(at)),
-    });
-    Ok(())
 }
 
 /// Pages in the shared books cannot change during play.
@@ -873,6 +901,78 @@ async fn own_page<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, name: &str) -> Result
         .into());
     }
     Ok(page)
+}
+
+async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
+    let what = args.need("what")?.trim();
+    let session = store::session(ctx.db, campaign).await?;
+    let mut table = Table::new(campaign);
+    let mut involved: Vec<String> = vec![];
+    let mut add = |slug: &str| {
+        if !involved.iter().any(|s| s == slug) {
+            involved.push(slug.to_string());
+        }
+    };
+    let changes = args.0.get("changes").and_then(Value::as_array);
+    for c in changes.into_iter().flatten() {
+        let page = own_page(ctx, campaign, c["page"].as_str().unwrap_or("")).await?;
+        let page = table.find(ctx, &page.slug).await?;
+        let after = table.edit(&page);
+        let given = |key: &str| c[key].as_str().map(str::trim).filter(|s| !s.is_empty());
+        after.now = given("now")
+            .ok_or_else(|| Error(format!("the change to {} needs \"now\"", page.slug)))?
+            .to_string();
+        if let Some(summary) = given("summary") {
+            after.summary = summary.to_string();
+        }
+        add(&page.slug);
+    }
+    for name in args.strings("involved") {
+        add(&store::find(ctx.db, campaign, &name).await?.reference());
+    }
+    if involved.is_empty() {
+        return Err("\"involved\" must name at least one page".into());
+    }
+    let rows = ctx
+        .db
+        .query(stmt(
+            "SELECT count(*) AS n FROM pages WHERE scope = ? AND substr(slug, 1, 6) = 'event-'",
+            vec![campaign.into()],
+        ))
+        .await?;
+    let mut n = rows.first().and_then(|r| r["n"].as_i64()).unwrap_or(0) + 1;
+    while store::load(ctx.db, campaign, &format!("event-{n}")).await?.is_some() {
+        n += 1;
+    }
+    let links: Vec<String> = involved.iter().map(|s| format!("[[{s}]]")).collect();
+    let event = Page {
+        scope: campaign.into(),
+        slug: format!("event-{n}"),
+        title: format!("Event {n}"),
+        kind: EVENT.into(),
+        summary: what.into(),
+        body: format!("Involved: {}.", links.join(", ")),
+        now: String::new(),
+        stats: json!({"session": session}),
+        source: None,
+    };
+    let mut stmts = store::save(&event, None, seq, "event", "play", &ctx.now);
+    stmts.extend(table.save(seq, "change", &ctx.now));
+    ctx.db.batch(stmts).await?;
+    let mut out = format!(
+        "Saved {} of session {session}. It shows on {}.",
+        event.slug,
+        involved.join(", ")
+    );
+    let changed = table.changed();
+    if !changed.is_empty() {
+        let names: Vec<&str> = changed.iter().map(|p| p.slug.as_str()).collect();
+        out += &format!(" Now is up to date on {}.", names.join(", "));
+        for warning in jev::check(ctx, &changed, seq).await? {
+            out += &format!("\n{warning}");
+        }
+    }
+    Ok(out)
 }
 
 async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
@@ -911,24 +1011,39 @@ async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
     if let Some(more) = args.opt("append") {
         body = format!("{body}\n\n{}", more.trim()).trim().to_string();
     }
-    let stats = match args.map("stats")? {
+    let mut stats = match args.map("stats")? {
         Some(mut new) => {
-            // A map on the page is edited with edit_map and must not get lost here.
-            if let Some(map) = before.as_ref().and_then(|p| p.stats.get("map")) {
-                new.entry("map").or_insert_with(|| map.clone());
+            // Maps and places on them have their own tools and must not get lost or changed here.
+            for key in ["map", "position"] {
+                match before.as_ref().and_then(|p| p.stats.get(key)) {
+                    Some(old) => new.insert(key.into(), old.clone()),
+                    None => new.remove(key),
+                };
             }
             new.into()
         }
         None => before.as_ref().map_or(json!({}), |p| p.stats.clone()),
     };
+    let kind = slug(&field("type", old(|p| &p.kind))?);
+    if kind == EVENT && before.is_none() {
+        return Err("use save_event for what happened".into());
+    }
+    if kind == SESSION && stats[SESSION].is_null() {
+        // The session's events are found by this number.
+        stats[SESSION] = store::session(ctx.db, campaign).await?.into();
+    }
     let page = Page {
         title: field("title", old(|p| &p.title))?,
-        kind: slug(&field("type", old(|p| &p.kind))?),
+        kind,
         summary: field("summary", old(|p| &p.summary))?,
         source: before.as_ref().and_then(|p| p.source.clone()),
         scope,
         slug: name,
         body,
+        now: match args.0.get("now").and_then(Value::as_str) {
+            Some(t) => t.trim().to_string(),
+            None => old(|p| &p.now).unwrap_or_default(),
+        },
         stats,
     };
     let action = if before.is_some() { "change" } else { "create" };
@@ -946,6 +1061,12 @@ async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
             " These links lead to pages that do not exist yet: {}.",
             missing.join(", ")
         );
+    }
+    let said = |p: &Page| (p.summary.clone(), p.now.clone(), p.body.clone());
+    if before.as_ref().is_none_or(|b| said(b) != said(&page)) {
+        for warning in jev::check(ctx, &[&page], seq).await? {
+            out += &format!("\n{warning}");
+        }
     }
     Ok(out)
 }
@@ -968,7 +1089,7 @@ async fn slugs<D: Db>(ctx: &Ctx<'_, D>, scope: &str) -> Result<Vec<String>> {
 async fn missing_links<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, page: &Page) -> Result<Vec<String>> {
     let mut missing = vec![];
     let mut known: Option<Vec<String>> = None;
-    for link in crate::text::links(&page.body) {
+    for link in crate::text::links(&format!("{} {}", page.now, page.body)) {
         let found = match store::resolve(campaign, &link) {
             Ok((scope, name)) => store::load(ctx.db, &scope, &name).await?.is_some(),
             Err(_) => false,
@@ -988,8 +1109,18 @@ async fn missing_links<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, page: &Page) -> 
     Ok(missing)
 }
 
+/// Maps and places on them have their own tools, which keep them right.
+fn not_maps(path: &str) -> Result<()> {
+    match path.split('.').next() {
+        Some("map") => Err("change maps with edit_map".into()),
+        Some("position") => Err("move creatures with roll_action or edit_map".into()),
+        _ => Ok(()),
+    }
+}
+
 /// The place a dotted name such as `skills.stealth` points to.
 fn slot<'a>(stats: &'a mut Value, path: &str) -> Result<(&'a mut Map<String, Value>, String)> {
+    not_maps(path)?;
     let mut parts: Vec<&str> = path.split('.').collect();
     let last = parts.pop().unwrap_or("").to_string();
     let mut here = stats;
@@ -1016,9 +1147,6 @@ fn many(value: Value) -> Vec<Value> {
 fn set_stats(stats: &mut Value, set: Map<String, Value>) -> Result<Vec<String>> {
     let mut done = vec![];
     for (path, value) in set {
-        if path == "map" || path.starts_with("map.") {
-            return Err("change maps with edit_map".into());
-        }
         let (map, key) = slot(stats, &path)?;
         let old = if value.is_null() {
             map.remove(&key)
@@ -1098,13 +1226,23 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
                 return Err(format!("\"at\" needs {count} squares, one for each copy").into());
             }
             let page = own_page(ctx, campaign, m).await?;
-            let grid = Grid::from_json(&page.stats["map"])?;
+            playable(&page)?;
+            let grid = place::grid(ctx, &page).await?;
             Some((page, grid))
         }
         None if !squares.is_empty() => return Err("\"at\" needs \"map\", the live map's page".into()),
         None => None,
     };
     let mut stats = from.stats.clone();
+    if let Some(s) = stats.as_object_mut() {
+        s.remove("position");
+        // The guide's text stays there, so what is special about a monster comes along as traits.
+        let traits = rules::traits_in_text(&from.body);
+        if from.scope == GUIDE && !traits.is_empty() && !s.contains_key("traits") {
+            s.insert("traits".into(), traits.into());
+        }
+    }
+    let mut table = Table::new(campaign);
     let changed = set_stats(&mut stats, args.map("set")?.unwrap_or_default())?;
     let title = args.opt("title").unwrap_or(&from.title);
     let mut notes = vec![];
@@ -1124,7 +1262,7 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
         if store::load(ctx.db, campaign, &name).await?.is_some() {
             continue;
         }
-        let page = Page {
+        let mut page = Page {
             scope: campaign.into(),
             slug: name.clone(),
             title,
@@ -1138,8 +1276,9 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
             stats: stats.clone(),
             ..from.clone()
         };
-        if let Some((_, grid)) = &mut live {
-            put(grid, &name, &squares[made.len()], None, &mut notes)?;
+        if let Some((map, grid)) = &mut live {
+            table.put(grid, &map.slug, &page, &squares[made.len()], None, &mut notes)?;
+            page = table.edit(&page).clone();
         }
         stmts.extend(store::save(&page, None, seq, "copy", "play", &ctx.now));
         made.push(name);
@@ -1148,10 +1287,7 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
     if !changed.is_empty() {
         out += &format!(" {}.", changed.join("; "));
     }
-    if let Some((before, grid)) = live {
-        let mut page = before.clone();
-        page.stats["map"] = grid.to_json();
-        stmts.extend(store::save(&page, Some(&before), seq, "map", "play", &ctx.now));
+    if let Some((page, _)) = live {
         out += &format!(" On {}: {}.", page.slug, squares.join(", "));
     }
     ctx.db.batch(stmts).await?;
@@ -1161,31 +1297,57 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
 
 async fn delete_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     let page = own_page(ctx, campaign, args.need("page")?).await?;
-    ctx.db.batch(store::delete(&page, seq, &ctx.now)).await?;
+    let mut table = Table::new(campaign);
+    if !page.stats["map"].is_null() {
+        for o in table.on(ctx, &page.slug).await? {
+            let there = table.find(ctx, &o.page).await?;
+            table.take(&there);
+        }
+    }
+    let mut stmts = table.save(seq, "map", &ctx.now);
+    stmts.extend(store::delete(&page, seq, &ctx.now));
+    ctx.db.batch(stmts).await?;
     Ok(format!("Deleted {}.", page.slug))
 }
 
 async fn view_map<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) -> Result<String> {
     let page = store::find(ctx.db, campaign, args.need("map")?).await?;
-    draw(&page)
+    draw(ctx, &page).await
 }
 
-pub fn draw(page: &Page) -> Result<String> {
+/// The map as text, saying first which kind it is.
+pub async fn draw<D: Db>(ctx: &Ctx<'_, D>, page: &Page) -> Result<String> {
     let map = &page.stats["map"];
-    if map["kind"] == "world" {
-        Ok(map::draw_world(map))
+    let kind = if is_story_map(page) {
+        "Story map, for reference only: nobody can be placed here."
     } else {
-        Ok(Grid::from_json(map)?.draw())
+        "Live map."
+    };
+    let drawn = if map["kind"] == "world" {
+        map::draw_world(map)
+    } else {
+        place::grid(ctx, page).await?.draw()
+    };
+    Ok(format!("{kind}\n{drawn}"))
+}
+
+/// Refuse to put anyone on a story map.
+fn playable(page: &Page) -> Result<()> {
+    if is_story_map(page) {
+        return Err(format!(
+            "{} is a story map, which only shows how the place was written. Make a live map with another ID and reveal what the players see",
+            page.reference()
+        )
+        .into());
     }
+    Ok(())
 }
 
 async fn edit_map<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     let id = args.need("map")?;
     let (scope, name) = store::resolve(campaign, id)?;
     if store::is_shared(&scope) {
-        return Err(
-            "prepared maps do not change; use another ID for the live map and reveal parts of this one in it".into(),
-        );
+        return Err("maps in the shared books do not change; use another ID for the live map and reveal parts of this one in it".into());
     }
     let before = store::load(ctx.db, &scope, &name).await?;
     let mut page = before.clone().unwrap_or_else(|| {
@@ -1195,14 +1357,28 @@ async fn edit_map<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq:
             slug: name.clone(),
             summary: args
                 .opt("summary")
-                .map_or_else(|| format!("Live map: {title}."), str::to_string),
+                .map_or_else(|| format!("Map: {title}."), str::to_string),
             title,
             kind: "map".into(),
             body: String::new(),
+            now: String::new(),
             stats: json!({}),
             source: None,
         }
     });
+    let story = if page.stats["map"].is_null() {
+        args.opt("use") == Some("story")
+    } else {
+        let story = is_story_map(&page);
+        if args.opt("use").is_some_and(|u| (u == "story") != story) {
+            return Err(format!(
+                "{name} is a {} map already; use another ID",
+                if story { "story" } else { "live" }
+            )
+            .into());
+        }
+        story
+    };
     let changes = args
         .0
         .get("changes")
@@ -1211,102 +1387,165 @@ async fn edit_map<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq:
     if changes.is_empty() {
         return Err("\"changes\" is empty".into());
     }
-    let mut map = page.stats["map"].clone();
-    let mut notes = vec![];
+    let mut edit = MapEdit {
+        name: &name,
+        story,
+        map: page.stats["map"].clone(),
+        table: Table::new(campaign),
+        notes: vec![],
+    };
     for (i, change) in changes.iter().enumerate() {
-        apply(ctx, campaign, &mut map, change, &mut notes)
+        edit.apply(ctx, change)
             .await
             .map_err(|e| Error(format!("change {} failed, so nothing was saved: {}", i + 1, e.0)))?;
     }
+    let MapEdit {
+        map, table, mut notes, ..
+    } = edit;
     page.stats["map"] = map;
-    ctx.db
-        .batch(store::save(&page, before.as_ref(), seq, "map", "play", &ctx.now))
-        .await?;
+    let mut stmts = table.save(seq, "map", &ctx.now);
+    if before.as_ref().is_none_or(|b| *b != page) {
+        stmts.extend(store::save(&page, before.as_ref(), seq, "map", "play", &ctx.now));
+    }
+    ctx.db.batch(stmts).await?;
     let only_moves = |c: &Value| matches!(c["op"].as_str(), Some("place" | "move" | "remove"));
     if !changes.iter().all(only_moves) {
-        notes = vec![draw(&page)?];
+        notes = vec![draw(ctx, &page).await?];
     }
     Ok(format!("Saved {}.\n{}", page.slug, notes.join("\n")))
 }
 
-async fn apply<D: Db>(
-    ctx: &Ctx<'_, D>,
-    campaign: &str,
-    map: &mut Value,
-    change: &Value,
-    notes: &mut Vec<String>,
-) -> Result<()> {
-    let op = change["op"].as_str().unwrap_or("");
-    match op {
-        "new" => {
-            let size = |k: &str| {
-                change[k]
-                    .as_i64()
-                    .ok_or_else(|| Error(format!("\"new\" needs \"{k}\" in squares")))
-            };
-            *map = Grid::new(size("width")?, size("height")?)?.to_json();
-            return Ok(());
+struct MapEdit<'a> {
+    name: &'a str,
+    story: bool,
+    map: Value,
+    table: Table<'a>,
+    notes: Vec<String>,
+}
+
+impl MapEdit<'_> {
+    async fn apply<D: Db>(&mut self, ctx: &Ctx<'_, D>, change: &Value) -> Result<()> {
+        /// Up to this many squares, a story map is one room that can come into view at once.
+        const ONE_ROOM: i32 = 150;
+        let op = change["op"].as_str().unwrap_or("");
+        let kind = if self.story { "story" } else { "live" };
+        match op {
+            "new" => {
+                let size = |k: &str| {
+                    change[k]
+                        .as_i64()
+                        .ok_or_else(|| Error(format!("\"new\" needs \"{k}\" in squares")))
+                };
+                let grid = Grid::new(size("width")?, size("height")?)?;
+                for o in self.table.on(ctx, self.name).await? {
+                    let there = self.table.find(ctx, &o.page).await?;
+                    self.table.take(&there);
+                }
+                self.map = grid.to_json();
+                self.map["use"] = kind.into();
+                return Ok(());
+            }
+            "new_world" => {
+                self.map = json!({"kind": "world", "use": kind, "places": [], "routes": []});
+                return Ok(());
+            }
+            _ => {}
         }
-        "new_world" => {
-            *map = json!({"kind": "world", "places": [], "routes": []});
-            return Ok(());
+        if self.map["kind"] == "world" || (self.map.is_null() && op.starts_with("add_")) {
+            if self.map.is_null() {
+                self.map = json!({"kind": "world", "use": kind, "places": [], "routes": []});
+            }
+            let world = self.map.as_object_mut().ok_or("the world map is damaged")?;
+            return map::apply_world(world, op, change);
         }
-        _ => {}
-    }
-    if map["kind"] == "world" || (map.is_null() && op.starts_with("add_")) {
-        if map.is_null() {
-            *map = json!({"kind": "world", "places": [], "routes": []});
+        let prepared = if op == "reveal" {
+            let source = change["source"]
+                .as_str()
+                .ok_or("\"reveal\" needs \"source\", the story map's page")?;
+            let source = store::find(ctx.db, self.table.campaign, source).await?;
+            Some(Grid::from_json(&source.stats["map"])?)
+        } else {
+            None
+        };
+        let mut grid = match (&prepared, self.map.is_null()) {
+            (Some(p), true) => Grid::new(p.width.into(), p.height.into())?,
+            (None, true) => {
+                return Err(
+                    "this map is empty; start with {op: new, width, height} or {op: reveal, source, from, to}".into(),
+                );
+            }
+            _ => Grid::from_json(&self.map)?,
+        };
+        if !self.story {
+            grid.objects = self.table.on(ctx, self.name).await?;
         }
-        let world = map.as_object_mut().ok_or("the world map is damaged")?;
-        return map::apply_world(world, op, change);
-    }
-    let prepared = if op == "reveal" {
-        let source = change["source"]
-            .as_str()
-            .ok_or("\"reveal\" needs \"source\", the prepared map's page")?;
-        Some(Grid::from_json(
-            &store::find(ctx.db, campaign, source).await?.stats["map"],
-        )?)
-    } else {
-        None
-    };
-    let mut grid = match (&prepared, map.is_null()) {
-        (Some(p), true) => Grid::new(p.width.into(), p.height.into())?,
-        (None, true) => {
-            return Err("this map is empty; start with {op: new, width, height} or {op: reveal, source}".into());
-        }
-        _ => Grid::from_json(map)?,
-    };
-    match op {
-        "reveal" => {
-            if let Some(p) = &prepared {
-                grid.reveal(p, change)?;
+        match op {
+            "reveal" => {
+                if let Some(p) = &prepared {
+                    let (a, b) = p.area(change).map_err(|e| {
+                        Error(format!(
+                            "{}. Pass \"from\" and \"to\", the corners of the room or area that comes into view",
+                            e.0
+                        ))
+                    })?;
+                    let all = (b.0 - a.0 + 1) * (b.1 - a.1 + 1) == p.width * p.height;
+                    if all && p.width * p.height > ONE_ROOM && !self.story {
+                        return Err(
+                            "that is the whole story map; reveal only the room or area that comes into view".into(),
+                        );
+                    }
+                    grid.reveal(p, change)?;
+                }
+            }
+            "place" | "move" => {
+                if self.story {
+                    return Err(format!(
+                        "{} is a story map, where nobody can be placed; use a live map",
+                        self.name
+                    )
+                    .into());
+                }
+                let page = self.table.find(ctx, change["page"].as_str().unwrap_or("")).await?;
+                let at = change["at"].as_str().or(change["to"].as_str()).unwrap_or("");
+                self.table.put(
+                    &mut grid,
+                    self.name,
+                    &page,
+                    at,
+                    change["size"].as_i64(),
+                    &mut self.notes,
+                )?;
+            }
+            "remove" => {
+                let (scope, name) = store::resolve(self.table.campaign, change["page"].as_str().unwrap_or(""))?;
+                let name = store::reference(&scope, &name);
+                if grid.find(&name).is_none() {
+                    return Err(format!("{name} is not on this map").into());
+                }
+                grid.objects.retain(|o| o.page != name);
+                if !self.story {
+                    let page = self.table.find(ctx, &name).await?;
+                    self.table.take(&page);
+                }
+                self.notes.push(format!("{name} removed"));
+            }
+            "fill" | "room" | "rows" | "label" => grid.apply(op, change)?,
+            _ => {
+                return Err(format!(
+                    "unknown op \"{op}\"; a location map takes new, reveal, room, fill, rows, label, place and remove"
+                )
+                .into());
             }
         }
-        "place" | "move" => {
-            let page = store::find(ctx.db, campaign, change["page"].as_str().unwrap_or("")).await?;
-            let at = change["at"].as_str().or(change["to"].as_str()).unwrap_or("");
-            put(&mut grid, &page.reference(), at, change["size"].as_i64(), notes)?;
-        }
-        "remove" => {
-            let (scope, name) = store::resolve(campaign, change["page"].as_str().unwrap_or(""))?;
-            let name = store::reference(&scope, &name);
-            if grid.find(&name).is_none() {
-                return Err(format!("{name} is not on this map").into());
-            }
-            grid.objects.retain(|o| o.page != name);
-            notes.push(format!("{name} removed"));
-        }
-        "fill" | "room" | "rows" | "label" => grid.apply(op, change)?,
-        _ => {
-            return Err(format!(
-                "unknown op \"{op}\"; a location map takes new, reveal, room, fill, rows, label, place and remove"
-            )
-            .into());
-        }
+        self.map = if self.story {
+            let mut map = grid.to_json();
+            map["use"] = "story".into();
+            map
+        } else {
+            place::live(&grid)
+        };
+        Ok(())
     }
-    *map = grid.to_json();
-    Ok(())
 }
 
 fn locate(grid: &Grid, campaign: &str, text: &str) -> Result<map::Point> {
@@ -1351,7 +1590,7 @@ pub fn gap(grid: &Grid, a: map::Point, b: map::Point) -> (i32, map::Point, map::
 
 async fn measure<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) -> Result<String> {
     let page = store::find(ctx.db, campaign, args.need("map")?).await?;
-    let grid = Grid::from_json(&page.stats["map"])?;
+    let grid = place::grid(ctx, &page).await?;
     let a = locate(&grid, campaign, args.need("from")?)?;
     let b = locate(&grid, campaign, args.need("to")?)?;
     let (feet, near_a, near_b) = gap(&grid, a, b);

@@ -10,3 +10,7 @@ publish = false
 
 [workspace.dependencies]
 serde_json = "1"
+
+# The tests load the whole guide each time, which is slow without this.
+[profile.dev]
+opt-level = 1

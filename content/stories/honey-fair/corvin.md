@@ -47,4 +47,7 @@ attacks:
   - {dice: 1d8+1, type: piercing}
   range: [80, 320]
 kind: Medium or Small Humanoid, Neutral
+traits:
+- name: Coward
+  note: "Offers to share the money, then runs for his cart."
 ```

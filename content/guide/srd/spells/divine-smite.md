@@ -23,4 +23,5 @@ component: V
 duration: Instantaneous
 damage:
 - {dice: 2d8, type: radiant}
+higher: 1d8
 ```

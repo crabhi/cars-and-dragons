@@ -1,7 +1,7 @@
 //! Plays through the tools as an agent would, over the real guide.
 
 use dm_core::{admin, mcp, store};
-use dm_server::{Sqlite, context, prepare, read_content};
+use dm_server::{Jev, Sqlite, context, prepare, read_content};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
@@ -9,7 +9,11 @@ struct Table(Sqlite);
 
 impl Table {
     async fn new() -> Table {
-        let db = Sqlite::open(":memory:").unwrap();
+        Table::with(None).await
+    }
+
+    async fn with(jev: Option<Jev>) -> Table {
+        let db = Sqlite::open(":memory:").unwrap().with_jev(jev);
         let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
         prepare(&db, &read_content(&dir).unwrap()).await.unwrap();
         Table(db)
@@ -555,4 +559,290 @@ async fn changes_need_a_reason_and_reading_does_not() {
             .unwrap_err()
             .contains("\"reason\" is missing")
     );
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn an_event_is_written_once_and_shows_everywhere() {
+    let t = Table::new().await;
+    let c = t.start().await;
+    for title in ["Mira", "Baker", "Oven"] {
+        let page = json!({"campaign": c, "title": title, "type": "npc", "summary": format!("{title} of the village.")});
+        t.ok("write_page", page).await;
+    }
+    let read = |page: &str| json!({"campaign": c, "pages": [page]});
+    let saved = t
+        .ok(
+            "save_event",
+            json!({"campaign": c, "what": "Mira slíbila pekaři novou pec.", "involved": ["oven", "mira"],
+            "changes": [{"page": "baker", "now": "Čeká na pec."}]}),
+        )
+        .await;
+    assert!(saved.contains("baker, oven, mira"), "{saved}");
+    for page in ["mira", "baker", "oven", "campaign"] {
+        let shown = t.ok("read_page", read(page)).await;
+        assert!(shown.contains("- Session 1: Mira slíbila"), "{shown}");
+        assert!(!shown.contains("Linked from"), "{shown}");
+    }
+    assert!(t.ok("read_page", read("baker")).await.contains("Now: Čeká na pec."));
+    let again = json!({"campaign": c, "what": "Pec stojí.", "involved": ["oven"], "changes": [{"page": "baker", "now": "Peče."}]});
+    t.ok("save_event", again).await;
+    let baker = t.ok("read_page", read("baker")).await;
+    assert!(baker.contains("Now: Peče.") && !baker.contains("Čeká"), "{baker}");
+    // The session's page collects its events, and later ones belong to the next session.
+    let session = json!({"campaign": c, "title": "Session 1", "type": "session", "summary": "O peci."});
+    t.ok("write_page", session).await;
+    let after = json!({"campaign": c, "what": "Pec praskla.", "involved": ["oven"]});
+    assert!(t.ok("save_event", after).await.contains("session 2"));
+    let record = t.ok("read_page", read("session-1")).await;
+    assert!(record.contains("Pec stojí") && !record.contains("praskla"), "{record}");
+    // Events can be found, but do not crowd a plain list. What is wrong saves nothing.
+    let find = |query: &str| json!({"campaign": c, "book": "campaign", "query": query});
+    assert!(t.ok("search", find("prasklá")).await.contains("event-3"));
+    assert!(t.ok("search", find("peče")).await.contains("baker |"));
+    assert!(!t.ok("search", find("")).await.contains("event-"));
+    let wrong =
+        json!({"campaign": c, "what": "x", "involved": ["nobody"], "changes": [{"page": "baker", "now": "Pryč."}]});
+    assert!(t.call("save_event", wrong).await.is_err());
+    assert!(!t.ok("read_page", read("baker")).await.contains("Pryč"));
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn story_maps_are_for_reference_and_live_maps_hold_everyone() {
+    let t = Table::new().await;
+    let started = t
+        .ok(
+            "start_campaign",
+            json!({"title": "Hill", "summary": "Heroes.", "story": "stories:glass-barrow"}),
+        )
+        .await;
+    let c = started.split("ID is ").nth(1).unwrap().split('.').next().unwrap();
+    let found = t
+        .ok(
+            "search",
+            json!({"campaign": c, "book": "campaign", "query": "halls", "limit": 50}),
+        )
+        .await;
+    let story = "glass-barrow/barrow-halls";
+    assert!(found.contains(story), "{found}");
+    let seen = t.ok("view_map", json!({"campaign": c, "map": story})).await;
+    assert!(seen.starts_with("Story map"), "{seen}");
+    t.ok("copy_page", json!({"campaign": c, "from": "stories:heroes/tilly"}))
+        .await;
+    let edit = |map: &str, changes: Value| json!({"campaign": c, "map": map, "changes": changes});
+    let place = json!([{"op": "place", "page": "tilly", "at": "B2"}]);
+    assert!(
+        t.call("edit_map", edit(story, place.clone()))
+            .await
+            .unwrap_err()
+            .contains("story map")
+    );
+    let on = json!({"campaign": c, "from": "guide:rat", "map": story, "at": ["B2"]});
+    assert!(t.call("copy_page", on).await.unwrap_err().contains("story map"));
+    let whole = json!([{"op": "reveal", "source": story}]);
+    assert!(
+        t.call("edit_map", edit("halls", whole))
+            .await
+            .unwrap_err()
+            .contains("comes into view")
+    );
+    let part = json!([{"op": "reveal", "source": story, "from": "A1", "to": "F6"}, {"op": "place", "page": "tilly", "at": "B2"}]);
+    let live = t.ok("edit_map", edit("halls", part)).await;
+    assert!(live.contains("Live map") && live.contains("1 = tilly at B2"), "{live}");
+    // Going to another map takes them off the first.
+    let tent = json!([{"op": "new", "width": 5, "height": 5}, {"op": "place", "page": "tilly", "at": "C3"}]);
+    t.ok("edit_map", edit("tent", tent)).await;
+    assert!(
+        !t.ok("view_map", json!({"campaign": c, "map": "halls"}))
+            .await
+            .contains("tilly")
+    );
+    let set = json!({"campaign": c, "page": "tilly", "set": {"position.at": "A1"}});
+    assert!(t.call("update_stats", set).await.unwrap_err().contains("edit_map"));
+    t.ok(
+        "write_page",
+        json!({"campaign": c, "page": "tilly", "stats": {"hp": 3}}),
+    )
+    .await;
+    assert!(
+        t.ok("view_map", json!({"campaign": c, "map": "tent"}))
+            .await
+            .contains("tilly at C3")
+    );
+    t.ok("delete_page", json!({"campaign": c, "page": "tent"})).await;
+    assert!(
+        !t.ok("read_page", json!({"campaign": c, "pages": ["tilly"]}))
+            .await
+            .contains("position")
+    );
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_whole_turn_in_one_call() {
+    let t = Table::new().await;
+    let c = t.start().await;
+    for hero in ["brannoc", "tilly", "ilse"] {
+        t.ok(
+            "copy_page",
+            json!({"campaign": c, "from": format!("stories:heroes/{hero}")}),
+        )
+        .await;
+    }
+    let field = json!([{"op": "new", "width": 20, "height": 8}, {"op": "fill", "from": "A1", "to": "T8", "terrain": "."},
+        {"op": "place", "page": "brannoc", "at": "A1"}, {"op": "place", "page": "tilly", "at": "A8"}]);
+    t.ok("edit_map", json!({"campaign": c, "map": "field", "changes": field}))
+        .await;
+    let wolf = t
+        .ok(
+            "copy_page",
+            json!({"campaign": c, "from": "guide:wolf", "set": {"hp": 1000, "ac": 30}, "map": "field", "at": ["F1"]}),
+        )
+        .await;
+    assert!(wolf.contains("wolf (3) at F1"), "{wolf}");
+    let act = |actions: Value, next: bool| json!({"campaign": c, "actions": actions, "next_turn": next});
+    let strike = json!([{"kind": "attack", "actor": "brannoc", "target": "wolf", "move_to": "E1", "reason": "x"}]);
+    assert!(
+        t.call("roll_action", act(strike.clone(), true))
+            .await
+            .unwrap_err()
+            .contains("no fight")
+    );
+    t.ok(
+        "fight",
+        json!({"campaign": c, "action": "start", "who": ["brannoc", "wolf"]}),
+    )
+    .await;
+    let done = t.ok("roll_action", act(strike, true)).await;
+    assert!(
+        done.contains("brannoc (1): A1 -> E1, 20 feet of 30.") && done.contains("It is the turn of"),
+        "{done}"
+    );
+    // Against AC 30 only a natural 20 hits, and a miss still hurts.
+    assert!(
+        done.contains("Graze: 3 slashing damage") || done.contains("ritical"),
+        "{done}"
+    );
+    assert!(done.contains("wolf hp: 1000 -> "), "{done}");
+    let (a, b) = (done, t.ok("fight", json!({"campaign": c, "action": "next"})).await);
+    let wolfs = if a.contains("the turn of Wolf") { &a } else { &b };
+    assert!(wolfs.contains("Pack Tactics: The wolf has Advantage"), "{wolfs}");
+    let run = json!([{"kind": "move", "actor": "tilly", "move_to": "T8", "reason": "x"}]);
+    let run = t.ok("roll_action", act(run, false)).await;
+    assert!(run.contains("Too far: 95 feet with a speed of 30"), "{run}");
+
+    // Spells: slots, healing up to the maximum, waking up, conditions and concentration.
+    let cast = |spell: &str, target: &str| {
+        act(
+            json!([{"kind": "spell", "actor": "sister-ilse", "spell": spell, "target": target, "reason": "x"}]),
+            false,
+        )
+    };
+    t.ok(
+        "update_stats",
+        json!({"campaign": c, "page": "brannoc", "set": {"hp": 0, "conditions": ["Unconscious"]}}),
+    )
+    .await;
+    let healed = t.ok("roll_action", cast("cure-wounds", "brannoc")).await;
+    assert!(
+        healed.contains("slots_1: 2 -> 1") && healed.contains("brannoc hp: 0 -> "),
+        "{healed}"
+    );
+    assert!(healed.contains("awake") && healed.contains("from 2d8+3"), "{healed}");
+    let blessed = t.ok("roll_action", cast("bless", "brannoc")).await;
+    assert!(blessed.contains("Sister Ilse concentrates on Bless"), "{blessed}");
+    assert!(
+        t.call("roll_action", cast("cure-wounds", "brannoc"))
+            .await
+            .unwrap_err()
+            .contains("no level 1 spell slots")
+    );
+    let sheet = t.ok("read_page", json!({"campaign": c, "pages": ["brannoc"]})).await;
+    assert!(!sheet.contains("Unconscious"), "{sheet}");
+    let light = act(
+        json!([{"kind": "spell", "actor": "sister-ilse", "spell": "guide:light", "reason": "x"}]),
+        false,
+    );
+    assert!(t.ok("roll_action", light).await.contains("no roll needed"));
+    // A failed save against Sleep is certain here.
+    t.ok(
+        "update_stats",
+        json!({"campaign": c, "page": "sister-ilse", "set": {"spell_dc": 40, "resources.slots_1": 1}}),
+    )
+    .await;
+    let slept = t.ok("roll_action", cast("sleep", "wolf")).await;
+    assert!(
+        slept.contains("wolf is incapacitated, saved.") && slept.contains("concentration on Bless ends"),
+        "{slept}"
+    );
+    // Any trait that the DM makes up works like those in the books.
+    let awake = json!({"campaign": c, "page": "wolf", "remove": {"conditions": "incapacitated"}});
+    t.ok("update_stats", awake).await;
+    let odd = json!({"name": "Bojí se zvonů", "note": "Když zazvoní zvon, uteče.", "when": "attack", "after": "roll"});
+    t.ok(
+        "update_stats",
+        json!({"campaign": c, "page": "wolf", "add": {"traits": odd}}),
+    )
+    .await;
+    let bite = json!([{"kind": "attack", "actor": "wolf", "target": "brannoc", "move_to": "F1", "reason": "x"}]);
+    assert!(
+        t.ok("roll_action", act(bite, false))
+            .await
+            .contains("Remember Bojí se zvonů")
+    );
+}
+
+/// A stand-in for Jev that sends the same answer every time, or none at all.
+fn stand_in(status: &'static str, body: &'static str) -> Jev {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let at = format!("http://{}", listener.local_addr().unwrap());
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let mut stream = stream.unwrap();
+            if status.is_empty() {
+                std::thread::sleep(std::time::Duration::from_secs(5));
+                continue;
+            }
+            let mut seen = String::new();
+            let mut buffer = [0; 4096];
+            while !seen.contains("\"model\"") {
+                let n = stream.read(&mut buffer).unwrap();
+                seen += &String::from_utf8_lossy(&buffer[..n]);
+            }
+            assert!(seen.contains("Bearer secret"));
+            let head = format!(
+                "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                body.len()
+            );
+            stream.write_all((head + body).as_bytes()).unwrap();
+        }
+    });
+    Jev::new(&at, "secret")
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn saving_works_whatever_jev_says() {
+    const YES: &str = r#"{"model": "jev-1", "answers": {"page_1": {"type": "noul", "noul": 0.93}}}"#;
+    const NO: &str = r#"{"model": "jev-1", "answers": {"page_1": {"type": "noul", "noul": 0.04}}}"#;
+    for (jev, warns, shown) in [
+        (None, false, "not checked"),
+        (
+            Some(stand_in("200 OK", YES)),
+            true,
+            "Probability of a contradiction: 93 %",
+        ),
+        (Some(stand_in("200 OK", NO)), false, "no contradiction"),
+        (Some(stand_in("401 Unauthorized", "{}")), false, "401"),
+        (Some(stand_in("200 OK", "nonsense")), false, "not JSON"),
+        (Some(stand_in("", "")), false, "timeout"),
+    ] {
+        let t = Table::with(jev).await;
+        let c = t.start().await;
+        let page = json!({"campaign": c, "title": "Odo", "type": "npc", "summary": "Living miller.", "now": "Dead."});
+        let saved = t.ok("write_page", page).await;
+        assert!(saved.starts_with("Created odo."), "{saved}");
+        assert_eq!(saved.contains("may contradict"), warns, "{saved}");
+        let page = admin::handle(&context(&t.0), &format!("/page/{c}/odo"), &HashMap::new(), None).await;
+        assert!(page.body.contains(shown), "{shown}: {}", page.body);
+        assert!(!page.body.contains("secret"));
+    }
 }

@@ -1,6 +1,6 @@
 //! Debug pages for the developer: books, campaigns, maps and the combined log.
 
-use crate::map::Grid;
+use crate::place;
 use crate::store::{self, GUIDE, Page, STORIES};
 use crate::{Ctx, Db, Error, Result, Row, stmt, svg, tools};
 use serde_json::{Value, json};
@@ -20,7 +20,7 @@ fn html(status: u16, title: &str, body: &str) -> Response {
 pre{{overflow:auto;padding:.7rem;background:#8882;white-space:pre-wrap}}pre.map{{white-space:pre;line-height:1.1}}
 table{{border-collapse:collapse;width:100%}}td,th{{text-align:left;vertical-align:top;padding:.3rem .6rem;border-bottom:1px solid #8884}}
 textarea,input{{width:100%;box-sizing:border-box;font:inherit}}textarea{{min-height:12rem;font-family:monospace}}
-.failed{{color:#c33}}summary{{cursor:pointer}}</style><nav><a href=/>All books</a></nav><h1>{0}</h1>{body}</html>",
+.failed{{color:#c33}}.check{{margin:0 0 .5rem 1.5rem}}summary{{cursor:pointer}}</style><nav><a href=/>All books</a></nav><h1>{0}</h1>{body}</html>",
         esc(title)
     );
     Response {
@@ -138,10 +138,14 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str) -> Result<Respon
     let mut out = String::new();
     if p.stats["map"]["kind"] == "world" {
         out += &svg::world(&p.stats["map"]);
-    } else if let Ok(grid) = Grid::from_json(&p.stats["map"]) {
+    } else if !p.stats["map"].is_null()
+        && let Ok(grid) = place::grid(ctx, &p).await
+    {
         out += &svg::location(&grid);
     }
-    if let Ok(map) = tools::draw(&p) {
+    if !p.stats["map"].is_null()
+        && let Ok(map) = tools::draw(ctx, &p).await
+    {
         out += &format!(
             "<details><summary>As the agent sees it</summary><pre class=map>{}</pre></details>",
             esc(&map)
@@ -150,14 +154,30 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str) -> Result<Respon
     let stats = serde_json::to_string_pretty(&p.stats).unwrap_or_default();
     out += &format!(
         "<form method=post><label>Title<input name=title value=\"{}\"></label><label>Type<input name=type value=\"{}\"></label>
-<label>Summary<input name=summary value=\"{}\"></label><label>Text<textarea name=text>\n{}</textarea></label>
-<label>Stats<textarea name=stats>\n{}</textarea></label><button>Save</button></form><h2>History</h2>",
+<label>Summary<input name=summary value=\"{}\"></label><label>Now<input name=now value=\"{}\"></label><label>Text<textarea name=text>\n{}</textarea></label>
+<label>Stats<textarea name=stats>\n{}</textarea></label><button>Save</button></form>",
         esc(&p.title),
         esc(&p.kind),
         esc(&p.summary),
+        esc(&p.now),
         esc(&p.body),
         esc(&stats)
     );
+    let (events, total) = store::events(ctx.db, &p, 200).await?;
+    if total > 0 {
+        out += &format!("<h2>What happened ({total})</h2><ul>");
+        for e in &events {
+            out += &format!(
+                "<li><a href=\"/page/{}/{}\">Session {}</a>: {}",
+                esc(scope),
+                esc(&e.slug),
+                e.stats["session"],
+                esc(&e.summary)
+            );
+        }
+        out += "</ul>";
+    }
+    out += "<h2>History</h2>";
     let rows = ctx
         .db
         .query(stmt(
@@ -166,22 +186,56 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str) -> Result<Respon
         ))
         .await?;
     for r in &rows {
-        out += &entry(r["seq"].as_i64(), get(r, "at"), get(r, "action"), get(r, "change"));
+        out += &entry(r, r["seq"].as_i64(), get(r, "action"), get(r, "at"));
     }
     Ok(html(200, &p.title, &out))
 }
 
-fn entry(seq: Option<i64>, at: &str, what: &str, detail: &str) -> String {
-    let pretty = serde_json::from_str::<Value>(detail)
+fn pretty(json: &str) -> String {
+    serde_json::from_str::<Value>(json)
         .and_then(|v| serde_json::to_string_pretty(&v))
-        .unwrap_or_else(|_| detail.into());
+        .unwrap_or_else(|_| json.into())
+}
+
+/// One change of a page, with what the check for contradictions said about it.
+fn entry(row: &Row, seq: Option<i64>, what: &str, note: &str) -> String {
     let seq = seq.map_or(String::new(), |s| format!("#{s} "));
     format!(
-        "<details><summary>{seq}{} <small>{}</small></summary><pre>{}</pre></details>",
+        "<details><summary>{seq}{} <small>{}</small></summary><pre>{}</pre></details>{}",
         esc(what),
-        esc(at),
-        esc(&pretty)
+        esc(note),
+        esc(&pretty(get(row, "change"))),
+        verdict(row)
     )
+}
+
+fn verdict(row: &Row) -> String {
+    // Only these change what a page says.
+    if !matches!(get(row, "action"), "create" | "change") {
+        return String::new();
+    }
+    let text = get(row, "verdict");
+    let Ok(v) = serde_json::from_str::<Value>(text) else {
+        return "<p class=check><small>– not checked for contradictions</small></p>".into();
+    };
+    let said = |key: &str| v[key].as_str().unwrap_or("").to_string();
+    let mark = match v["result"].as_str() {
+        Some("fine") => "✔ no contradiction",
+        Some("warning") => "⚠ may contradict the summary",
+        _ => "– not checked for contradictions",
+    };
+    let mut out = format!(
+        "<details class=check><summary><small>{mark}</small></summary><p>{}</p><pre>{}</pre><p>",
+        esc(&said("asked")),
+        esc(&serde_json::to_string_pretty(&v["about"]).unwrap_or_default())
+    );
+    if let Some(chance) = v["contradicts"].as_f64() {
+        out += &format!("Probability of a contradiction: {:.0} %. ", chance * 100.0);
+    }
+    if v["error"].is_string() {
+        out += &format!("Error: {}. ", esc(&said("error")));
+    }
+    out + &format!("{} {} ms</p></details>", esc(&said("model")), v["milliseconds"])
 }
 
 async fn edit<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, form: &HashMap<String, String>) -> Result<Response> {
@@ -203,6 +257,7 @@ async fn edit<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, form: &HashMap<S
         kind: field("type")?,
         summary: field("summary")?,
         body: field("text")?,
+        now: form.get("now").map_or(before.now.clone(), |v| v.trim().to_string()),
         stats,
         ..before.clone()
     };
@@ -255,17 +310,13 @@ async fn timeline<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Response> {
             esc(get(c, "result"))
         );
         for w in changes.iter().filter(|w| w["seq"].as_i64() == seq) {
-            out += &entry(None, get(w, "slug"), get(w, "action"), get(w, "change"));
+            out += &entry(w, None, get(w, "action"), get(w, "slug"));
         }
         out += "</details>";
     }
     for w in changes.iter().filter(|w| w["seq"].is_null()) {
-        out += &entry(
-            None,
-            get(w, "at"),
-            &format!("{} {}", get(w, "action"), get(w, "slug")),
-            get(w, "change"),
-        );
+        let what = format!("{} {}", get(w, "action"), get(w, "slug"));
+        out += &entry(w, None, &what, get(w, "at"));
     }
     Ok(html(200, &format!("Log of {id}"), &out))
 }
@@ -299,7 +350,7 @@ async fn export<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Response> {
         "campaign": campaign,
         "pages": parse(pages, &["stats"]),
         "calls": parse(calls, &["args"]),
-        "changes": parse(changes, &["change"]),
+        "changes": parse(changes, &["change", "verdict"]),
     });
     Ok(Response {
         status: 200,

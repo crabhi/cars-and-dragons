@@ -22,4 +22,5 @@ range: Touch
 components: V, S, M (a hot pepper)
 duration: Concentration, up to 1 minute
 save: dex
+higher: 1d6
 ```

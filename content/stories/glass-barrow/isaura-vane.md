@@ -48,4 +48,7 @@ attacks:
   - {dice: 1d8+1, type: piercing}
   reach: 5
 kind: Medium or Small Humanoid, Neutral
+traits:
+- name: No blood for this
+  note: "Surrenders when blade meets blade, and lets nobody die for her."
 ```

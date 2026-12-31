@@ -59,4 +59,12 @@ attacks:
 resources: {slots_1: 4, slots_2: 2, bardic_inspiration: 3, free_bless: 1, free_false_life: 1}
 gold: 27
 conditions: []
+traits:
+- name: Bardic Inspiration
+  note: "Bonus Action, a friend gets a d6 to add to one failed roll within an hour."
+- name: Cutting Words
+  note: "Reaction, spends an inspiration to take a d6 off an enemy's successful attack or check, or its damage."
+- name: Jack of All Trades
+  note: "+1 on checks with skills not listed."
+  when: check
 ```

@@ -9,8 +9,10 @@ pub mod admin;
 pub mod content;
 pub mod dice;
 pub mod fight;
+pub mod jev;
 pub mod map;
 pub mod mcp;
+pub mod place;
 pub mod rules;
 pub mod store;
 mod svg;
@@ -52,6 +54,16 @@ pub fn stmt(sql: &str, params: Vec<Value>) -> Stmt {
 pub trait Db {
     async fn query(&self, stmt: Stmt) -> Result<Vec<Row>>;
     async fn batch(&self, stmts: Vec<Stmt>) -> Result<()>;
+
+    /// Send a question to the decision model Jev. None if this host has no key for it.
+    async fn ask_jev(&self, _question: &Value) -> Option<Result<Value>> {
+        None
+    }
+
+    /// Milliseconds on any steady clock, to time that question.
+    fn clock(&self) -> f64 {
+        0.0
+    }
 }
 
 /// Everything a request needs besides its own arguments.

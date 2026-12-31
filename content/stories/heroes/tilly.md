@@ -13,7 +13,7 @@ Never steals from anyone poorer than herself, and keeps a list of the people she
 
 ## At level 2
 
-`hp` and `max_hp` 17.
+`hp` and `max_hp` 17. Add what is below to `traits`.
 
 - **Cunning Action**: every turn, Dash, Disengage or Hide as a Bonus Action. An attack from hiding has Advantage, and so
   Sneak Attack too.
@@ -54,4 +54,14 @@ attacks:
       of the target'}
 gold: 8
 conditions: []
+traits:
+- name: Luck
+  note: "A natural 1 on a d20 is re-rolled, and the new roll counts."
+  after: roll
+- name: Sneak Attack
+  note: "1d6 more, once per turn, with Advantage or a friend within 5 feet of the target."
+  when: attack
+- name: Brave
+  note: Advantage on saves against being Frightened.
+  when: wis
 ```

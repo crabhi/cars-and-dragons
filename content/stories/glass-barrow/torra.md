@@ -64,4 +64,23 @@ attacks:
 resources: {rage: 3, stones_endurance: 2}
 gold: 49
 conditions: []
+traits:
+- name: Rage
+  note: "Bonus Action, uses in resources. Half damage from weapons, +2 damage with Strength attacks, Advantage on Strength checks and saves. Note it in conditions while it lasts."
+- name: Reckless Attack
+  note: Can have Advantage on Strength attacks this turn; attacks against Torra then have it too.
+  when: attack
+- name: Savage Attacker
+  note: "Once per turn, roll the weapon's damage dice again and use either result."
+  when: attack
+  after: hit
+- name: Weapon Mastery
+  note: "Maul, DC 13 Constitution save or the target is prone. Handaxe, Advantage on the next attack against the target."
+  when: attack
+  after: hit
+- name: Danger Sense
+  note: Advantage on Dexterity saves.
+  when: dex
+- name: "Stone's Endurance"
+  note: "Reaction, reduces damage taken by 1d12 + 2. Uses are in resources."
 ```

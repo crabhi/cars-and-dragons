@@ -2,13 +2,13 @@
 //! read and correct it like any other page.
 
 use crate::dice::{Dice, Edge};
-use crate::map::Grid;
+use crate::place;
 use crate::rules;
 use crate::store::{self, Page};
-use crate::{Ctx, Db, Error, Result, stmt};
+use crate::{Ctx, Db, Error, Result};
 use serde_json::{Value, json};
 
-const PAGE: &str = "fight";
+pub const PAGE: &str = "fight";
 
 pub struct Call<'a> {
     pub action: &'a str,
@@ -119,6 +119,7 @@ impl Fight {
             kind: "fight".into(),
             summary: "Turn order of the fight going on now.".into(),
             body: String::new(),
+            now: String::new(),
             stats: json!({
                 "round": self.round,
                 "turn": self.turn,
@@ -221,7 +222,19 @@ impl Fight {
                 p.title
             );
         }
-        out + " Resolve this turn only, then call next."
+        // The same creatures share their traits.
+        let mut traits: Vec<String> = vec![];
+        for t in now.who.iter().flat_map(|p| rules::turn_traits(&p.stats)) {
+            if !traits.contains(&t) {
+                traits.push(t);
+            }
+        }
+        if !traits.is_empty() {
+            out += &format!("\nTheir traits:\n- {}\n", traits.join("\n- "));
+        } else {
+            out += " ";
+        }
+        out + "Resolve this turn, then go on to the next. If players have already said what they do, take their turns in the same answer, and stop where it no longer makes sense."
     }
 }
 
@@ -231,6 +244,19 @@ fn initiative(stats: &Value) -> Option<i64> {
     own.as_i64()
         .or_else(|| own.as_str()?.trim().trim_start_matches('+').parse().ok())
         .or_else(|| rules::ability(stats, "dex", false))
+}
+
+/// Pass the turn on, for actions that end one.
+pub async fn next<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>) -> Result<String> {
+    let call = Call {
+        action: "next",
+        who: vec![],
+        advantage: vec![],
+        surprised: vec![],
+        campaign,
+        seq,
+    };
+    run(ctx, call).await
 }
 
 pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> {
@@ -362,31 +388,10 @@ async fn end<D: Db>(ctx: &Ctx<'_, D>, fight: Fight, gone: &[Page], call: &Call<'
         .flat_map(|e| &e.who)
         .filter(|p| !gone.iter().any(|g| g.slug == p.slug))
         .collect();
-    let mut maps = vec![];
-    let rows = ctx
-        .db
-        .query(stmt(
-            "SELECT * FROM pages WHERE scope = ? AND deleted = 0 AND json_extract(stats, '$.map') IS NOT NULL",
-            vec![call.campaign.into()],
-        ))
-        .await?;
-    for before in rows.iter().map(Page::from_row) {
-        let Ok(mut grid) = Grid::from_json(&before.stats["map"]) else {
-            continue;
-        };
-        let count = grid.objects.len();
-        grid.objects.retain(|o| !gone.iter().any(|g| g.reference() == o.page));
-        if grid
-            .objects
-            .iter()
-            .any(|o| left.iter().any(|p| p.reference() == o.page))
-        {
-            maps.push(before.slug.clone());
-        }
-        if grid.objects.len() < count {
-            let mut page = before.clone();
-            page.stats["map"] = grid.to_json();
-            stmts.extend(store::save(&page, Some(&before), call.seq, "map", "play", &ctx.now));
+    let mut maps: Vec<&str> = vec![];
+    for (map, _) in left.iter().filter_map(|p| place::position(p)) {
+        if !maps.contains(&map) {
+            maps.push(map);
         }
     }
     ctx.db.batch(stmts).await?;

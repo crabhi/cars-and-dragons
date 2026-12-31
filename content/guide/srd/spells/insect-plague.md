@@ -26,4 +26,5 @@ save: con
 damage:
 - {dice: 4d10, type: piercing}
 half_on_save: true
+higher: 1d10
 ```

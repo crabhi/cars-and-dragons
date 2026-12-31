@@ -27,4 +27,5 @@ save: con
 damage:
 - {dice: 5d8, type: poison}
 half_on_save: true
+higher: 1d8
 ```

@@ -24,4 +24,5 @@ range: Self
 components: V, S, M (a sumac leaf)
 duration: Concentration, up to 10 minutes
 attack: melee
+higher: 1d6
 ```

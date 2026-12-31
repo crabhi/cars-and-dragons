@@ -4,7 +4,8 @@ type: story
 summary: Jak povýšit čtyři hotové hrdiny z 1. na 2. úroveň, s novými životy a schopnostmi. Raising the ready-made heroes to level 2.
 ---
 Zkopíruj postavu z [[stories:heroes]] do kampaně a přepiš `level` na 2 a hodnoty níže. Zdatnostní bonus zůstává +2,
-kostky životů jsou dvě. Hráčům řekni jen, co nového umějí.
+kostky životů jsou dvě. Co mají nového, přidej
+do `traits`. Hráčům řekni jen, co nového umějí.
 
 | Postava | `hp` a `max_hp` | Další změny |
 |---|---|---|

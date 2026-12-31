@@ -67,4 +67,14 @@ save_actions:
   - {dice: 1d8+2, type: necrotic}
   half_on_save: false
 kind: Medium Undead, Neutral
+traits:
+- name: Two attacks
+  note: "Makes two attacks each turn, or one attack and Life Drain. See save_actions."
+- name: Life Drain
+  note: "A failed save also lowers the target's maximum hit points by the damage until a long rest."
+- name: Sunlight Sensitivity
+  note: Disadvantage on attacks and checks in sunlight.
+  when: attack, check
+- name: His name
+  note: Whoever says Hareth makes him stop and listen.
 ```

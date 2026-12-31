@@ -22,4 +22,5 @@ casting_time: Action
 range: Self
 components: V, S
 duration: Concentration, up to 10 minutes
+higher: 1d8
 ```

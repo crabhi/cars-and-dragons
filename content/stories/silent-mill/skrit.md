@@ -33,4 +33,9 @@ attacks:
   range: [80, 320]
   damage:
   - {dice: 1d6+2, type: piercing}
+traits:
+- name: Slippery
+  note: Disengages or hides as a Bonus Action.
+- name: Responsible
+  note: Orders a retreat when attacked and takes Pip along.
 ```

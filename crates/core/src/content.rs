@@ -41,6 +41,7 @@ pub fn markdown(scope: &str, name: &str, text: &str) -> Result<Page> {
         kind: field("type")?,
         summary: field("summary")?,
         body: body.trim().to_string(),
+        now: String::new(),
         stats,
         source: None,
     })
@@ -80,7 +81,9 @@ fn grid(text: &str) -> Result<Value> {
     for c in grid.rows.iter().flatten() {
         crate::map::terrain(&c.to_string())?;
     }
-    Ok(grid.to_json())
+    let mut map = grid.to_json();
+    map["use"] = "story".into();
+    Ok(map)
 }
 
 #[cfg(test)]

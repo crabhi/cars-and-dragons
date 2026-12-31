@@ -22,4 +22,5 @@ range: 60 feet
 components: V, S, M (a pinch of sand or rose petals)
 duration: Concentration, up to 1 minute
 save: wis
+condition: incapacitated
 ```

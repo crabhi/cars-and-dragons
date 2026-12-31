@@ -21,4 +21,6 @@ casting_time: Action
 range: 60 feet
 components: V, S
 duration: Instantaneous
+heal: 5d8
+higher: 1d8
 ```

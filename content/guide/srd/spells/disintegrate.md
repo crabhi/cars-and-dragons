@@ -26,4 +26,5 @@ duration: Instantaneous
 save: dex
 damage:
 - {dice: 10d6+40, type: force}
+higher: 3d6
 ```

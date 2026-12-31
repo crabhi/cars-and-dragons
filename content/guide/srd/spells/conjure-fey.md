@@ -23,4 +23,5 @@ range: 60 feet
 components: V, S
 duration: Concentration, up to 10 minutes
 attack: melee
+higher: 1d12
 ```

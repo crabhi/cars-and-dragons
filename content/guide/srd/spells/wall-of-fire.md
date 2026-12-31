@@ -28,4 +28,5 @@ damage:
 - {dice: 5d8, type: fire}
 - {dice: 5d8, type: fire}
 half_on_save: true
+higher: 1d8
 ```

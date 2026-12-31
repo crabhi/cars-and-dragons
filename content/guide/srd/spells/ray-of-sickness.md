@@ -24,4 +24,5 @@ duration: Instantaneous
 attack: ranged
 damage:
 - {dice: 2d8, type: poison}
+higher: 1d8
 ```

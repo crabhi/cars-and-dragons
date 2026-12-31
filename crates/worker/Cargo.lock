@@ -111,6 +111,7 @@ name = "dm-worker"
 version = "0.1.0"
 dependencies = [
  "dm-core",
+ "futures-util",
  "serde_json",
  "wasm-bindgen",
  "worker",

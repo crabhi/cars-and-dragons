@@ -27,4 +27,5 @@ damage:
 - {dice: 3d8, type: radiant}
 - {dice: 3d8, type: necrotic}
 half_on_save: true
+higher: 1d8
 ```

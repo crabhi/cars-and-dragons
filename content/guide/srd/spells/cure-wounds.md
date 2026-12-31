@@ -21,4 +21,6 @@ casting_time: Action
 range: Touch
 components: V, S
 duration: Instantaneous
+heal: 2d8
+higher: 2d8
 ```

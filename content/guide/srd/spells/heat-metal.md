@@ -25,4 +25,5 @@ duration: Concentration, up to 1 minute
 save: con
 damage:
 - {dice: 2d8, type: fire}
+higher: 1d8
 ```

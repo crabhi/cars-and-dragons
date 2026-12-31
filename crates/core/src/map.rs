@@ -171,7 +171,7 @@ impl Grid {
         .into())
     }
 
-    fn area(&self, change: &Value) -> Result<(Point, Point)> {
+    pub fn area(&self, change: &Value) -> Result<(Point, Point)> {
         let get = |key: &str| {
             change[key]
                 .as_str()
@@ -235,11 +235,7 @@ impl Grid {
 
     /// Copy an area of a prepared map, at the same coordinates.
     pub fn reveal(&mut self, prepared: &Grid, change: &Value) -> Result<()> {
-        let (a, b) = if change["from"].is_null() && change["to"].is_null() {
-            ((0, 0), (prepared.width - 1, prepared.height - 1))
-        } else {
-            prepared.area(change)?
-        };
+        let (a, b) = prepared.area(change)?;
         if !self.inside(b) {
             return Err(format!(
                 "the prepared area reaches {}, but this map ends at {}",

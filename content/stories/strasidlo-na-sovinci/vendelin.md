@@ -46,4 +46,9 @@ attacks:
   - {dice: 1d8+1, type: piercing}
   range: [80, 320]
 kind: Medium or Small Humanoid, Neutral
+traits:
+- name: Schovává se
+  note: "Drží se vzadu, a když je zle, běží do tajné chodby."
+- name: Synovec
+  note: Kvůli Matějovi se vzdá.
 ```

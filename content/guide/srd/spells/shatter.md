@@ -26,4 +26,5 @@ save: con
 damage:
 - {dice: 3d8, type: thunder}
 half_on_save: true
+higher: 1d8
 ```

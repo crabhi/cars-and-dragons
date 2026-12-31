@@ -1,13 +1,19 @@
 //! The storage interface over a local SQLite file.
 
+use crate::Jev;
 use dm_core::{Db, Error, Result, Row, Stmt, store};
 use rusqlite::types::{Value as Sql, ValueRef};
 use rusqlite::{Connection, params_from_iter};
 use rusqlite_migration::{M, Migrations};
 use serde_json::Value;
 use std::cell::RefCell;
+use std::time::Instant;
 
-pub struct Sqlite(RefCell<Connection>);
+pub struct Sqlite {
+    db: RefCell<Connection>,
+    jev: Option<Jev>,
+    started: Instant,
+}
 
 fn err(e: rusqlite::Error) -> Error {
     Error(format!("database: {e}"))
@@ -43,13 +49,22 @@ impl Sqlite {
         Migrations::from_iter(store::MIGRATIONS.iter().map(|sql| M::up(sql)))
             .to_latest(&mut db)
             .map_err(|e| Error(format!("updating the database: {e}")))?;
-        Ok(Sqlite(RefCell::new(db)))
+        Ok(Sqlite {
+            db: RefCell::new(db),
+            jev: None,
+            started: Instant::now(),
+        })
+    }
+
+    /// Have saved pages checked for contradictions.
+    pub fn with_jev(self, jev: Option<Jev>) -> Sqlite {
+        Sqlite { jev, ..self }
     }
 }
 
 impl Db for Sqlite {
     async fn query(&self, s: Stmt) -> Result<Vec<Row>> {
-        let db = self.0.borrow();
+        let db = self.db.borrow();
         let mut prepared = db.prepare_cached(&s.sql).map_err(err)?;
         let names: Vec<String> = prepared.column_names().map(str::to_string).collect();
         let mut rows = prepared
@@ -67,7 +82,7 @@ impl Db for Sqlite {
     }
 
     async fn batch(&self, stmts: Vec<Stmt>) -> Result<()> {
-        let mut db = self.0.borrow_mut();
+        let mut db = self.db.borrow_mut();
         let tx = db.transaction().map_err(err)?;
         for s in &stmts {
             tx.prepare_cached(&s.sql)
@@ -75,5 +90,13 @@ impl Db for Sqlite {
                 .map_err(err)?;
         }
         tx.commit().map_err(err)
+    }
+
+    async fn ask_jev(&self, question: &Value) -> Option<Result<Value>> {
+        Some(self.jev.as_ref()?.ask(question).await)
+    }
+
+    fn clock(&self) -> f64 {
+        self.started.elapsed().as_secs_f64() * 1000.0
     }
 }

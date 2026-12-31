@@ -9,11 +9,16 @@ use serde_json::{Value, json};
 pub const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/0001_initial.sql"),
     include_str!("../migrations/0002_reason.sql"),
+    include_str!("../migrations/0003_now_and_checks.sql"),
 ];
 
 pub const GUIDE: &str = "guide";
 pub const STORIES: &str = "stories";
 pub const CAMPAIGN: &str = "campaign";
+/// The type of pages that sum up a session once it is over.
+pub const SESSION: &str = "session";
+/// The type of pages that record one thing that happened.
+pub const EVENT: &str = "event";
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Page {
@@ -23,6 +28,8 @@ pub struct Page {
     pub kind: String,
     pub summary: String,
     pub body: String,
+    /// How things are now. It is replaced each time, while events keep what happened.
+    pub now: String,
     pub stats: Value,
     pub source: Option<String>,
 }
@@ -37,6 +44,7 @@ impl Page {
             kind: text("type"),
             summary: text("summary"),
             body: text("body"),
+            now: text("now"),
             stats: serde_json::from_str(&text("stats")).unwrap_or(json!({})),
             source: row.get("source").and_then(Value::as_str).map(str::to_string),
         }
@@ -49,7 +57,7 @@ impl Page {
 
     fn snapshot(&self) -> Value {
         json!({"title": self.title, "type": self.kind, "summary": self.summary, "text": self.body,
-            "stats": self.stats, "source": self.source})
+            "now": self.now, "stats": self.stats, "source": self.source})
     }
 }
 
@@ -138,10 +146,10 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
     const ID: &str = "(SELECT id FROM pages WHERE scope = ? AND slug = ?)";
     let mut out = vec![
         stmt(
-            "INSERT INTO pages (scope, slug, title, type, summary, body, stats, source, origin, updated)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            "INSERT INTO pages (scope, slug, title, type, summary, body, now, stats, source, origin, updated)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
              ON CONFLICT (scope, slug) DO UPDATE SET title = excluded.title, type = excluded.type,
-                summary = excluded.summary, body = excluded.body, stats = excluded.stats,
+                summary = excluded.summary, body = excluded.body, now = excluded.now, stats = excluded.stats,
                 source = excluded.source, origin = excluded.origin, updated = excluded.updated, deleted = 0",
             vec![
                 page.scope.as_str().into(),
@@ -150,6 +158,7 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
                 page.kind.as_str().into(),
                 page.summary.as_str().into(),
                 page.body.as_str().into(),
+                page.now.as_str().into(),
                 page.stats.to_string().into(),
                 page.source.clone().into(),
                 origin.into(),
@@ -159,12 +168,13 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
         stmt(&format!("DELETE FROM pages_fts WHERE rowid = {ID}"), key()),
         stmt(&format!("DELETE FROM links WHERE page = {ID}"), key()),
     ];
-    let indexed = format!("{} {} {}", page.title, page.summary, page.body);
+    let text = format!("{}\n\n{}", page.now, page.body);
+    let indexed = format!("{} {} {text}", page.title, page.summary);
     let mut params = key();
     params.extend([
         page.title.as_str().into(),
         page.summary.as_str().into(),
-        page.body.as_str().into(),
+        text.as_str().into(),
         stems(&page.title).into(),
         stems(&indexed).into(),
     ]);
@@ -175,7 +185,7 @@ fn write(page: &Page, origin: &str, now: &str) -> Vec<Stmt> {
         params,
     ));
     // A copy counts as a link to its original.
-    for target in links(&page.body).into_iter().chain(page.source.clone()) {
+    for target in links(&text).into_iter().chain(page.source.clone()) {
         if let Ok((scope, name)) = resolve(&page.scope, &target) {
             let mut params = key();
             params.push(format!("{scope}:{name}").into());
@@ -322,6 +332,10 @@ pub async fn search<D: Db>(db: &D, s: &Search<'_>) -> Result<(Vec<Page>, i64)> {
             "(p.slug = ? OR pages_fts.title_stems = ?) DESC, bm25(pages_fts, 12.0, 5.0, 1.0, 12.0, 3.0)",
         )
     } else {
+        if s.kind.is_none() {
+            // Events would bury everything else in a plain list.
+            wher += &format!(" AND p.type <> '{EVENT}'");
+        }
         ("pages p", "p.title")
     };
     let total = db
@@ -354,7 +368,7 @@ pub async fn backlinks<D: Db>(db: &D, viewer: &str, page: &Page) -> Result<Vec<S
     let rows = db
         .query(stmt(
             "SELECT p.scope, p.slug FROM links l JOIN pages p ON p.id = l.page
-             WHERE l.target = ? AND p.deleted = 0 AND p.scope IN (?, ?) ORDER BY p.slug LIMIT 20",
+             WHERE l.target = ? AND p.deleted = 0 AND p.scope IN (?, ?) AND p.type <> 'event' ORDER BY p.slug LIMIT 20",
             vec![
                 format!("{}:{}", page.scope, page.slug).into(),
                 viewer.into(),
@@ -363,6 +377,43 @@ pub async fn backlinks<D: Db>(db: &D, viewer: &str, page: &Page) -> Result<Vec<S
         ))
         .await?;
     Ok(rows.iter().map(Page::from_row).map(|p| p.reference()).collect())
+}
+
+/// The latest events a page shows, oldest first, and how many there are in all.
+pub async fn events<D: Db>(db: &D, page: &Page, limit: i64) -> Result<(Vec<Page>, i64)> {
+    let (which, value): (&str, Value) = if page.slug == CAMPAIGN {
+        ("? <> ''", page.slug.as_str().into())
+    } else if let (SESSION, Some(n)) = (page.kind.as_str(), page.stats["session"].as_i64()) {
+        ("json_extract(p.stats, '$.session') = ?", n.into())
+    } else {
+        (
+            "p.id IN (SELECT page FROM links WHERE target = ?)",
+            format!("{}:{}", page.scope, page.slug).into(),
+        )
+    };
+    let from = format!("FROM pages p WHERE p.scope = ? AND p.type = '{EVENT}' AND p.deleted = 0 AND {which}");
+    let params = vec![Value::from(page.scope.as_str()), value];
+    let total = db
+        .query(stmt(&format!("SELECT count(*) AS n {from}"), params.clone()))
+        .await?;
+    let total = total.first().and_then(|r| r["n"].as_i64()).unwrap_or(0);
+    let mut params = params;
+    params.push(limit.into());
+    let rows = db
+        .query(stmt(&format!("SELECT p.* {from} ORDER BY p.id DESC LIMIT ?"), params))
+        .await?;
+    Ok((rows.iter().rev().map(Page::from_row).collect(), total))
+}
+
+/// The number of the session being played: one more than the sessions already written up.
+pub async fn session<D: Db>(db: &D, campaign: &str) -> Result<i64> {
+    let rows = db
+        .query(stmt(
+            &format!("SELECT count(*) AS n FROM pages WHERE scope = ? AND type = '{SESSION}' AND deleted = 0"),
+            vec![campaign.into()],
+        ))
+        .await?;
+    Ok(rows.first().and_then(|r| r["n"].as_i64()).unwrap_or(0) + 1)
 }
 
 /// A campaign the caller owns, or an error naming the closest IDs.

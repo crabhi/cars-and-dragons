@@ -1,11 +1,13 @@
-use dm_server::{Sqlite, prepare, read_content, serve};
+use dm_server::{Jev, Sqlite, prepare, read_content, serve};
 use std::path::PathBuf;
 
 const HELP: &str = "\
 Usage: dm-server [--port 8484] [--db data/dm.db] [--content content] [--check]
 
 Serves MCP at http://127.0.0.1:PORT/mcp and debug pages at http://127.0.0.1:PORT/.
-  --check      read and check the content, then exit";
+  --check      read and check the content, then exit
+
+With a key for the decision model Jev in TYPESAFE_API_KEY, saved pages are checked for contradictions.";
 
 struct Settings {
     port: u16,
@@ -45,7 +47,7 @@ fn run() -> Result<(), String> {
     if let Some(folder) = std::path::Path::new(&s.db).parent() {
         std::fs::create_dir_all(folder).map_err(|e| e.to_string())?;
     }
-    let db = Sqlite::open(&s.db).map_err(|e| e.0)?;
+    let db = Sqlite::open(&s.db).map_err(|e| e.0)?.with_jev(Jev::from_env());
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()

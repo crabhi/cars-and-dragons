@@ -26,4 +26,5 @@ duration: Concentration, up to 10 minutes
 save: str
 damage:
 - {dice: 3d10, type: slashing}
+higher: 1d10
 ```

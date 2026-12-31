@@ -56,4 +56,9 @@ attacks:
   - {dice: 2d10, type: radiant}
   range: [60, 60]
 kind: Medium or Small Humanoid (Cleric), Neutral
+traits:
+- name: Divine Aid
+  note: "Bonus Action, heals someone, three times a day."
+- name: Guards the mirror
+  note: Casts spirit-guardians when someone reaches it.
 ```

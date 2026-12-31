@@ -313,6 +313,14 @@ def spell(title, lines):
         data["damage"] = dmg[:1] if " or " in flat[:0] else dmg
         if re.search(r"half as much damage", flat):
             data["half_on_save"] = True
+    m = re.search(r"(?:regains?|restore)[^.]*?equal to (\d+d\d+) plus your spellcasting ability modifier", flat)
+    if m:
+        data["heal"] = m[1]
+    m = re.search(r"The (?:healing|damage) increases by (\d+d\d+) for each spell slot level above \d\.", flat)
+    if m:
+        data["higher"] = m[1]
+    if title == "Sleep":
+        data["condition"] = "incapacitated"
     head = "\n".join(f"{k.replace('_', ' ').title()}: {v}" for k, v in fields.items())
     level = f"Level {data['level']}" if data["level"] else "Cantrip"
     return page(title, "spell", f"{level} {data['school']} spell. " + first_sentences(text, 160),

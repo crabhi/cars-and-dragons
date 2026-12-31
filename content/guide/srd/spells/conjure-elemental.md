@@ -23,4 +23,5 @@ range: 60 feet
 components: V, S
 duration: Concentration, up to 10 minutes
 save: dex
+higher: 1d8
 ```

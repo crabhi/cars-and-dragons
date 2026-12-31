@@ -25,4 +25,5 @@ duration: Concentration, up to 1 minute
 attack: melee
 damage:
 - {dice: 3d6, type: necrotic}
+higher: 1d6
 ```

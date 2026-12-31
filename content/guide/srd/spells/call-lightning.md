@@ -27,4 +27,5 @@ save: dex
 damage:
 - {dice: 3d10, type: lightning}
 half_on_save: true
+higher: 1d10
 ```

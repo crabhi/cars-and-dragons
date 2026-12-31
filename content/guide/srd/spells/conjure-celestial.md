@@ -29,4 +29,5 @@ save: dex
 damage:
 - {dice: 6d12, type: radiant}
 half_on_save: true
+heal: 4d12
 ```

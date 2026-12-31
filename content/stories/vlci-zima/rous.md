@@ -40,4 +40,9 @@ attacks:
   range: [150, 600]
   damage:
   - {dice: 1d8+2, type: piercing}
+traits:
+- name: Dva útoky
+  note: Za akci útočí dvakrát.
+- name: Není hrdina
+  note: "Nebojuje na smrt. Zahnaný do kouta nabídne polovinu měšce, nebo uteče."
 ```

@@ -25,4 +25,5 @@ save: wis
 damage:
 - {dice: 3d8, type: psychic}
 half_on_save: true
+higher: 1d8
 ```

@@ -21,4 +21,6 @@ casting_time: Bonus Action
 range: 60 feet
 components: V
 duration: Instantaneous
+heal: 2d4
+higher: 1d4
 ```

@@ -29,4 +29,7 @@ attacks:
   range: [30, 120]
   damage:
   - {dice: 1d4+2, type: bludgeoning}
+traits:
+- name: Nenávist k Rousovi
+  note: "Zaútočí na něj, i kdyby neměla. Jinak se drží u Šedivky."
 ```

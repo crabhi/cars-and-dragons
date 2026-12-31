@@ -23,4 +23,5 @@ component: V
 duration: Concentration, up to 1 minute
 damage:
 - {dice: 2d6, type: radiant}
+higher: 1d6
 ```

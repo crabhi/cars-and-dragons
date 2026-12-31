@@ -31,4 +31,14 @@ attacks:
   reach: 5
   damage:
   - {dice: 1d10+3, type: piercing}
+traits:
+- name: Taktika smečky
+  note: "Má výhodu k útoku, když vedle cíle stojí jiný vlk."
+  when: attack
+- name: Povalení
+  note: "Koho kousne, ten je prone."
+  when: attack
+  after: hit
+- name: Couvne
+  note: "Jakmile má 11 životů nebo méně, ustoupí."
 ```

@@ -10,7 +10,8 @@ help. A fight with a goal besides killing (hold the door, grab the child, stop t
 
 Give each creature its own page, copied from the guide, so that each keeps its own hit points. Draw a live map when
 position matters: more than a couple of enemies, ranged attacks, or a place with something to use. Otherwise
-describe distances in words.
+describe distances in words. If the story has a map of the place, reveal the room the heroes can see from it, and more as
+they go on. The live map need not match the story map.
 
 Then call the fight tool with action `start` and everyone who takes part. It rolls [[guide:initiative]] and keeps the order.
 
@@ -21,11 +22,17 @@ own turn, not something that has happened.
 ## Each turn
 
 Tell the player who is up what has just changed and what threatens them, and ask what they do. Do not play their
-turn for them. Then resolve it with roll_action, describe the result, write down new conditions, and call `next`. One turn at
-a time: what happens in this one may change what the next player wants to do.
+turn for them. Then resolve it with one roll_action: it moves the hero, rolls, and passes the turn on with `next_turn`.
+
+Go through the turns in order, but do not stop after each. Play the creatures that follow, and heroes whose players have
+already said what they do, in the same answer. Stop at the first player who has yet to decide, or whose plan no longer
+makes sense after what has just happened.
 
 On a creature's turn, play it as clever as it is. Goblins run and hide. Wolves gang up on the weakest. Move it, then
-attack.
+attack. The fight tool reminds you of its traits.
+
+Casting a spell with roll_action takes the slot and starts concentration, and heals or sets a condition where the spell's
+page says so. Everything else a spell does is up to you.
 
 Things that are easy to forget: [[guide:opportunity-attacks]], [[guide:bonus-action]], concentration when a caster is
 hurt ([[guide:concentration]]), and [[guide:combat-cover]].

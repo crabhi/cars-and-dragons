@@ -48,4 +48,10 @@ attacks:
 resources: {slots_1: 2, arcane_recovery: 1}
 gold: 8
 conditions: []
+traits:
+- name: Shield
+  note: "Reaction and a spell slot when hit, +5 AC until Fenn's next turn, even against that hit. See guide:shield."
+- name: Fey Ancestry
+  note: Advantage on saves against being Charmed.
+  when: wis
 ```

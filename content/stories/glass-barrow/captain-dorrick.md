@@ -53,4 +53,11 @@ attacks:
   - {dice: 1d10+3, type: piercing}
   range: [30, 90]
 kind: Medium or Small Humanoid, Neutral
+traits:
+- name: Two attacks
+  note: "Makes two attacks each turn, and shoots the glass beside people too."
+- name: Parry
+  note: "Reaction, +2 AC against one melee hit."
+- name: Counts his people
+  note: Can be bought once two of them are down.
 ```

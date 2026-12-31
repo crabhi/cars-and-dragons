@@ -20,7 +20,8 @@ It copies the story into the campaign notes, where you change it freely as you p
 - roll_action rolls attacks, checks, saves and spells from the stats on the pages; roll rolls plain dice, also when \
 you want chance to decide something unforeseen. Results stand.
 - When a fight breaks out, use the fight tool. It rolls initiative and says whose turn it is.
-- Your memory is the campaign notes. Write down what happens as you play; anything unwritten may be lost.";
+- Your memory is the campaign notes. Save what happens with save_event as you play; anything unwritten may be lost.
+- Speak in short, plain sentences without formatting: the players may be listening rather than reading.";
 
 pub async fn handle<D: Db>(ctx: &Ctx<'_, D>, message: &Value) -> Option<Value> {
     let id = message.get("id").filter(|i| !i.is_null())?;

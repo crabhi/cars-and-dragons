@@ -27,4 +27,5 @@ save: dex
 damage:
 - {dice: 2d6, type: fire}
 half_on_save: true
+higher: 1d6
 ```

@@ -21,4 +21,5 @@ casting_time: 10 minutes
 range: 30 feet
 components: V
 duration: Instantaneous
+higher: 1d8
 ```

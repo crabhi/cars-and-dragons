@@ -49,4 +49,8 @@ attacks:
 resources: {slots_1: 2}
 gold: 7
 conditions: []
+traits:
+- name: Dwarven Resilience
+  note: Advantage on saves against being Poisoned.
+  when: con
 ```

@@ -54,6 +54,14 @@ pub struct Plan {
     pub always_fails: bool,
     pub half_on_save: bool,
     pub damage: Vec<Part>,
+    /// Damage even if the attack misses, and the trait it comes from.
+    pub on_miss: Option<(Part, String)>,
+    /// Hit points the target regains.
+    pub heal: Option<Dice>,
+    /// What a target that fails its save suffers.
+    pub condition: Option<String>,
+    /// Traits to bring up after the roll: when (hit, miss or roll), and what.
+    pub reminders: Vec<(String, String)>,
     /// Where the numbers come from, and what was left out.
     pub notes: Vec<String>,
 }
@@ -63,6 +71,8 @@ pub struct Part {
     pub dice: Dice,
     pub kind: String,
     pub effect: Effect,
+    /// Dice that show less count as this.
+    pub lowest: u32,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -150,9 +160,135 @@ pub fn plan(input: &Input) -> Result<Plan> {
             dice: Dice::parse(more)?,
             kind,
             effect,
+            lowest: 0,
         });
     }
+    let kind = input.args["kind"].as_str().unwrap_or("");
+    for t in traits(input.actor) {
+        if let Some(after) = &t.after
+            && (t.when.is_empty() || t.when.iter().any(|w| w == kind || *w == fold(&plan.label)))
+        {
+            plan.reminders.push((after.clone(), t.text()));
+        }
+    }
     Ok(plan)
+}
+
+/// Something special about a creature. Only the name and the note are needed, in the DM's own words.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Trait {
+    pub name: String,
+    pub note: String,
+    /// Which rolls it matters for, such as attack or stealth. Empty for any.
+    pub when: Vec<String>,
+    /// hit, miss or roll, if the choice comes after the dice.
+    pub after: Option<String>,
+    /// Dice maths that the server does itself.
+    pub effect: Value,
+}
+
+impl Trait {
+    pub fn text(&self) -> String {
+        let when = if self.when.is_empty() {
+            String::new()
+        } else {
+            format!(" ({})", self.when.join(", "))
+        };
+        // Some monsters come with a whole paragraph; the page has the rest.
+        let note: String = self.note.chars().take(300).collect();
+        let more = if note.len() < self.note.len() { "…" } else { "" };
+        format!("{}{when}: {note}{more}", self.name)
+    }
+}
+
+pub fn traits(stats: &Value) -> Vec<Trait> {
+    let text = |v: &Value| v.as_str().unwrap_or("").trim().to_string();
+    let list = |v: &Value| match v {
+        Value::Array(items) => items.iter().filter_map(Value::as_str).map(fold).collect(),
+        Value::String(s) => s.split(',').map(|w| fold(w.trim())).filter(|w| !w.is_empty()).collect(),
+        _ => vec![],
+    };
+    let mut out = vec![];
+    for t in stats["traits"].as_array().into_iter().flatten() {
+        out.push(match t {
+            Value::String(s) => Trait {
+                name: s.clone(),
+                note: String::new(),
+                when: vec![],
+                after: None,
+                effect: Value::Null,
+            },
+            _ => Trait {
+                name: text(&t["name"]),
+                note: text(&t["note"]),
+                when: list(&t["when"]),
+                after: t["after"].as_str().map(fold),
+                effect: t["effect"].clone(),
+            },
+        });
+    }
+    out
+}
+
+/// Traits to bring up when the creature's turn starts: all but those that come up by themselves.
+pub fn turn_traits(stats: &Value) -> Vec<String> {
+    let all = traits(stats).into_iter();
+    all.filter(|t| t.after.is_none() && t.effect.is_null())
+        .map(|t| t.text())
+        .collect()
+}
+
+/// The traits in a monster's page of the guide, written there as `**Name.** What it does.`
+pub fn traits_in_text(body: &str) -> Vec<Value> {
+    let Some((_, rest)) = body.split_once("### Traits\n") else {
+        return vec![];
+    };
+    let section = rest.split("\n### ").next().unwrap_or("");
+    let mut out: Vec<(String, String)> = vec![];
+    for line in section.lines().map(str::trim).filter(|l| !l.is_empty()) {
+        match line.strip_prefix("**").and_then(|l| l.split_once(".**")) {
+            Some((name, note)) => out.push((name.into(), note.trim().into())),
+            None => {
+                if let Some(last) = out.last_mut() {
+                    last.1 += &format!(" {line}");
+                }
+            }
+        }
+    }
+    let made = out.into_iter().map(|(name, note)| json!({"name": name, "note": note}));
+    made.collect()
+}
+
+/// Dice maths from traits: the lowest a weapon die can count as, and damage on a miss.
+fn trait_effects(actor: &Value, attack: &str, plan: &mut Plan) -> Result<()> {
+    for t in traits(actor) {
+        let only = &t.effect["attack"];
+        if only.as_str().is_some_and(|a| fold(a) != fold(attack)) {
+            continue;
+        }
+        if let Some(lowest) = t.effect["lowest_die"].as_u64() {
+            for part in &mut plan.damage {
+                part.lowest = part.lowest.max(lowest as u32);
+            }
+            plan.notes
+                .push(format!("{}: dice below {lowest} count as {lowest}", t.name));
+        }
+        let miss = &t.effect["damage_on_miss"];
+        if let Some(amount) = miss
+            .as_str()
+            .map(str::to_string)
+            .or(miss.as_i64().map(|n| n.to_string()))
+            && let Some(first) = plan.damage.first()
+        {
+            let part = Part {
+                dice: Dice::parse(&amount)?,
+                lowest: 0,
+                ..first.clone()
+            };
+            plan.on_miss = Some((part, t.name.clone()));
+        }
+    }
+    Ok(())
 }
 
 /// Collects reasons for advantage and disadvantage; several never add up.
@@ -256,6 +392,7 @@ fn attack(input: &Input) -> Result<Plan> {
     };
     edges.settle(input.args, &mut plan)?;
     damage(&chosen["damage"], target, input.args, &mut plan)?;
+    trait_effects(input.actor, chosen["name"].as_str().unwrap_or(""), &mut plan)?;
     Ok(plan)
 }
 
@@ -338,7 +475,12 @@ fn damage(parts: &Value, target: &Value, args: &Value, plan: &mut Plan) -> Resul
         } else {
             Effect::Full
         };
-        plan.damage.push(Part { dice, kind, effect });
+        plan.damage.push(Part {
+            dice,
+            kind,
+            effect,
+            lowest: 0,
+        });
     }
     Ok(())
 }
@@ -428,13 +570,21 @@ fn spell(input: &Input) -> Result<Plan> {
     let spell = input
         .spell
         .ok_or("a spell needs \"spell\": a page such as guide:fireball")?;
-    let target = input.target.ok_or("name whoever the spell affects as \"target\"")?;
     let need = |key: &str| {
         input.actor[key].as_i64().ok_or_else(|| {
             Error(format!(
                 "the caster has no \"{key}\" in their stats; set it with update_stats"
             ))
         })
+    };
+    let affects = spell["save"].is_string() || spell["attack"].is_string() || !spell["damage"].is_null();
+    let target = match input.target {
+        Some(t) => t,
+        None if affects || !spell["heal"].is_null() => {
+            return Err("name whoever the spell affects as \"target\"".into());
+        }
+        // Light, Detect Magic and the like.
+        None => &Value::Null,
     };
     let mut plan = if let Some(key) = spell["save"].as_str() {
         let mut plan = save(input, target, Some((ability_key(key)?, need("spell_dc")?)))?;
@@ -443,6 +593,7 @@ fn spell(input: &Input) -> Result<Plan> {
         let edge = std::mem::take(&mut plan.edge);
         damage(&spell["damage"], target, input.args, &mut plan)?;
         plan.edge = edge;
+        plan.condition = spell["condition"].as_str().map(str::to_string);
         plan
     } else if spell["attack"].is_string() {
         let as_attack = json!({"attacks": [{
@@ -464,11 +615,36 @@ fn spell(input: &Input) -> Result<Plan> {
         damage(&spell["damage"], target, input.args, &mut plan)?;
         plan
     };
-    plan.notes.push(if plan.needed.is_none() && plan.damage.is_empty() {
-        "nothing was rolled or saved: read the spell, then use roll for healing or other dice and update_stats for the effects".into()
-    } else {
-        "not counted: the spell's range, spell slots and other effects".into()
-    });
+    // Levels above the spell's own make some spells stronger.
+    let above = input.args["slot"].as_i64().unwrap_or(0) - spell["level"].as_i64().unwrap_or(0);
+    let higher = |dice: &mut Dice| -> Result<()> {
+        if above > 0
+            && let Some(more) = spell["higher"].as_str()
+        {
+            let more = Dice::parse(more)?;
+            for _ in 0..above {
+                dice.groups.extend(more.groups.clone());
+                dice.bonus += more.bonus;
+            }
+        }
+        Ok(())
+    };
+    if let Some(dice) = spell["heal"].as_str() {
+        let mut dice = Dice::parse(dice)?;
+        // The spellcasting ability modifier is what is left of the attack bonus.
+        dice.bonus += (need("spell_attack")? - need("proficiency")?) as i32;
+        higher(&mut dice)?;
+        plan.heal = Some(dice);
+    } else if let Some(first) = plan.damage.first_mut() {
+        higher(&mut first.dice)?;
+    }
+    let done = plan.heal.is_some() || plan.condition.is_some();
+    plan.notes
+        .push(if plan.needed.is_none() && plan.damage.is_empty() && !done {
+            "read the spell for what it does; use roll for other dice and update_stats for the effects".into()
+        } else {
+            "not counted: the spell's range and any other effects".into()
+        });
     Ok(plan)
 }
 

@@ -23,4 +23,5 @@ range: 90 feet
 components: V, S, M (a diamond worth 50+ GP)
 duration: Instantaneous
 attack: ranged
+higher: 1d8
 ```

@@ -25,4 +25,5 @@ duration: Concentration, up to 1 minute
 save: str
 damage:
 - {dice: 1d6, type: piercing}
+higher: 1d6
 ```

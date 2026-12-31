@@ -1,7 +1,9 @@
 //! The standalone shell: a local SQLite file, content from disk, loopback HTTP.
 
+mod jev;
 mod sqlite;
 
+pub use jev::Jev;
 pub use sqlite::Sqlite;
 
 use axum::Router;

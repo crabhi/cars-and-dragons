@@ -14,7 +14,7 @@ Left the army after an order he refused. Sends most of his money to the family o
 
 ## At level 2
 
-`hp` and `max_hp` 20, `resources.action_surge` 1.
+`hp` and `max_hp` 20, `resources.action_surge` 1. Add what is below to `traits`.
 
 - **Action Surge**, once per short or long rest: one more action on the same turn, but not to cast a spell.
 - **Tactical Mind**: after a failed ability check, spend a Second Wind and add 1d10. If it still fails, the use is not spent.
@@ -53,4 +53,20 @@ attacks:
 resources: {second_wind: 2, heroic_inspiration: 1}
 gold: 14
 conditions: []
+traits:
+- name: Great Weapon Fighting
+  note: "A 1 or 2 on the greatsword's damage dice counts as a 3."
+  effect: {lowest_die: 3, attack: Greatsword}
+- name: Graze
+  note: A greatsword attack that misses still deals 3 damage.
+  effect: {damage_on_miss: 3, attack: Greatsword}
+- name: Savage Attacker
+  note: "Once per turn, roll the weapon's damage dice again and use either result."
+  when: attack
+  after: hit
+- name: Second Wind
+  note: "Bonus Action, regains 1d10 + 1 hit points. Uses are in resources."
+- name: Heroic Inspiration
+  note: "Can re-roll one die right after the roll, if resources.heroic_inspiration is left."
+  after: roll
 ```

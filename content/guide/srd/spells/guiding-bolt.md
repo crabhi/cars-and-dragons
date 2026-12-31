@@ -24,4 +24,5 @@ duration: 1 round
 attack: ranged
 damage:
 - {dice: 4d6, type: radiant}
+higher: 1d6
 ```

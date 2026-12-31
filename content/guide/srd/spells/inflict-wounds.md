@@ -25,4 +25,5 @@ save: con
 damage:
 - {dice: 2d10, type: necrotic}
 half_on_save: true
+higher: 1d10
 ```

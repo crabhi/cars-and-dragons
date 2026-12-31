@@ -68,4 +68,21 @@ resources: {slots_1: 3, lay_on_hands: 15, channel_divinity: 2, free_smite: 1, re
   adrenaline_rush: 2}
 gold: 23
 conditions: []
+traits:
+- name: Divine Smite
+  note: "After a melee hit, a Bonus Action and a spell slot add 2d8 radiant damage, 3d8 against Fiends and Undead."
+  when: attack
+  after: hit
+- name: Weapon Mastery
+  note: "Longsword, the target has Disadvantage on its next attack. Javelin, its speed drops by 10 feet."
+  when: attack
+  after: hit
+- name: Savage Attacker
+  note: "Once per turn, roll the weapon's damage dice again and use either result."
+  when: attack
+  after: hit
+- name: Lay on Hands
+  note: "Bonus Action, heals by touch from the points in resources."
+- name: Relentless Endurance
+  note: "Once per long rest, stays at 1 when an attack would drop Ghazra to 0 hit points."
 ```

@@ -27,4 +27,5 @@ save: con
 damage:
 - {dice: 10d6, type: cold}
 half_on_save: true
+higher: 1d6
 ```

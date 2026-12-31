@@ -12,6 +12,9 @@ Beginners should be playing within a few minutes. Offer the story's ready-made c
 they are, not what their numbers are. Copy the chosen ones into the campaign with their players' changes. Experienced
 players may want to make their own: [[guide:choose-a-character-sheet]] and [[guide:create-your-character-step-1-choose-class]].
 
+If the players ask to start quickly, ask nothing more: pick a story, hand out ready-made heroes by name, and begin the
+first scene in the same answer. They can swap or change them as you go.
+
 Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes. Read all of it in
 one call before the first scene: a fact about one place is often on the page of another.
 
@@ -20,12 +23,14 @@ rather than a history up front.
 
 ## Ending a session
 
-Stop at a decision or a discovery, not in the middle of a fight. Write a page of type `session` with what happened,
-what the characters hold and owe, what is unresolved, and what the villains do next.
+Stop at a decision or a discovery, not in the middle of a fight. Save the last events, then write a page of type `session`.
+The events of the session show on it by themselves, so write only what they do not say: where the heroes are and what they
+want, what is unresolved, and what the villains do next. Events saved after that belong to the next session.
 
 Then go through `end_of_session` in the stats of the page `campaign`. Each entry has something to `check` and an `answer`.
 Do what it asks, and write a short answer with update_stats, such as `end_of_session.level.answer`: "Session 2: all
-reached level 2, players told". Do it while the players are still there, because some of it is for them.
+reached level 2, players told". Do what concerns the players while they are still there. A background agent can do the
+rest after the goodbye: [[guide:craft/helpers]].
 
 ## Continuing
 
@@ -41,7 +46,7 @@ end_of_session:
     check: Do the characters' pages have the right hit points, spell slots, conditions, items and gold?
     answer: ''
   changed_pages:
-    check: Does the page of every person, place and item that changed say how things are now, in its summary too? Has everyone new got a page?
+    check: Does the page of every person, place and item that changed say in its now how things are? Is every summary still true, without values from the stats? Has everyone new got a page?
     answer: ''
   next_time:
     check: Does the session page say where the heroes are, what they want, what is unresolved and what happens next?

@@ -62,4 +62,10 @@ attacks:
 resources: {slots_1: 4, slots_2: 2, wild_shape: 2, free_speak_with_animals: 2, free_magic_missile: 1}
 gold: 17
 conditions: []
+traits:
+- name: Gnomish Cunning
+  note: "Advantage on Intelligence, Wisdom and Charisma saves."
+  when: int, wis, cha
+- name: Wild Shape
+  note: "Bonus Action, uses in resources."
 ```
