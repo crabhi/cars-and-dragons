@@ -16,7 +16,8 @@ If the players ask to start quickly, ask nothing more: pick a story, hand out re
 first scene in the same answer. They can swap or change them as you go.
 
 Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes and shows it to
-you. You can then begin; who plays whom can be saved after the first scene is on the table.
+you. Then begin at once: tell the first scene and ask who plays whom. Copy the heroes, creatures and maps in the next turn,
+after you have spoken; a map can wait until a fight needs it.
 
 Open in a scene where something is already happening. Ask each player for one detail about their character as you go,
 rather than a history up front.

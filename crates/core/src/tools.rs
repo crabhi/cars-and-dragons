@@ -1206,7 +1206,8 @@ async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
 }
 
 /// Agents like to sum up once more after the last call, and the players would hear it.
-const AFTERWARDS: &str = "\nIf you have answered the players already, end here without another word to them.";
+const AFTERWARDS: &str =
+    "\nIf you have told the players already what happens, end with only the question to them, and repeat nothing.";
 
 async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     let id = args

@@ -8,7 +8,7 @@ work yourself when it holds up the game least.
 
 Three jobs are worth handing over:
 
-- **Saving what happened.** After a scene with a lot in it, answer the players first and let a helper save the events and
+- **Saving what happened.** After a scene with a lot in it, speak first and let a helper save the events and
   new pages. One event takes one call, which is quicker to make yourself.
 - **Preparing what comes next.** While the players talk or decide, have a helper read ahead: the next place, the creatures
   in it, the rules likely to come up. It can copy the monsters in, and make the live map without showing it to anyone.

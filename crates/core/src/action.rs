@@ -103,8 +103,12 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, give
         }
     }
     save(ctx, &play.table, seq).await?;
+    out.push(NOW_TELL.into());
     Ok(out.join("\n"))
 }
+
+/// Otherwise agents save the story of it first, while the players wait.
+const NOW_TELL: &str = "\nUnless a creature still has to act, tell the players now and end with the question to them. Save the story of it in the next turn without a roll.";
 
 async fn save<D: Db>(ctx: &Ctx<'_, D>, table: &Table<'_>, seq: Option<i64>) -> Result<()> {
     let changes = table.save(seq, "stats", &ctx.now);

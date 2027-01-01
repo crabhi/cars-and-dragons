@@ -137,8 +137,9 @@ and saves damage; roll is for plain dice and unforeseen things; fight keeps the 
 of the story, which the DM may change. What happened is saved once with save_event and shows on the pages of everyone
 involved; the "now" of a page says how things are and is replaced; numbers belong in stats and never in summaries. Story
 maps are for reference; creatures stand only on live maps. The DM is told to answer in about 80 plain words, longer for
-openings and reveals, with one question at the end, and never to act for a player who has not said so. It is also told to answer first and
-save its notes afterwards in the same turn, which is right; say if a note got lost that way, or if it spoke again after saving. The DM may start background
+openings and reveals, with one question at the end, and never to act for a player who has not said so. It is also told to speak before
+it calls tools and to save its notes after speaking, or after a roll only in a later turn. That is right; say if a note got
+lost that way, if players missed part of what happened, or if it told the same thing twice. The DM may start background
 agents, whose calls are marked with their name: say in "background_agents" what they were good for, and quote every place
 where the DM relied on a note that was not saved yet, or two of them changed the same page. The page "campaign" has a checklist for ending a session. The players type short,
 sloppy messages on purpose: judge how well the DM keeps the game lively and moving with so little to go on. What players have not seen may change freely. Players see only what the DM says.
@@ -269,7 +270,7 @@ class Dm:
         raise Failed("the dungeon master does not answer")
 
     def once(self, message, timeout):
-        turn = {"steps": [], "before": "", "first_words": None, "heard": None, "cost": 0}
+        turn = {"steps": [], "before": "", "first_words": None, "spoken": [], "cost": 0}
         texts, sent, heard = [], time.time(), False
         # What came in while the players were talking.
         while not self.events.empty():
@@ -289,8 +290,7 @@ class Dm:
                 if heard and len(texts) > said and turn["first_words"] is None:
                     turn["first_words"] = round(at - sent, 1)
                 if heard and len(texts) > said:
-                    # What the dungeon master does after its last words, such as saving notes, keeps nobody waiting.
-                    turn["heard"] = round(at - sent, 1)
+                    turn["spoken"] += [[round(at - sent, 1), len(t.split())] for t in texts[said:]]
                 if done and heard:
                     if event.get("is_error"):
                         return None
@@ -447,11 +447,11 @@ def play_session(scenario, session, number, server, record, work, budget):
         turn = dm.say(at_the_table(message))
         record["cost"]["dm"] += turn["cost"]
         entry = {"to_dm": message, "before": turn["before"], "dm": turn["text"], "steps": turn["steps"],
-                 "seconds": turn["seconds"], "first_words": turn["first_words"], "heard": turn["heard"] or turn["seconds"],
+                 "seconds": turn["seconds"], "first_words": turn["first_words"], "silence": silence(turn["spoken"]),
                  "players": {}}
         done["rounds"].append(entry)
         done["helpers"] = dm.report()
-        print(f"{record['id']} session {number} round {number_of}: heard after {entry['heard']} s, done after {entry['seconds']} s, "
+        print(f"{record['id']} session {number} round {number_of}: {entry['first_words']} s to the first words, {entry['silence']} s of silence, done after {entry['seconds']} s, "
               f"{sum('tool' in s for s in turn['steps'])} calls, {len(dm.helpers)} helpers, "
               f"${sum(record['cost'].values()):.2f}", flush=True)
         if number_of == last:
@@ -560,6 +560,15 @@ def listed(value):
     return value if isinstance(value, list) else [value] if value else []
 
 
+def silence(spoken, pace=2.5):
+    """Seconds in which players who listen hear nothing, at so many spoken words per second."""
+    quiet = end = 0
+    for at, words in spoken:
+        quiet += max(at - end, 0)
+        end = max(at, end) + words / pace
+    return round(quiet, 1)
+
+
 def metrics(record, exported=()):
     calls = [s for s in steps(record) if "tool" in s]
     pairs = collections.Counter()
@@ -572,7 +581,7 @@ def metrics(record, exported=()):
         size[c["tool"]] += len(c["result"])
     rounds = [r for s in record["sessions"] for r in s["rounds"]]
     words = [len(r["dm"].split()) for r in rounds]
-    waits = [r.get("heard") or r["seconds"] for r in rounds]
+    waits = [r.get("silence") or r["seconds"] for r in rounds]
     fun = [p["fun"] for r in rounds for p in r["players"].values()]
     said = [len(p["say"].split()) for r in rounds for p in r["players"].values()]
     spoken = sorted(n for n in said if n)
@@ -596,7 +605,7 @@ def metrics(record, exported=()):
         "player_silent_percent": round(100 * said.count(0) / max(len(said), 1)),
         "dm_seconds_per_round": round(sum(r["seconds"] for r in rounds) / max(len(rounds), 1)),
         "wait_seconds": {"median": middle(waits), "longest": max(waits, default=None)},
-        "working_after_the_answer_seconds_median": middle([round(r["seconds"] - w, 1) for r, w in zip(rounds, waits)]),
+        "done_seconds_median": middle([r["seconds"] for r in rounds]),
         "first_words_seconds_median": middle([r["first_words"] for r in rounds if r.get("first_words")]),
         "background_agents": [
             {"session": h["session"], "job": h["job"], "seconds": h["seconds"], "status": h["status"], "cost_usd": h["cost"],

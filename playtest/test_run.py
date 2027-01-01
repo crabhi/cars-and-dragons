@@ -129,6 +129,11 @@ class Harness(unittest.TestCase):
             for session in s["sessions"]:
                 self.assertLessEqual({"rounds", "opening", "last_call", "goodbye"}, set(session), path)
 
+    def test_silence_is_what_speech_does_not_cover(self):
+        self.assertEqual(run.silence([]), 0)
+        self.assertEqual(run.silence([[5, 100], [9, 20]]), 5)
+        self.assertEqual(run.silence([[2, 10], [9, 50]]), 5)
+
 
 if __name__ == "__main__":
     unittest.main()
