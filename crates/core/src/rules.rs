@@ -149,7 +149,18 @@ pub fn plan(input: &Input) -> Result<Plan> {
     let mut plan = match input.args["kind"].as_str().unwrap_or("") {
         "attack" => attack(input)?,
         "check" => check(input)?,
-        "save" => save(input, input.actor, None)?,
+        "save" => {
+            let mut plan = save(input, input.actor, None)?;
+            // Something that harms everyone who fails, such as a falling ceiling.
+            if let Some(text) = input.args["damage"].as_str().filter(|d| !d.trim().is_empty()) {
+                let (dice, kind) = text.trim().split_once(' ').unwrap_or((text.trim(), ""));
+                let kind = kind.trim().trim_end_matches(" damage");
+                let part = json!([{"dice": dice, "type": kind}]);
+                harm(&part, input.actor, input.args, &mut plan)?;
+                plan.half_on_save = input.args["half_on_save"] != false;
+            }
+            plan
+        }
         "spell" => spell(input)?,
         other => return Err(format!("unknown kind \"{other}\"; use attack, check, save or spell").into()),
     };
@@ -166,6 +177,7 @@ pub fn plan(input: &Input) -> Result<Plan> {
     let kind = input.args["kind"].as_str().unwrap_or("");
     for t in traits(input.actor) {
         if let Some(after) = &t.after
+            && after != "hurt"
             && (t.when.is_empty() || t.when.iter().any(|w| w == kind || *w == fold(&plan.label)))
         {
             plan.reminders.push((after.clone(), t.text()));
@@ -325,8 +337,37 @@ fn extra(args: &Value) -> i64 {
     args["bonus"].as_i64().unwrap_or(0)
 }
 
+/// Damage for those who fail a save. How they roll says nothing about the damage.
+fn harm(parts: &Value, who: &Value, args: &Value, plan: &mut Plan) -> Result<()> {
+    plan.target_saves = true;
+    let edge = std::mem::take(&mut plan.edge);
+    damage(parts, who, &json!({}), args, plan)?;
+    plan.edge = edge;
+    Ok(())
+}
+
+/// An action that others save against, such as a dragon's breath.
+fn save_action(input: &Input, target: &Value) -> Result<Option<Plan>> {
+    let wanted = fold(input.args["attack"].as_str().unwrap_or(""));
+    let mut all = input.actor["save_actions"].as_array().into_iter().flatten();
+    let Some(chosen) = all.find(|a| !wanted.is_empty() && fold(a["name"].as_str().unwrap_or("")).contains(&wanted))
+    else {
+        return Ok(None);
+    };
+    let key = ability_key(chosen["ability"].as_str().unwrap_or(""))?;
+    let dc = chosen["dc"].as_i64().ok_or("this action has no \"dc\"")?;
+    let mut plan = save(input, target, Some((key, dc)))?;
+    plan.label = format!("{}, {key} save", chosen["name"].as_str().unwrap_or(""));
+    plan.half_on_save = chosen["half_on_save"] == true;
+    harm(&chosen["damage"], target, input.args, &mut plan)?;
+    Ok(Some(plan))
+}
+
 fn attack(input: &Input) -> Result<Plan> {
     let target = input.target.ok_or("an attack needs a \"target\"")?;
+    if let Some(plan) = save_action(input, target)? {
+        return Ok(plan);
+    }
     let attacks = input.actor["attacks"].as_array().cloned().unwrap_or_default();
     let names: Vec<&str> = attacks.iter().filter_map(|a| a["name"].as_str()).collect();
     let wanted = input.args["attack"].as_str().unwrap_or("");
@@ -397,7 +438,7 @@ fn attack(input: &Input) -> Result<Plan> {
         ..Plan::default()
     };
     edges.settle(input.args, &mut plan)?;
-    damage(&chosen["damage"], target, input.args, &mut plan)?;
+    damage(&chosen["damage"], target, input.actor, input.args, &mut plan)?;
     trait_effects(input.actor, chosen["name"].as_str().unwrap_or(""), &mut plan)?;
     Ok(plan)
 }
@@ -431,6 +472,7 @@ fn attack_edges(
                 edges.bad.push(format!("attacker is {c}"));
             }
             "invisible" => edges.good.push("attacker is invisible".into()),
+            c if c.starts_with("reckless") => edges.good.push("attacker is reckless".into()),
             _ => notes.push(format!("condition \"{c}\" of the attacker is not counted")),
         }
     }
@@ -439,6 +481,7 @@ fn attack_edges(
             "blinded" | "paralyzed" | "petrified" | "restrained" | "stunned" | "unconscious" => {
                 edges.good.push(format!("target is {c}"));
             }
+            c if c.starts_with("reckless") => edges.good.push("target is reckless".into()),
             "invisible" | "dodging" | "dodge" => edges.bad.push(format!("target is {c}")),
             "prone" if near.unwrap_or(!ranged) => edges.good.push("target is prone within 5 ft".into()),
             "prone" => edges.bad.push("target is prone and further than 5 ft".into()),
@@ -449,12 +492,14 @@ fn attack_edges(
 
 /// Damage parts that apply, with the target's resistances. Parts that depend on something the stats
 /// do not show are left out and mentioned.
-fn damage(parts: &Value, target: &Value, args: &Value, plan: &mut Plan) -> Result<()> {
+fn damage(parts: &Value, target: &Value, actor: &Value, args: &Value, plan: &mut Plan) -> Result<()> {
     for part in parts.as_array().into_iter().flatten() {
         let dice = Dice::parse(part["dice"].as_str().unwrap_or(""))?;
         let kind = fold(part["type"].as_str().unwrap_or(""));
         if let Some(when) = part["when"].as_str() {
-            let known = when.to_lowercase().contains("advantage") && plan.edge == Edge::Advantage;
+            let state = fold(when.trim().trim_start_matches("while "));
+            let known = when.to_lowercase().contains("advantage") && plan.edge == Edge::Advantage
+                || has(&conditions(actor), &state);
             if !known && args["extra_damage"].is_string() {
                 continue;
             }
@@ -474,7 +519,7 @@ fn damage(parts: &Value, target: &Value, args: &Value, plan: &mut Plan) -> Resul
             Effect::Full
         } else if immune {
             Effect::Immune
-        } else if listed(target, "resistances", &kind) {
+        } else if listed(target, "resistances", &kind) || resists(target, &kind) {
             Effect::Resistant
         } else if listed(target, "vulnerabilities", &kind) {
             Effect::Vulnerable
@@ -489,6 +534,29 @@ fn damage(parts: &Value, target: &Value, args: &Value, plan: &mut Plan) -> Resul
         });
     }
     Ok(())
+}
+
+/// Resistance that comes from a trait, perhaps only under a condition, such as rage.
+fn resists(target: &Value, kind: &str) -> bool {
+    traits(target).iter().any(|t| {
+        let holds = t.effect["while"]
+            .as_str()
+            .is_none_or(|c| has(&conditions(target), &fold(c)));
+        holds && listed(&t.effect, "resist", kind)
+    })
+}
+
+/// Conditions often carry a remark, such as `reckless until its next turn`.
+fn has(conditions: &[String], wanted: &str) -> bool {
+    conditions
+        .iter()
+        .any(|c| c.split([' ', ':', ',']).next() == Some(wanted))
+}
+
+/// Conditions that say they last until the creature's next turn.
+pub fn until_next_turn(condition: &str) -> bool {
+    let c = condition.to_lowercase();
+    c.contains("until") && c.contains("next turn")
 }
 
 fn check(input: &Input) -> Result<Plan> {
@@ -594,11 +662,8 @@ fn spell(input: &Input) -> Result<Plan> {
     };
     let mut plan = if let Some(key) = spell["save"].as_str() {
         let mut plan = save(input, target, Some((ability_key(key)?, need("spell_dc")?)))?;
-        plan.target_saves = true;
         plan.half_on_save = spell["half_on_save"] == true;
-        let edge = std::mem::take(&mut plan.edge);
-        damage(&spell["damage"], target, input.args, &mut plan)?;
-        plan.edge = edge;
+        harm(&spell["damage"], target, input.args, &mut plan)?;
         plan.condition = spell["condition"].as_str().map(str::to_string);
         plan
     } else if spell["attack"].is_string() {
@@ -618,7 +683,7 @@ fn spell(input: &Input) -> Result<Plan> {
             label: "no roll needed".into(),
             ..Plan::default()
         };
-        damage(&spell["damage"], target, input.args, &mut plan)?;
+        damage(&spell["damage"], target, input.actor, input.args, &mut plan)?;
         plan
     };
     // Levels above the spell's own make some spells stronger.

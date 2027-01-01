@@ -1,0 +1,41 @@
+{
+  "name": "mohyla-rychle",
+  "title": "The long campaign in Czech by voice again, its first three sessions, to measure waiting",
+  "voice": true,
+  "language": "Czech, as friends talk: informal, \"jo\", \"hele\", \"jako\", \"nevim\"",
+  "players": [
+    {
+      "name": "Honza",
+      "persona": "Jsi muž, dračák jsi hrál dvakrát. Odpovídáš hlavně jo, ne, nevim. Zajímá tě, kdo lže a proč, a když tě něco chytne, najednou se rozjedeš. Pamatuješ si drobnosti z minula a ptáš se na ně."
+    },
+    {
+      "name": "Bára",
+      "persona": "Jsi žena, hrála jsi jednou. Ráda se směješ, všechno zkoušíš, s každým se chceš kamarádit a dáváš sliby, na které pak zapomeneš. Často řekneš dopředu, co uděláš, až na tebe přijde řada."
+    },
+    {
+      "name": "Kuba",
+      "persona": "Jsi muž, pravidla neznáš a nechceš je slyšet. V boji tě baví vymýšlet, kam se postavit a co na koho shodit. Dlouhé popisy neposloucháš a pak se ptáš na to, co v nich bylo."
+    }
+  ],
+  "sessions": [
+    {
+      "rounds": 16,
+      "opening": "Bára: ahoj chcem hrát dračí doupě jsme tři a chcem něco delšího na víc večerů ať je tam i pořádnej boj\nKuba: jo a hlavně rychle prosimtě dej nám hotový postavy a rovnou začni",
+      "last_call": "Honza: hele za deset minut musim jít",
+      "goodbye": "Bára: tak zase příště jo ahoj"
+    },
+    {
+      "rounds": 14,
+      "opening": "Kuba: čau tak jsme zpátky\nBára: kde jsme to skončili",
+      "last_call": "Honza: ještě chvilku a dem",
+      "goodbye": "Kuba: tak čau příště",
+      "shared_microphone": true
+    },
+    {
+      "rounds": 14,
+      "opening": "Honza: ahoj tak pokračujem\nBára: jo a co ten člověk co jsem mu něco slíbila",
+      "last_call": "Bára: já už brzo musim",
+      "goodbye": "Honza: dobrý tak příště"
+    }
+  ]
+}

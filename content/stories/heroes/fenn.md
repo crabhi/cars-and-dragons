@@ -51,6 +51,7 @@ conditions: []
 traits:
 - name: Shield
   note: "Reaction and a spell slot when hit, +5 AC until Fenn's next turn, even against that hit. See guide:shield."
+  after: hurt
 - name: Fey Ancestry
   note: Advantage on saves against being Charmed.
   when: wis

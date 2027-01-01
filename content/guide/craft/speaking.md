@@ -19,3 +19,17 @@ works on a phone screen too.
   sure which hero does it. Never give the action to the hero with the better bonus.
 - **Do not leave silence.** If you need a longer look at the rules or the notes, say something short first, such as what
   they hear while they wait.
+
+## The right length
+
+An ordinary turn, 55 words:
+
+> The lock gives way with a click that sounds far too loud. Behind the door, stairs lead down into the smell of wet stone.
+> Somewhere below, someone is humming, slightly out of tune. Mira, the humming stops when your boot touches the first
+> step. Bruno is right behind you with the lantern. What do you do?
+
+A turn in a fight with two creatures, 52 words:
+
+> Your axe bites deep and the first wolf goes down. The other two rush you, Torra. One snaps at the air, the other gets
+> your arm for six damage and hangs on, growling. Behind them the big grey one circles towards Nettle, in no hurry at
+> all. Nettle, it is your turn. What do you do?

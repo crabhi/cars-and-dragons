@@ -15,8 +15,8 @@ players may want to make their own: [[guide:choose-a-character-sheet]] and [[gui
 If the players ask to start quickly, ask nothing more: pick a story, hand out ready-made heroes by name, and begin the
 first scene in the same answer. They can swap or change them as you go.
 
-Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes. Read all of it
-before the first scene: a fact about one place is often on the page of another.
+Call start_campaign as soon as the group agrees on a story. It copies the story into the campaign notes and shows it to
+you. You can then begin; who plays whom can be saved after the first scene is on the table.
 
 Open in a scene where something is already happening. Ask each player for one detail about their character as you go,
 rather than a history up front.
@@ -34,8 +34,8 @@ start a background agent, say goodbye and hand the rest to it: [[guide:craft/hel
 
 ## Continuing
 
-Find the campaign. Read the page `campaign`, the last session page and the characters, then remind the players in three or four sentences
-where they were. Start with the choice they faced.
+open_game has given you the campaign, the last session, the heroes and who is near them. Remind the players in three or
+four sentences where they were, and start with the choice they faced. Read more only when it comes up.
 
 ```yaml stats
 end_of_session:

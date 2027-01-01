@@ -455,10 +455,13 @@ async fn a_story_becomes_the_campaigns_own() {
         .await;
     let c = started.split("ID is ").nth(1).unwrap().split('.').next().unwrap();
     assert!(
-        started.contains("- silent-mill/odo |")
-            && started.contains("everyone reaches level 2")
-            && started.contains("next_time"),
+        started.contains("Page: silent-mill/odo\n") && !started.contains("Not shown"),
         "{started}"
+    );
+    let own = t.ok("read_page", json!({"campaign": c, "pages": ["campaign"]})).await;
+    assert!(
+        own.contains("everyone reaches level 2") && own.contains("next_time"),
+        "{own}"
     );
     let all = t
         .ok(
@@ -494,10 +497,10 @@ async fn a_story_becomes_the_campaigns_own() {
     let broken = t
         .ok(
             "write_page",
-            json!({"campaign": c, "title": "Session 1", "type": "session", "summary": "x", "text": "See [[hilde]] and [[campaign]]."}),
+            json!({"campaign": c, "title": "Session 1", "type": "session", "summary": "x", "text": "See [[hild]] and [[campaign]]."}),
         )
         .await;
-    assert!(broken.contains("hilde (did you mean silent-mill/hilde?)"), "{broken}");
+    assert!(broken.contains("hild (did you mean silent-mill/hilde?)"), "{broken}");
     assert!(!broken.contains("campaign"), "{broken}");
 }
 
@@ -775,7 +778,10 @@ async fn a_whole_turn_in_one_call() {
         )
         .await;
     assert!(wolf.contains("wolf (3) at F1"), "{wolf}");
-    let act = |actions: Value, next: bool| json!({"campaign": c, "actions": actions, "next_turn": next});
+    let act = |mut actions: Value, next: bool| {
+        actions[0]["next_turn"] = next.into();
+        json!({"campaign": c, "actions": actions})
+    };
     let strike = json!([{"kind": "attack", "actor": "brannoc", "target": "wolf", "move_to": "E1", "reason": "x"}]);
     assert!(
         t.call("roll_action", act(strike.clone(), true))
@@ -990,4 +996,179 @@ async fn a_long_read_is_split_and_shows_each_event_once() {
     let rest: Vec<&str> = left.split(", ").collect();
     let more = t.ok("read_page", json!({"campaign": c, "pages": rest})).await;
     assert!(more.contains(&format!("Page: {}\n", rest[0])), "{left}");
+}
+
+/// What would otherwise take one call after another, each of which the players wait for.
+#[tokio::test(flavor = "current_thread")]
+async fn several_turns_and_what_follows_in_one_call() {
+    let t = Table::new().await;
+    let c = t.start().await;
+    for hero in ["brannoc", "ilse"] {
+        let from = format!("stories:heroes/{hero}");
+        t.ok("copy_page", json!({"campaign": c, "from": from})).await;
+    }
+    let field = json!([{"op": "new", "width": 12, "height": 8}, {"op": "fill", "from": "A1", "to": "L8", "terrain": "."},
+        {"op": "place", "page": "brannoc", "at": "C3"}, {"op": "place", "page": "ilse", "at": "C5"}]);
+    let made = json!({"campaign": c, "map": "field", "changes": field});
+    assert!(
+        t.call("edit_map", made.clone())
+            .await
+            .unwrap_err()
+            .contains("sister-ilse")
+    );
+    let mut made = made;
+    made["changes"][3]["page"] = "sister-ilse".into();
+    t.ok("edit_map", made).await;
+    let wolves = json!({"campaign": c, "from": "guide:wolf", "title": "Pack wolf", "count": 2, "set": {"ac": 1, "hp": 1},
+        "map": "field", "at": ["D3", "D5"]});
+    t.ok("copy_page", wolves).await;
+    // The order is fixed: Brannoc, a wolf, Ilse, the other wolf.
+    for (who, initiative) in [
+        ("brannoc", 90),
+        ("pack-wolf-1", 60),
+        ("sister-ilse", 30),
+        ("pack-wolf-2", 0),
+    ] {
+        let quick = json!({"campaign": c, "page": who, "set": {"initiative": initiative}});
+        t.ok("update_stats", quick).await;
+        let action = if who == "brannoc" { "start" } else { "join" };
+        t.ok("fight", json!({"campaign": c, "action": action, "who": [who]}))
+            .await;
+    }
+
+    // Brannoc strikes until the wolf is down, which then does not bite. AC 1 is hit by all but a natural 1.
+    let turn = json!({"campaign": c, "actions": [
+        {"kind": "attack", "actor": "brannoc", "target": "pack-wolf-1", "times": 10, "reason": "x", "next_turn": true,
+         "changes": [{"add": {"resources.second_wind": -1, "conditions": "angry"}}]},
+        {"kind": "attack", "actor": "pack-wolf-1", "target": "brannoc", "reason": "x", "next_turn": true},
+        {"kind": "save", "actor": ["brannoc", "sister-ilse"], "ability": "dex", "dc": 40, "damage": "1d4 fire", "reason": "x",
+         "if_fails": [{"add": {"conditions": "prone"}}, {"page": "pack-wolf-2", "move_to": "E5"}]},
+        {"kind": "check", "actor": "brannoc", "ability": "str", "dc": -20, "reason": "x",
+         "if_works": [{"set": {"key": "found"}}], "if_fails": [{"set": {"key": "lost"}}]}]});
+    let done = t.ok("roll_action", turn).await;
+    for part in [
+        "resources.second_wind: 2 -> 1",
+        "1. Pack wolf 1 is down and is not attacked again.\n",
+        "pack-wolf-1 hp: 1 -> 0",
+        "2. Pack wolf 1 is down and does nothing",
+        "Brannoc: dex save",
+        "Sister Ilse: conditions: [\"prone\"]",
+        "pack-wolf-2 (4): D5 -> E5",
+        "key: null -> \"found\"",
+        "It is the turn of",
+    ] {
+        assert!(done.contains(part), "{part} is missing in {done}");
+    }
+    assert!(!done.contains("lost"), "{done}");
+    assert_eq!(done.matches("not attacked again").count(), 1, "{done}");
+    // Whoever follows the fallen wolf still has their turn.
+    let after = t.ok("fight", json!({"campaign": c, "action": "show"})).await;
+    assert!(after.contains("It is the turn of Sister Ilse"), "{after}");
+    // One roll of the damage for everyone.
+    let fire: Vec<&str> = done.split(" fire from 1d4: ").skip(1).map(|s| &s[..1]).collect();
+    assert!(fire.len() == 2 && fire[0] == fire[1], "{done}");
+
+    // Resistance while a condition lasts, and conditions that end by themselves.
+    let rage = json!({"campaign": c, "page": "brannoc", "set": {"hp": 50, "max_hp": 50, "conditions": ["raging", "reckless until his next turn"]},
+        "add": {"traits": {"name": "Rage", "effect": {"resist": "slashing, cold", "while": "raging"}}}});
+    t.ok("update_stats", rage).await;
+    let cold = json!({"campaign": c, "actions": [{"kind": "save", "actor": "brannoc", "ability": "dex", "dc": 40, "damage": "10 cold", "reason": "x"}]});
+    let done = t.ok("roll_action", cold).await;
+    assert!(
+        done.contains("resistant, halved") && done.contains("hp: 50 -> 45"),
+        "{done}"
+    );
+    let mut over = String::new();
+    for _ in 0..4 {
+        over += &t.ok("fight", json!({"campaign": c, "action": "next"})).await;
+    }
+    assert!(
+        over.contains("Over for Brannoc: \"reckless until his next turn\"."),
+        "{over}"
+    );
+
+    // A mistake in a later action, or in what follows, rolls nothing and saves nothing.
+    let hp = async || t.ok("read_page", json!({"campaign": c, "pages": ["brannoc"]})).await;
+    let before = hp().await;
+    for wrong in [
+        json!({"kind": "attack", "actor": "nobody", "target": "brannoc", "reason": "x"}),
+        json!({"kind": "save", "actor": "brannoc", "ability": "dex", "dc": 5, "reason": "x",
+            "if_works": [{"remove": {"conditions": "asleep"}}]}),
+        json!({"kind": "save", "actor": "brannoc", "ability": "dex", "dc": 5, "reason": "x", "if_fails": [{"set": {"map": 1}}]}),
+    ] {
+        let hurt =
+            json!({"kind": "save", "actor": "brannoc", "ability": "dex", "dc": 40, "damage": "1 cold", "reason": "x"});
+        let both = json!({"campaign": c, "actions": [hurt, wrong]});
+        let error = t.call("roll_action", both).await.unwrap_err();
+        assert!(error.contains("action 2, so nothing was rolled"), "{error}");
+    }
+    assert_eq!(before, hp().await);
+
+    // A dragon's breath is one action for everyone in it.
+    let dragon = json!({"campaign": c, "from": "guide:young-red-dragon", "title": "Drak"});
+    t.ok("copy_page", dragon).await;
+    let breath = json!({"campaign": c, "actions": [{"kind": "attack", "actor": "drak", "attack": "fire breath",
+        "target": ["brannoc", "sister-ilse"], "reason": "x"}]});
+    let done = t.ok("roll_action", breath).await;
+    assert!(
+        done.contains("Brannoc against Drak: Fire Breath") && done.matches("16d6").count() == 2,
+        "{done}"
+    );
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn a_game_opens_with_one_call() {
+    let t = Table::new().await;
+    let new = t.ok("open_game", json!({"language": "Czech"})).await;
+    for part in [
+        "# Dungeon Mastering",
+        "# Playing in Czech",
+        "no campaign to continue",
+        "stories:silent-mill |",
+    ] {
+        assert!(new.contains(part), "{part} is missing in {new}");
+    }
+    let story = json!({"title": "Mohyla", "summary": "Tři.", "story": "stories:glass-barrow", "reason": "x"});
+    let started = t.ok("start_campaign", story).await;
+    let c = started
+        .split("ID is ")
+        .nth(1)
+        .unwrap()
+        .split('.')
+        .next()
+        .unwrap()
+        .to_string();
+    assert!(started.contains("# The Glass Barrow (story)") && started.contains("Not shown"));
+    t.start().await;
+    // The last part of a name is enough, also in links, and one call saves an event with everything it changed.
+    let saved = t
+        .ok(
+            "save_event",
+            json!({"campaign": c, "what": "Torra se pohádala s králem.", "involved": ["king-hareth"],
+                "changes": [{"page": "torra", "now": "Hraje Kuba. Zlobí se na krále.", "add": {"hp": -3}}]}),
+        )
+        .await;
+    assert!(
+        saved.contains("glass-barrow/torra, glass-barrow/king-hareth") && saved.contains("Torra: hp: "),
+        "{saved}"
+    );
+    t.ok(
+        "write_page",
+        json!({"campaign": c, "title": "Večer první", "type": "session", "summary": "První večer.", "text": "Potkali [[old-wren|Wren]]."}),
+    )
+    .await;
+    let again = t.ok("open_game", json!({"campaign": c})).await;
+    for part in [
+        "Pass this ID to every call",
+        "# Večer první",
+        "[[glass-barrow/old-wren|Wren]]",
+        "Torra se pohádala s králem.",
+        "# King Hareth",
+        "# Other campaigns",
+    ] {
+        assert!(again.contains(part), "{part} is missing in {again}");
+    }
+    let hero = |name: &str| again.contains(&format!("# {name} (character)"));
+    assert!(hero("Torra") && !hero("Ghazra"), "only heroes in play");
+    assert!(new.len() < 45_000 && again.len() < 45_000 && started.len() < 45_000);
 }

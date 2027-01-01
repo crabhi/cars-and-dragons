@@ -58,6 +58,7 @@ traits:
   note: "Makes two attacks each turn, and shoots the glass beside people too."
 - name: Parry
   note: "Reaction, +2 AC against one melee hit."
+  after: hurt
 - name: Counts his people
   note: Can be bought once two of them are down.
 ```

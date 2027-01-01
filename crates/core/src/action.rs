@@ -7,10 +7,10 @@ use crate::map;
 use crate::place::{Table, position};
 use crate::rules::{self, Effect, Part, Plan};
 use crate::store::{self, Page};
-use crate::tools::gap;
+use crate::tools::{change_stats, gap};
 use crate::{Ctx, Db, Error, Result};
 use serde_json::{Value, json};
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 struct Action {
     actor: Page,
@@ -20,69 +20,262 @@ struct Action {
     targets: Vec<(Option<Page>, Plan)>,
     apply: bool,
     area: bool,
+    /// The one who acts rolls the save themselves, so success is good for them.
+    own_save: bool,
 }
 
-/// Everything is worked out before the first die is rolled, so a mistake in one action rolls none.
-pub async fn run<D: Db>(
-    ctx: &Ctx<'_, D>,
-    campaign: &str,
-    seq: Option<i64>,
-    actions: &[Value],
-    next_turn: bool,
-) -> Result<String> {
-    if next_turn && store::load(ctx.db, campaign, fight::PAGE).await?.is_none() {
-        return Err("no fight is going, so there is no turn to pass on; leave out \"next_turn\"".into());
-    }
-    let mut table = Table::new(campaign);
-    let mut walked = HashMap::new();
-    let mut planned = vec![];
-    for (i, args) in actions.iter().enumerate() {
-        let action = prepare(ctx, args, &mut table, &mut walked).await;
-        planned.push(action.map_err(|e| Error(format!("action {}, so nothing was rolled: {}", i + 1, e.0)))?);
-    }
-    let mut out = vec![];
-    for (i, action) in planned.iter().enumerate() {
-        for line in action.first.iter().cloned().chain(resolve(action, &mut table)?) {
-            out.push(if planned.len() > 1 {
-                format!("{}. {line}", i + 1)
-            } else {
-                line
-            });
+/// What follows from a roll for one of those affected.
+struct Outcome {
+    page: Page,
+    works: bool,
+}
+
+/// A turn of the game, with everyone as they are after what came before.
+struct Play<'a> {
+    table: Table<'a>,
+    /// Feet each has walked this turn.
+    walked: HashMap<String, i32>,
+}
+
+/// Play the actions in order. All are tried out first without dice, so a mistake in one rolls none.
+pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, given: &[Value]) -> Result<String> {
+    let mut actions = vec![];
+    for (i, a) in given.iter().enumerate() {
+        let times = a["times"].as_i64().unwrap_or(1).clamp(1, 10);
+        for n in 1..=times {
+            let mut a = a.clone();
+            if n > 1 {
+                // Moving and paying for it happens once.
+                a["move_to"] = Value::Null;
+                a["changes"] = Value::Null;
+            }
+            if n < times {
+                a["next_turn"] = false.into();
+            }
+            actions.push((i + 1, a));
         }
     }
+    let ends = |a: &Value| a["next_turn"] == true || a["next_turn"] == "true";
+    if actions.iter().any(|(_, a)| ends(a)) && store::load(ctx.db, campaign, fight::PAGE).await?.is_none() {
+        return Err("no fight is going, so there is no turn to pass on; leave out \"next_turn\"".into());
+    }
+    let start = || Play {
+        table: Table::new(campaign),
+        walked: HashMap::new(),
+    };
+    let mut trial = start();
+    for (i, args) in &actions {
+        attempt(ctx, args, &mut trial)
+            .await
+            .map_err(|e| Error(format!("action {i}, so nothing was rolled: {}", e.0)))?;
+        if ends(args) {
+            trial.walked.clear();
+        }
+    }
+
+    let mut play = start();
+    let mut out = vec![];
+    let mut down: HashSet<String> = HashSet::new();
+    let last = actions.iter().rposition(|(_, a)| ends(a));
+    for (at, (i, args)) in actions.iter().enumerate() {
+        let fallen = fallen(ctx, args, &play, &down).await?;
+        let lines = match &fallen {
+            Some((line, _)) => vec![line.clone()],
+            None => perform(ctx, args, &mut play, &mut down)
+                .await
+                // Something rolled before has changed the situation.
+                .unwrap_or_else(|e| vec![format!("Not done: {}.", e.0.trim_end_matches('.'))]),
+        };
+        for line in lines {
+            let line = if given.len() > 1 { format!("{i}. {line}") } else { line };
+            // An attack that would be repeated says only once that there is no need.
+            if fallen.is_none() || out.last() != Some(&line) {
+                out.push(line);
+            }
+        }
+        if ends(args) {
+            save(ctx, &play.table, seq).await?;
+            play = start();
+            // The turn of someone who fell is passed over already, so it must not end another one's.
+            let only = fallen.and_then(|(_, actor)| actor);
+            let next = fight::next(ctx, campaign, seq, only.as_deref(), last == Some(at)).await?;
+            out.push(if last == Some(at) { format!("\n{next}") } else { next });
+        }
+    }
+    save(ctx, &play.table, seq).await?;
+    Ok(out.join("\n"))
+}
+
+async fn save<D: Db>(ctx: &Ctx<'_, D>, table: &Table<'_>, seq: Option<i64>) -> Result<()> {
     let changes = table.save(seq, "stats", &ctx.now);
     if !changes.is_empty() {
         ctx.db.batch(changes).await?;
     }
-    if next_turn {
-        out.push(format!("\n{}", fight::next(ctx, campaign, seq).await?));
-    }
-    Ok(out.join("\n"))
+    Ok(())
 }
 
-async fn prepare<D: Db>(
+/// Check an action without rolling, as if everything in it worked.
+async fn attempt<D: Db>(ctx: &Ctx<'_, D>, args: &Value, play: &mut Play<'_>) -> Result<()> {
+    let action = prepare(ctx, args, play).await?;
+    let all = |works| {
+        let pages = action
+            .targets
+            .iter()
+            .map(|(t, _)| t.clone().unwrap_or(action.actor.clone()));
+        pages.map(|page| Outcome { page, works }).collect::<Vec<_>>()
+    };
+    let mut failed = play.table.clone();
+    follow(ctx, args, &all(false), &mut failed).await?;
+    follow(ctx, args, &all(true), &mut play.table).await?;
+    Ok(())
+}
+
+/// Whether the actor or the only target fell earlier in the same call, and if it was the actor, who it is.
+/// Others at 0 hit points may have their reasons to act or to be attacked.
+async fn fallen<D: Db>(
     ctx: &Ctx<'_, D>,
     args: &Value,
+    play: &Play<'_>,
+    down: &HashSet<String>,
+) -> Result<Option<(String, Option<String>)>> {
+    if down.is_empty() {
+        return Ok(None);
+    }
+    for (key, what) in [("actor", "does nothing"), ("target", "is not attacked again")] {
+        if key == "target" && args["kind"] != "attack" {
+            continue;
+        }
+        if let Some(name) = args[key].as_str() {
+            let page = play.table.find(ctx, name).await?;
+            if down.contains(&page.slug) {
+                let actor = (key == "actor").then(|| page.slug.clone());
+                return Ok(Some((format!("{} is down and {what}.", page.title), actor)));
+            }
+        }
+    }
+    Ok(None)
+}
+
+async fn perform<D: Db>(
+    ctx: &Ctx<'_, D>,
+    args: &Value,
+    play: &mut Play<'_>,
+    down: &mut HashSet<String>,
+) -> Result<Vec<String>> {
+    let action = prepare(ctx, args, play).await?;
+    let (mut lines, outcomes) = resolve(&action, args["damage_twice"] == true, &mut play.table)?;
+    lines.splice(0..0, action.first.iter().cloned());
+    match follow(ctx, args, &outcomes, &mut play.table).await {
+        Ok(more) => lines.extend(more),
+        Err(e) => lines.push(format!("Not saved: {}.", e.0)),
+    }
+    for page in play.table.changed() {
+        if page.stats["hp"].as_i64() == Some(0) {
+            down.insert(page.slug.clone());
+        } else {
+            down.remove(&page.slug);
+        }
+    }
+    Ok(lines)
+}
+
+/// Save what the DM said follows from success or failure.
+async fn follow<D: Db>(
+    ctx: &Ctx<'_, D>,
+    args: &Value,
+    outcomes: &[Outcome],
     table: &mut Table<'_>,
-    walked: &mut HashMap<String, i32>,
-) -> Result<Action> {
+) -> Result<Vec<String>> {
+    let mut out = vec![];
+    for (key, works) in [("if_works", true), ("if_fails", false)] {
+        let those: Vec<&Page> = outcomes.iter().filter(|o| o.works == works).map(|o| &o.page).collect();
+        for change in args[key].as_array().into_iter().flatten() {
+            if change["page"].is_string() {
+                if !those.is_empty() {
+                    out.push(alter(ctx, change, None, table).await?);
+                }
+                continue;
+            }
+            for page in &those {
+                out.push(alter(ctx, change, Some(page), table).await?);
+            }
+        }
+    }
+    Ok(out)
+}
+
+async fn alter<D: Db>(
+    ctx: &Ctx<'_, D>,
+    change: &Value,
+    default: Option<&Page>,
+    table: &mut Table<'_>,
+) -> Result<String> {
+    let page = match (change["page"].as_str(), default) {
+        (Some(name), _) => table.find(ctx, name).await?,
+        (None, Some(p)) => table.latest(p.clone()),
+        (None, None) => return Err("a change needs a \"page\"".into()),
+    };
+    if store::is_shared(&page.scope) {
+        return Err(format!(
+            "{} is in a shared book; bring it in with copy_page first",
+            page.reference()
+        )
+        .into());
+    }
+    let mut done = change_stats(&mut table.edit(&page).stats, change)?;
+    if let Some(to) = change["move_to"].as_str().filter(|t| !t.is_empty()) {
+        let page = table.latest(page.clone());
+        let Some((map, _)) = position(&page) else {
+            return Err(format!("{} is not on a live map, so it cannot be moved", page.slug).into());
+        };
+        let map = map.to_string();
+        let mut grid = table
+            .grid(ctx, &store::find(ctx.db, table.campaign, &map).await?)
+            .await?;
+        table.put(&mut grid, &map, &page, to, None, &mut done)?;
+    }
+    if done.is_empty() {
+        return Err("a change needs \"set\", \"add\", \"remove\" or \"move_to\"".into());
+    }
+    Ok(format!("{}: {}, saved.", page.title, done.join("; ")))
+}
+
+async fn prepare<D: Db>(ctx: &Ctx<'_, D>, args: &Value, play: &mut Play<'_>) -> Result<Action> {
+    let Play { table, walked } = play;
     let campaign = table.campaign;
-    let actor = args["actor"].as_str().ok_or("\"actor\" is missing")?;
-    let mut actor = table.find(ctx, actor).await?;
+    let everyone: Vec<&str> = match &args["actor"] {
+        Value::Array(list) => list.iter().filter_map(Value::as_str).collect(),
+        one => one.as_str().into_iter().collect(),
+    };
+    let mut actor = match everyone[..] {
+        [] => return Err("\"actor\" is missing".into()),
+        [_, _, ..] if args["kind"] != "save" && args["kind"] != "check" => {
+            return Err("several actors can only share a save or a check; give each its own action".into());
+        }
+        [name, ..] => table.find(ctx, name).await?,
+    };
     let mut first = vec![];
+    for change in args["changes"].as_array().into_iter().flatten() {
+        first.push(alter(ctx, change, Some(&actor), table).await?);
+        actor = table.latest(actor);
+    }
     if let Some(to) = args["move_to"].as_str().filter(|s| !s.trim().is_empty()) {
         first = walk(ctx, &actor, to, table, walked).await?;
         actor = table.find(ctx, &actor.reference()).await?;
     } else if args["kind"] == "move" {
         return Err("\"move\" needs \"move_to\", a square such as C4".into());
     }
-    if args["kind"] == "move" {
+    if args["kind"] == "other" && first.is_empty() {
+        return Err("\"other\" needs \"changes\", what it costs or brings".into());
+    }
+    if args["kind"] == "move" || args["kind"] == "other" {
         return Ok(Action {
             actor,
             first,
             targets: vec![],
             apply: false,
             area: false,
+            own_save: false,
         });
     }
     let spell = match args["spell"].as_str().filter(|s| !s.is_empty()) {
@@ -105,7 +298,19 @@ async fn prepare<D: Db>(
             args,
         })
     };
-    if names.is_empty() || matches!(args["kind"].as_str(), Some("check" | "save")) {
+    if let Some("check" | "save") = args["kind"].as_str() {
+        for name in everyone {
+            let who = table.find(ctx, name).await?;
+            let plan = rules::plan(&rules::Input {
+                actor: &who.stats,
+                target: None,
+                spell: None,
+                distance: None,
+                args,
+            })?;
+            targets.push((Some(who), plan));
+        }
+    } else if names.is_empty() {
         targets.push((None, input(None, None, args)?));
     } else {
         for name in names {
@@ -146,9 +351,10 @@ async fn prepare<D: Db>(
     Ok(Action {
         actor,
         first,
-        targets,
         apply: !matches!(args["apply_damage"], Value::Bool(false)),
-        area: spell.is_some_and(|s| s.stats["save"].is_string()),
+        area: targets.iter().all(|(_, plan)| plan.target_saves),
+        own_save: matches!(args["kind"].as_str(), Some("check" | "save")),
+        targets,
     })
 }
 
@@ -289,8 +495,26 @@ async fn look<D: Db>(ctx: &Ctx<'_, D>, table: &Table<'_>, actor: &Page, target: 
     }))
 }
 
-fn resolve(action: &Action, table: &mut Table<'_>) -> Result<Vec<String>> {
+fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<String>, Vec<Outcome>)> {
     let mut out = vec![];
+    let mut outcomes = vec![];
+    let roll_damage = |parts: &[Part], critical: bool| {
+        let first = roll_damage(parts, critical)?;
+        if !twice {
+            return Ok::<_, Error>(first);
+        }
+        let second = crate::action::roll_damage(parts, critical)?;
+        let sum = |all: &[(i32, String)]| all.iter().map(|r| r.0).sum::<i32>();
+        let (mut best, other) = if sum(&second) > sum(&first) {
+            (second, first)
+        } else {
+            (first, second)
+        };
+        if let Some(part) = best.last_mut() {
+            part.1 += &format!("; the better of two rolls, the other made {}", sum(&other));
+        }
+        Ok(best)
+    };
     // Everyone in an area takes the same damage roll.
     let shared = match action.targets.first() {
         Some((_, plan)) if action.area && action.targets.len() > 1 => Some(roll_damage(&plan.damage, false)?),
@@ -298,6 +522,7 @@ fn resolve(action: &Action, table: &mut Table<'_>) -> Result<Vec<String>> {
     };
     for (target, plan) in &action.targets {
         let mut line = match target {
+            Some(t) if action.own_save => format!("{}: {}", t.title, plan.label),
             Some(t) if plan.target_saves => format!("{} against {}: {}", t.title, action.actor.title, plan.label),
             Some(t) => format!("{} against {}: {}", action.actor.title, t.title, plan.label),
             None => format!("{}: {}", action.actor.title, plan.label),
@@ -305,6 +530,10 @@ fn resolve(action: &Action, table: &mut Table<'_>) -> Result<Vec<String>> {
         let (success, critical, rolled) = roll_d20(plan)?;
         line += &rolled;
         let lands = success != plan.target_saves || plan.needed.is_none();
+        outcomes.push(Outcome {
+            page: target.clone().unwrap_or(action.actor.clone()),
+            works: if action.own_save { success } else { lands },
+        });
         if (lands || plan.half_on_save) && !plan.damage.is_empty() {
             let rolled = match &shared {
                 Some(r) => r.clone(),
@@ -389,7 +618,7 @@ fn resolve(action: &Action, table: &mut Table<'_>) -> Result<Vec<String>> {
         }
         out.push(line);
     }
-    Ok(out)
+    Ok((out, outcomes))
 }
 
 /// Whether the roll succeeded, whether it was critical, and the roll in words.
@@ -490,6 +719,18 @@ fn hurt(target: &Page, damage: i64, table: &mut Table<'_>) -> String {
         for t in rules::traits(&page.stats) {
             if t.note.to_lowercase().contains("0 hit points") {
                 out += &format!(" Remember {}", t.text());
+            }
+        }
+    }
+    if damage > 0 && now > 0 {
+        // A reaction that softens the blow is the player's choice, so the damage stands until they make it.
+        for t in rules::traits(&page.stats) {
+            if t.after.as_deref() == Some("hurt") {
+                out += &format!(
+                    " {} could use {} If so, give the hit points back.",
+                    target.title,
+                    t.text()
+                );
             }
         }
     }

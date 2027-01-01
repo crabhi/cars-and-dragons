@@ -10,11 +10,14 @@ use crate::map::{self, Grid};
 use crate::place::{self, Table, is_story_map};
 use crate::rules;
 use crate::store::{self, CAMPAIGN, EVENT, GUIDE, Page, SESSION, STORIES};
-use crate::text::{closest, fold, slug};
+use crate::text::{closest, fold, links, slug};
 use crate::{Ctx, Db, Error, Result, stmt};
 use serde_json::{Map, Value, json};
 
-const CAMPAIGN_ARG: &str = "The campaign's ID from list_campaigns or start_campaign, such as amber-fox-lantern.";
+const SET_ARG: &str = "Stats to set, such as {\"hp\": 12}. null removes one.";
+const ADD_ARG: &str = "Numbers to add or subtract, such as {\"hp\": -7}, and items to put in a list, such as {\"conditions\": \"prone\"}.";
+const REMOVE_ARG: &str = "Items to take out of a list, such as {\"conditions\": \"prone\"}.";
+const CAMPAIGN_ARG: &str = "The campaign's ID from open_game or start_campaign, such as amber-fox-lantern.";
 const NOW_ARG: &str = "How things are now, in one to three sentences: where they are, what they want, what they know. It replaces the last one. No history, which events keep, and no numbers, which stats keep.";
 const SUMMARY_NOTE: &str = "No values from the stats, such as level, hit points or gold, since those change.";
 const PAGE_ARG: &str = "A page ID. Start it with guide: or stories: for those books; campaign notes need no prefix.";
@@ -50,6 +53,19 @@ fn object(about: &str) -> Value {
     json!({"type": "object", "description": about})
 }
 
+fn change(about: &str) -> Value {
+    list_of(
+        json!({"type": "object", "properties": {
+            "page": {"type": "string"},
+            "set": {"type": "object"},
+            "add": {"type": "object"},
+            "remove": {"type": "object"},
+            "move_to": {"type": "string"},
+        }, "additionalProperties": false}),
+        about,
+    )
+}
+
 /// Name, description, arguments, the names of required ones, and whether it only reads.
 type Definition = (&'static str, &'static str, Value, Vec<&'static str>, bool);
 
@@ -58,7 +74,7 @@ fn definitions() -> Vec<Definition> {
     let mut all = plain_definitions();
     for (name, _, properties, required, reads) in &mut all {
         if !name.starts_with("roll") {
-            properties["reason"] = text("One sentence on why you are making this call now.");
+            properties["reason"] = text("Why, in a few English words.");
             if !*reads {
                 required.push("reason");
             }
@@ -73,15 +89,18 @@ fn plain_definitions() -> Vec<Definition> {
         || text("The campaign's ID. Always pass it once the campaign has started; leave it out only before that.");
     vec![
         (
-            "list_campaigns",
-            "List the campaigns in progress with their IDs, summaries and when they were last played. Call this first when players want to continue.",
-            json!({}),
+            "open_game",
+            "Call this first, before you say anything to the players, also when they come back to a game. In one answer you get how to run the game, the campaign played last with its heroes, notes, map and fight, and the other campaigns and stories to choose from.",
+            json!({
+                "campaign": text("The ID of the campaign to continue; the one played last by default."),
+                "language": text("The language the players speak, in English, such as Czech. Some have a page of advice."),
+            }),
             vec![],
             true,
         ),
         (
             "start_campaign",
-            "Start a new campaign and get its ID, which every later call needs. A story's pages are copied into the campaign notes, so you can change anything in it.",
+            "Start a new campaign and get its ID, which every later call needs. A story's pages are copied into the campaign notes, so you can change anything in it, and the answer shows them to you.",
             json!({
                 "title": text("What the players would call this campaign."),
                 "summary": text("One or two sentences: who the characters are and what it is about. No secrets, players may see it."),
@@ -124,18 +143,21 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "save_event",
-            "Save one thing that happened, once, with links to everyone and everything involved: it then shows on all their pages and in the session's record, so do not repeat it anywhere. In the same call, say how things are now on the pages it changed. Save what will matter later: a promise, a discovery, a death, a deal, a clue found or missed.",
+            "Save one thing that happened, once, with links to everyone and everything involved: it then shows on all their pages and in the session's record, so do not repeat it anywhere. In the same call, say how things are now on the pages it changed, and change their stats. Answer the players first, and call this after your words, in the same message. Save what will matter later: a promise, a discovery, a death, a deal, a clue found or missed.",
             json!({
                 "campaign": campaign(),
-                "what": text("What happened, in one to three sentences, in the players' language."),
-                "involved": pages("The campaign pages of everyone and everything it concerns: people, creatures, places, items, plot threads."),
+                "what": text("What happened, in one or two short sentences, in the players' language."),
+                "involved": pages("The campaign pages of everyone and everything it concerns. Pages in changes need not be repeated."),
                 "changes": list_of(json!({"type": "object", "properties": {
                     "page": text("The page's ID."),
                     "now": text(NOW_ARG),
                     "summary": text(&format!("A new summary, only if the old one is no longer true. {SUMMARY_NOTE}")),
-                }, "required": ["page", "now"], "additionalProperties": false}), "Pages whose situation this changes, if any."),
+                    "set": object(SET_ARG),
+                    "add": object(ADD_ARG),
+                    "remove": object(REMOVE_ARG),
+                }, "required": ["page"], "additionalProperties": false}), "Pages whose situation or stats this changes, if any."),
             }),
-            vec!["campaign", "what", "involved"],
+            vec!["campaign", "what"],
             false,
         ),
         (
@@ -157,13 +179,13 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "update_stats",
-            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, both applied for you.",
+            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice, or hurt for a reaction to being hit; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, or {\"resist\": \"slashing, piercing\", \"while\": \"raging\"}, all applied for you. A condition that says it lasts until its next turn, such as \"reckless until its next turn\", ends by itself in a fight.",
             json!({
                 "campaign": campaign(),
                 "page": text(PAGE_ARG),
-                "set": object("Stats to set, such as {\"hp\": 12}. null removes one."),
-                "add": object("Numbers to add or subtract, such as {\"hp\": -7}, and items to put in a list, such as {\"conditions\": \"prone\"}."),
-                "remove": object("Items to take out of a list, such as {\"conditions\": \"prone\"}."),
+                "set": object(SET_ARG),
+                "add": object(ADD_ARG),
+                "remove": object(REMOVE_ARG),
             }),
             vec!["campaign", "page"],
             false,
@@ -240,16 +262,18 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "roll_action",
-            "Do what a creature does in its turn: move, attack, check, save or cast a spell. One call can take a whole turn, with next_turn to pass the turn on. Bonuses, Armor Class, conditions, resistances, distance and cover come from the pages and the live map, and the answer explains them. A hit also rolls its damage and takes it off the target's hit points. A spell takes its slot, heals, sets its condition and starts concentration where its page says so; the rest is up to you. Roll several together only if none of them could change another, such as the same save for a group. The results are final.",
+            "Play what creatures do: move, attack, check, save or cast a spell. Actions are played in order, each with everyone as the ones before left them, so put everything up to the next decision of a player into one call: the hero's turn, then the turns of the creatures that follow. Say with if_works and if_fails what follows from a roll, so that you need no second call for it. Bonuses, Armor Class, conditions, resistances, distance and cover come from the pages and the live map, and the answer explains them. A hit also rolls its damage and takes it off the target's hit points. A spell takes its slot, heals, sets its condition and starts concentration where its page says so. Whoever falls stops acting and is not attacked again. The results are final.",
             json!({
                 "campaign": campaign(),
                 "actions": list_of(json!({"type": "object", "properties": {
-                    "reason": text("What is being tried, and what success and failure mean."),
-                    "kind": choice(&["attack", "check", "save", "spell", "move"], "What it is. move is for moving without anything else."),
-                    "actor": text("The page of whoever attacks, tries, saves or casts."),
+                    "reason": text("In English, in under 15 words: what is tried, and what success and failure mean."),
+                    "kind": choice(&["attack", "check", "save", "spell", "move", "other"], "What it is. move only moves; other needs no roll and only has its changes, such as giving inspiration."),
+                    "actor": {"type": ["string", "array"], "items": {"type": "string"}, "description": "The page of whoever attacks, tries, saves or casts; a list for a save or check that several make."},
+                    "changes": change("What the action costs or brings with it whatever the dice say, before the roll, such as {\"add\": {\"resources.rage\": -1, \"conditions\": \"raging\"}}. For the actor unless it names a page."),
                     "move_to": text("A square such as C4 to move to first, on the live map the actor is on. You are told if it is too far."),
-                    "target": {"type": ["string", "array"], "items": {"type": "string"}, "description": "The page of whoever is attacked or affected; a list for a spell that affects several."},
-                    "attack": text("Which of the actor's attacks to use; the first by default."),
+                    "target": {"type": ["string", "array"], "items": {"type": "string"}, "description": "The page of whoever is attacked or affected; a list for a spell or breath that affects several, who then share one damage roll."},
+                    "attack": text("Which of the actor's attacks or save_actions to use; the first attack by default."),
+                    "times": number("How often to repeat this attack, such as 2 for Multiattack."),
                     "spell": text("The spell's page, such as guide:fireball."),
                     "slot": number("The level of the spell slot; the spell's own by default. 0 for a ritual or another free casting."),
                     "skill": text("The skill for a check, in English, such as stealth."),
@@ -260,9 +284,14 @@ fn plain_definitions() -> Vec<Definition> {
                     "distance": number("Feet to the target. Replaces what the map shows."),
                     "bonus": number("Extra bonus or penalty to the d20 roll."),
                     "extra_damage": text("Extra damage dice such as 1d6, for Sneak Attack and the like."),
-                    "apply_damage": {"type": "boolean", "description": "false to only roll the damage, when something may still change it."}
-                }, "required": ["reason", "kind", "actor"], "additionalProperties": false}), "One or more actions."),
-                "next_turn": {"type": "boolean", "description": "true to end the turn in the fight after these actions. The answer then says whose turn comes next."},
+                    "damage_twice": {"type": "boolean", "description": "true to roll the damage twice and keep the better, as with Savage Attacker."},
+                    "damage": text("For a save: what those who fail suffer, such as 6d6 fire, rolled once for all. Those who succeed take half."),
+                    "half_on_save": {"type": "boolean", "description": "false if those who succeed take none of it."},
+                    "apply_damage": {"type": "boolean", "description": "false to only roll the damage, when something may still change it."},
+                    "if_works": change("What follows if the attack hits, the spell takes hold, or the check or save succeeds, such as {\"add\": {\"conditions\": \"grappled\"}}. For each target it worked on unless it names a page, or for the actor of a check or save."),
+                    "if_fails": change("The same for when it does not."),
+                    "next_turn": {"type": "boolean", "description": "true to end the turn in the fight after this action. Set it on the last action of each turn."}
+                }, "required": ["reason", "kind", "actor"], "additionalProperties": false}), "One or more actions, in order."),
             }),
             vec!["campaign", "actions"],
             false,
@@ -372,6 +401,12 @@ pub async fn call<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Value) -> Result<S
             *value = parsed;
         }
     }
+    if name == "open_game" && given.get("campaign").and_then(Value::as_str).is_none_or(str::is_empty) {
+        // So that the call is logged with the campaign it opens.
+        if let Some(last) = campaigns(ctx).await?.first() {
+            given.insert("campaign".into(), last["id"].clone());
+        }
+    }
     let campaign = match given.get("campaign").and_then(Value::as_str).filter(|c| !c.is_empty()) {
         Some(id) => {
             let row = store::campaign(ctx, id).await?;
@@ -448,7 +483,7 @@ pub async fn call<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Value) -> Result<S
 
 async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     match name {
-        "list_campaigns" => list_campaigns(ctx).await,
+        "open_game" => open_game(ctx, args, campaign).await,
         "start_campaign" => start_campaign(ctx, args).await,
         "search" => search(ctx, args, campaign).await,
         "read_page" => read_pages(ctx, args, campaign).await,
@@ -467,8 +502,7 @@ async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &st
         }
         "roll_action" => {
             let actions: Vec<Value> = args.items("actions")?.into_iter().map(|a| a.0.clone().into()).collect();
-            let next = args.0.get("next_turn").is_some_and(|v| *v == true || *v == "true");
-            action::run(ctx, campaign, seq, &actions, next).await
+            action::run(ctx, campaign, seq, &actions).await
         }
         "fight" => {
             let call = fight::Call {
@@ -485,31 +519,178 @@ async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &st
     }
 }
 
-async fn list_campaigns<D: Db>(ctx: &Ctx<'_, D>) -> Result<String> {
+/// Those of this owner, the one played last first.
+async fn campaigns<D: Db>(ctx: &Ctx<'_, D>) -> Result<Vec<crate::Row>> {
+    ctx.db
+        .query(stmt(
+            "SELECT * FROM campaigns WHERE owner = ? ORDER BY played DESC, created DESC",
+            vec![ctx.owner.as_str().into()],
+        ))
+        .await
+}
+
+/// Everything a DM needs before the first word, so that players do not wait for one lookup after another.
+async fn open_game<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) -> Result<String> {
+    let mut guide = String::new();
+    let mut wanted = vec![
+        "dungeon-mastering".to_string(),
+        "craft/speaking".into(),
+        "craft/running-fights".into(),
+        "craft/sessions".into(),
+    ];
+    wanted.extend(args.opt("language").map(|l| format!("craft/playing-in-{}", slug(l))));
+    for name in wanted {
+        if let Some(p) = store::load(ctx.db, GUIDE, &name).await? {
+            guide += &format!("# {}\nPage: {}\n\n{}\n\n---\n\n", p.title, p.reference(), p.body);
+        }
+    }
+    let rows = campaigns(ctx).await?;
+    let get = |r: &crate::Row, k: &str| r.get(k).and_then(Value::as_str).unwrap_or("").to_string();
+    let others: Vec<String> = rows
+        .iter()
+        .filter(|r| r["id"] != campaign)
+        .map(|r| format!("- {}: {}. {}", get(r, "id"), get(r, "title"), get(r, "summary")))
+        .collect();
+    let mut choose = String::new();
+    if !others.is_empty() {
+        choose += &format!(
+            "# Other campaigns\nTo continue one of these instead, call open_game with its ID.\n{}\n\n",
+            others.join("\n")
+        );
+    }
+    let stories = ctx
+        .db
+        .query(stmt(
+            "SELECT * FROM pages WHERE scope = ? AND type = 'story' AND deleted = 0 ORDER BY slug",
+            vec![STORIES.into()],
+        ))
+        .await?;
+    let stories: Vec<Page> = stories.iter().map(Page::from_row).collect();
+    choose += &format!(
+        "# Stories for a new game\nStart one with start_campaign, or make up your own.\n{}\n",
+        listing(&stories)
+    );
+    if campaign.is_empty() {
+        return Ok(format!(
+            "{guide}# No game yet\nThere is no campaign to continue.\n\n{choose}"
+        ));
+    }
+    let room = LONGEST_READ.saturating_sub(guide.len() + choose.len());
+    let (pages, left) = shown(
+        ctx,
+        campaign,
+        latest_pages(ctx, campaign).await?,
+        room,
+        &mut HashSet::new(),
+    )
+    .await?;
+    let mut out = format!(
+        "{guide}# The campaign played last: {campaign}\nPass this ID to every call. These are its pages that matter now.\n\n---\n\n{}\n---\n\n",
+        pages.join("\n---\n\n")
+    );
+    if store::load(ctx.db, campaign, fight::PAGE).await?.is_some() {
+        let call = fight::Call {
+            action: "show",
+            who: vec![],
+            advantage: vec![],
+            surprised: vec![],
+            campaign,
+            seq: None,
+        };
+        out += &format!("# A fight is going on\n{}\n\n", fight::run(ctx, call).await?);
+    }
+    if !left.is_empty() {
+        out += &format!(
+            "# Other pages of the campaign\nRead them when they come up: {}\n\n",
+            left.join(", ")
+        );
+    }
+    Ok(out + &choose)
+}
+
+/// A campaign's pages, those that the next scene is most likely to need first. Events show on the others.
+async fn latest_pages<D: Db>(ctx: &Ctx<'_, D>, campaign: &str) -> Result<Vec<Page>> {
     let rows = ctx
         .db
         .query(stmt(
-            "SELECT * FROM campaigns WHERE owner = ? ORDER BY played DESC",
-            vec![ctx.owner.as_str().into()],
+            "SELECT * FROM pages WHERE scope = ? AND deleted = 0 AND type NOT IN (?, 'fight') ORDER BY slug",
+            vec![campaign.into(), EVENT.into()],
         ))
         .await?;
-    if rows.is_empty() {
-        return Ok("There are no campaigns yet. Use start_campaign to begin one.".into());
-    }
-    let get = |r: &crate::Row, k: &str| r.get(k).and_then(Value::as_str).unwrap_or("").to_string();
-    Ok(rows
+    let pages: Vec<Page> = rows.iter().map(Page::from_row).collect();
+    let number = |p: &Page| p.stats[SESSION].as_i64().unwrap_or(0);
+    let session = pages.iter().filter(|p| p.kind == SESSION).max_by_key(|p| number(p));
+    // Heroes in play have a situation; the others are still on offer.
+    let playing = |p: &Page| p.kind == "character" && !p.now.is_empty();
+    let anyone = pages.iter().any(playing);
+    let hero = |p: &Page| if anyone { playing(p) } else { p.kind == "character" };
+    let maps: HashSet<&str> = pages
         .iter()
-        .map(|r| {
-            format!(
-                "- {}: {}. {} Last played {}.",
-                get(r, "id"),
-                get(r, "title"),
-                get(r, "summary"),
-                get(r, "played")
-            )
-        })
-        .collect::<Vec<_>>()
-        .join("\n"))
+        .filter(|p| hero(p))
+        .filter_map(|p| p.stats["position"]["map"].as_str())
+        .collect();
+    let recent = ctx
+        .db
+        .query(stmt(
+            "SELECT * FROM pages WHERE scope = ? AND type = ? AND deleted = 0 ORDER BY id DESC LIMIT 6",
+            vec![campaign.into(), EVENT.into()],
+        ))
+        .await?;
+    let mut near: Vec<String> = session.map_or(vec![], |s| links(&format!("{} {}", s.now, s.body)));
+    near.extend(pages.iter().filter(|p| p.slug == CAMPAIGN).flat_map(|p| links(&p.body)));
+    near.extend(recent.iter().map(Page::from_row).flat_map(|e| links(&e.body)));
+    let near: Vec<String> = near
+        .iter()
+        .filter_map(|l| store::resolve(campaign, l).ok())
+        .map(|(_, slug)| slug)
+        .collect();
+    let rank = |p: &Page| {
+        if p.slug == CAMPAIGN {
+            0
+        } else if session.is_some_and(|s| s.slug == p.slug) {
+            1
+        } else if hero(p) {
+            2
+        } else if maps.contains(p.slug.as_str()) {
+            3
+        } else if let Some(i) = near.iter().position(|n| *n == p.slug) {
+            10 + i
+        } else if p.kind == "thread" {
+            1000
+        } else {
+            2000
+        }
+    };
+    let mut ranked: Vec<(usize, Page)> = pages.iter().map(|p| (rank(p), p.clone())).collect();
+    ranked.sort_by_key(|(rank, _)| *rank);
+    Ok(ranked.into_iter().map(|(_, p)| p).collect())
+}
+
+/// As many pages as fit, and the names of the rest.
+async fn shown<D: Db>(
+    ctx: &Ctx<'_, D>,
+    campaign: &str,
+    pages: Vec<Page>,
+    room: usize,
+    seen: &mut HashSet<String>,
+) -> Result<(Vec<String>, Vec<String>)> {
+    let (mut out, mut left, mut length) = (vec![], vec![], 0);
+    for page in pages {
+        if !left.is_empty() {
+            left.push(page.reference());
+            continue;
+        }
+        let before = seen.clone();
+        let text = show_page(ctx, &page, campaign, seen).await?;
+        if length + text.len() > room && (length > 0 || room < LONGEST_READ) {
+            *seen = before;
+            left.push(page.reference());
+            continue;
+        }
+        length += text.len();
+        out.push(text);
+    }
+    Ok((out, left))
 }
 
 const FIRST: &[&str] = &[
@@ -599,18 +780,8 @@ async fn start_campaign<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>) -> Result<Stri
             continue;
         }
         let mut out = format!("Started. The campaign's ID is {id}. Pass it to every call from now on.");
-        let (page, parts) = opening_pages(ctx, args, &id, story.as_ref()).await?;
-        out += &format!(
-            "\nThe page \"campaign\" holds what matters for the whole campaign: {}",
-            shown_stats(&page)
-        );
-        if let Some(s) = &story {
-            out += &format!(
-                "\nThe story is now in the campaign notes, yours to change. Read all of it with read_page, pages: [\"{}/*\"].\n{}",
-                s.slug,
-                listing(&parts)
-            );
-        }
+        let (page, mut parts) = opening_pages(ctx, args, &id, story.as_ref()).await?;
+        out += " The page \"campaign\" holds the checklist for ending a session.";
         let mut logged = args.0.clone();
         let reason = logged.remove("reason");
         let mut stmts = vec![
@@ -641,6 +812,26 @@ async fn start_campaign<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>) -> Result<Stri
             stmts.extend(store::save(p, None, Some(1), "copy", "play", &ctx.now));
         }
         ctx.db.batch(stmts).await?;
+        if let Some(s) = &story {
+            // The story itself first, then its parts in the order in which it mentions them.
+            let main = parts.iter().find(|p| p.slug == s.slug);
+            let named = main.map_or(vec![], |p| links(&p.body));
+            parts.sort_by_key(|p| {
+                let at = named.iter().position(|n| *n == p.slug);
+                (p.slug != s.slug, at.unwrap_or(usize::MAX))
+            });
+            let (pages, left) = shown(ctx, &id, parts, LONGEST_READ, &mut HashSet::new()).await?;
+            out += &format!(
+                " The story is now in the campaign notes, yours to change:\n\n---\n\n{}",
+                pages.join("\n---\n\n")
+            );
+            if !left.is_empty() {
+                out += &format!(
+                    "\n---\n\nNot shown, to read when they come up, or while the players choose their heroes: {}\n",
+                    left.join(", ")
+                );
+            }
+        }
         return Ok(out);
     }
     Err("could not find a free campaign ID, try again".into())
@@ -827,22 +1018,16 @@ async fn read_pages<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str) ->
         };
         match pages {
             Ok(pages) => {
-                for page in pages {
-                    found += 1;
-                    if !left.is_empty() {
-                        left.push(page.reference());
-                        continue;
-                    }
-                    let before = seen.clone();
-                    let text = show_page(ctx, &page, campaign, &mut seen).await?;
-                    if length > 0 && length + text.len() > LONGEST_READ {
-                        seen = before;
-                        left.push(page.reference());
-                        continue;
-                    }
-                    length += text.len();
-                    out.push(text);
+                found += pages.len();
+                if !left.is_empty() {
+                    left.extend(pages.iter().map(Page::reference));
+                    continue;
                 }
+                let room = LONGEST_READ.saturating_sub(length);
+                let (texts, more) = shown(ctx, campaign, pages, room, &mut seen).await?;
+                length += texts.iter().map(String::len).sum::<usize>();
+                out.extend(texts);
+                left = more;
             }
             Err(e) => out.push(format!("Error: {}", e.0)),
         }
@@ -889,10 +1074,7 @@ async fn show_page<D: Db>(ctx: &Ctx<'_, D>, page: &Page, campaign: &str, seen: &
         out += &format!("\nStats: {stats}\n");
     }
     if !page.stats["map"].is_null() {
-        out += &format!(
-            "\nThis page has a {} map; use view_map to see it.\n",
-            if is_story_map(page) { "story" } else { "live" }
-        );
+        out += &format!("\n{}\n", draw(ctx, page).await?);
     }
     if !store::is_shared(&page.scope) && page.kind != EVENT {
         // A session's record is whole; elsewhere the latest are enough.
@@ -949,15 +1131,23 @@ async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
             involved.push(slug.to_string());
         }
     };
+    let (mut said, mut numbers) = (vec![], vec![]);
     let changes = args.0.get("changes").and_then(Value::as_array);
     for c in changes.into_iter().flatten() {
         let page = own_page(ctx, campaign, c["page"].as_str().unwrap_or("")).await?;
         let page = table.find(ctx, &page.slug).await?;
         let after = table.edit(&page);
         let given = |key: &str| c[key].as_str().map(str::trim).filter(|s| !s.is_empty());
-        after.now = given("now")
-            .ok_or_else(|| Error(format!("the change to {} needs \"now\"", page.slug)))?
-            .to_string();
+        let stats = change_stats(&mut after.stats, c)?;
+        if let Some(now) = given("now") {
+            after.now = now.to_string();
+            said.push(page.slug.clone());
+        } else if stats.is_empty() && given("summary").is_none() {
+            return Err(format!("the change to {} needs \"now\" or stats to change", page.slug).into());
+        }
+        if !stats.is_empty() {
+            numbers.push(format!("{}: {}", page.title, stats.join("; ")));
+        }
         if let Some(summary) = given("summary") {
             after.summary = summary.to_string();
         }
@@ -1002,14 +1192,21 @@ async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
     );
     let changed = table.changed();
     if !changed.is_empty() {
-        let names: Vec<&str> = changed.iter().map(|p| p.slug.as_str()).collect();
-        out += &format!(" Now is up to date on {}.", names.join(", "));
+        if !said.is_empty() {
+            out += &format!(" Now is up to date on {}.", said.join(", "));
+        }
+        for line in numbers {
+            out += &format!("\n{line}");
+        }
         for warning in jev::check(ctx, &changed, seq).await? {
             out += &format!("\n{warning}");
         }
     }
-    Ok(out)
+    Ok(out + AFTERWARDS)
 }
+
+/// Agents like to sum up once more after the last call, and the players would hear it.
+const AFTERWARDS: &str = "\nIf you have answered the players already, end here without another word to them.";
 
 async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     let id = args
@@ -1082,6 +1279,7 @@ async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
         },
         stats,
     };
+    let page = full_links(ctx, campaign, page).await?;
     let action = if before.is_some() { "change" } else { "create" };
     ctx.db
         .batch(store::save(&page, before.as_ref(), seq, action, "play", &ctx.now))
@@ -1107,6 +1305,24 @@ async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
     Ok(out)
 }
 
+/// Complete links that name a page only by the last part of its ID.
+async fn full_links<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, mut page: Page) -> Result<Page> {
+    for link in links(&format!("{} {}", page.now, page.body)) {
+        let Ok(found) = store::find(ctx.db, campaign, &link).await else {
+            continue;
+        };
+        let full = found.reference();
+        if full != link && store::short(&full) == link {
+            for field in [&mut page.now, &mut page.body] {
+                for end in ["]]", "|"] {
+                    *field = field.replace(&format!("[[{link}{end}"), &format!("[[{full}{end}"));
+                }
+            }
+        }
+    }
+    Ok(page)
+}
+
 async fn slugs<D: Db>(ctx: &Ctx<'_, D>, scope: &str) -> Result<Vec<String>> {
     let rows = ctx
         .db
@@ -1125,7 +1341,7 @@ async fn slugs<D: Db>(ctx: &Ctx<'_, D>, scope: &str) -> Result<Vec<String>> {
 async fn missing_links<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, page: &Page) -> Result<Vec<String>> {
     let mut missing = vec![];
     let mut known: Option<Vec<String>> = None;
-    for link in crate::text::links(&format!("{} {}", page.now, page.body)) {
+    for link in links(&format!("{} {}", page.now, page.body)) {
         let found = match store::resolve(campaign, &link) {
             Ok((scope, name)) => store::load(ctx.db, &scope, &name).await?.is_some(),
             Err(_) => false,
@@ -1194,17 +1410,18 @@ fn set_stats(stats: &mut Value, set: Map<String, Value>) -> Result<Vec<String>> 
     Ok(done)
 }
 
-async fn update_stats<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
-    let before = own_page(ctx, campaign, args.need("page")?).await?;
-    let mut page = before.clone();
-    let part = |key: &str| args.map(key).map(Option::unwrap_or_default);
+/// Apply `set`, `remove` and `add`, and say what has changed.
+pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
+    let part = |key: &str| match &change[key] {
+        Value::Null => Ok(Map::new()),
+        Value::Object(o) => Ok(o.clone()),
+        Value::String(s) => serde_json::from_str(s).map_err(|_| Error(format!("\"{key}\" must be an object"))),
+        _ => Err(Error(format!("\"{key}\" must be an object"))),
+    };
     let (set, add, remove) = (part("set")?, part("add")?, part("remove")?);
-    if set.is_empty() && add.is_empty() && remove.is_empty() {
-        return Err("pass \"set\", \"add\" or \"remove\" with the stats to change".into());
-    }
-    let mut done = set_stats(&mut page.stats, set)?;
+    let mut done = set_stats(stats, set)?;
     for (path, value) in remove {
-        let (map, key) = slot(&mut page.stats, &path)?;
+        let (map, key) = slot(stats, &path)?;
         let list = map
             .get_mut(&key)
             .and_then(Value::as_array_mut)
@@ -1222,7 +1439,7 @@ async fn update_stats<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, 
         done.push(format!("{path}: {}", Value::from(list.clone())));
     }
     for (path, value) in add {
-        let (map, key) = slot(&mut page.stats, &path)?;
+        let (map, key) = slot(stats, &path)?;
         let is_list = map.get(&key).is_some_and(Value::is_array);
         if is_list || (!map.contains_key(&key) && !value.is_number()) {
             let list = map.entry(key).or_insert_with(|| json!([]));
@@ -1241,7 +1458,19 @@ async fn update_stats<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, 
             },
         };
         map.insert(key, new.clone());
-        done.push(format!("{path}: {old} -> {new}"));
+        let short = path.starts_with("resources.") && new.as_f64().is_some_and(|n| n < 0.0);
+        let note = if short { ", which is more than there was" } else { "" };
+        done.push(format!("{path}: {old} -> {new}{note}"));
+    }
+    Ok(done)
+}
+
+async fn update_stats<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
+    let before = own_page(ctx, campaign, args.need("page")?).await?;
+    let mut page = before.clone();
+    let done = change_stats(&mut page.stats, &args.0.clone().into())?;
+    if done.is_empty() {
+        return Err("pass \"set\", \"add\" or \"remove\" with the stats to change".into());
     }
     ctx.db
         .batch(store::save(&page, Some(&before), seq, "stats", "play", &ctx.now))

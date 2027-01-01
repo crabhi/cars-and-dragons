@@ -71,8 +71,11 @@ fn describe(page: &Page) -> String {
     if let Some(ac) = stat("ac") {
         parts.push(format!("AC {ac}"));
     }
+    if let Some((_, o)) = place::position(page) {
+        parts.push(format!("at {}", crate::map::name(o.at)));
+    }
     parts.extend(conditions(page));
-    format!("{} ({}): {}", page.title, page.slug, parts.join(", "))
+    format!("{} ({}): {}", page.title, store::short(&page.slug), parts.join(", "))
 }
 
 struct Fight {
@@ -246,17 +249,58 @@ fn initiative(stats: &Value) -> Option<i64> {
         .or_else(|| rules::ability(stats, "dex", false))
 }
 
-/// Pass the turn on, for actions that end one.
-pub async fn next<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>) -> Result<String> {
-    let call = Call {
-        action: "next",
-        who: vec![],
-        advantage: vec![],
-        surprised: vec![],
-        campaign,
-        seq,
-    };
-    run(ctx, call).await
+/// Pass the turn on, for actions that end one; with `only`, if it is that creature's turn.
+/// Between turns of the same call a line is enough.
+pub async fn next<D: Db>(
+    ctx: &Ctx<'_, D>,
+    campaign: &str,
+    seq: Option<i64>,
+    only: Option<&str>,
+    last: bool,
+) -> Result<String> {
+    let mut fight = Fight::load(ctx, campaign).await?.ok_or("no fight is going")?;
+    let mut out = String::new();
+    let now = fight.order.get(fight.turn);
+    if only.is_none_or(|slug| now.is_some_and(|e| e.who.iter().any(|p| p.slug == slug))) {
+        out += &passed_over(&fight.next());
+        out += &over(ctx, &mut fight, seq).await?;
+        keep(ctx, &fight, campaign, seq).await?;
+    }
+    if last {
+        out += &fight.draw();
+    } else if let Some(now) = fight.order.get(fight.turn) {
+        out += &format!("Round {}, turn of {}.", fight.round, now.names());
+    }
+    Ok(out)
+}
+
+/// Take away what lasted until the turn that starts now.
+async fn over<D: Db>(ctx: &Ctx<'_, D>, fight: &mut Fight, seq: Option<i64>) -> Result<String> {
+    let mut out = String::new();
+    let turn = fight.turn;
+    for page in fight.order.get_mut(turn).into_iter().flat_map(|e| &mut e.who) {
+        let before = page.clone();
+        let Some(list) = page.stats["conditions"].as_array_mut() else {
+            continue;
+        };
+        let ends = |c: &Value| c.as_str().is_some_and(rules::until_next_turn);
+        let ended: Vec<String> = list.iter().filter(|c| ends(c)).map(|c| c.to_string()).collect();
+        if ended.is_empty() {
+            continue;
+        }
+        list.retain(|c| !ends(c));
+        let saved = store::save(page, Some(&before), seq, "stats", "play", &ctx.now);
+        ctx.db.batch(saved).await?;
+        out += &format!("Over for {}: {}.\n", page.title, ended.join(", "));
+    }
+    Ok(out)
+}
+
+fn passed_over(skipped: &[String]) -> String {
+    if skipped.is_empty() {
+        return String::new();
+    }
+    format!("Passed over, at 0 hit points: {}.\n", skipped.join(", "))
 }
 
 pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> {
@@ -305,9 +349,8 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> 
         "show" => return Ok(fight.draw()),
         "next" => {
             let skipped = fight.next();
-            if !skipped.is_empty() {
-                notes.push(format!("Passed over, at 0 hit points: {}.", skipped.join(", ")));
-            }
+            let passed = passed_over(&skipped) + &over(ctx, &mut fight, call.seq).await?;
+            notes.extend(passed.lines().map(str::to_string));
         }
         "join" => {
             if let Some(p) = named.iter().find(|p| fight.has(&p.slug)) {
@@ -351,18 +394,14 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> 
     save(ctx, &fight, &call, &notes).await
 }
 
+async fn keep<D: Db>(ctx: &Ctx<'_, D>, fight: &Fight, campaign: &str, seq: Option<i64>) -> Result<()> {
+    let page = fight.page(campaign);
+    let saved = store::save(&page, fight.before.as_ref(), seq, "fight", "play", &ctx.now);
+    ctx.db.batch(saved).await
+}
+
 async fn save<D: Db>(ctx: &Ctx<'_, D>, fight: &Fight, call: &Call<'_>, notes: &[String]) -> Result<String> {
-    let page = fight.page(call.campaign);
-    ctx.db
-        .batch(store::save(
-            &page,
-            fight.before.as_ref(),
-            call.seq,
-            "fight",
-            "play",
-            &ctx.now,
-        ))
-        .await?;
+    keep(ctx, fight, call.campaign, call.seq).await?;
     let mut out = notes.join("\n");
     if !out.is_empty() {
         out += "\n\n";

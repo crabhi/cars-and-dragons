@@ -101,6 +101,11 @@ pub async fn load<D: Db>(db: &D, scope: &str, slug: &str) -> Result<Option<Page>
     Ok(rows.first().map(Page::from_row))
 }
 
+/// The last part of a page's ID, such as `torra` for `glass-barrow/torra`. It is enough to name the page.
+pub fn short(slug: &str) -> &str {
+    slug.rsplit('/').next().unwrap_or(slug)
+}
+
 /// Load a page the agent named, or explain which pages it may have meant.
 pub async fn find<D: Db>(db: &D, campaign: &str, page: &str) -> Result<Page> {
     let (scope, name) = resolve(campaign, page)?;
@@ -118,6 +123,12 @@ pub async fn find<D: Db>(db: &D, campaign: &str, page: &str) -> Result<Page> {
         .filter_map(|r| r.get("slug").and_then(Value::as_str))
         .map(str::to_string)
         .collect();
+    let mut ends = known.iter().filter(|k| short(k) == name);
+    if let (Some(one), None) = (ends.next(), ends.next())
+        && let Some(found) = load(db, &scope, one).await?
+    {
+        return Ok(found);
+    }
     let near: Vec<String> = closest(&name, &known, 5)
         .into_iter()
         .map(|s| reference(&scope, s))
@@ -467,7 +478,7 @@ pub async fn campaign<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Row> {
         .collect();
     let near = closest(&clean, &ids, 3);
     Err(Error(if near.is_empty() {
-        format!("there is no campaign \"{id}\"; call list_campaigns to see their IDs")
+        format!("there is no campaign \"{id}\"; call open_game to see their IDs")
     } else {
         format!("there is no campaign \"{id}\"; did you mean {}?", near.join(", "))
     }))

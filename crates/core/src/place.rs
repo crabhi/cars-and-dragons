@@ -30,6 +30,7 @@ pub fn position(page: &Page) -> Option<(&str, Object)> {
 }
 
 /// Pages changed by one call, so that its later steps see the earlier ones and all is saved together.
+#[derive(Clone)]
 pub struct Table<'a> {
     pub campaign: &'a str,
     changed: BTreeMap<String, (Page, Page)>,

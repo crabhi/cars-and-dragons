@@ -66,10 +66,13 @@ gold: 49
 conditions: []
 traits:
 - name: Rage
-  note: "Bonus Action, uses in resources. Half damage from weapons, +2 damage with Strength attacks, Advantage on Strength checks and saves. Note it in conditions while it lasts."
+  note: "Bonus Action, uses in resources. Half damage from weapons, +2 damage with Strength attacks, Advantage on Strength checks and saves. Lasts as the condition raging."
   resource: rage
+- name: Resistance while raging
+  note: Half damage from weapons, counted by roll_action.
+  effect: {resist: 'bludgeoning, piercing, slashing', while: raging}
 - name: Reckless Attack
-  note: Can have Advantage on Strength attacks this turn; attacks against Torra then have it too.
+  note: Can have Advantage on Strength attacks this turn; attacks against Torra then have it too. Add the condition "reckless until her next turn".
   when: attack
 - name: Savage Attacker
   note: "Once per turn, roll the weapon's damage dice again and use either result."
@@ -84,5 +87,6 @@ traits:
   when: dex
 - name: "Stone's Endurance"
   note: "Reaction, reduces damage taken by 1d12 + 2. Uses are in resources."
+  after: hurt
   resource: stones_endurance
 ```

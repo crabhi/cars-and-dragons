@@ -65,6 +65,7 @@ traits:
   resource: bardic_inspiration
 - name: Cutting Words
   note: "Reaction, spends an inspiration to take a d6 off an enemy's successful attack or check, or its damage."
+  after: hurt
   resource: bardic_inspiration
 - name: Jack of All Trades
   note: "+1 on checks with skills not listed."
