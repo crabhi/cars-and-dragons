@@ -1,0 +1,269 @@
+{
+ "scenario": {
+  "name": "mill-helpers",
+  "title": "Two beginners by voice, two short sessions, to see background agents at work",
+  "language": "English",
+  "players": [
+   {
+    "name": "Nora",
+    "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+   },
+   {
+    "name": "Tom",
+    "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 12,
+    "opening": "Tom: hi can you run D and D for us, two of us, just give us characters and start\nNora: never played by the way",
+    "last_call": "Tom: gotta go in like 10 min",
+    "goodbye": "Tom: ok we rly have to go. next week?"
+   },
+   {
+    "rounds": 8,
+    "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+    "last_call": "Nora: one more then bed",
+    "goodbye": "Nora: ok night!! that was fun"
+   }
+  ],
+  "voice": true
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 27,
+  "calls_per_round": 1.4,
+  "by_tool": {
+   "save_event": 15,
+   "open_game": 2,
+   "copy_page": 2,
+   "roll_action": 2,
+   "write_page": 2,
+   "Agent": 2,
+   "start_campaign": 1,
+   "read_page": 1
+  },
+  "failed": [],
+  "pairs": {
+   "open_game > start_campaign": 1,
+   "start_campaign > read_page": 1,
+   "read_page > copy_page": 1,
+   "copy_page > copy_page": 1,
+   "copy_page > save_event": 1,
+   "write_page > save_event": 1,
+   "save_event > Agent": 1,
+   "save_event > write_page": 1
+  },
+  "read_again": {},
+  "result_characters": {
+   "open_game": 56405,
+   "start_campaign": 10081,
+   "read_page": 9562,
+   "save_event": 6347,
+   "roll_action": 706,
+   "copy_page": 78,
+   "write_page": 28,
+   "Agent": 16
+  },
+  "dm_words_per_round": 166,
+  "dm_words_median": 184,
+  "dm_answers_over_120_words": 17,
+  "dm_answers_with_formatting": 0,
+  "dm_answers_ending_with_a_question": 17,
+  "player_words_median": 11,
+  "player_silent_percent": 0,
+  "dm_seconds_per_round": 11,
+  "wait_seconds": {
+   "median": 5.4,
+   "longest": 12.3
+  },
+  "done_seconds_median": 10.8,
+  "first_words_seconds_median": 5.4,
+  "background_agents": [
+   {
+    "session": 1,
+    "job": "Write up D&D session",
+    "seconds": 49.3,
+    "status": "completed",
+    "cost_usd": 0.629,
+    "calls": 18
+   },
+   {
+    "session": 2,
+    "job": "Write up session 2",
+    "seconds": 38.7,
+    "status": "completed",
+    "cost_usd": 0.413,
+    "calls": 11
+   }
+  ],
+  "changed_by_two_agents": [
+   {
+    "page": "brannoc",
+    "calls": [
+     16,
+     22
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "tilly",
+    "calls": [
+     16,
+     23
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "silent-mill/odo",
+    "calls": [
+     16,
+     24
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "silent-mill/pip",
+    "calls": [
+     16,
+     25
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "silent-mill/hilde",
+    "calls": [
+     16,
+     26
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "silent-mill/skrit",
+    "calls": [
+     16,
+     27
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "vessa",
+    "calls": [
+     13,
+     28
+    ],
+    "agents": [
+     "main",
+     "Write up D&D session"
+    ]
+   },
+   {
+    "page": "silent-mill/hilde",
+    "calls": [
+     26,
+     36
+    ],
+    "agents": [
+     "Write up D&D session",
+     "main"
+    ]
+   },
+   {
+    "page": "the-brown-duck",
+    "calls": [
+     31,
+     36
+    ],
+    "agents": [
+     "Write up D&D session",
+     "main"
+    ]
+   },
+   {
+    "page": "the-scratched-words",
+    "calls": [
+     21,
+     36
+    ],
+    "agents": [
+     "Write up D&D session",
+     "main"
+    ]
+   },
+   {
+    "page": "the-scratched-words",
+    "calls": [
+     41,
+     45
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "wenna",
+    "calls": [
+     41,
+     46
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "the-brown-duck",
+    "calls": [
+     41,
+     47
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "silent-mill/hilde",
+    "calls": [
+     41,
+     48
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   }
+  ],
+  "fun_average": 4.47,
+  "cost_usd": {
+   "dm": 1.77,
+   "players": 0.19,
+   "debrief": 0.07,
+   "total": 2.03
+  }
+ }
+}

@@ -147,11 +147,11 @@ There are 15 tools, changed after each playtest round. Every call made during pl
 
 | Group | Tool | What it does | Changes state |
 | --- | --- | --- | --- |
-| Campaigns | `list_campaigns` | Lists campaigns that can be started or resumed | No |
-| Campaigns | `start_campaign` | Creates a campaign, empty or with its own copy of a story, and a campaign page with the end of session checklist | Yes |
+| Campaigns | `open_game` | Opens a game in one call: how to run it, the campaign to continue with its last session, heroes and whoever is near them, and the other campaigns and stories | No |
+| Campaigns | `start_campaign` | Creates a campaign, empty or with its own copy of a story, which it returns, and a campaign page with the end of session checklist | Yes |
 | Books | `search` | Searches one named book and returns page summaries and types, with optional filters on type and stats. During a campaign only the guide and the campaign’s own notes can be searched | No |
 | Books | `read_page` | Returns the text, stats and links of several pages, or of a whole story | No |
-| Books | `save_event` | Saves one thing that happened, with links to everyone involved and how things are now on the pages it changed | Yes |
+| Books | `save_event` | Saves one thing that happened, with links to everyone involved, and how things are now and the changed stats on the pages it touches | Yes |
 | Books | `write_page` | Creates or rewrites a page: a required summary, how things are now, text and stats | Yes |
 | Books | `update_stats` | Changes individual stats, such as current hit points or traits, and adds or removes single list items | Yes |
 | Books | `copy_page` | Copies a page into the campaign with a link back, such as a reference goblin entering play, with changed stats and a place on a map if needed | Yes |
@@ -160,7 +160,7 @@ There are 15 tools, changed after each playtest round. Every call made during pl
 | Maps | `edit_map` | Applies a list of changes to a map in one call: create it, reveal part of a story map, change terrain, walls, places or routes, and place, move or remove creatures | Yes |
 | Maps | `measure` | Works out distance, movement range and line of sight | No |
 | Dice and rules | `roll` | Rolls plain dice, several at once with a reason for each. The DM can also use it to decide unforeseen things | No |
-| Dice and rules | `roll_action` | Takes a creature’s whole turn: moves it, rolls attacks, checks, saves and spells with the numbers from the pages, saves the damage, and can pass the turn on | Yes |
+| Dice and rules | `roll_action` | Plays one or more turns in order: moves creatures, rolls attacks, checks, saves and spells with the numbers from the pages, saves the damage and what follows from each result, and passes the turns on | Yes |
 | Dice and rules | `fight` | Rolls initiative, keeps the order, says whose turn it is with their traits, and tidies up at the end | Yes |
 
 Characters, monsters, items and notes have no tools of their own, because each one is a page.
@@ -173,11 +173,21 @@ The page `campaign` has a list `end_of_session` in its stats. Each entry has som
 
 ### How the campaign is tracked
 
-- `start_campaign` returns a campaign ID. To resume, the DM calls `list_campaigns`, which returns each campaign’s ID, name, summary and when it was last played.
+- `start_campaign` returns a campaign ID. To resume, the DM calls `open_game`, which continues the campaign played last or the one it names, and lists the others with their ID, name, summary and when they were last played.
 - The DM passes the ID to every tool call during play. The server keeps no hidden “current campaign”.
 - IDs are short and made of words, such as `amber-fox-lantern`, so they are easy to copy correctly.
 - An unknown ID is rejected with an error that lists the closest matches. The server never guesses.
 - The server checks that the campaign belongs to the logged-in account.
+
+### How the players' wait is kept short
+
+Nearly all of a wait is the DM writing and going back and forth; the server needs about 10 milliseconds per turn.
+
+- The DM speaks before it calls a tool. Without a roll it tells what happens, saves it while the players listen, and ends with the question. With a roll it says one sentence on the attempt, makes one call, and tells the result. The guide asks for a roll whenever failure is possible and matters, since the first version of this order made the DM skip dice. The story of a roll is saved in the next turn without one. A note can be lost if the game stops in between, which we accept.
+- Words between two tool calls may not reach the players, so the DM never tells a result there.
+- One `roll_action` goes up to the next decision of a player. Each action can say what it costs, what follows if it works or fails, how many times it is repeated, and whether it ends the turn. All actions are checked before anything is rolled, and those of creatures that fell meanwhile are skipped.
+- One `save_event` saves the event, how things are now and the stats that changed.
+- The last part of a page's ID is enough where it is unique.
 
 ### How rolling for an action works
 

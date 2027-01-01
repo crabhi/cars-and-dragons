@@ -1,0 +1,168 @@
+{
+ "scenario": {
+  "name": "mohyla-rychle",
+  "title": "The long campaign in Czech by voice again, its first three sessions, to measure waiting",
+  "voice": true,
+  "language": "Czech, as friends talk: informal, \"jo\", \"hele\", \"jako\", \"nevim\"",
+  "players": [
+   {
+    "name": "Honza",
+    "persona": "Jsi muž, dračák jsi hrál dvakrát. Odpovídáš hlavně jo, ne, nevim. Zajímá tě, kdo lže a proč, a když tě něco chytne, najednou se rozjedeš. Pamatuješ si drobnosti z minula a ptáš se na ně."
+   },
+   {
+    "name": "Bára",
+    "persona": "Jsi žena, hrála jsi jednou. Ráda se směješ, všechno zkoušíš, s každým se chceš kamarádit a dáváš sliby, na které pak zapomeneš. Často řekneš dopředu, co uděláš, až na tebe přijde řada."
+   },
+   {
+    "name": "Kuba",
+    "persona": "Jsi muž, pravidla neznáš a nechceš je slyšet. V boji tě baví vymýšlet, kam se postavit a co na koho shodit. Dlouhé popisy neposloucháš a pak se ptáš na to, co v nich bylo."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 16,
+    "opening": "Bára: ahoj chcem hrát dračí doupě jsme tři a chcem něco delšího na víc večerů ať je tam i pořádnej boj\nKuba: jo a hlavně rychle prosimtě dej nám hotový postavy a rovnou začni",
+    "last_call": "Honza: hele za deset minut musim jít",
+    "goodbye": "Bára: tak zase příště jo ahoj"
+   },
+   {
+    "rounds": 14,
+    "opening": "Kuba: čau tak jsme zpátky\nBára: kde jsme to skončili",
+    "last_call": "Honza: ještě chvilku a dem",
+    "goodbye": "Kuba: tak čau příště",
+    "shared_microphone": true
+   },
+   {
+    "rounds": 14,
+    "opening": "Honza: ahoj tak pokračujem\nBára: jo a co ten člověk co jsem mu něco slíbila",
+    "last_call": "Bára: já už brzo musim",
+    "goodbye": "Honza: dobrý tak příště"
+   }
+  ]
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 16,
+  "calls": 40,
+  "calls_per_round": 2.5,
+  "by_tool": {
+   "save_event": 14,
+   "edit_map": 9,
+   "read_page": 4,
+   "copy_page": 4,
+   "write_page": 3,
+   "update_stats": 3,
+   "open_game": 1,
+   "start_campaign": 1,
+   "fight": 1
+  },
+  "failed": [
+   {
+    "tool": "edit_map",
+    "args": {
+     "campaign": "patient-trout-key",
+     "map": "halls-live",
+     "title": "Skleněné síně",
+     "summary": "Síně v kopci, jak je hrdinové vidí skrz sklo.",
+     "changes": [
+      {
+       "op": "new",
+       "width": 26,
+       "height": 13
+      },
+      {
+       "op": "reveal",
+       "source": "glass-barrow/barrow-halls",
+       "from": "A1",
+       "to": "Z13"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/torra",
+       "at": "L13"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/lucan",
+       "at": "K13"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/nettle",
+       "at": "M13"
+      },
+      {
+       "op": "place",
+       "page": "glass-barrow/king-hareth",
+       "at": "L3"
+      }
+     ],
+     "reason": "Halls seen through glass"
+    },
+    "error": "Error: change 2 failed, so nothing was saved: that is the whole story map; reveal only the room or area that comes into view"
+   },
+   {
+    "tool": "fight",
+    "args": {
+     "campaign": "patient-trout-key",
+     "action": "show",
+     "reason": "Check no fight is open"
+    },
+    "error": "Error: no fight is going; use start"
+   }
+  ],
+  "pairs": {
+   "save_event > edit_map": 8,
+   "edit_map > copy_page": 2,
+   "update_stats > update_stats": 2,
+   "open_game > start_campaign": 1,
+   "start_campaign > read_page": 1,
+   "read_page > read_page": 1,
+   "copy_page > copy_page": 1,
+   "save_event > copy_page": 1,
+   "copy_page > edit_map": 1,
+   "edit_map > read_page": 1,
+   "save_event > read_page": 1,
+   "write_page > update_stats": 1
+  },
+  "read_again": {},
+  "result_characters": {
+   "start_campaign": 39014,
+   "read_page": 26157,
+   "open_game": 18709,
+   "save_event": 5813,
+   "edit_map": 2721,
+   "update_stats": 661,
+   "copy_page": 214,
+   "write_page": 94,
+   "fight": 35
+  },
+  "dm_words_per_round": 147,
+  "dm_words_median": 150,
+  "dm_answers_over_120_words": 15,
+  "dm_answers_with_formatting": 0,
+  "dm_answers_ending_with_a_question": 15,
+  "player_words_median": 11,
+  "player_silent_percent": 0,
+  "dm_seconds_per_round": 18,
+  "wait_seconds": {
+   "median": 10.0,
+   "longest": 14.4
+  },
+  "done_seconds_median": 18.7,
+  "first_words_seconds_median": 10.0,
+  "background_agents": [],
+  "changed_by_two_agents": [],
+  "fun_average": 4.16,
+  "cost_usd": {
+   "dm": 1.62,
+   "players": 0.31,
+   "debrief": 0.05,
+   "total": 1.97
+  }
+ }
+}
