@@ -46,59 +46,111 @@
   "reviewer": "fable"
  },
  "metrics": {
-  "rounds": 16,
-  "calls": 24,
+  "rounds": 44,
+  "calls": 65,
   "calls_per_round": 1.5,
   "by_tool": {
-   "roll_action": 7,
-   "save_event": 6,
-   "read_page": 2,
-   "edit_map": 2,
+   "save_event": 20,
+   "roll_action": 17,
+   "read_page": 5,
+   "edit_map": 5,
+   "fight": 4,
+   "roll": 4,
+   "open_game": 3,
+   "Agent": 3,
    "copy_page": 2,
-   "fight": 2,
-   "open_game": 1,
    "start_campaign": 1,
-   "Agent": 1
+   "write_page": 1
   },
-  "failed": [],
+  "failed": [
+   {
+    "tool": "roll_action",
+    "args": {
+     "campaign": "proud-robin-harbor",
+     "actions": [
+      {
+       "kind": "move",
+       "actor": "torra",
+       "move_to": "S5",
+       "reason": "Torra runs into the east hall through the glass door"
+      },
+      {
+       "kind": "save",
+       "actor": [
+        "captain-dorrick",
+        "zoldak-1",
+        "zoldak-2"
+       ],
+       "ability": "dex",
+       "dc": 13,
+       "damage": "3d6 slashing",
+       "if_fails": [
+        {
+         "add": {
+          "conditions": "prone"
+         }
+        }
+       ],
+       "reason": "Falling glass: failure full damage and prone, success half"
+      },
+      {
+       "kind": "other",
+       "actor": "torra",
+       "reason": "Torra's turn ends",
+       "next_turn": true
+      }
+     ]
+    },
+    "error": "Error: action 3, so nothing was rolled: \"other\" needs \"changes\", what it costs or brings"
+   }
+  ],
   "pairs": {
+   "roll_action > roll_action": 3,
+   "roll > roll_action": 3,
+   "edit_map > fight": 2,
+   "fight > read_page": 2,
+   "save_event > Agent": 2,
    "open_game > start_campaign": 1,
    "start_campaign > read_page": 1,
    "save_event > edit_map": 1,
    "edit_map > copy_page": 1,
    "copy_page > copy_page": 1,
-   "edit_map > fight": 1,
-   "fight > read_page": 1,
-   "roll_action > roll_action": 1,
    "fight > save_event": 1,
-   "save_event > Agent": 1
+   "roll > edit_map": 1
   },
-  "read_again": {},
+  "read_again": {
+   "glass-barrow/captain-dorrick": 2,
+   "glass-barrow/king-hareth": 2,
+   "glass-barrow/kings-seat": 2,
+   "glass-barrow": 2
+  },
   "result_characters": {
+   "open_game": 98105,
+   "read_page": 61119,
    "start_campaign": 39015,
-   "open_game": 19091,
-   "read_page": 11735,
-   "roll_action": 5638,
-   "save_event": 2818,
-   "fight": 1138,
-   "edit_map": 615,
+   "roll_action": 16130,
+   "save_event": 9390,
+   "fight": 2664,
+   "edit_map": 1861,
+   "roll": 161,
    "copy_page": 95,
-   "Agent": 8
+   "Agent": 24,
+   "write_page": 23
   },
-  "dm_words_per_round": 142,
-  "dm_words_median": 147,
-  "dm_answers_over_120_words": 14,
+  "dm_words_per_round": 127,
+  "dm_words_median": 140,
+  "dm_answers_over_120_words": 30,
   "dm_answers_with_formatting": 0,
-  "dm_answers_ending_with_a_question": 14,
-  "player_words_median": 12,
-  "player_silent_percent": 2,
+  "dm_answers_ending_with_a_question": 38,
+  "player_words_median": 11,
+  "player_silent_percent": 7,
   "dm_seconds_per_round": 15,
   "wait_seconds": {
-   "median": 9.1,
-   "longest": 14.2
+   "median": 8.6,
+   "longest": 20.8
   },
-  "done_seconds_median": 14.3,
-  "first_words_seconds_median": 9.1,
+  "done_seconds_median": 14.1,
+  "first_words_seconds_median": 8.0,
   "background_agents": [
    {
     "session": 1,
@@ -107,6 +159,22 @@
     "status": "completed",
     "cost_usd": 0.914,
     "calls": 21
+   },
+   {
+    "session": 2,
+    "job": "Write up session 2",
+    "seconds": 85.3,
+    "status": "completed",
+    "cost_usd": 1.042,
+    "calls": 23
+   },
+   {
+    "session": 3,
+    "job": "Write up session 3",
+    "seconds": 101.3,
+    "status": "completed",
+    "cost_usd": 1.389,
+    "calls": 31
    }
   ],
   "changed_by_two_agents": [
@@ -175,14 +243,213 @@
      "main",
      "Write up session, prepare fight"
     ]
+   },
+   {
+    "page": "glass-barrow/torra",
+    "calls": [
+     32,
+     45
+    ],
+    "agents": [
+     "Write up session, prepare fight",
+     "main"
+    ]
+   },
+   {
+    "page": "glass-barrow/king-hareth",
+    "calls": [
+     67,
+     75
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "glass-barrow/maud-tarrant",
+    "calls": [
+     69,
+     76
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "glass-barrow/isaura-vane",
+    "calls": [
+     69,
+     77
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "glass-barrow/ghazra",
+    "calls": [
+     89,
+     95
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "glass-barrow/king-hareth",
+    "calls": [
+     75,
+     95
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "glass-barrow/lucan",
+    "calls": [
+     88,
+     95
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "glass-barrow/torra",
+    "calls": [
+     87,
+     95
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "campaign",
+    "calls": [
+     90,
+     97
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "glass-barrow/torra",
+    "calls": [
+     102,
+     115
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/lucan",
+    "calls": [
+     100,
+     116
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/ghazra",
+    "calls": [
+     103,
+     117
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/king-hareth",
+    "calls": [
+     103,
+     118
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/prior-sunniva",
+    "calls": [
+     101,
+     119
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/maud-tarrant",
+    "calls": [
+     102,
+     120
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "glass-barrow/stillwater",
+    "calls": [
+     101,
+     124
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "u-krive-koruny",
+    "calls": [
+     104,
+     128
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
+   },
+   {
+    "page": "campaign",
+    "calls": [
+     105,
+     134
+    ],
+    "agents": [
+     "main",
+     "Write up session 3"
+    ]
    }
   ],
-  "fun_average": 4.4,
+  "fun_average": 4.42,
   "cost_usd": {
-   "dm": 1.9,
-   "players": 0.3,
-   "debrief": 0.05,
-   "total": 2.25
+   "dm": 5.55,
+   "players": 0.77,
+   "debrief": 0.13,
+   "reviewer": 3.16,
+   "total": 9.62
   }
  }
 }

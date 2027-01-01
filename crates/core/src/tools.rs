@@ -1206,9 +1206,9 @@ async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
     Ok(out + AFTERWARDS)
 }
 
-/// Agents like to sum up once more after the last call, and the players would hear it.
-const AFTERWARDS: &str =
-    "\nIf you have told the players already what happens, end with only the question to them, and repeat nothing.";
+/// Agents like to sum up once more after the last call, and the players would hear it. But what they wrote
+/// between a roll and this call, the players did not hear.
+const AFTERWARDS: &str = "\nIf you rolled in this turn, tell the players the result now, even if you wrote it before this call: words between two calls do not reach them. Otherwise end with only the question to them, and repeat nothing.";
 
 async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq: Option<i64>) -> Result<String> {
     let id = args

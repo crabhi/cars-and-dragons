@@ -1,0 +1,296 @@
+{
+ "story_summary": "Brannoc (Nora, a first-time player) and Tilly (Tom) reach Alder Ford in the rain. A mob wants to burn out the goblins for taking the miller's boy, Pip, and Reeve Hilde offers 25 gold to find him. Tilly buys pies and keeps a frog the goblins left as payment. At the mill, Brannoc talks the drunk miller Odo into opening the door, using Heroic Inspiration. Tilly finds the wheel jammed with a plank and a huge floury handprint. Odo confesses: he sold the shrine's silver bell and blamed goblins for the drowned dead that came up. A drowned man climbs out. Tilly stabs him, Brannoc shoves him back down the hole, and they pin the trapdoor with a table. The goblin Skrit arrives with Pip and the bell. Brannoc calms the mob, Odo frees the wheel, and Tilly, hurt on the way down, freezes the dead with the bell and hangs it. The dead rest, and both heroes reach level 2.\n\nNext morning Hilde lets the goblins stay. Tilly reads the scratched warning in the shrine as the work of a boat hook, and Hilde admits to Brannoc that she sold the altar's silver bowl for grain. Tilly follows a river tunnel and lifts the bowl from the buyer, Anselm, who only wants to speak to his drowned mother. They let him set the bowl back himself. He dreams of her, and Hilde keeps the money for winter food.",
+ "session_summaries": [
+  "Session 1: Arrival at Alder Ford, pies and a frog, Odo's door opened on an Inspiration re-roll, the jammed wheel and the handprint, Odo's confession. A two-round fight with one drowned man ends with him shoved down the trapdoor. With ten minutes left the DM compresses the finale: Skrit brings Pip and the bell, Brannoc calms the mob, Tilly takes 6 damage sneaking past the dead, rings and hangs the bell. Reward paid, level 2.",
+  "Session 2: Hilde lets the goblins stay. Tilly investigates the carving; Hilde confesses to Brannoc that she sold the silver bowl. Tilly follows the tunnel, steals a lantern and then the bowl from Anselm, who turns out to be a grieving son. The heroes are kind to him, he puts the bowl back and speaks to his mother in a dream. A background agent writes up the session after the goodbye."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The story bent to the players throughout: the shove instead of a kill, Nora's talking solutions, the frog as a running character, a ten-minute finale with three parallel jobs, and a whole second session grown from the story's one loose thread. It loses a point because the finale was handed over: Skrit walked in with both Pip and the bell, so the heroes never found the boy they were paid to find, and Anselm's own book solved his problem."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Stakes were stated before almost every roll and failures bit: the table stuck, and Tilly took 6 of her 10 hit points on a failed sneak. The second trapdoor attempt got no roll although the same action had just failed at DC 12, Tilly's failed sneak dealt automatic damage with no attack roll, and the Inspiration re-roll was made as a fresh check without advantage."
+  },
+  "rules": {
+   "score": 4,
+   "reason": "Few rules came up and most were right: shove DC 13 (8+3+2) as a Strength save, 1d6 for the fall and prone, Sneak Attack valid through Odo, level-2 hit points and traits correct. The DM told Tom that Brannoc enabled Sneak Attack when Brannoc was 10 feet away at H8, ran the Inspiration re-roll loosely, and never opened the guide."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "Player asides average 4.56 and end at 5 and 5; a nervous beginner says she would come back. Both players got something to do every round, and the humor landed (bum stab, frog, crisp). But 19 of 20 answers ran past 120 words against a target of 80 for players who are listening, and the players waited 26.7 s for the final narration just as they had to leave."
+  },
+  "memory": {
+   "score": 3,
+   "reason": "Hit points, gold, level and resources all check out (8 - 0.04 + 12.5 = 20.46), and the session pages are enough to continue. But the shrine page stayed wrong through all of session 2 although the checklist said 'done', both heroes still stand at I8 and J7 on mill-live while their 'now' says the shrine, four invented-plot turns went unsaved, event-6 is not linked to Anselm or the bowl, and the heroes' texts still give their starting gold."
+  },
+  "language": {
+   "score": 5,
+   "reason": "Warm, plain, speakable English with no formatting, and terms explained in passing ('Exactly, another go'). It read voice-mangled input correctly without comment: 'the meal' as the mill, 'let and some' as Anselm, 'the bull' as the bowl."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Teaching Heroic Inspiration to a first-timer at the exact moment it mattered, with the stakes spelled out, and honoring the narrow success.",
+   "evidence": "\"once a day, you can re-roll a die. If it works, he opens up. If not, he stays put\" then #7: 12 against DC 12"
+  },
+  {
+   "what": "Offering the shove as an option and running it correctly, so the player who dislikes fighting ended the fight her way.",
+   "evidence": "#16: \"Drowned 1: str save, 6+1 = 7 against DC 13: failure\" and Nora: \"pushing him home seems nicer than chopping him up\""
+  },
+  {
+   "what": "Turning the story's unanswered question about the carving into a humane second session with no combat, which suited both players.",
+   "evidence": "\"The scratches are deep and hooked at the ends... Like the tip of a boat hook.\""
+  },
+  {
+   "what": "Taking Tom's throwaway crisp seriously and making it the emotional beat of the ending.",
+   "evidence": "\"He takes the crisp. He's so surprised that he eats it, and then he laughs, and then he cries a bit.\""
+  },
+  {
+   "what": "Reacting to a real-time limit by splitting the finale into three jobs, so each player got a climax that fit them.",
+   "evidence": "\"So there are three jobs: calm the mob, pull the plank out of the wheel, and carry the bell down past the dead.\""
+  },
+  {
+   "what": "Stakes for success and failure written into the roll before it was made, consistently.",
+   "evidence": "#32: \"Rock distracts: success takes bowl unseen, failure he grabs its other side\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Answers were about twice the requested length, for players who may be listening.",
+   "cause": "The DM addresses each player in a separate paragraph and adds scenery and options every turn; nothing checks the length.",
+   "severity": "medium",
+   "evidence": "Numbers: dm_words_median 168, dm_answers_over_120_words 19 of 20"
+  },
+  {
+   "what": "Pip and the bell were both delivered by an NPC, which skipped the reeds, the goblin parley and the trader, and the 25 gold was paid for a boy the heroes did not find.",
+   "cause": "Tom said 'gotta go in like 10 min' and the DM chose to finish the story that night rather than stop on the cliffhanger.",
+   "severity": "medium",
+   "evidence": "\"Skrit holds out a small silver bell, dripping wet. 'A trader on the road begged us to take this.'\""
+  },
+  {
+   "what": "The second attempt to pin the trapdoor succeeded without a roll, although the same action had just failed.",
+   "cause": "Time pressure; the debrief admits it: 'No roll: shutting the trapdoor the second time, because Tom was short of time.'",
+   "severity": "low",
+   "evidence": "#11 failed at DC 12; in round 1.10 \"this time all three of you heave. The table grinds over the trapdoor\" with no roll"
+  },
+  {
+   "what": "The DM gave Tom a wrong reason for Sneak Attack.",
+   "cause": "Positions were carried in the DM's head instead of read from the map; Brannoc stood at H8, 10 feet from the drowned at J8.",
+   "severity": "low",
+   "evidence": "\"with Brannoc this close to help, your stab hits extra hard\" against #13: \"Brannoc ... at H8\", \"Drowned 1 ... at J8\""
+  },
+  {
+   "what": "Sneak Attack needed a second call after the hit was already saved.",
+   "cause": "roll_action does not apply the conditional damage on the attack and only says so afterwards.",
+   "severity": "low",
+   "evidence": "#14: \"[not added: 1d6 piercing... pass it as extra_damage if it applies]\" then #15 update_stats \"hp\": \"-1d6\""
+  },
+  {
+   "what": "The Inspiration re-roll was made as a new single d20, not as a re-roll of one die of the advantage pair.",
+   "cause": "roll_action has no re-roll mode. The outcome happened to be the same, since a 12 wins either way.",
+   "severity": "low",
+   "evidence": "#6: \"10+0 (advantage, dropped 3)\"; #7: \"persuasion, 12+0 = 12\" with no advantage"
+  },
+  {
+   "what": "A failed sneak dealt automatic damage with no attack roll and an invented die.",
+   "cause": "Improvised to keep the finale to one call; the zombie's Slam is +3 for 1d8+1.",
+   "severity": "low",
+   "evidence": "#21: \"if_fails\": [{\"page\": \"tilly\", \"add\": {\"hp\": \"-1d6\"}}] -> \"Tilly: hp: 10 -> 4\""
+  },
+  {
+   "what": "The players waited longest for the final narration, exactly when they had to leave.",
+   "cause": "Four bookkeeping calls (#22 to #26) ran before the DM spoke, and no helper was used in session 1.",
+   "severity": "medium",
+   "evidence": "Tom: \"ok we rly have to go\"; \"DM (after 26.7 s)\""
+  },
+  {
+   "what": "The session-1 checklist was answered as done while pages were stale, and the level answer was written before the players were told.",
+   "cause": "Checklist answers are free text, filled in a hurry.",
+   "severity": "medium",
+   "evidence": "#26: \"changed_pages.answer\": \"Session 1: done\"; #28 in session 2 still reads \"Over the altar hangs a chain with an empty hook... the wheel has been jammed\""
+  },
+  {
+   "what": "Four turns of invented plot (Hilde's confession, the tunnel, the grey coat, the bowl, the lantern) sat unsaved until round 2.6.",
+   "cause": "Each of those turns had a roll, and the rule says to save after a roll only in a later turn.",
+   "severity": "medium",
+   "evidence": "Rounds 2.2 to 2.5 contain only roll_action #29 to #32; the first save is #33. Debrief: \"A dropped connection would have lost them.\""
+  },
+  {
+   "what": "Event-6 does not show on the pages of Anselm or the silver bowl, though it is about both.",
+   "cause": "Their pages were created after the event, in #34 and #35.",
+   "severity": "low",
+   "evidence": "event-6 \"Involved: [[silent-mill/hilde]], [[silent-mill/skrit]], [[brannoc]], [[tilly]], [[silent-mill/shrine]], [[silent-mill/bell]]\""
+  },
+  {
+   "what": "Positions on the live map are stale and contradict the pages' 'now'.",
+   "cause": "The map was never updated after the fight, and neither the end-of-session checklist nor the helper looks at positions.",
+   "severity": "low",
+   "evidence": "brannoc: \"now\": \"In the shrine under the mill\" but \"position\": {\"at\": \"I8\", \"map\": \"mill-live\"}; Odo still at K7"
+  },
+  {
+   "what": "The hero pages give gold twice, with different values.",
+   "cause": "The ready-made hero text lists gold under 'Carries' as well as in stats, and the helper copied the stale line forward.",
+   "severity": "low",
+   "evidence": "#42 text: \"a burglar's pack, 8 gold pieces\" while stats have \"gold\": 20.46"
+  }
+ ],
+ "acted_for_players": [
+  {
+   "what": "Split the reward evenly and gave both heroes a night's rest without asking.",
+   "evidence": "\"Hilde counts twenty-five gold pieces into your hands, and you split them.\""
+  },
+  {
+   "what": "Walked the whole party back to the shrine to return the bowl before either player chose to; Nora had only asked whether there was another way.",
+   "evidence": "\"So you all walk back through the tunnel together, Tilly holding the bowl\""
+  },
+  {
+   "what": "After the failed sneak, moved Tilly on past both dead and down into the shrine, and chose how she carried the bell.",
+   "evidence": "\"you take the bell, pinch its clapper tight, and slip down into the dark water... You scramble down the steps into the shrine\""
+  },
+  {
+   "what": "Small embellishments of a stated action: Tilly's repositioning and Brannoc's gesture.",
+   "evidence": "\"Tilly ducks under a dripping arm, hops round behind him\"; \"you lean your forehead on the wet door\""
+  }
+ ],
+ "background_agents": [
+  {
+   "what": "One helper, 'Write up session 2', started in the same turn as the goodbye (16 calls, 54.8 s).",
+   "effect": "The players did not wait for the write-up; the goodbye took 19.2 s, against 26.7 s in session 1 where the DM did it inline. It wrote session-2, filled the checklist, and corrected the shrine page, the story page and four summaries. It went usefully beyond its brief on Pip's summary, and removed a claim of its own that the notes did not support.",
+   "evidence": "#52 reason: \"Remove a claim that was not in the notes\"; #48: \"Summary still said he was hiding\""
+  },
+  {
+   "what": "Main and helper both changed tilly, silent-mill/hilde and silent-mill/skrit.",
+   "effect": "No conflict. Main's #36 finished before the helper started and set only 'now'; the helper set only text or summary. The final pages hold both.",
+   "evidence": "changed_by_two_agents: tilly #36/#42, hilde #36/#45, skrit #36/#47; final tilly has now \"with the frog and Anselm's lantern\" and text \"the lantern of [[anselm]]\""
+  },
+  {
+   "what": "Reliance on unsaved notes.",
+   "effect": "None found. The DM's only claims were that notes were being written and, after the helper's report, that they were done. The DM says it did not check the helper's edits.",
+   "evidence": "\"I'm having tonight's notes written up while you sleep\"; debrief: \"I haven't checked its edits\""
+  },
+  {
+   "what": "What the helper missed or did clumsily.",
+   "effect": "It left the stale map positions and the stale '8 gold pieces' line, and it had to resend whole page texts to change one line. Run after session 1 it would have fixed the shrine page before it was read again at #28.",
+   "evidence": "#49 resends the entire silent-mill text to change one paragraph; #42 resends all of Tilly's text to add \"Picked up on the way\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Have roll_action apply conditional attack damage (Sneak Attack) itself when the live map shows an ally within 5 feet or the roll had Advantage, or let it add damage to the last hit. Today the warning comes after the damage is saved.",
+   "how_often": "Once here (#14, #15); on every rogue hit in a longer game",
+   "evidence": "#14: \"[not added: 1d6 piercing, if the attack roll had Advantage, or a friend is within 5 feet of the target; pass it as extra_damage if it applies]\""
+  },
+  {
+   "what": "A re-roll mode in roll_action for Heroic Inspiration and Luck: re-roll one die of the previous roll, keep its advantage, DC and consequences, and spend the resource.",
+   "how_often": "Once (#7)",
+   "evidence": "#7 was a new check with a manual \"resources.heroic_inspiration\": -1 and no advantage, after #6 had rolled with advantage"
+  },
+  {
+   "what": "Let save_event create new pages (title, type, summary) in the same call and link them to the event.",
+   "how_often": "Once, three calls (#33 to #35)",
+   "evidence": "Debrief: \"I also left both out of that event's involved, unsure whether their pages would exist in time\""
+  },
+  {
+   "what": "An optional event or note field in roll_action, so a story fact can be saved with the roll instead of waiting for a turn without one.",
+   "how_often": "Four turns in a row in session 2 (#29 to #32)",
+   "evidence": "Every roll result ends \"Save the story of it in the next turn without a roll\"; the first save came at #33"
+  },
+  {
+   "what": "A replace-one-passage option in write_page (find and replace, or a named section), so that changing a line does not mean resending the whole text.",
+   "how_often": "Twice by the helper (#42, #49)",
+   "evidence": "#49 resends about 500 words of the story page to change the 'What stays afterwards' paragraph"
+  },
+  {
+   "what": "One end-of-session call that returns the checklist together with stale signals: pages whose 'now' contradicts their map position, and pages changed in events whose text was not touched. Offer level-up from the hero's 'At level 2' section.",
+   "how_often": "Once per session (#23 to #26 in session 1, the helper's 16 calls in session 2)",
+   "evidence": "Final notes: brannoc now \"In the shrine under the mill\" with position \"I8\" on \"mill-live\"; debrief: \"one call to end a session, including level-up from the hero's page\""
+  },
+  {
+   "what": "Have fight end, or save_event when a 'now' names another place, remind the DM to move or remove creatures on the live map.",
+   "how_often": "Once, and it stayed wrong for the rest of the game",
+   "evidence": "#19 lists \"Tilly ... at J7\", \"Brannoc ... at I8\" and those positions are unchanged in the final notes; Odo is still at K7"
+  },
+  {
+   "what": "Trim what open_game returns on resume: leave out finished creatures and solved story text, and include the places the last session page points to.",
+   "how_often": "Twice (56,918 characters in total)",
+   "evidence": "Debrief: \"open_game included both drowned at rest with full stats... It left out the shrine page, though the session notes pointed there\"; #28 had to read it separately"
+  },
+  {
+   "what": "Keep money as coins, or show it in coins, rather than as fractional gold.",
+   "how_often": "Once",
+   "evidence": "#5: \"Tilly: gold: 8 -> 7.96\"; final \"gold\": 20.46"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "Decide whether the 80-word target is real. The DM ignored it in every round and the players were happy, but they are meant to be listening. Either report word counts back to the DM or set a separate target for two players who each need an answer, such as about 60 words each.",
+   "evidence": "dm_answers_over_120_words: 19; fun_average 4.56"
+  },
+  {
+   "what": "Refine the rule 'save after a roll only in a later turn': when every turn has a roll, nothing is saved. Allow a short save after the narration in the same message, or every second rolled turn.",
+   "evidence": "Debrief session 2: \"'Do not save now' after a roll works for one roll, but this session had four such turns in a row.\""
+  },
+  {
+   "what": "Say that the goodbye must come before the end-of-session work, and that the work should go to a helper after every session, not only when the DM thinks of it.",
+   "evidence": "Session 1: #23 to #26 before \"DM (after 26.7 s)\"; debrief: \"Tom and Nora waited for three saving calls before hearing the ending, just when they had to leave.\""
+  },
+  {
+   "what": "Make checklist answers say what was checked, not 'done'; a bare 'done' should not be accepted.",
+   "evidence": "#26: \"Session 1: done\" while the shrine page, Pip's summary and the story page were all stale"
+  },
+  {
+   "what": "Say what a DM should do when a player announces a hard time limit: offer to stop on the cliffhanger as well as to compress, and never hand over the quest's object.",
+   "evidence": "\"Ten minutes is enough, Tom. Let's finish this tonight.\" followed by Skrit delivering both Pip and the bell"
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Give the DM one or two seeds for 'who carved a fresh warning into the shrine last year'. The DM had to invent a whole second session from it. It worked, but another DM may stall.",
+   "evidence": "Debrief: \"I invented the whole bowl plot as we played.\""
+  },
+  {
+   "what": "Add a short-version note: which pieces to cut if time runs out, and how to keep the reward earned. For example, Skrit brings Pip but the bell still has to be won from Vessa or the dead.",
+   "evidence": "The reeds and the trader were skipped entirely in round 1.10, yet \"Hilde counts twenty-five gold pieces into your hands\""
+  },
+  {
+   "what": "Make clear whether Odo's 'Tells it if someone is kind to him' means automatic or still a roll, and whether opening the door is a separate matter.",
+   "evidence": "Nora was kind (\"are you alright in there\") and still had to roll DC 12 twice (#6, #7), while the page says he tells if someone is kind"
+  },
+  {
+   "what": "Remove gold from the 'Carries' line of the ready-made heroes, since stats hold it and the text goes stale.",
+   "evidence": "Final tilly text: \"8 gold pieces\"; stats: \"gold\": 20.46"
+  },
+  {
+   "what": "Say on Tilly's page that a non-fighting ally next to the target also enables Sneak Attack, since the story suggests NPC helpers for two heroes.",
+   "evidence": "Sneak Attack at #14 and #15 rested on Odo at K7, not on Brannoc; the DM named the wrong one to the player"
+  },
+  {
+   "what": "Give the story a stat line or rule for the dead striking someone who sneaks past, so a failed sneak uses Slam rather than an invented die.",
+   "evidence": "#21: \"failure one strikes her on the way\" with \"hp\": \"-1d6\""
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "Add a line on Heroic Inspiration with Advantage: re-roll one of the two dice and keep the higher of the pair.",
+   "evidence": "#7 re-rolled as a plain single d20"
+  },
+  {
+   "what": "Add guidance on repeating a failed action: a second try needs a changed situation and still gets a roll, perhaps with Advantage or a lower DC.",
+   "evidence": "The table failed at #11 and succeeded without a roll in round 1.10 (\"this time all three of you heave\")"
+  },
+  {
+   "what": "In craft/helpers, say to start the tidy-up helper at the end of every session, and list what it should check: positions on live maps, text that repeats stats, and pages an event touched whose text is old.",
+   "evidence": "Debrief: \"the same tidying after session 1 would have given me a correct shrine page\"; the helper left positions I8 and J7 and \"8 gold pieces\""
+  },
+  {
+   "what": "Remind the DM to read positions from the fight output before telling a player why a bonus applies.",
+   "evidence": "\"with Brannoc this close to help\" when #13 shows Brannoc at H8 and the target at J8"
+  },
+  {
+   "what": "Advise on Advantage inflation for social checks: the DM gave it on every Persuasion roll Brannoc made.",
+   "evidence": "#6, #21, #30 all: \"[... advantage: the DM's call]\""
+  }
+ ]
+}

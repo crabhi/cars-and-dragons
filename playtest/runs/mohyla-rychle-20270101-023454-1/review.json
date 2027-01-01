@@ -1,0 +1,289 @@
+{
+ "story_summary": "Three ready-made level 3 heroes (Torra the goliath barbarian, Lucan the tiefling bard, Ghazra the orc paladin) arrive at Hollin End, where the barrow has turned to glass and a crowned dead king writes \"Who sits next?\" on the wall. Torra trades smileys with him; Lucan and Ghazra press Reeve Maud, who lends the key to Osbern's tomb. There a short fight with four skeletons and a specter ends when Lucan talks the ghost into confessing that he hid the deed rather than send his son. The deed gives the king's name, Hareth. They turn Prior Sunniva Orme, who wanted to burn the king, and she offers to sit first. Calling the king's name opens the barrow just as Captain Dorrick shoots his way in for the queen's sword. Torra drops a cracked pane on the mercenaries, Ghazra slides on the glass and ends up plugging the hole, and Dorrick surrenders after a Divine Smite, naming his employer Isaura Vane. Torra returns the sword to Hareth. The players propose that the three houses take the seat in turns, with a pub on top of the hill so nobody sits alone; Hareth, Maud and Isaura accept. In the last session Sunniva sits, the hill turns back to stone, the heroes reach level 4 and carry the party down to the seat. Old Wren tells Hareth how his wife Ysolde lived; he leaves the sword at her grave, wills the valley to the village and turns to dust at sunrise. The pub is named U Křivé koruny.",
+ "session_summaries": [
+  "Session 1: Opening at the glass hill, the writing read (History 16), Maud's key won, a two-round tomb fight ended by Persuasion, the deed read aloud, Maud and Sunniva confronted and turned. The king's name opens the door; Dorrick's cutting is moved forward from the second night as a cliffhanger because Kuba asked for a fight. A background agent wrote the session page and prepared the halls map and creatures.",
+  "Session 2: The cutting, two rounds: the glass drop, Ghazra's natural 1 on the slick floor, a critical pistol hit on Torra, Cutting Words and Healing Word, Rage, and a free Divine Smite that leaves Dorrick Bloodied so he surrenders and names Isaura. The sword goes back to Hareth. The players invent the rota and the pub; Maud agrees, and Lucan wins Isaura (Persuasion 22), but the result of that roll never reached the players.",
+  "Session 3: An epilogue with a single roll (Insight, natural 20). Sunniva sits, level 4 is announced, the party moves down to the seat, Wren tells of Ysolde, the sword stays at her grave, the valley goes to the village, and Hareth turns to dust at sunrise. The inn is named. Level 4 choices and the long rest are left for next time."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The story bent well to the table. Dorrick's cutting moved from night 2 to day 1 when Kuba said \"příště chci bitku\". Osbern was talked down mid-fight instead of the scripted three rounds of reading. The rota and the pub came from the players, and Hareth only then notices the deed sets no length. Ghazra's court letter and Wren's knowledge of Ysolde were used at the right moment. The cost: everything was solved on day 1, so the three-day clock, the mirror and any risk vanished, and a story marked Hard had two two-round fights for a group that asked for \"pořádnej boj\"."
+  },
+  "dice": {
+   "score": 3,
+   "reason": "Results stood: the failed DC 18 Persuasion let the skeletons shoot, the natural 1 on the slick floor and the 20-damage critical on Torra were kept. But every one of Lucan's four social rolls got Advantage by \"the DM's call\", and the Osbern DC dropped from 18 to 14 after the failure. The axe throw and Ghazra's save were plain rolls (#48, #51) rather than roll_action. The glass damage (3d6, DC 13) was invented where the story gives 1d4. The outcome of the Isaura roll (#68) was never told. Torra carrying Stillwater past two guards who target its bearer first was settled without a roll."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "Right: the slick floor (DC 12 Dexterity on a Dash, slide, prone), Disadvantage when attacking prone, Pack Tactics, the opportunity attack on Ghazra, Stone's Endurance, Dorrick leaving when Bloodied, and the level 4 numbers (+9, +6, +8, a third level 2 slot, Lay on Hands 20). Wrong or loose: Smite was not offered in the tomb because the turn was ended in the same call (#15). The coffin's three-quarters cover was overridden to none. Ghazra moved 75 feet on a 60-foot Dash (#53). A tough walked through V5 while it was still a wall (#50). A handaxe (at most 9 slashing) broke a 10-hit-point pane. Dorrick's Parry was never considered. Reckless Attack and Frenzy were never offered to Torra. Cutting Words was applied after the damage was already saved."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "The players' average is 4.42, with real high points: the smiley king, the skeleton high five, the glass drop, \"klouzat nebudu\" followed by a natural 1, and the sunrise goodbye (\"I honestly got a lump in my throat\"). Every player was addressed by name with concrete options. The answers were too long for voice, though: the median is 140 words against a target of 80, and 30 of 44 went over 120. Kuba dropped to 2 at the 230-word speech in round 2.10 (\"long lore speech with nothing to hit\") and to 3 during several talk-only stretches."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "Hit points, slots and resources match the play: Torra 23/41 with Rage 2 and Stone's Endurance 1, Lucan with 3 level 1 slots and 2 inspirations, Ghazra 27/36 with the free smite spent. The three session pages are enough to continue. Gaps: the king's letter is only in Ghazra's now, not in his items. The rent is still labelled \"nájem pro krále\". Hareth is dust but still stands on the map at L6 with 82 hit points. The glass guards' now is stale for a hill that is stone again. The invented fact that Ysolde belonged to none of the houses is saved nowhere. Character text still shows the level 3 numbers (Lay on Hands 15)."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Natural spoken Czech with good rhythm and humour (\"S jedním sklíčkem vidíš jen půlku svý ostudy!\", \"na sekeru nedávám\", \"Upadne jí u toho prst a ona ho slušně sebere\"), no formatting, and garbled voice input read correctly (mód, raketa, dort, doktor). Small slips: inconsistent surname forms (\"Vejnovi\" beside Vane and Vaneová), and rule terms explained at length to a player who does not want rules."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Bára's smiley on the glass is answered in kind, which sets up the king as someone to befriend rather than a monster.",
+   "evidence": "Round 1.3: \"Pak z druhé strany pečlivě přikreslí vlastní, trochu rovnější úsměv. Vedle nakreslí prázdnou židli\""
+  },
+  {
+   "what": "Kuba boasts, the dice answer with a natural 1, and the slide turns him into the plug in the enemy's exit: failure that moves the fight forward.",
+   "evidence": "#51 \"1d20 = 1 ... Natural 1!\"; \"To nebyl dobrý nápad, říkat to nahlas. Ghazrovi ujedou nohy, po zádech proletí kolem žoldáka a zastaví se až u díry.\""
+  },
+  {
+   "what": "The players' own ideas (rota plus pub) become the solution, and the king discovers the loophole in reaction to them, not ahead of them.",
+   "evidence": "Round 2.12: \"Služby. Tři sta zim, a nikoho nenapadly služby.\""
+  },
+  {
+   "what": "Kuba's plan to leave the hot sword in Dorrick's hands while the guards close in is turned into the lever that makes Dorrick talk, merging three conflicting player wishes.",
+   "evidence": "Round 2.9: \"Dorrick pevně svírá meč a zbroje cinkají blíž a blíž... dojde mu, proč ho necháváte čekat.\""
+  },
+  {
+   "what": "The ending: the rent becomes beer, the valley goes on the back of Ghazra's court letter, and the crown stays crooked.",
+   "evidence": "Round 3.10: \"V trávě zůstane jen stará koruna, trochu nakřivo.\" Honza: \"I honestly got a lump in my throat\""
+  },
+  {
+   "what": "The opening of session 3 answers Bára's vague question about a forgotten promise by listing all three and turning one into the scene's question.",
+   "evidence": "Round 3.1: \"Torro, platí to ještě? Že tu nebudu sama?\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "The players never heard how Isaura answered. After the Persuasion roll the only text that reached them was two lines about nodding and the write-up.",
+   "cause": "The narration was probably written between tool calls (#68, #69, Agent), where words do not reach the players; only the text after the last call was delivered, after 29.1 s.",
+   "severity": "high",
+   "evidence": "Round 2.14 DM: \"Lucan to řekne tak, jak to je, a Torra přikyvuje tak vehementně, že to cinká. Zápis z dneška se právě dělá na pozadí\"; event-11 holds the result: \"ta si vzala třetí noc a první pivo zdarma\""
+  },
+  {
+   "what": "Hareth contradicts himself within two answers about whether he knows the deed was hidden.",
+   "cause": "The DM gave him the story's secret in a long speech, then played the page's \"Does not know that the deed was hidden\" a turn later.",
+   "severity": "medium",
+   "evidence": "Round 2.10: \"Jedni ji schovali, druzí zapomněli\"; Round 2.11: \"Schovali? Já myslel, že jim to bylo jedno.\""
+  },
+  {
+   "what": "Answers are far longer than the 80 words asked for, for players who are listening by voice; one player stops following.",
+   "cause": "Several NPC speeches and a recap packed into one answer; round 2.10 runs about 230 words with four speakers.",
+   "severity": "medium",
+   "evidence": "Numbers: dm_words_median 140, 30 of 44 answers over 120 words. Kuba in 2.10 (fun 2): \"long lore speech with nothing to hit or drop, and I zoned out\"; then \"počkat jaký tři čárky\""
+  },
+  {
+   "what": "Divine Smite was not offered in the tomb, though it would have finished the skeleton; Rage, Reckless Attack and Frenzy were never offered to Torra there either.",
+   "cause": "next_turn was set on the attack itself, so the tool's after-hit reminder arrived once the turn was already over.",
+   "severity": "medium",
+   "evidence": "#15: \"kostra-1 hp: 13 -> 4 ... Remember Divine Smite (attack)\" with \"next_turn\": true; debrief: \"I never offered Kuba the smite\""
+  },
+  {
+   "what": "Illegal movement was accepted twice: Ghazra covered 75 feet on a Dash, and a tough walked through a square that was still wall.",
+   "cause": "The tool only warns, and the DM counted squares by hand and opened V5 on the map only afterwards (#52).",
+   "severity": "low",
+   "evidence": "#53: \"K13 -> U6, 75 feet. Too far: 75 feet with a speed of 30\"; #50 moves zoldak-1 to T5 before #52 fills V5"
+  },
+  {
+   "what": "The glass drop ignored the story's numbers: one handaxe broke a 10-hit-point pane, and the shards did 3d6 with a DC 13 save to three enemies.",
+   "cause": "Improvised for pace with a plain roll (#48) instead of an attack against the pane; the story gives 1d4 for shards.",
+   "severity": "low",
+   "evidence": "barrow-halls: \"Thin panes: AC 13, 10 hit points ... 1d4 slashing damage\"; #50: \"damage\": \"3d6 slashing\", \"dc\": 13"
+  },
+  {
+   "what": "Social rolls were tilted: Advantage on all four of Lucan's Persuasion checks and a DC lowered after a failure.",
+   "cause": "The DM's own calls, unrecorded as rulings.",
+   "severity": "low",
+   "evidence": "#5, #13, #20, #68 all \"[advantage: the DM's call]\"; #13 DC 18, then #16 DC 14: \"Minule skoro povolil, tak je to teď lehčí\""
+  },
+  {
+   "what": "The group asked for a long game with a proper fight and got two two-round fights and no danger after session 2; session 3 had one roll.",
+   "cause": "All three factions turned on day 1 with easy rolls, so the clock, the mirror and the king's fight fell away and nothing replaced the pressure.",
+   "severity": "medium",
+   "evidence": "Round 1.1 Bára: \"ať je tam i pořádnej boj\"; Kuba 1.9: \"The skeleton fight fizzled into talking\"; #17 and #62: \"The fight is over after 2 rounds\""
+  },
+  {
+   "what": "Notes at the end have loose ends: the dead king is still on the map with full stats, the will is not an item, the guards' state is stale, and an invented fact is unsaved.",
+   "cause": "Scene changes in session 3 never touched the live map; the helper was told not to change stats.",
+   "severity": "low",
+   "evidence": "king-hareth: \"Je mrtvý\" with \"position\": {\"at\": \"L6\"}; sklenene-sine now: \"Postavy na mapě jsou zastaralé\"; debrief 2: \"Ysolde came from none of the three houses. That was invented and isn't in any note\""
+  },
+  {
+   "what": "Long waits at both session ends and at fight set-up.",
+   "cause": "The background agent and saves were called before the closing words; the tomb fight needed six calls before the answer.",
+   "severity": "low",
+   "evidence": "Round 1.15 \"after 30.5 s\", Round 2.14 \"after 29.1 s\", Round 2.3 \"after 35.6 s\" (one failed call), Round 1.5 \"after 24.5 s\""
+  },
+  {
+   "what": "Isaura's reaction to losing the valley she came for was skipped, leaving her turn unearned at the end.",
+   "cause": "The epilogue focused on Hareth; Isaura only carries a beer barrel.",
+   "severity": "low",
+   "evidence": "isaura-vane now: \"Král údolí odkázal vesnici, a jestli už o tom ví, zatím nepadlo.\""
+  }
+ ],
+ "acted_for_players": [
+  {
+   "what": "Lucan was given the scroll without anyone asking for it.",
+   "evidence": "Round 1.11: \"Lucan nese olověný plát a svitek\"; debrief: \"I gave Lucan the scroll without asking.\""
+  },
+  {
+   "what": "The door was opened at the end of session 1 although Bára had said she wanted to call the name herself next time.",
+   "evidence": "Bára 1.15: \"příště na něj zavolám harete a jdu první\"; DM: \"„Harete!“ zavolá Ghazra a Lucan přidá svoje\""
+  },
+  {
+   "what": "Torra points out the stars to the king without Bára saying so.",
+   "evidence": "Round 3.5: \"Pak mu Torra ukáže nahoru.\""
+  },
+  {
+   "what": "Torra runs up to the grave although Bára had chosen to stay with Sunniva; her line about the valley only implied she was there.",
+   "evidence": "Round 3.9: \"Torra vyběhne nahoru a k hrobu dorazí celá zadýchaná\" after Bára 3.7: \"já zůstanu se sunivou\""
+  },
+  {
+   "what": "Lucan's insult to Dorrick and his argument to Isaura were worded by the DM; the player only named the action. Within bounds, but the second replaced the player's payoff.",
+   "evidence": "Round 2.5: \"houkne, že takhle mizerně mířit neumí ani slepý kostelník\"; Round 2.14: \"Lucan to řekne tak, jak to je\""
+  }
+ ],
+ "background_agents": [
+  {
+   "what": "Session 1 write-up and fight preparation (21 calls, 84 s, after the goodbye).",
+   "effect": "Wrote a usable session page, answered the checklist, and built the live halls map with Dorrick, two toughs with a pairing trait, and two glass guards. Session 2 opened in 8.4 s and the fight started from it with no set-up. It left Sunniva off the map and V5 as wall, which caused the walk-through-wall move later. No note was relied on before it was saved: event-6 (#22) was saved before the agent started, and the prompt told it to re-read if missing.",
+   "evidence": "#31-#34; session page: \"Boj je připravený na mapě [[sklenene-sine]]\"; #43: \"There is no known way to walk there.\""
+  },
+  {
+   "what": "Session 2 write-up (23 calls, 85 s, after the goodbye).",
+   "effect": "Session page, checklist, and Czech summaries without stat values on a dozen pages. It noticed and removed an unplayed claim from its own page, at the cost of rewriting the whole text. It reported stale map positions but did not fix them, and neither did the DM. Its pages overlapped with the main DM's (#67/#75 king, #69/#76 Maud, #69/#77 Isaura), but one after the other: the DM made no calls after starting it.",
+   "evidence": "#91 \"Remove a claim not established in play\"; debrief: \"It reported stale positions and the sword's map label but left them unfixed. I haven't fixed them either.\""
+  },
+  {
+   "what": "Session 3 write-up (31 calls, 101 s, after the goodbye).",
+   "effect": "Brought 14 pages up to date, wrote a session page with exact level 4 choices checked against the class pages, and caught Torra's third Weapon Mastery, which the DM had missed when announcing the level. That correction reached the players only in the after-goodbye message. Page overlaps with the main DM (#102/#115 Torra, #103/#117 Ghazra, #105/#134 campaign and others) were again sequential, not concurrent.",
+   "evidence": "#132: \"Torra: feat a třetí druh zbraně pro Weapon Mastery\"; debrief: \"too late for the level-up announcement\""
+  },
+  {
+   "what": "Timing of the agent calls.",
+   "effect": "In all three sessions the agent was started before the closing words, so the farewell waited on it (30.5 s and 29.1 s), and in session 2 the narration of the last roll was lost. No helper was used during play, where preparing the tomb or the seat would have saved waiting.",
+   "evidence": "Round 1.15 order: save_event, Agent, then \"DM (after 30.5 s)\"; Round 2.14 order: roll_action, save_event, Agent, then \"DM (after 29.1 s)\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Do not end the turn in the same roll_action when a hit leaves the player a choice (Smite, Savage Attacker, Topple): return the reminder and hold next_turn until the DM confirms.",
+   "how_often": "Twice in two fights; once it cost the player the option.",
+   "evidence": "#15 \"Remember Divine Smite (attack)\" with next_turn already applied; debrief: \"The smite reminder came after Ghazra's turn had already ended.\""
+  },
+  {
+   "what": "A reaction or rider action in roll_action that rolls the die, corrects the hit points already saved and spends the resource in one step (Stone's Endurance, Cutting Words, Divine Smite).",
+   "how_often": "Three times in session 2, each as a plain roll plus a manual hit point fix.",
+   "evidence": "#51 roll 1d12+2 then #53 changes \"hp\": 4; #54 roll 1d6 then #56 \"hp\": 2; #59 roll 2d8 then #60 \"hp\": -9"
+  },
+  {
+   "what": "Make an impossible move stop the action unless the DM overrides it, not just print a warning.",
+   "how_often": "Three times in one fight.",
+   "evidence": "#53 \"Too far: 75 feet with a speed of 30\" yet the attack was rolled; #55 \"M13 -> M7, 35 feet. Too far\" needed #56 to correct"
+  },
+  {
+   "what": "Allow a plain end of turn: kind other with next_turn and no changes, or fight next inside a batch.",
+   "how_often": "Once, but it rejected a whole batch and cost a 35.6 s wait.",
+   "evidence": "#49: \"Error: action 3, so nothing was rolled: \\\"other\\\" needs \\\"changes\\\"\""
+  },
+  {
+   "what": "One encounter set-up call: copy the monsters, place them and the heroes, and start initiative.",
+   "how_often": "Once by hand (six calls), once prepared by an agent.",
+   "evidence": "#7 edit_map, #8 and #9 copy_page, #10 edit_map, #11 fight, #12 read_page before the first tomb answer"
+  },
+  {
+   "what": "A level_up action that applies the fixed gains and lists the choices due from the class page.",
+   "how_often": "Once; the DM computed hit points from memory and missed one feature.",
+   "evidence": "#97 sets level 4 with \"hp\": 9, \"max_hp\": 9 by hand; debrief: \"I missed Torra's third mastery weapon, which the helper found.\""
+  },
+  {
+   "what": "Let write_page replace a passage, not only append or rewrite the whole text.",
+   "how_often": "Once, a full 400-word rewrite to drop one clause.",
+   "evidence": "#91 resends the whole session page: \"Remove a claim not established in play\""
+  },
+  {
+   "what": "When fight end or save_event moves the story off a live map, or a page's now says someone is dead, offer to clear positions; let a party move as a group.",
+   "how_often": "Through all of session 3: the heroes, the dead king and the guards stayed on the halls map.",
+   "evidence": "sklenene-sine now: \"Postavy na mapě jsou zastaralé\"; debrief: \"The live map still had everyone in the gallery, and nothing warned me.\""
+  },
+  {
+   "what": "A shorter open_game on return, with hero cards and the last session page first and combat stats on request; start_campaign should return the chosen heroes briefly.",
+   "how_often": "Every session start; 98,105 characters over three calls.",
+   "evidence": "result_characters: \"open_game\": 98105; debrief 3: \"open_game sent full combat stats and an old battle map for an evening with one roll.\""
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "State outright that a roll's result must be in the last text of the answer, after every tool call, and that background agents are started only after the closing words.",
+   "evidence": "Round 2.14: the Isaura result is in event-11 but not in the answer; waits of 30.5 s and 29.1 s behind the Agent call"
+  },
+  {
+   "what": "Require the DM to record an improvised hazard or an override of a story number (DC, damage, cover) as a ruling, so it stays consistent.",
+   "evidence": "#50 \"3d6 slashing\", dc 13 against the story's 1d4; #15 \"cover\": \"none\" against \"three-quarters cover\"; debrief: \"I didn't record it as a ruling\""
+  },
+  {
+   "what": "Limit Advantage given by \"the DM's call\" on social checks to a named source (a Help action, an item, leverage) and forbid lowering a DC just because the last attempt failed.",
+   "evidence": "#5, #13, #20, #68 all with advantage; DC 18 then 14 for the same ghost"
+  },
+  {
+   "what": "Make the length rule measurable for voice play: one speaker per answer, and a reveal split across turns once it passes roughly 120 words.",
+   "evidence": "30 of 44 answers over 120 words; Kuba in 2.10: \"I zoned out until something about three marks\""
+  },
+  {
+   "what": "Ask that facts invented at the table about NPCs go into the next save_event.",
+   "evidence": "Round 2.6: \"Nebyla z žádného z těch tří rodů. Byla jen moje.\" is in no note; likewise Hareth knowing he would be dust"
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Say what keeps pressure on when all three camps turn on day 1: for example, each house sets a condition, Dorrick acts on his own, or the guards test the first sitter. As written, the story can be solved by three Persuasion rolls and lose its fights.",
+   "evidence": "\"Winning without the last fight ... No roll is needed for the first two\"; the mirror and king fights never happened, and session 3 had one roll"
+  },
+  {
+   "what": "Mark what Hareth does not know in his \"How to talk to him\" lines and on the seat page, not only under Knows, so the DM does not give it away in a speech.",
+   "evidence": "king-hareth: \"Does not know that the deed was hidden\"; Round 2.10: \"Jedni ji schovali\""
+  },
+  {
+   "what": "Give the falling-glass stunt a number, since the halls invite it: what a pane does to those under it, and whether a pane already cracked by a shot breaks on any hit.",
+   "evidence": "Kuba 2.2: \"to sklo nad tou dírou drží jo nebo to na ně můžu shodit\"; the DM invented 3d6 and DC 13"
+  },
+  {
+   "what": "Note that Osbern speaks although the specter stat block has no speech, and give a DC for talking him down without a Tarrant.",
+   "evidence": "Debrief 1: \"The specter's page says it can't speak, while the story has Osbern talking\"; the DM set 18, then 14 himself"
+  },
+  {
+   "what": "In the Relieved ending, say whether Hareth knows he will be dust at sunrise, and what Isaura does when the valley goes to someone else.",
+   "evidence": "Debrief 3: \"I made up that Hareth knew he would be dust\"; isaura-vane now: \"jestli už o tom ví, zatím nepadlo\""
+  },
+  {
+   "what": "List in the story's level 4 check what each ready-made hero gains, as the level 1 heroes have in \"At level 2\".",
+   "evidence": "stories:heroes/brannoc has \"## At level 2\"; glass-barrow heroes have none, and the DM missed Torra's third Weapon Mastery"
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In the fight advice: when a hero's hit allows an optional rider, stop there and ask; never put next_turn on a hero's attack.",
+   "evidence": "#15 against #58 and #60: in session 2 the DM stopped and asked (\"stačí kývnout. Přidáš ho?\"), in session 1 it did not"
+  },
+  {
+   "what": "In craft/helpers: start the write-up agent after the farewell text, and suggest starting a helper during play to prepare the next map once the scene is known.",
+   "evidence": "Debrief 2: \"A helper could have prepared a live map of the seat once the king accepted the rota. I didn't start one.\"; debrief 3: \"I started it without reading craft/helpers myself.\""
+  },
+  {
+   "what": "Advice for a player who wants fights in a talk-heavy stretch: give that hero a physical task in every social scene (block, carry, hold), as the DM did well in spots, and cut speeches.",
+   "evidence": "Kuba 2.13: \"I'm just munching crisps and half listening until it's over\"; against 2.5: \"lying by the exit accidentally makes me the plug in the hole\""
+  },
+  {
+   "what": "A line on closing a session: check that the last roll's outcome was spoken, then fix the live map and the items the session page lists as open.",
+   "evidence": "Round 2.14 lost result; session 3 page: \"Dopis ... má Ghazra\" while his items lack it"
+  },
+  {
+   "what": "Remind the DM to offer a new barbarian Rage, and Reckless Attack, on her first turn in a fight when the player does not know the rules.",
+   "evidence": "Round 1.8: Torra spends her only tomb turn on a failed shove with no Rage offered; it was first suggested in 2.6"
+  }
+ ]
+}

@@ -28,6 +28,7 @@ Most scenes have a few rolls, and players love them. Rolling keeps nobody waitin
    roll.
 3. Tell what came of it, end with the question, and stop there. **Do not save now.** The results are saved already, and the
    story of it goes into the save_event of the next turn without a roll. A whole fight needs only one or two events.
+   If three turns in a row had rolls, save what happened so far together with the next roll, in the same message.
 
 **If nothing is uncertain:**
 
