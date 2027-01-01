@@ -448,14 +448,15 @@ pub async fn call<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Value) -> Result<S
     let rows = ctx
         .db
         .query(stmt(
-            "INSERT INTO call_log (campaign, seq, tool, args, reason, at)
-             SELECT ?1, coalesce(max(seq), 0) + 1, ?2, ?3, ?4, ?5 FROM call_log WHERE campaign = ?1 RETURNING seq",
+            "INSERT INTO call_log (campaign, seq, tool, args, reason, at, user)
+             SELECT ?1, coalesce(max(seq), 0) + 1, ?2, ?3, ?4, ?5, ?6 FROM call_log WHERE campaign = ?1 RETURNING seq",
             vec![
                 campaign.as_str().into(),
                 name.into(),
                 Value::Object(logged).to_string().into(),
                 reason.unwrap_or_default(),
                 ctx.now.as_str().into(),
+                ctx.user.email.as_str().into(),
             ],
         ))
         .await?;
@@ -521,12 +522,12 @@ async fn run<D: Db>(ctx: &Ctx<'_, D>, name: &str, args: &Args<'_>, campaign: &st
     }
 }
 
-/// Those of this owner, the one played last first.
+/// Those of this user, the one played last first.
 async fn campaigns<D: Db>(ctx: &Ctx<'_, D>) -> Result<Vec<crate::Row>> {
     ctx.db
         .query(stmt(
             "SELECT * FROM campaigns WHERE owner = ? ORDER BY played DESC, created DESC",
-            vec![ctx.owner.as_str().into()],
+            vec![ctx.user.email.as_str().into()],
         ))
         .await
 }
@@ -791,7 +792,7 @@ async fn start_campaign<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>) -> Result<Stri
                 "INSERT INTO campaigns (id, owner, title, summary, story, created, played) VALUES (?, ?, ?, ?, ?, ?, ?)",
                 vec![
                     id.as_str().into(),
-                    ctx.owner.as_str().into(),
+                    ctx.user.email.as_str().into(),
                     args.need("title")?.into(),
                     args.need("summary")?.into(),
                     story.as_ref().map(Page::reference).into(),
@@ -800,18 +801,19 @@ async fn start_campaign<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>) -> Result<Stri
                 ],
             ),
             stmt(
-                "INSERT INTO call_log (campaign, seq, tool, args, reason, result, at) VALUES (?, 1, 'start_campaign', ?, ?, ?, ?)",
+                "INSERT INTO call_log (campaign, seq, tool, args, reason, result, at, user) VALUES (?, 1, 'start_campaign', ?, ?, ?, ?, ?)",
                 vec![
                     id.as_str().into(),
                     Value::Object(logged).to_string().into(),
                     reason.unwrap_or_default(),
                     out.as_str().into(),
                     ctx.now.as_str().into(),
+                    ctx.user.email.as_str().into(),
                 ],
             ),
         ];
         for p in parts.iter().chain([&page]) {
-            stmts.extend(store::save(p, None, Some(1), "copy", "play", &ctx.now));
+            stmts.extend(store::save(ctx, p, None, Some(1), "copy", "play"));
         }
         ctx.db.batch(stmts).await?;
         if let Some(s) = &story {
@@ -1184,8 +1186,8 @@ async fn save_event<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
         stats: json!({"session": session}),
         source: None,
     };
-    let mut stmts = store::save(&event, None, seq, "event", "play", &ctx.now);
-    stmts.extend(table.save(seq, "change", &ctx.now));
+    let mut stmts = store::save(ctx, &event, None, seq, "event", "play");
+    stmts.extend(table.save(ctx, seq, "change"));
     ctx.db.batch(stmts).await?;
     let mut out = format!(
         "Saved {} of session {session}. It shows on {}.",
@@ -1285,7 +1287,7 @@ async fn write_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, se
     let page = full_links(ctx, campaign, page).await?;
     let action = if before.is_some() { "change" } else { "create" };
     ctx.db
-        .batch(store::save(&page, before.as_ref(), seq, action, "play", &ctx.now))
+        .batch(store::save(ctx, &page, before.as_ref(), seq, action, "play"))
         .await?;
     let mut out = format!(
         "{} {}.",
@@ -1509,7 +1511,7 @@ async fn update_stats<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, 
         return Err("pass \"set\", \"add\" or \"remove\" with the stats to change".into());
     }
     ctx.db
-        .batch(store::save(&page, Some(&before), seq, "stats", "play", &ctx.now))
+        .batch(store::save(ctx, &page, Some(&before), seq, "stats", "play"))
         .await?;
     Ok(format!("{}: {}", page.title, done.join("; ")))
 }
@@ -1581,7 +1583,7 @@ async fn copy_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq
             table.put(grid, &map.slug, &page, &squares[made.len()], None, &mut notes)?;
             page = table.edit(&page).clone();
         }
-        stmts.extend(store::save(&page, None, seq, "copy", "play", &ctx.now));
+        stmts.extend(store::save(ctx, &page, None, seq, "copy", "play"));
         made.push(name);
     }
     let mut out = format!("Copied {} to {}.", from.reference(), made.join(", "));
@@ -1605,8 +1607,8 @@ async fn delete_page<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, s
             table.take(&there);
         }
     }
-    let mut stmts = table.save(seq, "map", &ctx.now);
-    stmts.extend(store::delete(&page, seq, &ctx.now));
+    let mut stmts = table.save(ctx, seq, "map");
+    stmts.extend(store::delete(ctx, &page, seq));
     ctx.db.batch(stmts).await?;
     Ok(format!("Deleted {}.", page.slug))
 }
@@ -1704,9 +1706,9 @@ async fn edit_map<D: Db>(ctx: &Ctx<'_, D>, args: &Args<'_>, campaign: &str, seq:
         map, table, mut notes, ..
     } = edit;
     page.stats["map"] = map;
-    let mut stmts = table.save(seq, "map", &ctx.now);
+    let mut stmts = table.save(ctx, seq, "map");
     if before.as_ref().is_none_or(|b| *b != page) {
-        stmts.extend(store::save(&page, before.as_ref(), seq, "map", "play", &ctx.now));
+        stmts.extend(store::save(ctx, &page, before.as_ref(), seq, "map", "play"));
     }
     ctx.db.batch(stmts).await?;
     let only_moves = |c: &Value| matches!(c["op"].as_str(), Some("place" | "move" | "remove"));

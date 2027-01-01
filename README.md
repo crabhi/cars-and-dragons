@@ -18,7 +18,7 @@ claude mcp add --transport http dungeon-master http://127.0.0.1:8484/mcp
 ```
 
 Debug pages with the books, maps and the log of each campaign are at http://127.0.0.1:8484/. The server
-only accepts connections from your own computer, and there is no login. Campaigns are kept in
+only accepts connections from your own computer, and there is no login: you are always the admin `dev@localhost`. Campaigns are kept in
 `data/dm.db`.
 
 To have saved pages checked for contradictions by the decision model Jev, set `TYPESAFE_API_KEY` before you start the

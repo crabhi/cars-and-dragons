@@ -12,15 +12,16 @@ use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use axum::routing::{get, post};
 use dm_core::store::{self, GUIDE, Page, STORIES};
-use dm_core::{Ctx, Error, Result, admin, content, mcp};
+use dm_core::users::{self, Role, User};
+use dm_core::{Ctx, Db, Error, Result, admin, content, mcp, stmt};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::rc::Rc;
 use std::sync::Arc;
 use tokio::sync::{mpsc, oneshot};
 
-/// The only user of a standalone server.
-const OWNER: &str = "local";
+/// The standalone server has no login and only answers its own computer, so whoever asks is this user.
+pub const DEV_USER: &str = "dev@localhost";
 
 pub fn now() -> String {
     let now = time::OffsetDateTime::now_utc()
@@ -30,10 +31,14 @@ pub fn now() -> String {
         .unwrap_or_default()
 }
 
-pub fn context(db: &Sqlite) -> Ctx<'_, Sqlite> {
+/// A request of someone with this role.
+pub fn context<'a>(db: &'a Sqlite, email: &str, role: Role) -> Ctx<'a, Sqlite> {
     Ctx {
         db,
-        owner: OWNER.into(),
+        user: User {
+            email: email.into(),
+            role,
+        },
         now: now(),
     }
 }
@@ -89,6 +94,8 @@ enum Ask {
 enum Answer {
     Mcp(Option<Value>),
     Admin(admin::Response),
+    /// The user is not in the table.
+    Stranger,
 }
 
 type Job = (Ask, oneshot::Sender<Answer>);
@@ -96,7 +103,12 @@ type Job = (Ask, oneshot::Sender<Answer>);
 /// Run one request at a time, so each tool call sees the finished work of the last.
 async fn work(db: Rc<Sqlite>, mut jobs: mpsc::Receiver<Job>) {
     while let Some((ask, reply)) = jobs.recv().await {
-        let ctx = context(&db);
+        // The same question that a real login leads to.
+        let Ok(Some(user)) = users::find(&*db, DEV_USER).await else {
+            let _ = reply.send(Answer::Stranger);
+            continue;
+        };
+        let ctx = context(&db, &user.email, user.role);
         let answer = match ask {
             Ask::Mcp(message) => Answer::Mcp(mcp::handle(&ctx, &message).await),
             Ask::Admin { path, query, form } => Answer::Admin(admin::handle(&ctx, &path, &query, form.as_ref()).await),
@@ -140,6 +152,7 @@ async fn mcp_post(State(app): State<App>, headers: HeaderMap, body: String) -> R
     };
     match app.ask(Ask::Mcp(message)).await {
         Some(Answer::Mcp(Some(reply))) => axum::Json(reply).into_response(),
+        Some(Answer::Stranger) => StatusCode::FORBIDDEN.into_response(),
         Some(_) => StatusCode::ACCEPTED.into_response(),
         None => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
@@ -152,14 +165,14 @@ async fn admin_page(app: App, headers: HeaderMap, ask: Ask) -> Response {
     match app.ask(ask).await {
         Some(Answer::Admin(r)) => {
             let status = StatusCode::from_u16(r.status).unwrap_or(StatusCode::OK);
-            let policy = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'";
             let headers = [
                 (header::CONTENT_TYPE, r.kind),
-                (header::CONTENT_SECURITY_POLICY, policy),
+                (header::CONTENT_SECURITY_POLICY, admin::POLICY),
             ];
             let go = r.location.map(|to| [(header::LOCATION, to)]);
             (status, headers, go, r.body).into_response()
         }
+        Some(Answer::Stranger) => StatusCode::FORBIDDEN.into_response(),
         _ => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }
 }
@@ -209,7 +222,21 @@ pub fn router(db: Sqlite) -> Router {
 }
 
 pub async fn prepare(db: &Sqlite, pages: &[Page]) -> Result<usize> {
-    store::import(&context(db), pages).await
+    let now = now();
+    db.batch(vec![
+        stmt(
+            "INSERT OR IGNORE INTO users (email, role, added) VALUES (?, 'admin', ?)",
+            vec![DEV_USER.into(), now.into()],
+        ),
+        // Campaigns from before there were users.
+        stmt(
+            "UPDATE campaigns SET owner = ? WHERE owner = 'local'",
+            vec![DEV_USER.into()],
+        ),
+    ])
+    .await?;
+    // No person does this, so the log names nobody.
+    store::import(&context(db, "", Role::Admin), pages).await
 }
 
 pub async fn serve(db: Sqlite, listener: tokio::net::TcpListener) -> std::io::Result<()> {

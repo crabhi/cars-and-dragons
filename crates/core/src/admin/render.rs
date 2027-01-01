@@ -373,8 +373,11 @@ pub fn change(text: &str) -> Change {
     for (field, c) in all.as_object().into_iter().flatten() {
         let (from, to) = (&c["from"], &c["to"]);
         if let (Some(a), Some(b)) = (from.as_str(), to.as_str()) {
+            let word = |t: &str| !t.is_empty() && !t.contains(char::is_whitespace);
             brief.push(if field == "now" && !b.is_empty() {
                 format!("now: {b}")
+            } else if word(a) && word(b) {
+                format!("{field} {a} → {b}")
             } else {
                 field.clone()
             });

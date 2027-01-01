@@ -62,10 +62,10 @@ impl<'a> Table<'a> {
         &mut entry.or_insert_with(|| (page.clone(), page.clone())).1
     }
 
-    pub fn save(&self, seq: Option<i64>, action: &str, now: &str) -> Vec<Stmt> {
+    pub fn save<D: Db>(&self, ctx: &Ctx<'_, D>, seq: Option<i64>, action: &str) -> Vec<Stmt> {
         let changed = self.changed.values().filter(|(before, after)| before != after);
         changed
-            .flat_map(|(before, after)| store::save(after, Some(before), seq, action, "play", now))
+            .flat_map(|(before, after)| store::save(ctx, after, Some(before), seq, action, "play"))
             .collect()
     }
 

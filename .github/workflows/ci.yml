@@ -13,4 +13,5 @@ jobs:
       - run: pipx run pre-commit run --all-files --show-diff-on-failure
       - run: cargo test --workspace
       - run: cargo check -p dm-core --target wasm32-unknown-unknown
+      - run: cargo check --locked --manifest-path crates/worker/Cargo.toml --target wasm32-unknown-unknown
       - run: python3 -m unittest discover -s playtest

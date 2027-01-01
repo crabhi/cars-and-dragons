@@ -1,6 +1,6 @@
 # Cloudflare Workers trial
 
-Shows that the core runs unchanged on Workers with D1. It has no login of its own. To run it in production, behind
+Shows that the core runs unchanged on Workers with D1. Cloudflare Access does the login. To run it in production, behind
 Cloudflare Access, follow [the deployment guide](../../docs/deployment.md). The steps below are for trying it locally.
 
 ```bash
@@ -12,8 +12,15 @@ npx wrangler d1 migrations apply dungeon-master --local
 ```
 
 ```bash
+npx wrangler d1 execute dungeon-master --local --file dev.sql
+```
+
+```bash
 npx wrangler dev
 ```
+
+There is no real login here. `wrangler.toml` makes you `dev@localhost`, and `dev.sql` makes that user an admin. Change the
+address there to try being someone else.
 
 The guide and the stories come in with the migration `0004_content.sql`. It holds them as they were when it was written,
 and it is not regenerated when `content` changes.

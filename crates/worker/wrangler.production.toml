@@ -1,5 +1,4 @@
-# Production. Follow docs/deployment.md: the Worker has no login of its own, so Cloudflare Access must
-# protect it before it gets an address.
+# Production. Follow docs/deployment.md: the Worker refuses everyone until Cloudflare Access protects it.
 name = "dungeon-master"
 main = "build/index.js"
 compatibility_date = "2026-12-01"

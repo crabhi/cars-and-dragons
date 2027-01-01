@@ -92,6 +92,10 @@ impl Db for Sqlite {
         tx.commit().map_err(err)
     }
 
+    fn has_jev(&self) -> bool {
+        self.jev.is_some()
+    }
+
     async fn ask_jev(&self, question: &Value) -> Option<Result<Value>> {
         Some(self.jev.as_ref()?.ask(question).await)
     }

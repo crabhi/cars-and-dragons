@@ -3,7 +3,7 @@ name = "dm-worker"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "The dungeon master server on Cloudflare Workers and D1. It has no login of its own, see docs/deployment.md."
+description = "The dungeon master server on Cloudflare Workers and D1. Cloudflare Access does the login, see docs/deployment.md."
 
 [lib]
 crate-type = ["cdylib"]
@@ -11,8 +11,12 @@ crate-type = ["cdylib"]
 [dependencies]
 dm-core = { path = "../core" }
 futures-util = { version = "0.3", default-features = false }
+js-sys = "0.3"
+percent-encoding = "2"
 serde_json = "1"
+url = "2"
 wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
 worker = { version = "0.10", features = ["d1"] }
 
 [profile.release]

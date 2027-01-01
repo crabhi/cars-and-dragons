@@ -291,7 +291,7 @@ async fn over<D: Db>(ctx: &Ctx<'_, D>, fight: &mut Fight, seq: Option<i64>, end:
             continue;
         }
         list.retain(|c| !ends(c));
-        let saved = store::save(page, Some(&before), seq, "stats", "play", &ctx.now);
+        let saved = store::save(ctx, page, Some(&before), seq, "stats", "play");
         ctx.db.batch(saved).await?;
         out += &format!("Over for {}: {}.\n", page.title, ended.join(", "));
     }
@@ -399,7 +399,7 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> 
 
 async fn keep<D: Db>(ctx: &Ctx<'_, D>, fight: &Fight, campaign: &str, seq: Option<i64>) -> Result<()> {
     let page = fight.page(campaign);
-    let saved = store::save(&page, fight.before.as_ref(), seq, "fight", "play", &ctx.now);
+    let saved = store::save(ctx, &page, fight.before.as_ref(), seq, "fight", "play");
     ctx.db.batch(saved).await
 }
 
@@ -422,7 +422,7 @@ async fn end<D: Db>(ctx: &Ctx<'_, D>, fight: Fight, gone: &[Page], call: &Call<'
     }
     let mut stmts = vec![];
     for page in fight.before.iter().chain(gone) {
-        stmts.extend(store::delete(page, call.seq, &ctx.now));
+        stmts.extend(store::delete(ctx, page, call.seq));
     }
     let left: Vec<&Page> = fight
         .order

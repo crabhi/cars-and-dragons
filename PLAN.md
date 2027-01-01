@@ -224,7 +224,11 @@ The books are how the DM sees the data, and the single database is how we store 
 
 The first load of the guide and stories is a migration, `0004_content.sql`. Like any other migration it stays as it was written and is not regenerated when the Markdown files change. New content will need a migration of its own, with a three-way merge if pages were edited in production. That is future work, for when we have new data.
 
-The steps to production are in `docs/deployment.md`. The Worker has no login of its own, so Cloudflare Access asks for the Google login before a request reaches it. For now everyone who is let in shares all campaigns, and the Worker does not serve the debug pages.
+The steps to production are in `docs/deployment.md`. Cloudflare Access asks for the Google login before a request reaches the Worker, and the Worker refuses anyone without one.
+
+### Users
+
+Everyone who uses the server needs a record in the table of users, which an admin adds on the debug page Users. Players use the game tools with their own campaigns. Admins also see the debug pages, with the campaigns of everyone, and manage the users. The log names who made each change and keeps the history of the users too. The standalone server has no login and uses the made-up admin `dev@localhost`. The debug page Checks lists what Jev said about all changes.
 
 **Note for implementing agents:** these choices are open to challenge. You are free to propose anything we missed when designing the tools. If a choice such as the storage or the implementation language turns out to be wrong, suggest a different one, backed by data on where it hurt us during implementation.
 

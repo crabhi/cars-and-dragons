@@ -10,6 +10,8 @@ pub const MIGRATIONS: &[&str] = &[
     include_str!("../migrations/0001_initial.sql"),
     include_str!("../migrations/0002_reason.sql"),
     include_str!("../migrations/0003_now_and_checks.sql"),
+    // 0004_content.sql is missing on purpose: this server loads the books from files when it starts.
+    include_str!("../migrations/0005_users.sql"),
 ];
 
 pub const GUIDE: &str = "guide";
@@ -146,9 +148,16 @@ pub async fn find<D: Db>(db: &D, campaign: &str, page: &str) -> Result<Page> {
 }
 
 /// Statements that store a page, refresh its index and log the change.
-pub fn save(page: &Page, before: Option<&Page>, seq: Option<i64>, action: &str, origin: &str, now: &str) -> Vec<Stmt> {
-    let mut out = write(page, origin, now);
-    out.push(log(&page.scope, &page.slug, seq, action, &change(page, before), now));
+pub fn save<D: Db>(
+    ctx: &Ctx<'_, D>,
+    page: &Page,
+    before: Option<&Page>,
+    seq: Option<i64>,
+    action: &str,
+    origin: &str,
+) -> Vec<Stmt> {
+    let mut out = write(page, origin, &ctx.now);
+    out.push(log(ctx, &page.scope, &page.slug, seq, action, &change(page, before)));
     out
 }
 
@@ -224,21 +233,22 @@ fn change(page: &Page, before: Option<&Page>) -> Value {
     out.into()
 }
 
-pub fn log(scope: &str, slug: &str, seq: Option<i64>, action: &str, change: &Value, now: &str) -> Stmt {
+pub fn log<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, seq: Option<i64>, action: &str, change: &Value) -> Stmt {
     stmt(
-        "INSERT INTO wiki_log (scope, slug, seq, action, change, at) VALUES (?, ?, ?, ?, ?, ?)",
+        "INSERT INTO wiki_log (scope, slug, seq, action, change, at, user) VALUES (?, ?, ?, ?, ?, ?, nullif(?, ''))",
         vec![
             scope.into(),
             slug.into(),
             seq.into(),
             action.into(),
             change.to_string().into(),
-            now.into(),
+            ctx.now.as_str().into(),
+            ctx.user.email.as_str().into(),
         ],
     )
 }
 
-pub fn delete(page: &Page, seq: Option<i64>, now: &str) -> Vec<Stmt> {
+pub fn delete<D: Db>(ctx: &Ctx<'_, D>, page: &Page, seq: Option<i64>) -> Vec<Stmt> {
     let key = vec![Value::from(page.scope.as_str()), page.slug.as_str().into()];
     const ID: &str = "(SELECT id FROM pages WHERE scope = ? AND slug = ?)";
     vec![
@@ -246,12 +256,12 @@ pub fn delete(page: &Page, seq: Option<i64>, now: &str) -> Vec<Stmt> {
         stmt(&format!("DELETE FROM links WHERE page = {ID}"), key.clone()),
         stmt("UPDATE pages SET deleted = 1 WHERE scope = ? AND slug = ?", key),
         log(
+            ctx,
             &page.scope,
             &page.slug,
             seq,
             "delete",
             &json!({"deleted": page.snapshot()}),
-            now,
         ),
     ]
 }
@@ -285,14 +295,7 @@ pub async fn import<D: Db>(ctx: &Ctx<'_, D>, pages: &[Page]) -> Result<usize> {
         batch.extend(write(page, "content", &ctx.now));
         // The initial content is in the repository, so only later changes are logged.
         if before.is_some() {
-            batch.push(log(
-                &page.scope,
-                &page.slug,
-                None,
-                "import",
-                &change(page, before),
-                &ctx.now,
-            ));
+            batch.push(log(ctx, &page.scope, &page.slug, None, "import", &change(page, before)));
         }
         count += 1;
         if batch.len() > 400 {
@@ -301,7 +304,7 @@ pub async fn import<D: Db>(ctx: &Ctx<'_, D>, pages: &[Page]) -> Result<usize> {
     }
     for (_, (page, origin, gone)) in stored {
         if origin == "content" && !gone {
-            batch.extend(delete(&page, None, &ctx.now));
+            batch.extend(delete(ctx, &page, None));
             count += 1;
         }
     }
@@ -430,7 +433,7 @@ pub async fn session<D: Db>(db: &D, campaign: &str) -> Result<i64> {
 /// A campaign the caller owns, or an error naming the closest IDs.
 pub async fn campaign<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Row> {
     let clean = fold(id.trim()).replace([' ', '_'], "-");
-    let owner = Value::from(ctx.owner.as_str());
+    let owner = Value::from(ctx.user.email.as_str());
     let rows = ctx
         .db
         .query(stmt(

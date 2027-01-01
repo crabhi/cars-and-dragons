@@ -212,10 +212,12 @@ impl View<'_> {
     pub fn show(&self, status: u16, body: &str) -> Response {
         let here = |yes: bool| if yes { " aria-current=page" } else { "" };
         let mut top = format!(
-            "<nav aria-label=Books><a href=/{}>Campaigns</a><a href=/book/{GUIDE}{}>DM guide</a><a href=/book/{STORIES}{}>Stories</a></nav>",
-            here(self.scope.is_empty() && status == 200),
+            "<nav aria-label=Books><a href=/{}>Campaigns</a><a href=/book/{GUIDE}{}>DM guide</a><a href=/book/{STORIES}{}>Stories</a><a href=/checks{}>Checks</a><a href=/users{}>Users</a></nav>",
+            here(self.title == "Campaigns"),
             here(self.scope == GUIDE),
-            here(self.scope == STORIES)
+            here(self.scope == STORIES),
+            here(self.title == "Checks by Jev"),
+            here(self.title == "Users")
         );
         let scope = esc(self.scope);
         let book = esc(if self.book.is_empty() { self.scope } else { self.book });

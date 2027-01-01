@@ -129,7 +129,7 @@ fn ends(args: &Value) -> bool {
 const NOW_TELL: &str = "\nUnless a creature still has to act, tell the players now and end with the question to them. Save the story of it in the next turn without a roll.";
 
 async fn save<D: Db>(ctx: &Ctx<'_, D>, table: &Table<'_>, seq: Option<i64>) -> Result<()> {
-    let changes = table.save(seq, "stats", &ctx.now);
+    let changes = table.save(ctx, seq, "stats");
     if !changes.is_empty() {
         ctx.db.batch(changes).await?;
     }

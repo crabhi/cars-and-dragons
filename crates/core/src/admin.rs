@@ -3,16 +3,21 @@
 
 mod log;
 mod render;
+mod users;
 mod view;
 
 use crate::store::{self, EVENT, Page, SESSION, STORIES};
-use crate::{Ctx, Db, Error, Result, Row, place, stmt, svg, text, tools};
+use crate::users::Role;
+use crate::{Ctx, Db, Error, Result, Row, jev, place, stmt, svg, text, tools};
 use render::{prose, sheet, yaml};
 use serde_json::json;
 use std::collections::{BTreeMap, HashMap};
 use std::hash::{DefaultHasher, Hash, Hasher};
 pub use view::{Names, esc};
 use view::{View, get, group, href, in_url, when};
+
+/// What a browser may do with these pages. Both hosts send it with each of them.
+pub const POLICY: &str = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'";
 
 pub struct Response {
     pub status: u16,
@@ -28,14 +33,25 @@ pub async fn handle<D: Db>(
     query: &HashMap<String, String>,
     form: Option<&HashMap<String, String>>,
 ) -> Response {
+    if ctx.user.role != Role::Admin {
+        return Response {
+            status: 403,
+            kind: "text/plain; charset=utf-8",
+            location: None,
+            body: "Only admins can see these pages.".into(),
+        };
+    }
     let parts: Vec<&str> = path.trim_matches('/').splitn(3, '/').collect();
     let result = match (&parts[..], form) {
         ([""], None) => home(ctx).await,
+        (["users"], None) => users::page(ctx, None).await,
+        (["users"], Some(form)) => users::change(ctx, form).await,
+        (["checks"], None) => users::checks(ctx, query).await,
         (["book", scope], None) => book(ctx, scope, query).await,
         (["log", id], None) => log::timeline(ctx, id, query).await,
         (["log", id, seq], None) => log::call(ctx, id, seq).await,
         (["export", id], None) => export(ctx, id).await,
-        (["page", scope, slug], None) => page(ctx, scope, slug, query.contains_key("saved")).await,
+        (["page", scope, slug], None) => page(ctx, scope, slug, query.get("saved").map(String::as_str)).await,
         (["edit", scope, slug], None) => edit(ctx, scope, slug).await,
         (["edit", scope, slug], Some(form)) => save(ctx, scope, slug, form).await,
         _ => {
@@ -58,21 +74,37 @@ pub async fn handle<D: Db>(
     })
 }
 
-/// The name of a shared book, or the title of a campaign of this owner.
+/// Where the browser goes after saving.
+fn go(to: String) -> Response {
+    Response {
+        status: 303,
+        kind: "text/html; charset=utf-8",
+        location: Some(to),
+        body: String::new(),
+    }
+}
+
+/// A campaign of anyone, since only admins get here.
+async fn campaign<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Row> {
+    let found = ctx
+        .db
+        .query(stmt("SELECT * FROM campaigns WHERE id = ?", vec![id.into()]))
+        .await?;
+    Ok(found.into_iter().next().ok_or("There is no such campaign.")?)
+}
+
+/// The name of a shared book, or the title of a campaign.
 async fn book_title<D: Db>(ctx: &Ctx<'_, D>, scope: &str) -> Result<String> {
     match view::book_name(scope) {
         Some(name) => Ok(name.into()),
-        None => Ok(get(&store::campaign(ctx, scope).await?, "title").into()),
+        None => Ok(get(&campaign(ctx, scope).await?, "title").into()),
     }
 }
 
 async fn home<D: Db>(ctx: &Ctx<'_, D>) -> Result<Response> {
     let rows = ctx
         .db
-        .query(stmt(
-            "SELECT * FROM campaigns WHERE owner = ? ORDER BY played DESC",
-            vec![ctx.owner.as_str().into()],
-        ))
+        .query(stmt("SELECT * FROM campaigns ORDER BY played DESC", vec![]))
         .await?;
     let mut out = String::new();
     if rows.is_empty() {
@@ -83,8 +115,9 @@ async fn home<D: Db>(ctx: &Ctx<'_, D>) -> Result<Response> {
     for r in &rows {
         let id = esc(get(r, "id"));
         out += &format!(
-            "<tr><td><a href=/book/{id}><b>{}</b></a><br><small>{id}</small><td>{}<td class=num><small>{}</small><br><a href=/log/{id}>Log</a>",
+            "<tr><td><a href=/book/{id}><b>{}</b></a><br><small>{id}<br>{}</small><td>{}<td class=num><small>{}</small><br><a href=/log/{id}>Log</a>",
             esc(get(r, "title")),
+            esc(get(r, "owner")),
             esc(get(r, "summary")),
             esc(&when(get(r, "played")))
         );
@@ -351,7 +384,7 @@ async fn written<D: Db>(ctx: &Ctx<'_, D>, p: &Page) -> Result<String> {
     Ok(out)
 }
 
-async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: bool) -> Result<Response> {
+async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: Option<&str>) -> Result<Response> {
     let title = book_title(ctx, scope).await?;
     let mut view = View {
         title: "No such page",
@@ -360,7 +393,7 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: bool) -> 
         ..View::default()
     };
     let Some(p) = store::load(ctx.db, scope, slug).await? else {
-        let rows = history(ctx, scope, slug).await?;
+        let rows = history(ctx, scope, Some(slug)).await?;
         let mut out = format!("<p>There is no page <code>{}</code> in this book.</p>", esc(slug));
         if !rows.is_empty() {
             out += "<p>It was deleted. This is what happened to it:</p>";
@@ -374,8 +407,12 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: bool) -> 
         esc(scope),
         esc(slug)
     );
-    if saved {
-        out += "<p class=notice role=status>Saved.</p>";
+    match saved {
+        Some("doubtful") => {
+            out += "<p class=notice role=status><b>Saved.</b> The summary may contradict what the page now says. See the latest change under History.</p>"
+        }
+        Some(_) => out += "<p class=notice role=status>Saved.</p>",
+        None => {}
     }
     out += &written(ctx, &p).await?;
     let (events, total) = store::events(ctx.db, &p, 200).await?;
@@ -404,7 +441,7 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: bool) -> 
         let names = Names::load(ctx, scope, back.clone()).await?;
         out += &format!("<h2>Linked from</h2><p>{}</p>", names.links(&back));
     }
-    let rows = history(ctx, scope, slug).await?;
+    let rows = history(ctx, scope, Some(slug)).await?;
     if !rows.is_empty() {
         out += &format!("<h2>History <small>{}</small></h2>", rows.len());
         out.extend(rows.iter().map(|r| log::entry(r, scope, false)));
@@ -414,11 +451,11 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: bool) -> 
     Ok(view.show(200, &out))
 }
 
-/// Every change of one page, latest first.
-async fn history<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str) -> Result<Vec<Row>> {
+/// Every change of one page, or of all of them, latest first.
+async fn history<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: Option<&str>) -> Result<Vec<Row>> {
     ctx.db
         .query(stmt(
-            "SELECT * FROM wiki_log WHERE scope = ? AND slug = ? ORDER BY id DESC",
+            "SELECT * FROM wiki_log WHERE scope = ?1 AND (?2 IS NULL OR slug = ?2) ORDER BY id DESC",
             vec![scope.into(), slug.into()],
         ))
         .await
@@ -586,17 +623,16 @@ async fn save<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, form: &HashMap<S
         && !stale
         && let Ok(after) = &shown
     {
+        let mut said = "1";
         if *after != before {
             ctx.db
-                .batch(store::save(after, Some(&before), None, "admin", "admin", &ctx.now))
+                .batch(store::save(ctx, after, Some(&before), None, "admin", "admin"))
                 .await?;
+            if !jev::check(ctx, &[after], None).await?.is_empty() {
+                said = "doubtful";
+            }
         }
-        return Ok(Response {
-            status: 303,
-            kind: "text/html; charset=utf-8",
-            location: Some(format!("{}?saved=1", href(scope, slug))),
-            body: String::new(),
-        });
+        return Ok(go(format!("{}?saved={said}", href(scope, slug))));
     }
     // Saving once more after this warning is a decision, so let it through.
     let problem = (stale && !preview).then(|| {
@@ -626,11 +662,12 @@ async fn logs<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<(Vec<Row>, Vec<Row>)>
 
 /// Everything about a campaign as JSON, for the playtest reports.
 async fn export<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Response> {
-    let campaign = store::campaign(ctx, id).await?;
+    let mut campaign = campaign(ctx, id).await?;
     let (calls, changes) = logs(ctx, id).await?;
     let parse = |rows: Vec<Row>, keys: &[&str]| -> Vec<Row> {
         rows.into_iter()
             .map(|mut r| {
+                r.remove("user");
                 for k in keys {
                     if let Ok(v) = serde_json::from_str(get(&r, k)) {
                         r.insert((*k).into(), v);
@@ -647,7 +684,6 @@ async fn export<D: Db>(ctx: &Ctx<'_, D>, id: &str) -> Result<Response> {
             vec![id.into()],
         ))
         .await?;
-    let mut campaign = campaign;
     campaign.remove("owner");
     let all = json!({
         "campaign": campaign,

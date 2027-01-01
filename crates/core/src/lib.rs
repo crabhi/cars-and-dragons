@@ -18,6 +18,7 @@ pub mod store;
 mod svg;
 pub mod text;
 pub mod tools;
+pub mod users;
 
 use serde_json::{Map, Value};
 
@@ -60,6 +61,11 @@ pub trait Db {
         None
     }
 
+    /// Whether this host has a key for Jev.
+    fn has_jev(&self) -> bool {
+        false
+    }
+
     /// Milliseconds on any steady clock, to time that question.
     fn clock(&self) -> f64 {
         0.0
@@ -69,8 +75,8 @@ pub trait Db {
 /// Everything a request needs besides its own arguments.
 pub struct Ctx<'a, D: Db> {
     pub db: &'a D,
-    /// Whose campaigns this request may touch.
-    pub owner: String,
+    /// Who is asking. They own the campaigns they start, and the log names them.
+    pub user: users::User,
     /// RFC 3339 time of the request.
     pub now: String,
 }

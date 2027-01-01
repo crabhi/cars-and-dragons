@@ -1,11 +1,16 @@
 //! Plays through the tools as an agent would, over the real guide.
 
-use dm_core::{admin, mcp, store};
-use dm_server::{Jev, Sqlite, context, prepare, read_content};
+use dm_core::users::{self, Role};
+use dm_core::{Ctx, Db, admin, mcp, stmt, store};
+use dm_server::{DEV_USER, Jev, Sqlite, prepare, read_content};
 use serde_json::{Value, json};
 use std::collections::HashMap;
 
 struct Table(Sqlite);
+
+fn context(db: &Sqlite) -> Ctx<'_, Sqlite> {
+    dm_server::context(db, DEV_USER, Role::Admin)
+}
 
 impl Table {
     async fn new() -> Table {
@@ -322,24 +327,37 @@ async fn campaigns_stay_apart() {
         .unwrap_err()
         .contains("no argument")
     );
-    let mut stranger = context(&t.0);
-    stranger.owner = "someone else".into();
-    assert!(store::campaign(&stranger, &a).await.is_err());
-    for path in [
-        "log/A",
-        "log/A/1",
-        "book/A",
-        "export/A",
-        "page/A/campaign",
-        "edit/A/campaign",
-    ] {
-        let path = path.replace('A', &a);
-        let answer = admin::handle(&stranger, &path, &HashMap::new(), None).await;
-        assert_eq!(answer.status, 400, "{path}");
+    let mut other = context(&t.0);
+    other.user.email = "other@example.com".into();
+    assert!(store::campaign(&other, &a).await.is_err());
+    let look = |path: &str| path.replace('A', &a);
+    // Another player sees no debug page at all, and another admin sees every campaign.
+    for (role, status) in [(Role::Admin, 200), (Role::Player, 403)] {
+        other.user.role = role;
+        for path in [
+            "",
+            "log/A",
+            "log/A/1",
+            "book/A",
+            "export/A",
+            "page/A/campaign",
+            "edit/A/campaign",
+            "users",
+            "checks",
+        ] {
+            let answer = admin::handle(&other, &look(path), &HashMap::new(), None).await;
+            assert_eq!(answer.status, status, "{path}");
+            assert_eq!(
+                answer.body.contains("Zlý mlýn"),
+                role == Role::Admin && !["users", "checks"].contains(&path),
+                "{path}"
+            );
+        }
     }
     let form = HashMap::new();
-    let answer = admin::handle(&stranger, &format!("edit/{a}/campaign"), &form, Some(&form)).await;
-    assert_eq!(answer.status, 400);
+    for path in ["edit/A/campaign", "users"] {
+        assert_eq!(admin::handle(&other, &look(path), &form, Some(&form)).await.status, 403);
+    }
 }
 
 #[tokio::test(flavor = "current_thread")]
@@ -1286,4 +1304,114 @@ async fn a_hit_stops_for_a_choice_the_player_does_not_know() {
         done.contains("str save") && done.contains("Remember Divine Smite") && !done.contains("Stopped"),
         "{done}"
     );
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn admins_manage_who_may_come_in() {
+    let t = Table::new().await;
+    let db = &t.0;
+    let role = async |email: &str| users::find(db, email).await.unwrap().map(|u| u.role);
+    // The migration adds the first user, and the server its own.
+    assert_eq!(role("sedlak@flih.cz").await, Some(Role::Admin));
+    assert_eq!(role(DEV_USER).await, Some(Role::Admin));
+    assert_eq!(role("pavla@example.com").await, None);
+    assert_eq!(role("").await, None);
+
+    let ctx = context(db);
+    let send = async |action: &str, email: &str, role: &str| {
+        let form = [("action", action), ("email", email), ("role", role)].map(|(k, v)| (k.to_string(), v.to_string()));
+        admin::handle(&ctx, "/users", &HashMap::new(), Some(&form.into())).await
+    };
+    let added = send("set", " Pavla@Example.com ", "player").await;
+    assert_eq!((added.status, added.location.as_deref()), (303, Some("/users")));
+    assert_eq!(role("PAVLA@example.com").await, Some(Role::Player));
+    assert_eq!(send("set", "pavla@example.com", "admin").await.status, 303);
+    assert_eq!(role("pavla@example.com").await, Some(Role::Admin));
+    for (action, email, role, why) in [
+        ("set", "pavla", "player", "not an e-mail"),
+        ("set", "pavla@example.com", "owner", "no such role"),
+        ("remove", "nobody@example.com", "", "no such user"),
+        ("remove", DEV_USER, "", "yourself"),
+        ("set", DEV_USER, "player", "yourself"),
+    ] {
+        let refused = send(action, email, role).await;
+        assert!(
+            refused.status == 400 && refused.body.contains(why),
+            "{why}: {}",
+            refused.body
+        );
+    }
+    assert_eq!(send("remove", "pavla@example.com", "").await.status, 303);
+    assert_eq!(role("pavla@example.com").await, None);
+    assert_eq!(role(DEV_USER).await, Some(Role::Admin));
+    let page = admin::handle(&ctx, "/users", &HashMap::new(), None).await.body;
+    assert!(
+        page.contains("role player → admin")
+            && page.contains("History <small>3</small>")
+            && page.contains(&format!("· {DEV_USER}")),
+        "{page}"
+    );
+
+    let player = dm_server::context(db, "x@example.com", Role::Player);
+    assert!(users::set(&player, "x@example.com", "admin").await.is_err());
+    assert!(users::set(&player, "y@example.com", "admin").await.is_err());
+    assert!(users::remove(&player, DEV_USER).await.is_err());
+}
+
+#[tokio::test(flavor = "current_thread")]
+async fn the_logs_name_who_did_it() {
+    const YES: &str = r#"{"model": "jev-1", "answers": {"page_1": {"type": "noul", "noul": 0.93}}}"#;
+    let t = Table::with(Some(stand_in("200 OK", YES))).await;
+    let c = t.start().await;
+    let odo = json!({"campaign": c, "title": "Odo", "type": "npc", "summary": "Living miller."});
+    t.ok("write_page", odo).await;
+    let mut ctx = context(&t.0);
+    ctx.user.email = "editor@example.com".into();
+    let path = format!("/edit/{c}/odo");
+    let editor = admin::handle(&ctx, &path, &HashMap::new(), None).await.body;
+    let version = editor.split("name=version value=\"").nth(1).unwrap()[..16].to_string();
+    let form = [
+        ("title", "Odo"),
+        ("type", "npc"),
+        ("summary", "Living miller."),
+        ("now", "Dead."),
+        ("text", ""),
+        ("stats", ""),
+        ("version", &version),
+    ]
+    .map(|(k, v)| (k.to_string(), v.to_string()));
+    let saved = admin::handle(&ctx, &path, &HashMap::new(), Some(&form.into())).await;
+    assert_eq!(
+        (saved.status, saved.location),
+        (303, Some(format!("/page/{c}/odo?saved=doubtful")))
+    );
+    let page = admin::handle(&ctx, &format!("/page/{c}/odo"), &HashMap::new(), None)
+        .await
+        .body;
+    assert!(
+        page.contains("· editor@example.com · <b class=bad>⚠ may contradict"),
+        "{page}"
+    );
+    assert!(page.contains(&format!("call 2</a> · {DEV_USER}")), "{page}");
+    let rows = |table: &str| {
+        stmt(
+            &format!("SELECT DISTINCT user FROM {table} WHERE user IS NOT NULL ORDER BY 1"),
+            vec![],
+        )
+    };
+    assert_eq!(t.0.query(rows("call_log")).await.unwrap().len(), 1);
+    assert_eq!(t.0.query(rows("wiki_log")).await.unwrap().len(), 2);
+
+    // The same answer among all checks.
+    let checks = async |only: &str| {
+        let q = [("only".to_string(), only.to_string())].into();
+        admin::handle(&ctx, "/checks", &q, None).await.body
+    };
+    let all = checks("").await;
+    assert!(
+        all.contains("has a key") && all.contains("Zlý mlýn") && all.contains("93 %"),
+        "{all}"
+    );
+    assert!(checks("warning").await.contains("93 %"));
+    assert!(checks("fine").await.contains("Nothing here yet"));
 }

@@ -21,12 +21,18 @@ pub fn entry(row: &Row, scope: &str, in_log: bool) -> String {
     } else {
         esc(&when(get(row, "at")))
     };
-    let by = match row["seq"].as_i64() {
+    let seq = row["seq"].as_i64();
+    // Whoever plays a campaign makes all its calls, so only other changes need a name there.
+    let who = match get(row, "user") {
+        who if who.is_empty() || (in_log && seq.is_some()) => String::new(),
+        who => format!(" · {}", esc(who)),
+    };
+    let by = match seq {
         Some(seq) if !in_log => format!(" · <a href=\"/log/{}/{seq}\">call {seq}</a>", esc(scope)),
         _ => String::new(),
     };
     format!(
-        "<details class=change><summary>{} <small>{} · {what}{by}{}</small></summary>{}{}</details>",
+        "<details class=change><summary>{} <small>{} · {what}{by}{who}{}</small></summary>{}{}</details>",
         esc(&start(&c.brief, 220)),
         esc(get(row, "action")),
         mark(row),
@@ -43,13 +49,14 @@ fn mark(row: &Row) -> &'static str {
     {
         Some(r) if r == "fine" => " · ✔ checked",
         Some(r) if r == "warning" => " · <b class=bad>⚠ may contradict</b>",
-        _ => "",
+        Some(_) => " · – check failed",
+        None => "",
     }
 }
 
 fn verdict(row: &Row) -> String {
     // Only these change what a page says.
-    if !matches!(get(row, "action"), "create" | "change") {
+    if !matches!(get(row, "action"), "create" | "change" | "admin") {
         return String::new();
     }
     let text = get(row, "verdict");
@@ -317,8 +324,9 @@ pub async fn call<D: Db>(ctx: &Ctx<'_, D>, id: &str, seq: &str) -> Result<Respon
     let args: Value = serde_json::from_str(get(c, "args")).unwrap_or(Value::Null);
     let names = Names::load(ctx, id, strings(&args["pages"])).await?;
     let mut out = format!(
-        "<p class=meta><span>{}</span>{}{}</p>",
+        "<p class=meta><span>{}</span><span>{}</span>{}{}</p>",
         esc(&when(get(c, "at"))),
+        esc(get(c, "user")),
         next(at.checked_sub(1), "← Previous"),
         next(Some(at + 1), "Next →")
     );

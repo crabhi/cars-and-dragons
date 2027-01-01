@@ -12,3 +12,11 @@ binding = "DB"
 database_name = "dungeon-master"
 database_id = "local"
 migrations_dir = "../core/migrations"
+
+# The made-up login of local runs. Change the address to be someone else, or remove both parts to be
+# nobody. dev.sql adds this one to the users.
+[access.dev]
+aud = "local"
+
+[access.dev.identity]
+email = "dev@localhost"

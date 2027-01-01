@@ -130,8 +130,12 @@ version = "0.1.0"
 dependencies = [
  "dm-core",
  "futures-util",
+ "js-sys",
+ "percent-encoding",
  "serde_json",
+ "url",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
  "worker",
 ]
 

@@ -1,14 +1,15 @@
-//! The Cloudflare shell: the same core over D1.
+//! The Cloudflare shell: the same core over D1, for people who logged in through Cloudflare Access.
 
-use dm_core::{Ctx, Error, Result, Row, Stmt, mcp};
+use dm_core::{Ctx, Error, Result, Row, Stmt, admin, mcp, users};
 use futures_util::future::{Either, select};
 use serde_json::Value;
+use std::collections::HashMap;
 use std::pin::pin;
 use std::time::Duration;
-use wasm_bindgen::JsValue;
+use wasm_bindgen::prelude::*;
 use worker::{
     AbortController, D1Database, D1PreparedStatement, Date, Delay, Env, Fetch, Headers, Method, Request, RequestInit,
-    Response, event,
+    Response, Url, event,
 };
 
 struct D1 {
@@ -78,6 +79,10 @@ impl dm_core::Db for D1 {
         self.db.batch(all).await.map(|_| ()).map_err(err)
     }
 
+    fn has_jev(&self) -> bool {
+        self.jev.is_some()
+    }
+
     async fn ask_jev(&self, question: &Value) -> Option<Result<Value>> {
         let answer = jev(self.jev.as_ref()?, question).await;
         Some(answer.map_err(|e| Error(format!("Jev did not answer: {e}"))))
@@ -88,23 +93,102 @@ impl dm_core::Db for D1 {
     }
 }
 
-#[event(fetch)]
-async fn fetch(mut request: Request, env: Env, _: worker::Context) -> worker::Result<Response> {
-    if request.path() != "/mcp" || request.method() != Method::Post {
-        return Response::error("not found", 404);
+#[wasm_bindgen]
+extern "C" {
+    /// What Cloudflare knows about a login, as `access` of the context. The worker crate does not have it yet.
+    type Access;
+
+    #[wasm_bindgen(method, catch, js_name = getIdentity)]
+    async fn get_identity(this: &Access) -> std::result::Result<JsValue, JsValue>;
+}
+
+/// The address that someone logged in with. Cloudflare sets `access` itself, and only after a login,
+/// so nothing that a request contains can forge it.
+async fn email(context: &worker::Context) -> Option<String> {
+    let access = js_sys::Reflect::get(context.as_ref(), &"access".into()).ok()?;
+    if !access.is_object() {
+        return None;
     }
+    let identity = access.unchecked_into::<Access>().get_identity().await.ok()?;
+    js_sys::Reflect::get(&identity, &"email".into()).ok()?.as_string()
+}
+
+/// A browser sends the login with every request, also with those that other websites make it send.
+/// It names the website in a form, and cannot send JSON to another one without asking first.
+fn from_elsewhere(request: &Request, url: &Url) -> worker::Result<bool> {
+    if request.method() != Method::Post {
+        return Ok(false);
+    }
+    let header = |name| Ok::<_, worker::Error>(request.headers().get(name)?.unwrap_or_default());
+    Ok(if url.path() == "/mcp" {
+        !header("Content-Type")?.starts_with("application/json")
+    } else {
+        header("Origin")? != url.origin().ascii_serialization()
+    })
+}
+
+/// Like the standalone server: RFC 3339 in UTC, without parts of a second.
+fn now() -> String {
+    let text = String::from(js_sys::Date::new_0().to_iso_string());
+    format!("{}Z", text.split('.').next().unwrap_or_default())
+}
+
+fn pairs(text: &[u8]) -> HashMap<String, String> {
+    url::form_urlencoded::parse(text).into_owned().collect()
+}
+
+#[event(fetch)]
+async fn fetch(mut request: Request, env: Env, context: worker::Context) -> worker::Result<Response> {
+    let Some(email) = email(&context).await else {
+        return Response::error("Log in through Cloudflare Access first.", 403);
+    };
     let db = D1 {
         db: env.d1("DB")?,
         jev: env.secret("TYPESAFE_API_KEY").ok().map(|s| s.to_string()),
     };
+    let user = match users::find(&db, &email).await {
+        Ok(Some(user)) => user,
+        Ok(None) => {
+            return Response::error(
+                format!("{email} may not use this server. Ask an admin to add you."),
+                403,
+            );
+        }
+        Err(e) => return Err(worker::Error::RustError(e.0)),
+    };
+    let url = request.url()?;
+    if from_elsewhere(&request, &url)? {
+        return Response::error("This request came from another website.", 403);
+    }
     let ctx = Ctx {
         db: &db,
-        owner: "trial".into(),
-        now: Date::now().to_string(),
+        user,
+        now: now(),
     };
-    let message: Value = request.json().await?;
-    match mcp::handle(&ctx, &message).await {
-        Some(reply) => Response::from_json(&reply),
-        None => Ok(Response::empty()?.with_status(202)),
+    if url.path() == "/mcp" {
+        if request.method() != Method::Post {
+            return Response::error("method not allowed", 405);
+        }
+        let message: Value = request.json().await?;
+        return match mcp::handle(&ctx, &message).await {
+            Some(reply) => Response::from_json(&reply),
+            None => Ok(Response::empty()?.with_status(202)),
+        };
     }
+    let form = match request.method() {
+        Method::Get => None,
+        Method::Post => Some(pairs(&request.bytes().await?)),
+        _ => return Response::error("method not allowed", 405),
+    };
+    let path = percent_encoding::percent_decode_str(url.path()).decode_utf8_lossy();
+    let query = pairs(url.query().unwrap_or("").as_bytes());
+    let page = admin::handle(&ctx, &path, &query, form.as_ref()).await;
+    let headers = Headers::new();
+    headers.set("Content-Type", page.kind)?;
+    headers.set("Content-Security-Policy", admin::POLICY)?;
+    headers.set("Cache-Control", "private, no-store")?;
+    if let Some(to) = page.location {
+        headers.set("Location", &to)?;
+    }
+    Ok(Response::ok(page.body)?.with_status(page.status).with_headers(headers))
 }
