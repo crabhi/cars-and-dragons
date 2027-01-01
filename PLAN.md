@@ -186,6 +186,7 @@ Nearly all of a wait is the DM writing and going back and forth; the server need
 - The DM speaks before it calls a tool. Without a roll it tells what happens, saves it while the players listen, and ends with the question. With a roll it says one sentence on the attempt, makes one call, and tells the result. The guide asks for a roll whenever failure is possible and matters, since the first version of this order made the DM skip dice. The story of a roll is saved in the next turn without one, or together with the fourth roll in a row. A note can be lost if the game stops in between, which we accept.
 - Words between two tool calls may not reach the players, so the DM never tells a result there.
 - One `roll_action` goes up to the next decision of a player. Each action can say what it costs, what follows if it works or fails, how many times it is repeated, and whether it ends the turn. All actions are checked before anything is rolled, and those of creatures that fell meanwhile are skipped.
+- There is one stop on purpose: when a hero hits and could add something the player has never used, such as a Divine Smite, `roll_action` stops so that the DM can ask. It no longer stops once the player has used it.
 - One `save_event` saves the event, how things are now and the stats that changed.
 - The last part of a page's ID is enough where it is unique.
 

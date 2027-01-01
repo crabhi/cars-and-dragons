@@ -180,7 +180,7 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "update_stats",
-            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss, roll or a number on the d20 such as 1, to be reminded only after the dice, or hurt for a reaction to being hit; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, or {\"resist\": \"slashing, piercing\", \"while\": \"raging\"}, all applied for you. A condition that says it lasts until its next turn, such as \"reckless until its next turn\", ends by itself in a fight.",
+            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss, roll or a number on the d20 such as 1, to be reminded only after the dice, or hurt for a reaction to being hit; \"ask\": true with after hit, to stop a hero's turn and ask until the player has used it once; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, or {\"resist\": \"slashing, piercing\", \"while\": \"raging\"}, all applied for you. A condition that says it lasts until its next turn, such as \"reckless until its next turn\", ends by itself in a fight.",
             json!({
                 "campaign": campaign(),
                 "page": text(PAGE_ARG),
@@ -285,6 +285,7 @@ fn plain_definitions() -> Vec<Definition> {
                     "distance": number("Feet to the target. Replaces what the map shows."),
                     "bonus": number("Extra bonus or penalty to the d20 roll."),
                     "extra_damage": text("Extra damage dice such as 1d6, for Sneak Attack and the like."),
+                    "use": text("The name of a trait of the actor that the player has chosen to use, such as Divine Smite: with an attack if they said so before, or with kind other if they were asked after the hit. none if they have said they want no such offer now."),
                     "damage_twice": {"type": "boolean", "description": "true to roll the damage twice and keep the better, as with Savage Attacker."},
                     "damage": text("For a save: what those who fail suffer, such as 6d6 fire, rolled once for all. Those who succeed take half."),
                     "half_on_save": {"type": "boolean", "description": "false if those who succeed take none of it."},
@@ -1464,6 +1465,7 @@ pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
             let rolled = dice.roll(Edge::None)?;
             let new = old + i64::from(rolled.total);
             let new = most.map_or(new, |m| new.min(m.max(old)));
+            let new = if path == "hp" { new.max(0) } else { new };
             map.insert(key, new.into());
             done.push(format!("{path}: {old} -> {new} ({dice} = {})", rolled.total));
             continue;

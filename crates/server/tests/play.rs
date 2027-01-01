@@ -1206,3 +1206,84 @@ async fn a_game_opens_with_one_call() {
     assert!(hero("Torra") && !hero("Ghazra"), "only heroes in play");
     assert!(new.len() < 45_000 && again.len() < 45_000 && started.len() < 45_000);
 }
+
+/// A player who does not know the rules is asked before the turn goes on, until they have used the trait once.
+#[tokio::test(flavor = "current_thread")]
+async fn a_hit_stops_for_a_choice_the_player_does_not_know() {
+    let t = Table::new().await;
+    let c = t.start().await;
+    t.ok(
+        "copy_page",
+        json!({"campaign": c, "from": "stories:glass-barrow/ghazra"}),
+    )
+    .await;
+    let wolf = json!({"campaign": c, "from": "guide:wolf", "set": {"ac": 1, "hp": 500, "max_hp": 500}});
+    t.ok("copy_page", wolf).await;
+    for (who, initiative, action) in [("ghazra", 90, "start"), ("wolf", 0, "join")] {
+        let first = json!({"campaign": c, "page": who, "set": {"initiative": initiative}});
+        t.ok("update_stats", first).await;
+        t.ok("fight", json!({"campaign": c, "action": action, "who": [who]}))
+            .await;
+    }
+    let strike = |more: Value| {
+        let mut hit =
+            json!({"kind": "attack", "actor": "ghazra", "attack": "Longsword", "target": "wolf", "reason": "x"});
+        hit.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        let bite = json!({"kind": "save", "actor": "ghazra", "ability": "str", "dc": 1, "reason": "after"});
+        json!({"campaign": c, "actions": [hit, bite]})
+    };
+    let turn = async || t.ok("fight", json!({"campaign": c, "action": "show"})).await;
+    // Ten tries: one natural 1 after another is out of the question.
+    let done = t
+        .ok("roll_action", strike(json!({"times": 10, "next_turn": true})))
+        .await;
+    assert!(
+        done.contains("Stopped after this hit")
+            && done.contains("The player of Ghazra")
+            && done.contains("action 1, 2."),
+        "{done}"
+    );
+    assert!(
+        !done.contains("str save") && !done.contains("Remember Divine Smite"),
+        "{done}"
+    );
+    assert!(turn().await.contains("It is the turn of Ghazra"));
+
+    // No offer if they do not want it, for a javelin, or when nothing is left to pay with.
+    let goes_on = async |more: Value| {
+        let done = t.ok("roll_action", strike(more)).await;
+        assert!(done.contains("str save") && !done.contains("Stopped"), "{done}");
+    };
+    goes_on(json!({"times": 10, "use": "none"})).await;
+    goes_on(json!({"times": 10, "attack": "Javelin", "distance": 20})).await;
+    let pay =
+        |n: i64| json!({"campaign": c, "page": "ghazra", "set": {"resources.free_smite": n, "resources.slots_1": 0}});
+    t.ok("update_stats", pay(0)).await;
+    goes_on(json!({"times": 10})).await;
+    t.ok("update_stats", pay(1)).await;
+
+    let smite = |name: &str| {
+        json!({"campaign": c, "actions": [{"kind": "other", "actor": "ghazra", "use": name, "reason": "x", "next_turn": true,
+            "changes": [{"add": {"resources.free_smite": -1}}, {"page": "wolf", "set": {"hp": 1}}, {"page": "wolf", "add": {"hp": "-2d8"}}]}]})
+    };
+    let wrong = t.call("roll_action", smite("Divine Smile")).await.unwrap_err();
+    assert!(
+        wrong.contains("has no trait") && wrong.contains("Divine Smite"),
+        "{wrong}"
+    );
+    let done = t.ok("roll_action", smite("divine smite")).await;
+    assert!(done.contains("hp: 1 -> 0 (-2d8 = "), "{done}");
+
+    // Known by now, so the turn goes on with only a reminder.
+    t.ok("update_stats", pay(1)).await;
+    t.ok(
+        "update_stats",
+        json!({"campaign": c, "page": "wolf", "set": {"hp": 500}}),
+    )
+    .await;
+    let done = t.ok("roll_action", strike(json!({"times": 10}))).await;
+    assert!(
+        done.contains("str save") && done.contains("Remember Divine Smite") && !done.contains("Stopped"),
+        "{done}"
+    );
+}

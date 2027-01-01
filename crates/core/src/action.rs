@@ -5,8 +5,9 @@ use crate::dice::{Dice, Edge};
 use crate::fight;
 use crate::map;
 use crate::place::{Table, position};
-use crate::rules::{self, Effect, Part, Plan};
+use crate::rules::{self, Effect, Part, Plan, Trait};
 use crate::store::{self, Page};
+use crate::text::fold;
 use crate::tools::{change_stats, gap};
 use crate::{Ctx, Db, Error, Result};
 use serde_json::{Value, json};
@@ -78,12 +79,12 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, give
     let last = actions.iter().rposition(|(_, a)| ends(a));
     for (at, (i, args)) in actions.iter().enumerate() {
         let fallen = fallen(ctx, args, &play, &down).await?;
-        let lines = match &fallen {
-            Some((line, _)) => vec![line.clone()],
+        let (lines, ask) = match &fallen {
+            Some((line, _)) => (vec![line.clone()], None),
             None => perform(ctx, args, &mut play, &mut down)
                 .await
                 // Something rolled before has changed the situation.
-                .unwrap_or_else(|e| vec![format!("Not done: {}.", e.0.trim_end_matches('.'))]),
+                .unwrap_or_else(|e| (vec![format!("Not done: {}.", e.0.trim_end_matches('.'))], None)),
         };
         for line in lines {
             let line = if given.len() > 1 { format!("{i}. {line}") } else { line };
@@ -91,6 +92,19 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, give
             if fallen.is_none() || out.last() != Some(&line) {
                 out.push(line);
             }
+        }
+        if let Some(ask) = ask {
+            save(ctx, &play.table, seq).await?;
+            let mut left: Vec<String> = actions[at + 1..].iter().map(|(i, _)| i.to_string()).collect();
+            left.dedup();
+            out.push(format!("\nStopped after this hit, in the middle of the turn. {ask}"));
+            if !left.is_empty() {
+                out.push(format!(
+                    "Not done yet, so send again what still applies: action {}.",
+                    left.join(", ")
+                ));
+            }
+            return Ok(out.join("\n"));
         }
         if ends(args) {
             save(ctx, &play.table, seq).await?;
@@ -169,9 +183,9 @@ async fn perform<D: Db>(
     args: &Value,
     play: &mut Play<'_>,
     down: &mut HashSet<String>,
-) -> Result<Vec<String>> {
+) -> Result<(Vec<String>, Option<String>)> {
     let action = prepare(ctx, args, play).await?;
-    let (mut lines, outcomes) = resolve(&action, args["damage_twice"] == true, &mut play.table)?;
+    let (mut lines, outcomes, choices) = resolve(&action, args["damage_twice"] == true, &mut play.table)?;
     lines.splice(0..0, action.first.iter().cloned());
     match follow(ctx, args, &outcomes, &mut play.table).await {
         Ok(more) => lines.extend(more),
@@ -184,7 +198,35 @@ async fn perform<D: Db>(
             down.remove(&page.slug);
         }
     }
-    Ok(lines)
+    let used = args["use"].as_str().unwrap_or("");
+    if outcomes.is_empty() || outcomes.iter().any(|o| o.works) {
+        learnt(&action.actor, used, &mut play.table);
+    }
+    let ask = !choices.is_empty() && action.actor.kind == "character" && fold(used) != "none";
+    Ok((lines, ask.then(|| question(&action.actor, &choices))))
+}
+
+/// The player has used a trait, so they know it and need no question about it any more.
+fn learnt(actor: &Page, used: &str, table: &mut Table<'_>) {
+    let asks = |t: &Value| t["ask"] == true && t["name"].as_str().is_some_and(|n| fold(n) == fold(used));
+    let has = |p: &Page| p.stats["traits"].as_array().is_some_and(|l| l.iter().any(asks));
+    if !has(&table.latest(actor.clone())) {
+        return;
+    }
+    for t in table.edit(actor).stats["traits"].as_array_mut().into_iter().flatten() {
+        if asks(t) {
+            t["ask"] = false.into();
+        }
+    }
+}
+
+fn question(actor: &Page, choices: &[Trait]) -> String {
+    let (who, name) = (&actor.title, &choices[0].name);
+    let all: Vec<String> = choices.iter().map(Trait::text).collect();
+    format!(
+        "The player of {who} may not know that they can choose: {}\nTell them about the hit and ask. If they want it, call roll_action with kind other, \"use\": \"{name}\", and in \"changes\" what it costs and does, such as {{\"page\": the target, \"add\": {{\"hp\": \"-2d8\"}}}}, with twice the dice after a critical hit. Nobody is asked again once they have used it. If they do not want it, go on with the turn.",
+        all.join("; ")
+    )
 }
 
 /// Save what the DM said follows from success or failure.
@@ -272,6 +314,17 @@ async fn prepare<D: Db>(ctx: &Ctx<'_, D>, args: &Value, play: &mut Play<'_>) -> 
         actor = table.find(ctx, &actor.reference()).await?;
     } else if args["kind"] == "move" {
         return Err("\"move\" needs \"move_to\", a square such as C4".into());
+    }
+    if let Some(used) = args["use"].as_str().filter(|u| !u.is_empty() && fold(u) != "none") {
+        let names: Vec<&str> = actor.stats["traits"]
+            .as_array()
+            .into_iter()
+            .flatten()
+            .filter_map(|t| t["name"].as_str().or(t.as_str()))
+            .collect();
+        if !names.iter().any(|n| fold(n) == fold(used)) {
+            return Err(format!("{} has no trait \"{used}\"; it has {}", actor.slug, names.join(", ")).into());
+        }
     }
     if args["kind"] == "other" && first.is_empty() && !ends(args) {
         return Err("\"other\" needs \"changes\", what it costs or brings".into());
@@ -503,9 +556,10 @@ async fn look<D: Db>(ctx: &Ctx<'_, D>, table: &Table<'_>, actor: &Page, target: 
     }))
 }
 
-fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<String>, Vec<Outcome>)> {
+fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<String>, Vec<Outcome>, Vec<Trait>)> {
     let mut out = vec![];
     let mut outcomes = vec![];
+    let mut choices: Vec<Trait> = vec![];
     let roll_damage = |parts: &[Part], critical: bool| {
         let first = roll_damage(parts, critical)?;
         if !twice {
@@ -613,16 +667,21 @@ fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<S
             Some(t) => table.latest(t.clone()).stats["hp"].as_i64() != Some(0),
             None => true,
         };
-        for (after, text) in &plan.reminders {
-            let due = match after.as_str() {
+        for t in &plan.reminders {
+            let after = t.after.as_deref().unwrap_or_default();
+            let due = match after {
                 "hit" => lands && standing && !plan.damage.is_empty(),
                 "miss" => !lands,
                 // A number on the d20.
-                n if n.parse::<u32>().is_ok() => plan.needed.is_some() && natural == *after,
+                n if n.parse::<u32>().is_ok() => plan.needed.is_some() && natural == after,
                 _ => true,
             };
-            if due {
-                line += &format!(" Remember {text}");
+            if due && t.ask && after == "hit" {
+                if !choices.contains(t) {
+                    choices.push(t.clone());
+                }
+            } else if due {
+                line += &format!(" Remember {}", t.text());
             }
         }
         if !plan.notes.is_empty() {
@@ -630,7 +689,7 @@ fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<S
         }
         out.push(line);
     }
-    Ok((out, outcomes))
+    Ok((out, outcomes, choices))
 }
 
 /// Whether the roll succeeded, whether it was critical, and the roll in words.

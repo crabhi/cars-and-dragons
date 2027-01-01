@@ -60,8 +60,10 @@ pub struct Plan {
     pub heal: Option<Dice>,
     /// What a target that fails its save suffers.
     pub condition: Option<String>,
-    /// Traits to bring up after the roll: when (hit, miss or roll), and what.
-    pub reminders: Vec<(String, String)>,
+    /// A ranged attack, or one made from out of reach.
+    pub ranged: bool,
+    /// Traits to bring up after the roll.
+    pub reminders: Vec<Trait>,
     /// Where the numbers come from, and what was left out.
     pub notes: Vec<String>,
 }
@@ -175,12 +177,22 @@ pub fn plan(input: &Input) -> Result<Plan> {
         });
     }
     let kind = input.args["kind"].as_str().unwrap_or("");
+    let reach = match (kind, plan.ranged) {
+        ("attack", true) => "ranged",
+        ("attack", false) => "melee",
+        _ => kind,
+    };
+    let label = fold(&plan.label);
+    let used = fold(input.args["use"].as_str().unwrap_or(""));
     for t in traits(input.actor) {
-        if let Some(after) = &t.after
-            && after != "hurt"
-            && (t.when.is_empty() || t.when.iter().any(|w| w == kind || *w == fold(&plan.label)))
+        if t.after.as_ref().is_some_and(|after| after != "hurt")
+            && (t.when.is_empty()
+                || t.when
+                    .iter()
+                    .any(|w| [kind, reach, label.as_str()].contains(&w.as_str())))
+            && fold(&t.name) != used
         {
-            plan.reminders.push((after.clone(), t.text()));
+            plan.reminders.push(t);
         }
     }
     Ok(plan)
@@ -197,6 +209,8 @@ pub struct Trait {
     pub after: Option<String>,
     /// Dice maths that the server does itself.
     pub effect: Value,
+    /// The player has yet to learn that they can choose this, so a turn stops to ask them.
+    pub ask: bool,
 }
 
 impl Trait {
@@ -223,9 +237,12 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
     let mut out = vec![];
     for t in stats["traits"].as_array().into_iter().flatten() {
         // What has run out is not worth a reminder.
-        if let Some(resource) = t["resource"].as_str()
-            && stats["resources"][resource].as_i64().is_some_and(|n| n < 1)
-        {
+        let resources: Vec<&str> = match &t["resource"] {
+            Value::Array(any) => any.iter().filter_map(Value::as_str).collect(),
+            one => one.as_str().into_iter().collect(),
+        };
+        let empty = |r: &&str| stats["resources"][*r].as_i64().is_some_and(|n| n < 1);
+        if !resources.is_empty() && resources.iter().all(empty) {
             continue;
         }
         out.push(match t {
@@ -235,6 +252,7 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
                 when: vec![],
                 after: None,
                 effect: Value::Null,
+                ask: false,
             },
             _ => Trait {
                 name: text(&t["name"]),
@@ -245,6 +263,7 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
                     other => other.as_str().map(fold),
                 },
                 effect: t["effect"].clone(),
+                ask: t["ask"] == true,
             },
         });
     }
@@ -433,10 +452,11 @@ fn attack(input: &Input) -> Result<Plan> {
         bonus: bonus + extra(input.args),
         needed: Some(ac),
         attack: true,
+        ranged,
         always_critical: near != Some(false)
             && conditions(target)
                 .iter()
-                .any(|c| c == "paralyzed" || c == "unconscious"),
+                .any(|c| ["paralyzed", "unconscious"].contains(&condition(c))),
         notes,
         ..Plan::default()
     };

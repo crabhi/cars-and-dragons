@@ -63,5 +63,5 @@ The fixes for 1, 2, 3 and 5 came after these games. Tests cover the tools, but n
 
 ## Decisions for our review
 
-1. Should each opponent in The Glass Barrow be harder to win over? I recommend yes, with a second step or a price for each. This time all of them gave in on the first day again, and the last session had one roll.
-2. Should `roll_action` stop after a hero's hit when the player could add something, such as a Divine Smite? It is fairer to players who do not know the rules, but each such hit costs another question. I recommend yes, but only until the player has used the ability once.
+1. Should each opponent in The Glass Barrow be harder to win over? All of them gave in on the first day again, and the last session had one roll. **Decided: not for now.**
+2. Should `roll_action` stop after a hero's hit when the player could add something, such as a Divine Smite? **Decided: yes, until the player has used the ability once.** Built after this report, with tests but not yet played.

@@ -71,8 +71,10 @@ conditions: []
 traits:
 - name: Divine Smite
   note: "After a melee hit, a Bonus Action and a spell slot add 2d8 radiant damage, 3d8 against Fiends and Undead."
-  when: attack
+  when: melee
   after: hit
+  ask: true
+  resource: [free_smite, slots_1]
 - name: Weapon Mastery
   note: "Longsword, the target has Disadvantage on its next attack. Javelin, its speed drops by 10 feet."
   when: attack
