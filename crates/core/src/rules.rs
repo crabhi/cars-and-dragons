@@ -240,7 +240,10 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
                 name: text(&t["name"]),
                 note: text(&t["note"]),
                 when: list(&t["when"]),
-                after: Some(text(&t["after"])).filter(|a| !a.is_empty()).map(|a| fold(&a)),
+                after: match &t["after"] {
+                    Value::Number(n) => Some(n.to_string()),
+                    other => other.as_str().map(fold),
+                },
                 effect: t["effect"].clone(),
             },
         });

@@ -904,7 +904,7 @@ fn stand_in(status: &'static str, body: &'static str) -> Jev {
                 let n = stream.read(&mut buffer).unwrap();
                 seen += &String::from_utf8_lossy(&buffer[..n]);
             }
-            assert!(seen.contains("Bearer secret"));
+            assert!(seen.contains("Bearer key-of-the-test"));
             let head = format!(
                 "HTTP/1.1 {status}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
                 body.len()
@@ -912,7 +912,7 @@ fn stand_in(status: &'static str, body: &'static str) -> Jev {
             stream.write_all((head + body).as_bytes()).unwrap();
         }
     });
-    Jev::new(&at, "secret")
+    Jev::new(&at, "key-of-the-test")
 }
 
 #[tokio::test(flavor = "current_thread")]
@@ -939,7 +939,7 @@ async fn saving_works_whatever_jev_says() {
         assert_eq!(saved.contains("may contradict"), warns, "{saved}");
         let page = admin::handle(&context(&t.0), &format!("/page/{c}/odo"), &HashMap::new(), None).await;
         assert!(page.body.contains(shown), "{shown}: {}", page.body);
-        assert!(!page.body.contains("secret"));
+        assert!(!page.body.contains("key-of-the-test"));
     }
 }
 
@@ -1109,11 +1109,14 @@ async fn several_turns_and_what_follows_in_one_call() {
     t.ok("update_stats", odd("old", 1)).await;
     let done = t.ok("update_stats", odd("new", 7)).await;
     assert!(done.matches("Odd").count() == 1 && !done.contains("new"), "{done}");
-    let look = json!({"campaign": c, "actions": [{"kind": "check", "actor": "brannoc", "ability": "wis", "dc": 10, "times": 20, "reason": "x"}]});
-    let done = t.ok("roll_action", look).await;
-    assert!(!done.contains("old"), "{done}");
-    for line in done.lines().filter(|l| l.contains("against DC")) {
-        assert_eq!(line.contains("Remember Odd: new"), line.contains(", 7"), "{line}");
+    let look = json!({"campaign": c, "actions": [{"kind": "check", "actor": "brannoc", "ability": "wis", "dc": 10, "times": 10, "reason": "x"}]});
+    let mut done = String::new();
+    while !done.contains(", 7") {
+        done = t.ok("roll_action", look.clone()).await;
+        assert!(!done.contains("old"), "{done}");
+        for line in done.lines().filter(|l| l.contains("against DC")) {
+            assert_eq!(line.contains("Remember Odd: new"), line.contains(", 7"), "{line}");
+        }
     }
     let gone = json!({"campaign": c, "page": "brannoc", "remove": {"traits": "odd"}});
     assert!(!t.ok("update_stats", gone).await.contains("Odd"));
