@@ -3,7 +3,7 @@ name = "dm-worker"
 version = "0.1.0"
 edition = "2024"
 publish = false
-description = "Trial of the dungeon master server on Cloudflare Workers and D1. No login yet, so never deploy it."
+description = "The dungeon master server on Cloudflare Workers and D1. It has no login of its own, see docs/deployment.md."
 
 [lib]
 crate-type = ["cdylib"]

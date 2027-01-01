@@ -1,0 +1,24 @@
+# Production. Follow docs/deployment.md: the Worker has no login of its own, so Cloudflare Access must
+# protect it before it gets an address.
+name = "dungeon-master"
+main = "build/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+preview_urls = false
+
+# Uncomment once Access is on.
+# [[routes]]
+# pattern = "dm.example.com"
+# custom_domain = true
+
+[build]
+command = "worker-build --release"
+
+[observability]
+enabled = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "dungeon-master"
+database_id = "fill in the ID that `wrangler d1 create` prints"
+migrations_dir = "../core/migrations"

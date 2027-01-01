@@ -1,4 +1,4 @@
-# For `wrangler dev` only. There is no login yet, so this must not be deployed.
+# For `wrangler dev` only. Production has wrangler.production.toml, see docs/deployment.md.
 name = "dungeon-master-trial"
 main = "build/index.js"
 compatibility_date = "2026-12-01"

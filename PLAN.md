@@ -224,6 +224,8 @@ The books are how the DM sees the data, and the single database is how we store 
 
 The first load of the guide and stories is a migration, `0004_content.sql`. Like any other migration it stays as it was written and is not regenerated when the Markdown files change. New content will need a migration of its own, with a three-way merge if pages were edited in production. That is future work, for when we have new data.
 
+The steps to production are in `docs/deployment.md`. The Worker has no login of its own, so Cloudflare Access asks for the Google login before a request reaches it. For now everyone who is let in shares all campaigns, and the Worker does not serve the debug pages.
+
 **Note for implementing agents:** these choices are open to challenge. You are free to propose anything we missed when designing the tools. If a choice such as the storage or the implementation language turns out to be wrong, suggest a different one, backed by data on where it hurt us during implementation.
 
 References: [Wrangler](https://developers.cloudflare.com/workers/wrangler/), [local development](https://developers.cloudflare.com/workers/local-development/), [D1](https://developers.cloudflare.com/d1/), [workers-rs](https://github.com/cloudflare/workers-rs).

@@ -1,6 +1,7 @@
 # Cloudflare Workers trial
 
-Shows that the core runs unchanged on Workers with D1. It has no login, so run it locally only and never deploy it.
+Shows that the core runs unchanged on Workers with D1. It has no login of its own. To run it in production, behind
+Cloudflare Access, follow [the deployment guide](../../docs/deployment.md). The steps below are for trying it locally.
 
 ```bash
 cargo install worker-build
