@@ -55,7 +55,6 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, give
             actions.push((i + 1, a));
         }
     }
-    let ends = |a: &Value| a["next_turn"] == true || a["next_turn"] == "true";
     if actions.iter().any(|(_, a)| ends(a)) && store::load(ctx.db, campaign, fight::PAGE).await?.is_none() {
         return Err("no fight is going, so there is no turn to pass on; leave out \"next_turn\"".into());
     }
@@ -105,6 +104,11 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, campaign: &str, seq: Option<i64>, give
     save(ctx, &play.table, seq).await?;
     out.push(NOW_TELL.into());
     Ok(out.join("\n"))
+}
+
+/// Whether an action ends the turn.
+fn ends(args: &Value) -> bool {
+    args["next_turn"] == true || args["next_turn"] == "true"
 }
 
 /// Otherwise agents save the story of it first, while the players wait.
@@ -269,7 +273,7 @@ async fn prepare<D: Db>(ctx: &Ctx<'_, D>, args: &Value, play: &mut Play<'_>) -> 
     } else if args["kind"] == "move" {
         return Err("\"move\" needs \"move_to\", a square such as C4".into());
     }
-    if args["kind"] == "other" && first.is_empty() {
+    if args["kind"] == "other" && first.is_empty() && !ends(args) {
         return Err("\"other\" needs \"changes\", what it costs or brings".into());
     }
     if args["kind"] == "move" || args["kind"] == "other" {
@@ -731,7 +735,7 @@ fn hurt(target: &Page, damage: i64, table: &mut Table<'_>) -> String {
         for t in rules::traits(&page.stats) {
             if t.after.as_deref() == Some("hurt") {
                 out += &format!(
-                    " {} could use {} If so, give the hit points back.",
+                    " {} could use {} If so, give the hit points back in \"changes\" of the next action, dice included.",
                     target.title,
                     t.text()
                 );

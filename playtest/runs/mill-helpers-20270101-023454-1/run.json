@@ -1,0 +1,234 @@
+{
+ "scenario": {
+  "name": "mill-helpers",
+  "title": "Two beginners by voice, two short sessions, to see background agents at work",
+  "language": "English",
+  "players": [
+   {
+    "name": "Nora",
+    "persona": "You have never played before and you are a little nervous. You do not know any rules or terms, and say \"whats that\" when a term confuses you. You like animals and people and would rather talk than fight. You mostly answer yes, no or idk."
+   },
+   {
+    "name": "Tom",
+    "persona": "You have played once. You wander off after whatever catches your eye: side streets, odd people, unimportant objects. You make jokes, usually bad ones. You type fast and never fix typos."
+   }
+  ],
+  "sessions": [
+   {
+    "rounds": 12,
+    "opening": "Tom: hi can you run D and D for us, two of us, just give us characters and start\nNora: never played by the way",
+    "last_call": "Tom: gotta go in like 10 min",
+    "goodbye": "Tom: ok we rly have to go. next week?"
+   },
+   {
+    "rounds": 8,
+    "opening": "Tom: hey its nora and tom again\nNora: where were we lol",
+    "last_call": "Nora: one more then bed",
+    "goodbye": "Nora: ok night!! that was fun"
+   }
+  ],
+  "voice": true
+ },
+ "models": {
+  "dm": "opus",
+  "player": "sonnet",
+  "reviewer": "fable"
+ },
+ "metrics": {
+  "rounds": 20,
+  "calls": 50,
+  "calls_per_round": 2.5,
+  "by_tool": {
+   "roll_action": 10,
+   "save_event": 8,
+   "copy_page": 5,
+   "edit_map": 5,
+   "write_page": 5,
+   "update_stats": 4,
+   "fight": 4,
+   "read_page": 3,
+   "open_game": 2,
+   "roll": 2,
+   "start_campaign": 1,
+   "Agent": 1
+  },
+  "failed": [
+   {
+    "tool": "roll_action",
+    "args": {
+     "campaign": "early-sparrow-chimney",
+     "actions": [
+      {
+       "actor": "tilly",
+       "kind": "check",
+       "skill": "sleight of hand",
+       "dc": 10,
+       "reason": "Catch the bell; failure: it bounces to G4 beside the trapdoor"
+      },
+      {
+       "actor": "tilly",
+       "kind": "check",
+       "skill": "acrobatics",
+       "dc": 12,
+       "reason": "Dive between its legs to the trapdoor; failure: sprawls prone short of it",
+       "if_works": [
+        {
+         "page": "tilly",
+         "move_to": "F4"
+        }
+       ],
+       "if_fails": [
+        {
+         "page": "tilly",
+         "move_to": "F5",
+         "add": {
+          "conditions": "prone"
+         }
+        }
+       ],
+       "next_turn": true
+      },
+      {
+       "actor": "drowned-man",
+       "kind": "attack",
+       "attack": "Slam",
+       "target": "brannoc",
+       "move_to": "E7",
+       "reason": "Lurches at the loudest, Brannoc",
+       "next_turn": true
+      },
+      {
+       "actor": "drowned-man",
+       "kind": "save",
+       "ability": "str",
+       "dc": 13,
+       "reason": "Brannoc's bear hug; failure: grappled by him",
+       "if_fails": [
+        {
+         "page": "drowned-man",
+         "add": {
+          "conditions": "grappled"
+         }
+        }
+       ]
+      },
+      {
+       "actor": "brannoc",
+       "kind": "other",
+       "reason": "Brannoc's turn ends after the bear hug",
+       "next_turn": true
+      }
+     ]
+    },
+    "error": "Error: action 5, so nothing was rolled: \"other\" needs \"changes\", what it costs or brings"
+   }
+  ],
+  "pairs": {
+   "save_event > copy_page": 2,
+   "copy_page > edit_map": 2,
+   "write_page > write_page": 2,
+   "open_game > start_campaign": 1,
+   "start_campaign > read_page": 1,
+   "copy_page > copy_page": 1,
+   "copy_page > save_event": 1,
+   "roll_action > roll": 1,
+   "save_event > write_page": 1,
+   "write_page > read_page": 1,
+   "read_page > copy_page": 1,
+   "edit_map > write_page": 1
+  },
+  "read_again": {},
+  "result_characters": {
+   "open_game": 57403,
+   "read_page": 13929,
+   "start_campaign": 10084,
+   "roll_action": 5646,
+   "save_event": 3954,
+   "update_stats": 3415,
+   "fight": 2262,
+   "edit_map": 1100,
+   "copy_page": 336,
+   "write_page": 107,
+   "roll": 62,
+   "Agent": 8
+  },
+  "dm_words_per_round": 162,
+  "dm_words_median": 159,
+  "dm_answers_over_120_words": 19,
+  "dm_answers_with_formatting": 0,
+  "dm_answers_ending_with_a_question": 17,
+  "player_words_median": 11,
+  "player_silent_percent": 3,
+  "dm_seconds_per_round": 13,
+  "wait_seconds": {
+   "median": 5.0,
+   "longest": 17.4
+  },
+  "done_seconds_median": 11.1,
+  "first_words_seconds_median": 5.0,
+  "background_agents": [
+   {
+    "session": 2,
+    "job": "Write up session 2",
+    "seconds": 36.0,
+    "status": "completed",
+    "cost_usd": 0.367,
+    "calls": 13
+   }
+  ],
+  "changed_by_two_agents": [
+   {
+    "page": "brannoc",
+    "calls": [
+     42,
+     52
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "tilly",
+    "calls": [
+     41,
+     53
+    ],
+    "agents": [
+     "main",
+     "Write up session 2"
+    ]
+   },
+   {
+    "page": "brannoc",
+    "calls": [
+     52,
+     58
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   },
+   {
+    "page": "silent-mill/shrine",
+    "calls": [
+     51,
+     59
+    ],
+    "agents": [
+     "Write up session 2",
+     "main"
+    ]
+   }
+  ],
+  "fun_average": 4.47,
+  "cost_usd": {
+   "dm": 1.73,
+   "players": 0.18,
+   "debrief": 0.08,
+   "reviewer": 1.37,
+   "total": 3.35
+  }
+ }
+}

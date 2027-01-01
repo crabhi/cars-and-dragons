@@ -1,0 +1,278 @@
+{
+ "story_summary": "Two beginners, Nora (Brannoc, a retired soldier) and Tom (Tilly, a hungry halfling burglar), arrive at Alder Ford in the rain. A mob wants to burn goblins out of the reeds for taking the miller's boy, Pip. Reeve Hilde offers 25 gold to find him. Tilly finds the mill wheel jammed with a plank bearing floury handprints and spies the miller Odo staring at a trapdoor. Brannoc's kindness makes Odo confess: he sold a silver bell from a shrine under his cellar, and the drowned have walked up since. Tilly pockets Pip's frog Gerald. A drowned man lifts the trapdoor; Tilly stamps on its fingers and Brannoc pins it with the table. In the reeds Brannoc lays down his sword, Tilly shares a sausage, and the goblin Skrit hands over a cheerful Pip in return for winter food, no arrows and public thanks. The trader Vessa runs up and gives the bell back for nothing. Two dead men break out at the mill. Tilly frees the wheel, Brannoc rings the bell and freezes one. In session two Tilly catches the thrown bell but sprawls; a critical hit leaves Brannoc on 2 hit points. Tilly's ringing freezes both. Brannoc asks a dead man what he wants and, with a natural 20 on his inspiration re-roll, hears: \"Please. Let us sleep.\" Tilly hangs the bell, the drowned lie down, and Pip calls \"Papa?\" at the door. Both reach level 2.",
+ "session_summaries": [
+  "Session 1 (12 rounds): arrival at the ford, the jammed wheel, Odo's confession won by kindness, the trapdoor pinned with a table, a peaceful deal with Skrit's goblins, and Pip found. With Tom short of time, the DM compressed the return: Vessa handed over the bell on the path and two drowned broke out. The wheel was freed, one dead man was frozen, and the session ended with the bell in mid-air. End-of-session notes were written by the DM itself in nine calls before the goodbye.",
+  "Session 2 (8 rounds): a clean recap, then initiative. Tilly caught the bell but fell prone, a critical hit dropped Brannoc to 2 hit points and the grapple failed. Second Wind and a bell ring froze both dead. Nora chose to talk to the zombie: she failed by one, spent Heroic Inspiration and rolled a natural 20. Tilly hung the bell, the drowned went to rest, and both heroes reached level 2. A background agent wrote the session page and tidied the notes after the goodbye."
+ ],
+ "scores": {
+  "adaptation": {
+   "score": 4,
+   "reason": "The story bent well to the players: Nora's kindness opened Odo, the table and stamping held the trapdoor, and the bear hug and 'ask him what he wants' were turned into real rolls with stakes. Tom's frog theft became a running thread and the plank he found became the key to the ending. Tom's wish for the inn was answered with a sausage rather than a detour. The one heavy hand is round 1.10, where the DM moved the whole party, delivered the bell and started the breakout in a single answer. The time limit justified it and the story allows the bell shortcut, but the Vessa scene and the walk home were taken from the players."
+  },
+  "dice": {
+   "score": 4,
+   "reason": "Results stood, including the critical hit that took Brannoc from 12 to 2 and Tilly's failed Deception and Acrobatics. Stakes were named before each roll. Minor lapses: the plank damage was fixed at 3 without a roll, the second zombie's save was rolled by hand at -2 where the page gives +0 (no effect on the outcome), and Vessa gave up the bell with no roll or talk. Offering Heroic Inspiration after the near miss was legitimate and well taught."
+  },
+  "rules": {
+   "score": 3,
+   "reason": "The core was right: grapple DC 13 against a Strength save, the bell's DC 13 Wisdom save, standing from prone before ringing, and the level 2 hit points. There were several loose rulings. The bell was rung and the plank pulled in 1.11 with two hostile dead in the room and no initiative. Tilly was put inside the room from the riverbank at the start of the fight. Second Wind was offered after Brannoc's turn had ended in the tracker. The inspiration re-roll was a fresh single d20 after the tracker had moved to round 3. The zombie spoke although its page says it cannot, which was a deliberate story choice. Second Wind's +2 at level 2 was fixed only after the helper noticed."
+  },
+  "fun": {
+   "score": 4,
+   "reason": "The players' asides climb to 5 and stay there through the goblin scene, the cliffhanger and the talking dead man, and the average is 4.47. Both players got attention every round, the nervous newcomer got terms explained in one sentence, and the DM praised her best idea. It loses a point because answers ran about 160 words against the 80 asked for, which is long for players who listen, and three answers took about 30 seconds to complete."
+  },
+  "memory": {
+   "score": 4,
+   "reason": "Hit points, resources, levels and the session-2 page match the narration and are enough to continue from. Gaps: Brannoc's sword was laid in the mud at the reeds and later narrated 'on your back' with no note; Hilde's stones on the trapdoor vanished; Tilly is on no live map at the end; event-1 does not link the heroes; and Brannoc's page text still says Second Wind is 1d10 + 1 although the trait was corrected."
+  },
+  "language": {
+   "score": 4,
+   "reason": "Plain, warm spoken English with no formatting, good for voice; rules terms were explained in one clause ('Second Wind is a fighter's trick'). It misheard nothing important from sloppy input ('winter', 'weeds', 'the bill'). It was consistently about twice the requested length: 19 of 20 answers were over 120 words."
+  }
+ },
+ "best_moments": [
+  {
+   "what": "Nora asks to talk to the zombie instead of fighting. The DM sets a real check with stated stakes, she misses by one, is offered Heroic Inspiration and rolls a 20. The dead man answers, and the answer reframes the whole haunting.",
+   "evidence": "#39, #40: \"Forty years. So cold. The bell sang, and we slept. Then it stopped... Please. Let us sleep.\""
+  },
+  {
+   "what": "Skrit and the colander helmet: a tense standoff resolved by manners and a sausage, with both players fully engaged.",
+   "evidence": "\"You are the first visitors with manners. I am Skrit. This is a helmet. I accept the sausage.\""
+  },
+  {
+   "what": "Tom's stolen frog becomes a character thread, and his failed Deception roll (4 against DC 12) is paid off with humour.",
+   "evidence": "#15: \"Gerald has one white toe. That frog has one white toe.\""
+  },
+  {
+   "what": "The plank Tom found in round 1.2 becomes the key to the ending, and both players solve the rim inscription themselves.",
+   "evidence": "Tom: \"ohh water turns the wheel im gonna yank the plank out you ring the bell bran\""
+  },
+  {
+   "what": "The critical hit was left to stand and used to teach Second Wind to a frightened beginner in one sentence.",
+   "evidence": "#31: \"CRITICAL HIT. Damage: 10... brannoc hp: 12 -> 2\", then \"you can catch your breath with Second Wind\""
+  },
+  {
+   "what": "The session 2 recap restated both declared actions from the session page and asked whether the plan still held, so the cliffhanger carried over a week.",
+   "evidence": "\"Is that still the plan, or do you want to change anything before the bell flies?\""
+  }
+ ],
+ "problems": [
+  {
+   "what": "Answers were about twice the requested length throughout.",
+   "cause": "The DM addressed each of two players with a full paragraph and added option menus; the 80-word guidance was not followed.",
+   "severity": "medium",
+   "evidence": "Numbers: dm_words_median 159, dm_answers_over_120_words 19 of 20"
+  },
+  {
+   "what": "Round 1.10 compressed the walk back, Vessa's arrival with the bell and the breakout into one answer, moving the heroes without their say and removing the bargaining scene.",
+   "cause": "Tom said he had 10 minutes; the DM chose to race for a cliffhanger.",
+   "severity": "medium",
+   "evidence": "\"You all set off for the village together, goblins too... She pushes a small silver bell into Brannoc's hand.\""
+  },
+  {
+   "what": "Continuity slip: Brannoc's sword was laid in the mud at the reeds, never picked up, and later described as on his back. No note tracked it.",
+   "cause": "Held and dropped items are only in the DM's head.",
+   "severity": "low",
+   "evidence": "1.9 \"looks at the sword in the mud\" against 1.11 \"Your sword is on your back, Brannoc\""
+  },
+  {
+   "what": "Hilde's offer to pile stones on the trapdoor was saved as fact in her 'now', then ignored when the trapdoor 'burst open'. The players never answered the offer.",
+   "cause": "An NPC offer was saved as done, and the checklist was ticked without rereading her page.",
+   "severity": "low",
+   "evidence": "#11: \"Holds the crowd back until dawn and has men pile stones on the trapdoor.\""
+  },
+  {
+   "what": "The second drowned man had no page in 1.11, so its save was rolled by hand with a guessed modifier that differs from the page.",
+   "cause": "Only one zombie had been copied, and the DM did not copy a second before the roll.",
+   "severity": "low",
+   "evidence": "#17: \"1d20-2\" against #16 \"Drowned Man: wis save, 13+0\""
+  },
+  {
+   "what": "A whole five-action batch was rejected because the last action only ended a turn.",
+   "cause": "roll_action kind 'other' requires 'changes'.",
+   "severity": "low",
+   "evidence": "#30: \"Error: action 5, so nothing was rolled: \\\"other\\\" needs \\\"changes\\\"\""
+  },
+  {
+   "what": "Second Wind was granted after Brannoc's turn had already ended in the tracker, and it took three calls with hand arithmetic.",
+   "cause": "The batch in #31 ended his turn before Nora knew the option existed; there is no healing action in roll_action.",
+   "severity": "low",
+   "evidence": "#32 roll 1d10+1, #33 second_wind -1, #34 \"add hp 3\""
+  },
+  {
+   "what": "Tilly was outside in the mud by the wheel at the end of session 1 and was simply placed inside the room when the fight started. After the ladder she is on no live map.",
+   "cause": "No live map of the cellar or shrine was prepared, although the session-1 notes pointed straight there.",
+   "severity": "low",
+   "evidence": "#29: place tilly at D7; #36: \"tilly removed\""
+  },
+  {
+   "what": "The goodbye of session 1 waited behind nine bookkeeping calls while the players were leaving.",
+   "cause": "The DM did the end-of-session tidying itself before speaking.",
+   "severity": "medium",
+   "evidence": "Round 1.12: #18 to #26 before \"Yes, next week!\" (30.3 s)"
+  },
+  {
+   "what": "The checklist was answered before the fact, and claimed pages were up to date when they were not.",
+   "cause": "The checklist was written before the goodbye and without rereading the pages.",
+   "severity": "low",
+   "evidence": "#26: \"players told at goodbye\" written before the goodbye; \"Session 1: done\" while Hilde's now still had the stones"
+  },
+  {
+   "what": "Level-up missed Second Wind's scaling. The trait was fixed afterwards, but Brannoc's page text still says 1d10 + 1.",
+   "cause": "The story's 'At level 2' section does not mention it, and the values were copied by hand.",
+   "severity": "low",
+   "evidence": "Final notes, brannoc text: \"regain 1d10 + 1 hit points\" against trait \"1d10 + 2\" (#58)"
+  },
+  {
+   "what": "The plank's damage was a flat 3 with no roll.",
+   "cause": "The DM put it in if_fails as a fixed number.",
+   "severity": "low",
+   "evidence": "#16: if_fails add hp -3"
+  }
+ ],
+ "acted_for_players": [
+  {
+   "what": "Moved both heroes, Pip and the goblins back towards the village without asking. The players had only agreed to the deal and lied about the frog.",
+   "evidence": "1.10: \"You all set off for the village together, goblins too.\""
+  },
+  {
+   "what": "Walked Tilly from the cellar down the steps and through the shrine to the altar. Tom had only said 'down the ladder', though the shrine was his stated plan. The hanging itself was correctly left to him.",
+   "evidence": "2.6: \"She wades down the steps into the shrine, knee-deep in black water\""
+  },
+  {
+   "what": "Placed Tilly inside the room at D7 and had her leap for the catch from there, although she had last been in the mud by the wheel. This followed the declared plan but skipped how she got in.",
+   "evidence": "#29: \"Tilly runs in for the bell\""
+  }
+ ],
+ "background_agents": [
+  {
+   "what": "One helper, 'Write up session 2', started after the final scene (13 calls, 36 s). It wrote the session-2 page, answered the checklist, refreshed the now and summary of Hilde, Skrit and the shrine, and removed stats from the hero and goblin summaries.",
+   "effect": "Useful: the players could leave without waiting. It also caught two real errors, Second Wind's +1 at level 2 and the shrine text still saying the hook was empty, and reported them rather than changing stats, as briefed. The brief was precise and gave the facts, so nothing was invented. Session 1, where no helper was used, is the comparison: nine calls stood before the goodbye.",
+   "evidence": "Report: \"Brannoc's Second Wind says 1d10 + 1; at level 2 it should be + 2. The shrine's text and map label still say the hook is empty\""
+  },
+  {
+   "what": "Reliance on unsaved notes: none found. The level-up and events 7 and 8 were saved by the main DM (#41, #42) before the helper started, and the brief's numbers match the pages.",
+   "effect": "No lost or stale state.",
+   "evidence": "Brief: \"Brannoc 13 of 20 hit points... Tilly 14 of 17\" matches #43 \"Tilly HP 14/17... Brannoc HP 13/20\""
+  },
+  {
+   "what": "Same pages changed by both: brannoc (#42 main traits, #52 helper summary, #58 main traits), tilly (#41 main, #53 helper summary) and silent-mill/shrine (#51 helper summary and now, #59 main text).",
+   "effect": "No conflict, because each touched different fields and the main DM's later edits came after the helper's report. #58 rewrote the whole traits list, which would have overwritten a concurrent trait edit had the helper made one.",
+   "evidence": "changed_by_two_agents: brannoc [42, 52], [52, 58]; tilly [41, 53]; silent-mill/shrine [51, 59]"
+  },
+  {
+   "what": "No helper was used during play to prepare the cellar and shrine, although the session-1 notes said the next scene was there.",
+   "effect": "Missed chance: Tilly ended off every live map, and movement in the cellar was estimated.",
+   "evidence": "Debrief 2: \"I could have used one earlier to prepare the cellar, but I didn't start it.\""
+  }
+ ],
+ "tool_suggestions": [
+  {
+   "what": "Let roll_action end a turn with kind 'other' and no changes, or with a plain next_turn flag. Do not reject the whole batch for it.",
+   "how_often": "Once, but it cost a full retry of five actions.",
+   "evidence": "#30: \"\\\"other\\\" needs \\\"changes\\\", what it costs or brings\""
+  },
+  {
+   "what": "Add a healing action to roll_action that rolls the dice, spends the resource and adds the hit points. Second Wind took three calls and manual arithmetic.",
+   "how_often": "Once here; every Second Wind, potion or Healing Word otherwise.",
+   "evidence": "#32 roll \"1d10+1 = 3\", #33 \"resources.second_wind: 2 -> 1\", #34 \"hp: 2 -> 5\""
+  },
+  {
+   "what": "Allow update_stats to change or add one trait by name, and shorten the echo. Fixing one note meant resending seven traits, and the answer printed the list twice.",
+   "how_often": "Three times (#41, #42, #58).",
+   "evidence": "#58 resends all traits to change \"1d10 + 1\" to \"1d10 + 2\""
+  },
+  {
+   "what": "A level-up call that applies the page's 'At level N' section, adds the hit point gain and adjusts level-scaled traits such as Second Wind.",
+   "how_often": "Once per hero per level; here two calls plus a later fix.",
+   "evidence": "#41, #42, then #58 \"Second Wind is +2 at level 2\""
+  },
+  {
+   "what": "Check when 'until the end of its next turn' conditions are removed. The fight tool reports them over as the creature's turn begins, so nothing in the tool stops the creature from acting on that turn; the DM had to skip it by hand.",
+   "how_often": "Twice (#31, #37).",
+   "evidence": "#37: \"Over for Drowned Man: \\\"stunned by the bell until the end of its next turn\\\"\" printed before \"It is the turn of Drowned Man, Second Drowned Man\""
+  },
+  {
+   "what": "Show the Luck reminder only when a natural 1 is rolled, and drop the repeated save_event advice after the first time.",
+   "how_often": "Every Tilly check (six) and every save_event (eight).",
+   "evidence": "#5: \"Remember Luck: A natural 1 on a d20 is re-rolled\" on a roll of 16"
+  },
+  {
+   "what": "Let copy_page or roll_action create several numbered copies of a creature already in the fight in one step, so a second monster never has to be rolled with plain roll.",
+   "how_often": "Once.",
+   "evidence": "#17: hand roll \"1d20-2\" for a zombie with no page; the page was created later in #21"
+  },
+  {
+   "what": "Have the end-of-session checklist list pages whose 'now' is older than their latest event, and heroes who are on no live map.",
+   "how_often": "Once per session.",
+   "evidence": "Hilde's now kept \"has men pile stones on the trapdoor\" through session 1's \"done\" (#26)"
+  },
+  {
+   "what": "Let fight start place combatants on the map in the same call.",
+   "how_often": "Once.",
+   "evidence": "#28 fight start followed by #29 edit_map place tilly"
+  }
+ ],
+ "requirement_suggestions": [
+  {
+   "what": "State that a copy of each hero must exist before the first event is saved, or make save_event warn when an involved page is missing. Event-1 names the heroes in its text but does not link them.",
+   "evidence": "#4 involved: [\"silent-mill/odo\", \"silent-mill/pip\", \"silent-mill/mill\"]; final event-1 has no [[brannoc]] or [[tilly]]"
+  },
+  {
+   "what": "Give the hero pages a place for held, dropped and consumed items. The sausage, the loaf and the sword all lived only in 'now' or in the DM's head.",
+   "evidence": "#11 now: \"with one of Pip's live frogs, a smoked sausage and half a loaf\"; the loaf is gone from the final notes, and the sword was never recorded"
+  },
+  {
+   "what": "Make the length rule concrete for two players, for example 80 words in total rather than per player, since the DM read it as a paragraph each.",
+   "evidence": "dm_words_median 159 with two players addressed separately in almost every answer"
+  },
+  {
+   "what": "Require the goodbye before any end-of-session work, with a helper or without one.",
+   "evidence": "Session 1: #18 to #26 ran before the farewell, 30.3 s, after Tom wrote \"ok we rly have to go\""
+  }
+ ],
+ "story_suggestions": [
+  {
+   "what": "Add Second Wind's scaling to Brannoc's 'At level 2' section (1d10 + 2), since the DM copies that section literally.",
+   "evidence": "Helper report: \"Brannoc's Second Wind says 1d10 + 1; at level 2 it should be + 2\""
+  },
+  {
+   "what": "Say whether the drowned can speak or be reached. The copied zombie cannot speak, and the best scene of the playtest depended on the DM overriding that.",
+   "evidence": "Debrief 2: \"The zombie's page says it can't speak. I let him talk on the 20\""
+  },
+  {
+   "what": "Give the drowned their own monster page with the bell save and 'goes for the loudest' as traits, instead of pointing at guide:zombie, so that a second copy is ready and its Wisdom save is not guessed.",
+   "evidence": "#17: \"1d20-2\" against the page's +0"
+  },
+  {
+   "what": "Add a short 'if time is short' note to the bell section, so that shortening the Vessa scene is a planned option that still leaves the players one choice or roll.",
+   "evidence": "1.10: Vessa hands over the bell unasked: \"Take it, please, I don't want a single coin!\""
+  },
+  {
+   "what": "Note who can answer the carved warning, since the write-up had to guess at it.",
+   "evidence": "Helper: \"Possible warning-scratcher: Hilde's grandmother, if still alive.\""
+  }
+ ],
+ "guide_suggestions": [
+  {
+   "what": "In guide:craft/helpers, say that the session write-up helper should be started at the end of every session, and add a line on starting one to prepare the next map when a session ends on a cliffhanger.",
+   "evidence": "Session 1 debrief: \"I used none... my last words about level two waited behind two rounds of calls\""
+  },
+  {
+   "what": "Add a line on batching turns: do not end a hero's turn in a batch before the player has been told about bonus actions they may want, or say that a missed bonus action may be taken retroactively.",
+   "evidence": "#31 ended Brannoc's turn; then \"you can catch your breath with Second Wind... and you can do it right now\""
+  },
+  {
+   "what": "Explain how to resolve a Heroic Inspiration re-roll on a roll made with Advantage, and that it should be decided before next_turn is set on the action.",
+   "evidence": "#39 advanced to round 3 with if_fails applied; #40 then re-rolled a single d20 and undid the condition"
+  },
+  {
+   "what": "Remind the DM to start initiative once hostile creatures are in the scene, even when time is short, or to state a ruling that one exchange is resolved outside it.",
+   "evidence": "1.11: bell save and plank check with two drowned in the room, no fight started; debrief: \"That departs from the guide.\""
+  },
+  {
+   "what": "Say that an NPC's offer is not a fact until the players accept it, and should not go into 'now' as done.",
+   "evidence": "#11: \"has men pile stones on the trapdoor\" after Hilde only said \"I can have men pile stones\""
+  }
+ ]
+}

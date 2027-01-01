@@ -15,7 +15,7 @@ use crate::{Ctx, Db, Error, Result, stmt};
 use serde_json::{Map, Value, json};
 
 const SET_ARG: &str = "Stats to set, such as {\"hp\": 12}. null removes one.";
-const ADD_ARG: &str = "Numbers to add or subtract, such as {\"hp\": -7}, and items to put in a list, such as {\"conditions\": \"prone\"}.";
+const ADD_ARG: &str = "Numbers to add or subtract, such as {\"hp\": -7}, or dice to roll for it, such as {\"hp\": \"1d10+1\"}, and items to put in a list, such as {\"conditions\": \"prone\"}.";
 const REMOVE_ARG: &str = "Items to take out of a list, such as {\"conditions\": \"prone\"}.";
 const CAMPAIGN_ARG: &str = "The campaign's ID from open_game or start_campaign, such as amber-fox-lantern.";
 const NOW_ARG: &str = "How things are now, in one to three sentences: where they are, what they want, what they know. It replaces the last one. No history, which events keep, and no numbers, which stats keep.";
@@ -267,7 +267,7 @@ fn plain_definitions() -> Vec<Definition> {
                 "campaign": campaign(),
                 "actions": list_of(json!({"type": "object", "properties": {
                     "reason": text("In English, in under 15 words: what is tried, and what success and failure mean."),
-                    "kind": choice(&["attack", "check", "save", "spell", "move", "other"], "What it is. move only moves; other needs no roll and only has its changes, such as giving inspiration."),
+                    "kind": choice(&["attack", "check", "save", "spell", "move", "other"], "What it is. move only moves; other needs no check and only has its changes, such as giving inspiration or healing with Second Wind."),
                     "actor": {"type": ["string", "array"], "items": {"type": "string"}, "description": "The page of whoever attacks, tries, saves or casts; a list for a save or check that several make."},
                     "changes": change("What the action costs or brings with it whatever the dice say, before the roll, such as {\"add\": {\"resources.rage\": -1, \"conditions\": \"raging\"}}. For the actor unless it names a page."),
                     "move_to": text("A square such as C4 to move to first, on the live map the actor is on. You are told if it is too far."),
@@ -1440,8 +1440,19 @@ pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
         done.push(format!("{path}: {}", Value::from(list.clone())));
     }
     for (path, value) in add {
+        let most = (path == "hp").then(|| stats["max_hp"].as_i64()).flatten();
         let (map, key) = slot(stats, &path)?;
         let is_list = map.get(&key).is_some_and(Value::is_array);
+        let dice = value.as_str().filter(|_| !is_list).and_then(|v| Dice::parse(v).ok());
+        if let Some(dice) = dice {
+            let old = map.get(&key).and_then(Value::as_i64).unwrap_or(0);
+            let rolled = dice.roll(Edge::None)?;
+            let new = old + i64::from(rolled.total);
+            let new = most.map_or(new, |m| new.min(m.max(old)));
+            map.insert(key, new.into());
+            done.push(format!("{path}: {old} -> {new} ({dice} = {})", rolled.total));
+            continue;
+        }
         if is_list || (!map.contains_key(&key) && !value.is_number()) {
             let list = map.entry(key).or_insert_with(|| json!([]));
             if let Some(list) = list.as_array_mut() {

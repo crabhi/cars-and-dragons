@@ -262,8 +262,9 @@ pub async fn next<D: Db>(
     let mut out = String::new();
     let now = fight.order.get(fight.turn);
     if only.is_none_or(|slug| now.is_some_and(|e| e.who.iter().any(|p| p.slug == slug))) {
+        out += &over(ctx, &mut fight, seq, true).await?;
         out += &passed_over(&fight.next());
-        out += &over(ctx, &mut fight, seq).await?;
+        out += &over(ctx, &mut fight, seq, false).await?;
         keep(ctx, &fight, campaign, seq).await?;
     }
     if last {
@@ -274,16 +275,17 @@ pub async fn next<D: Db>(
     Ok(out)
 }
 
-/// Take away what lasted until the turn that starts now.
-async fn over<D: Db>(ctx: &Ctx<'_, D>, fight: &mut Fight, seq: Option<i64>) -> Result<String> {
+/// Take away what lasted until the start of this turn, or until its end.
+async fn over<D: Db>(ctx: &Ctx<'_, D>, fight: &mut Fight, seq: Option<i64>, end: bool) -> Result<String> {
     let mut out = String::new();
     let turn = fight.turn;
     for page in fight.order.get_mut(turn).into_iter().flat_map(|e| &mut e.who) {
         let before = page.clone();
+        let title = page.title.clone();
         let Some(list) = page.stats["conditions"].as_array_mut() else {
             continue;
         };
-        let ends = |c: &Value| c.as_str().is_some_and(rules::until_next_turn);
+        let ends = |c: &Value| c.as_str().is_some_and(|c| rules::lasts_until(c, &title, end));
         let ended: Vec<String> = list.iter().filter(|c| ends(c)).map(|c| c.to_string()).collect();
         if ended.is_empty() {
             continue;
@@ -348,8 +350,9 @@ pub async fn run<D: Db>(ctx: &Ctx<'_, D>, mut call: Call<'_>) -> Result<String> 
     match call.action {
         "show" => return Ok(fight.draw()),
         "next" => {
+            let ended = over(ctx, &mut fight, call.seq, true).await?;
             let skipped = fight.next();
-            let passed = passed_over(&skipped) + &over(ctx, &mut fight, call.seq).await?;
+            let passed = ended + &passed_over(&skipped) + &over(ctx, &mut fight, call.seq, false).await?;
             notes.extend(passed.lines().map(str::to_string));
         }
         "join" => {

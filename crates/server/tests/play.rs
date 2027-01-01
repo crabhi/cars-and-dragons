@@ -1079,13 +1079,30 @@ async fn several_turns_and_what_follows_in_one_call() {
         "{done}"
     );
     let mut over = String::new();
-    for _ in 0..4 {
+    for _ in 0..5 {
         over += &t.ok("fight", json!({"campaign": c, "action": "next"})).await;
     }
     assert!(
         over.contains("Over for Brannoc: \"reckless until his next turn\"."),
         "{over}"
     );
+
+    // Durations that end with a turn rather than before it, or with someone else's.
+    let stay = json!({"campaign": c, "page": "brannoc", "set": {"hp": 1, "max_hp": 12,
+        "conditions": ["stunned until the end of his next turn", "cursed until the end of Ilse's next turn"]}});
+    t.ok("update_stats", stay).await;
+    let pass = json!({"campaign": c, "actions": [{"kind": "other", "actor": "brannoc", "reason": "x", "next_turn": true,
+        "changes": [{"add": {"hp": "1d4+20", "temp_hp": "1d4"}}]}]});
+    let done = t.ok("roll_action", pass).await;
+    assert!(
+        done.contains("hp: 1 -> 12 (1d4+20 = ") && done.contains("temp_hp: 0 -> "),
+        "{done}"
+    );
+    assert!(
+        done.contains("Over for Brannoc: \"stunned until the end of his next turn\"."),
+        "{done}"
+    );
+    assert!(!done.contains("Over for Brannoc: \"cursed"), "{done}");
 
     // A mistake in a later action, or in what follows, rolls nothing and saves nothing.
     let hp = async || t.ok("read_page", json!({"campaign": c, "pages": ["brannoc"]})).await;

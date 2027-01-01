@@ -29,7 +29,8 @@ turns of the creatures that follow and of heroes whose players have already said
 action of each turn. The actions are played one after the other, so a wolf that falls in the first does not bite in the
 second. Say what follows from a roll in the same call:
 
-- `changes`: what it costs, such as rage or bardic inspiration
+- `changes`: what it costs, such as rage or bardic inspiration, and dice that need no check: Second Wind is
+  `{"add": {"hp": "1d10+1", "resources.second_wind": -1}}`, and a Reaction that softens a hit gives hit points back
 - `if_works` and `if_fails`: a wolf's bite that knocks prone, a grapple, a push to another square, damage of your own
 - `kind: other`: something without a roll, such as giving inspiration
 - `times`: 2 for two attacks with the same weapon

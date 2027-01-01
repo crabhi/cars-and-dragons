@@ -141,7 +141,7 @@ pub fn conditions(stats: &Value) -> Vec<String> {
 
 pub fn plan(input: &Input) -> Result<Plan> {
     if let Some(c) = conditions(input.actor).into_iter().find(|c| {
-        ["incapacitated", "paralyzed", "petrified", "stunned", "unconscious"].contains(&c.as_str())
+        ["incapacitated", "paralyzed", "petrified", "stunned", "unconscious"].contains(&condition(c))
             && input.args["kind"] != "save"
     }) {
         return Err(format!("the actor is {c} and cannot act; clear the condition first if that has ended").into());
@@ -467,21 +467,21 @@ fn attack_edges(
     notes: &mut Vec<String>,
 ) {
     for c in conditions(input.actor) {
-        match c.as_str() {
+        match condition(&c) {
             "blinded" | "frightened" | "poisoned" | "prone" | "restrained" => {
                 edges.bad.push(format!("attacker is {c}"));
             }
             "invisible" => edges.good.push("attacker is invisible".into()),
-            c if c.starts_with("reckless") => edges.good.push("attacker is reckless".into()),
+            "reckless" => edges.good.push("attacker is reckless".into()),
             _ => notes.push(format!("condition \"{c}\" of the attacker is not counted")),
         }
     }
     for c in conditions(target) {
-        match c.as_str() {
+        match condition(&c) {
             "blinded" | "paralyzed" | "petrified" | "restrained" | "stunned" | "unconscious" => {
                 edges.good.push(format!("target is {c}"));
             }
-            c if c.starts_with("reckless") => edges.good.push("target is reckless".into()),
+            "reckless" => edges.good.push("target is reckless".into()),
             "invisible" | "dodging" | "dodge" => edges.bad.push(format!("target is {c}")),
             "prone" if near.unwrap_or(!ranged) => edges.good.push("target is prone within 5 ft".into()),
             "prone" => edges.bad.push("target is prone and further than 5 ft".into()),
@@ -546,17 +546,32 @@ fn resists(target: &Value, kind: &str) -> bool {
     })
 }
 
-/// Conditions often carry a remark, such as `reckless until its next turn`.
-fn has(conditions: &[String], wanted: &str) -> bool {
-    conditions
-        .iter()
-        .any(|c| c.split([' ', ':', ',']).next() == Some(wanted))
+/// The condition itself. It often carries a remark, such as `reckless until its next turn`.
+fn condition(text: &str) -> &str {
+    text.split([' ', ':', ',', ';', '(']).next().unwrap_or_default()
 }
 
-/// Conditions that say they last until the creature's next turn.
-pub fn until_next_turn(condition: &str) -> bool {
-    let c = condition.to_lowercase();
-    c.contains("until") && c.contains("next turn")
+fn has(conditions: &[String], wanted: &str) -> bool {
+    conditions.iter().any(|c| condition(c) == wanted)
+}
+
+/// Whether a condition says it lasts until the start, or the end, of the next turn of whoever has it.
+/// It may name them, but a duration that names anyone else is left to the dungeon master.
+pub fn lasts_until(text: &str, whose: &str, end: bool) -> bool {
+    let c = fold(text);
+    let Some((_, rest)) = c.split_once("until ") else {
+        return false;
+    };
+    let Some((when, _)) = rest.split_once("next turn") else {
+        return false;
+    };
+    let (at_end, owner) = match when.trim().trim_start_matches("the ").split_once("of ") {
+        Some((edge, owner)) => (edge.trim() == "end", owner),
+        None => (false, when),
+    };
+    let owner = owner.trim();
+    let named = owner.trim_end_matches("'s").trim_end_matches("’s");
+    at_end == end && (["its", "his", "her", "their"].contains(&owner) || fold(whose).split(' ').any(|n| n == named))
 }
 
 fn check(input: &Input) -> Result<Plan> {
@@ -593,7 +608,7 @@ fn check(input: &Input) -> Result<Plan> {
     let modifier = modifier.ok_or("the actor has no ability scores in its stats")?;
     let mut edges = Edges::default();
     for c in conditions(input.actor) {
-        match c.as_str() {
+        match condition(&c) {
             "poisoned" | "frightened" => edges.bad.push(format!("actor is {c}")),
             _ => notes.push(format!("condition \"{c}\" is not counted")),
         }
