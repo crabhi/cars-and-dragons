@@ -8,11 +8,11 @@ cargo install worker-build
 ```
 
 ```bash
-npx wrangler d1 migrations apply dungeon-master --local
+npx wrangler d1 migrations apply cars-and-dragons --local
 ```
 
 ```bash
-npx wrangler d1 execute dungeon-master --local --file dev.sql
+npx wrangler d1 execute cars-and-dragons --local --file dev.sql
 ```
 
 ```bash

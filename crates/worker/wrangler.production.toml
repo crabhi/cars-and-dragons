@@ -1,14 +1,13 @@
 # Production. Follow docs/deployment.md: the Worker refuses everyone until Cloudflare Access protects it.
-name = "dungeon-master"
+name = "cars-and-dragons"
 main = "build/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
 
-# Uncomment once Access is on.
-# [[routes]]
-# pattern = "dm.example.com"
-# custom_domain = true
+[[routes]]
+pattern = "cd.sedlakovi.org"
+custom_domain = true
 
 [build]
 command = "worker-build --release"
@@ -18,6 +17,6 @@ enabled = true
 
 [[d1_databases]]
 binding = "DB"
-database_name = "dungeon-master"
-database_id = "fill in the ID that `wrangler d1 create` prints"
+database_name = "cars-and-dragons"
+database_id = "5dad7659-19dc-4e0e-bfef-8158f2be9dfa"
 migrations_dir = "../core/migrations"

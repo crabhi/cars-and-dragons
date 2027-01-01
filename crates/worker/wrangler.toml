@@ -1,5 +1,5 @@
 # For `wrangler dev` only. Production has wrangler.production.toml, see docs/deployment.md.
-name = "dungeon-master-trial"
+name = "cars-and-dragons-trial"
 main = "build/index.js"
 compatibility_date = "2026-12-01"
 workers_dev = false
@@ -9,7 +9,7 @@ command = "worker-build --release"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "dungeon-master"
+database_name = "cars-and-dragons"
 database_id = "local"
 migrations_dir = "../core/migrations"
 
