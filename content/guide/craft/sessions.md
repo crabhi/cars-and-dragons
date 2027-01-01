@@ -24,14 +24,16 @@ rather than a history up front.
 
 ## Ending a session
 
-Stop at a decision or a discovery, not in the middle of a fight. Save the last events, then write a page of type `session`.
-The events of the session show on it by themselves, so write only what they do not say: where the heroes are and what they
-want, what is unresolved, and what the villains do next. Events saved after that belong to the next session.
+Stop at a decision or a discovery, not in the middle of a fight. **Say goodbye before you tidy up**, so that nobody waits for
+your notes: where the story stands, whether the heroes gained a level and what it brings, and what is still open.
 
-Then go through `end_of_session` in the stats of the page `campaign`. Each entry has something to `check` and an `answer`.
+Then save the last events and write a page of type `session`. The events of the session show on it by themselves, so write
+only what they do not say: where the heroes are and what they want, what is unresolved, and what the villains do next.
+Events saved after that belong to the next session.
+
+Go through `end_of_session` in the stats of the page `campaign` last. Each entry has something to `check` and an `answer`.
 Do what it asks, and write a short answer with update_stats, such as `end_of_session.level.answer`: "Session 2: all
-reached level 2, players told". Do what concerns the players while they are still there. If you can
-start a background agent, say goodbye and hand the rest to it: [[guide:craft/helpers]].
+reached level 2, players told". If you can start a background agent, hand all of this to it: [[guide:craft/helpers]].
 
 ## Continuing
 

@@ -193,7 +193,7 @@ pub struct Trait {
     pub note: String,
     /// Which rolls it matters for, such as attack or stealth. Empty for any.
     pub when: Vec<String>,
-    /// hit, miss or roll, if the choice comes after the dice.
+    /// hit, miss, roll or a number on the d20, if the choice comes after the dice.
     pub after: Option<String>,
     /// Dice maths that the server does itself.
     pub effect: Value,
@@ -240,7 +240,7 @@ pub fn traits(stats: &Value) -> Vec<Trait> {
                 name: text(&t["name"]),
                 note: text(&t["note"]),
                 when: list(&t["when"]),
-                after: t["after"].as_str().map(fold),
+                after: Some(text(&t["after"])).filter(|a| !a.is_empty()).map(|a| fold(&a)),
                 effect: t["effect"].clone(),
             },
         });

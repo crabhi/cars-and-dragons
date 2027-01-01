@@ -537,6 +537,8 @@ fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<S
         };
         let (success, critical, rolled) = roll_d20(plan)?;
         line += &rolled;
+        let digits = rolled.trim_start_matches([',', ':', ' ']);
+        let natural = digits.split(|c: char| !c.is_ascii_digit()).next().unwrap_or_default();
         let lands = success != plan.target_saves || plan.needed.is_none();
         outcomes.push(Outcome {
             page: target.clone().unwrap_or(action.actor.clone()),
@@ -615,6 +617,8 @@ fn resolve(action: &Action, twice: bool, table: &mut Table<'_>) -> Result<(Vec<S
             let due = match after.as_str() {
                 "hit" => lands && standing && !plan.damage.is_empty(),
                 "miss" => !lands,
+                // A number on the d20.
+                n if n.parse::<u32>().is_ok() => plan.needed.is_some() && natural == *after,
                 _ => true,
             };
             if due {

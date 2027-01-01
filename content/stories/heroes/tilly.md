@@ -57,7 +57,7 @@ conditions: []
 traits:
 - name: Luck
   note: "A natural 1 on a d20 is re-rolled, and the new roll counts."
-  after: roll
+  after: 1
 - name: Sneak Attack
   note: "1d6 more, once per turn, with Advantage or a friend within 5 feet of the target."
   when: attack

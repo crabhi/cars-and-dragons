@@ -15,8 +15,9 @@ use crate::{Ctx, Db, Error, Result, stmt};
 use serde_json::{Map, Value, json};
 
 const SET_ARG: &str = "Stats to set, such as {\"hp\": 12}. null removes one.";
-const ADD_ARG: &str = "Numbers to add or subtract, such as {\"hp\": -7}, or dice to roll for it, such as {\"hp\": \"1d10+1\"}, and items to put in a list, such as {\"conditions\": \"prone\"}.";
-const REMOVE_ARG: &str = "Items to take out of a list, such as {\"conditions\": \"prone\"}.";
+const ADD_ARG: &str = "Numbers to add or subtract, such as {\"hp\": -7}, or dice to roll for it, such as {\"hp\": \"1d10+1\"}, and items to put in a list, such as {\"conditions\": \"prone\"}. A trait or an attack replaces the one of the same name.";
+const REMOVE_ARG: &str =
+    "Items to take out of a list, such as {\"conditions\": \"prone\"}; of a trait or an attack, the name.";
 const CAMPAIGN_ARG: &str = "The campaign's ID from open_game or start_campaign, such as amber-fox-lantern.";
 const NOW_ARG: &str = "How things are now, in one to three sentences: where they are, what they want, what they know. It replaces the last one. No history, which events keep, and no numbers, which stats keep.";
 const SUMMARY_NOTE: &str = "No values from the stats, such as level, hit points or gold, since those change.";
@@ -179,7 +180,7 @@ fn plain_definitions() -> Vec<Definition> {
         ),
         (
             "update_stats",
-            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss or roll, to be reminded only after the dice, or hurt for a reaction to being hit; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, or {\"resist\": \"slashing, piercing\", \"while\": \"raging\"}, all applied for you. A condition that says it lasts until its next turn, such as \"reckless until its next turn\", ends by itself in a fight.",
+            "Change some stats of a campaign page, such as hit points, conditions, gold or spell slots, and leave the rest alone. Use dots for nested ones, such as resources.slots_1. Give creatures traits here too, as strange as you like: add {\"traits\": {\"name\": \"Afraid of bells\", \"note\": \"Flees for a turn when one rings.\"}}. You are reminded of them when the creature's turn starts. A trait can also have \"when\", the rolls it matters for, such as attack or stealth; \"after\": hit, miss, roll or a number on the d20 such as 1, to be reminded only after the dice, or hurt for a reaction to being hit; \"resource\", such as heroic_inspiration, to stop when none is left; and \"effect\": {\"lowest_die\": 3} to count lower damage dice as 3, or {\"damage_on_miss\": 3}, or {\"resist\": \"slashing, piercing\", \"while\": \"raging\"}, all applied for you. A condition that says it lasts until its next turn, such as \"reckless until its next turn\", ends by itself in a fight.",
             json!({
                 "campaign": campaign(),
                 "page": text(PAGE_ARG),
@@ -1412,6 +1413,17 @@ fn set_stats(stats: &mut Value, set: Map<String, Value>) -> Result<Vec<String>> 
 }
 
 /// Apply `set`, `remove` and `add`, and say what has changed.
+/// A list for an answer. Of traits and attacks, which can be long, only the names.
+fn brief(list: &Value) -> String {
+    let names = list
+        .as_array()
+        .map(|l| l.iter().filter_map(|v| v["name"].as_str()).collect::<Vec<_>>());
+    match names {
+        Some(names) if !names.is_empty() => names.join(", "),
+        _ => list.to_string(),
+    }
+}
+
 pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
     let part = |key: &str| match &change[key] {
         Value::Null => Ok(Map::new()),
@@ -1428,7 +1440,10 @@ pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
             .and_then(Value::as_array_mut)
             .ok_or_else(|| Error(format!("{path} is not a list; use set or add")))?;
         for item in many(value) {
-            let same = |v: &Value| *v == item || v.as_str().zip(item.as_str()).is_some_and(|(a, b)| fold(a) == fold(b));
+            let same = |v: &Value| {
+                let name = v.as_str().or(v["name"].as_str());
+                *v == item || name.zip(item.as_str()).is_some_and(|(a, b)| fold(a) == fold(b))
+            };
             let at = list.iter().position(same).ok_or_else(|| {
                 Error(format!(
                     "{item} is not in {path}, which is {}",
@@ -1437,7 +1452,7 @@ pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
             })?;
             list.remove(at);
         }
-        done.push(format!("{path}: {}", Value::from(list.clone())));
+        done.push(format!("{path}: {}", brief(&Value::from(list.clone()))));
     }
     for (path, value) in add {
         let most = (path == "hp").then(|| stats["max_hp"].as_i64()).flatten();
@@ -1456,9 +1471,16 @@ pub fn change_stats(stats: &mut Value, change: &Value) -> Result<Vec<String>> {
         if is_list || (!map.contains_key(&key) && !value.is_number()) {
             let list = map.entry(key).or_insert_with(|| json!([]));
             if let Some(list) = list.as_array_mut() {
-                list.extend(many(value));
+                for item in many(value) {
+                    // A trait or an attack replaces the one of the same name.
+                    let same = |v: &&mut Value| item["name"].is_string() && v["name"] == item["name"];
+                    match list.iter_mut().find(same) {
+                        Some(old) => *old = item,
+                        None => list.push(item),
+                    }
+                }
             }
-            done.push(format!("{path}: {list}"));
+            done.push(format!("{path}: {}", brief(list)));
             continue;
         }
         let old = map.get(&key).cloned().unwrap_or(0.into());

@@ -1104,6 +1104,20 @@ async fn several_turns_and_what_follows_in_one_call() {
     );
     assert!(!done.contains("Over for Brannoc: \"cursed"), "{done}");
 
+    // One trait is replaced or removed by its name, and a reminder can wait for a number on the die.
+    let odd = |note: &str, after: u8| json!({"campaign": c, "page": "brannoc", "add": {"traits": {"name": "Odd", "note": note, "after": after}}});
+    t.ok("update_stats", odd("old", 1)).await;
+    let done = t.ok("update_stats", odd("new", 7)).await;
+    assert!(done.matches("Odd").count() == 1 && !done.contains("new"), "{done}");
+    let look = json!({"campaign": c, "actions": [{"kind": "check", "actor": "brannoc", "ability": "wis", "dc": 10, "times": 20, "reason": "x"}]});
+    let done = t.ok("roll_action", look).await;
+    assert!(!done.contains("old"), "{done}");
+    for line in done.lines().filter(|l| l.contains("against DC")) {
+        assert_eq!(line.contains("Remember Odd: new"), line.contains(", 7"), "{line}");
+    }
+    let gone = json!({"campaign": c, "page": "brannoc", "remove": {"traits": "odd"}});
+    assert!(!t.ok("update_stats", gone).await.contains("Odd"));
+
     // A mistake in a later action, or in what follows, rolls nothing and saves nothing.
     let hp = async || t.ok("read_page", json!({"campaign": c, "pages": ["brannoc"]})).await;
     let before = hp().await;

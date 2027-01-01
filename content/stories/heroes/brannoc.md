@@ -14,7 +14,7 @@ Left the army after an order he refused. Sends most of his money to the family o
 
 ## At level 2
 
-`hp` and `max_hp` 20, `resources.action_surge` 1. Add what is below to `traits`.
+`hp` and `max_hp` 20, `resources.action_surge` 1, and Second Wind now restores 1d10 + 2. Add what is below to `traits`.
 
 - **Action Surge**, once per short or long rest: one more action on the same turn, but not to cast a spell.
 - **Tactical Mind**: after a failed ability check, spend a Second Wind and add 1d10. If it still fails, the use is not spent.
