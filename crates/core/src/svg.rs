@@ -1,7 +1,7 @@
 //! Maps as pictures for the debug pages.
 
-use crate::admin::esc;
-use crate::map::{Grid, name};
+use crate::admin::{Names, esc};
+use crate::map::{Grid, TERRAIN, name};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::f64::consts::TAU;
@@ -23,10 +23,16 @@ fn color(terrain: char) -> &'static str {
     }
 }
 
-pub fn location(grid: &Grid) -> String {
+/// Labels get letters, as creatures have numbers.
+fn letter(i: usize) -> String {
+    let c = char::from(b'a' + (i % 26) as u8);
+    if i < 26 { c.into() } else { format!("{c}{}", i / 26 + 1) }
+}
+
+pub fn location(grid: &Grid, names: &Names) -> String {
     let (w, h) = ((grid.width + 1) * SIZE, (grid.height + 1) * SIZE);
     let mut out = format!(
-        "<svg viewBox=\"0 0 {w} {h}\" style=\"max-width:{w}px;width:100%\" font-family=system-ui font-size=12 text-anchor=middle role=img aria-label=Map>"
+        "<div class=map><svg viewBox=\"0 0 {w} {h}\" style=\"max-width:{w}px;width:100%\" font-family=system-ui font-size=12 text-anchor=middle role=img aria-label=Map>"
     );
     let mut square = |x: i32, y: i32, inside: &str| {
         let _ = write!(
@@ -64,37 +70,71 @@ pub fn location(grid: &Grid) -> String {
             square(x, y, &cell);
         }
     }
-    for ((x, y), text) in &grid.labels {
+    for (i, ((x, y), text)) in grid.labels.iter().enumerate() {
         square(
             *x,
             *y,
-            &format!("<title>{}</title><circle cx=26 cy=6 r=5 fill=#c33 />", esc(text)),
-        );
-    }
-    for o in &grid.objects {
-        let r = o.size * SIZE / 2;
-        // Spread hues so that neighbors in the list differ.
-        let hue = o.number * 137 % 360;
-        square(
-            o.at.0,
-            o.at.1,
             &format!(
-                "<title>{0}</title><circle cx={r} cy={r} r={1} fill=\"hsl({hue} 60% 40%)\" stroke=#fff stroke-width=2 /><text x={r} y={2} fill=#fff font-weight=bold>{3}</text>",
-                esc(&o.page),
-                r - 3,
-                r + 4,
-                o.mark()
+                "<title>{}</title><circle cx=23 cy=9 r=8 fill=#a3261b stroke=#fff /><text x=23 y=13 fill=#fff font-size=11>{}</text>",
+                esc(text),
+                letter(i)
             ),
         );
     }
-    out += "</svg><ul>";
+    // Spread hues so that neighbors in the list differ.
+    let color_of = |number: usize| format!("hsl({} 60% 36%)", number * 137 % 360);
     for o in &grid.objects {
-        let _ = write!(out, "<li><b>{}</b> {} at {}</li>", o.mark(), esc(&o.page), name(o.at));
+        let r = o.size * SIZE / 2;
+        let token = format!(
+            "<title>{0}</title><circle cx={r} cy={r} r={1} fill=\"{4}\" stroke=#fff stroke-width=2 /><text x={r} y={2} fill=#fff font-weight=bold>{3}</text>",
+            esc(&names.title(&o.page)),
+            r - 3,
+            r + 4,
+            o.mark(),
+            color_of(o.number)
+        );
+        let token = match names.href(&o.page) {
+            Some(at) => format!("<a href=\"{at}\">{token}</a>"),
+            None => token,
+        };
+        square(o.at.0, o.at.1, &token);
     }
-    for (at, text) in &grid.labels {
-        let _ = write!(out, "<li>{}: {}</li>", name(*at), esc(text));
+    out += "</svg><ul class=legend>";
+    for o in &grid.objects {
+        let hp = names
+            .hp(&o.page)
+            .map_or(String::new(), |(hp, max)| format!(", HP {hp} / {max}"));
+        let _ = write!(
+            out,
+            "<li><span class=mark style=\"background:{}\">{}</span>{} <small>{}{hp}</small></li>",
+            color_of(o.number),
+            o.mark(),
+            names.link(&o.page, None),
+            name(o.at)
+        );
     }
-    out + "</ul>"
+    for (i, (at, text)) in grid.labels.iter().enumerate() {
+        let _ = write!(
+            out,
+            "<li><span class=mark style=\"background:#a3261b\">{}</span>{} <small>{}</small></li>",
+            letter(i),
+            esc(text),
+            name(*at)
+        );
+    }
+    out += "</ul><details><summary>What the colors mean</summary><ul class=legend>";
+    for (c, what) in TERRAIN
+        .iter()
+        .filter(|(c, _)| grid.rows.iter().flatten().any(|r| r == c))
+    {
+        let _ = write!(
+            out,
+            "<li><span class=tile style=\"background:{}\"></span>{}</li>",
+            color(*c),
+            esc(what)
+        );
+    }
+    out + "</ul></details></div>"
 }
 
 /// Places on a circle, joined by routes. World maps have no coordinates.

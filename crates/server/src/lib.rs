@@ -153,15 +153,12 @@ async fn admin_page(app: App, headers: HeaderMap, ask: Ask) -> Response {
         Some(Answer::Admin(r)) => {
             let status = StatusCode::from_u16(r.status).unwrap_or(StatusCode::OK);
             let policy = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'";
-            (
-                status,
-                [
-                    (header::CONTENT_TYPE, r.kind),
-                    (header::CONTENT_SECURITY_POLICY, policy),
-                ],
-                r.body,
-            )
-                .into_response()
+            let headers = [
+                (header::CONTENT_TYPE, r.kind),
+                (header::CONTENT_SECURITY_POLICY, policy),
+            ];
+            let go = r.location.map(|to| [(header::LOCATION, to)]);
+            (status, headers, go, r.body).into_response()
         }
         _ => StatusCode::INTERNAL_SERVER_ERROR.into_response(),
     }

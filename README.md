@@ -23,7 +23,7 @@ only accepts connections from your own computer, and there is no login. Campaign
 
 ## Layout
 
-- `crates/core`: tools, rules, search, maps, logs, MCP and debug pages, with no I/O. It also builds for
+- `crates/core`: tools, rules, search, maps, logs, MCP and debug pages (`src/admin`), with no I/O. It also builds for
   WebAssembly, so that Cloudflare Workers can host it later.
 - `crates/server`: the standalone server, with SQLite and HTTP.
 - `crates/worker`: a local trial of the same core on Cloudflare Workers and D1.

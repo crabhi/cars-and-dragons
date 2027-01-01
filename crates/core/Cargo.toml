@@ -8,8 +8,10 @@ description = "Dungeon master tools without any I/O of their own, so they run na
 [dependencies]
 deunicode = "1"
 getrandom = "0.3"
+pulldown-cmark = { version = "0.13.6", default-features = false, features = ["html"] }
 serde-saphyr = "3"
 serde_json = { workspace = true }
+similar = "3.3.0"
 slug = "0.1"
 strsim = "0.11"
 

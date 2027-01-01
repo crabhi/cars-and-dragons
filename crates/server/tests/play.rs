@@ -248,7 +248,21 @@ async fn a_fight() {
     assert!(!rule.contains("mira"), "{rule}");
 
     let drawn = admin::handle(&context(&t.0), &format!("/page/{c}/sklep"), &HashMap::new(), None).await;
-    assert!(drawn.body.contains("<svg") && drawn.body.contains("<b>1</b> goblin-1 at G3"));
+    assert!(drawn.body.contains("<svg") && drawn.body.contains("title=\"goblin-1\""));
+    assert!(
+        drawn.body.contains("Live map") && drawn.body.contains("<small>G3, HP"),
+        "{}",
+        drawn.body
+    );
+    let log = async |q: &[(&str, &str)]| {
+        let q = q.iter().map(|(k, v)| (k.to_string(), v.to_string())).collect();
+        admin::handle(&context(&t.0), &format!("/log/{c}"), &q, None).await.body
+    };
+    assert!(log(&[]).await.contains("class=row"));
+    assert!(!log(&[("tool", "fight")]).await.contains("<b class=\"small\">Edit map"));
+    assert!(log(&[("find", "nothing like this")]).await.contains("No call matches"));
+    let call = admin::handle(&context(&t.0), &format!("/log/{c}/1"), &HashMap::new(), None).await;
+    assert!(call.status == 200 && call.body.contains("What the agent sent"));
 
     // Every call is in one numbered sequence, and changes point to the call that made them.
     let ctx = context(&t.0);
@@ -311,29 +325,92 @@ async fn campaigns_stay_apart() {
     let mut stranger = context(&t.0);
     stranger.owner = "someone else".into();
     assert!(store::campaign(&stranger, &a).await.is_err());
-    assert_eq!(
-        admin::handle(&stranger, &format!("/log/{a}"), &HashMap::new(), None)
-            .await
-            .status,
-        400
-    );
+    for path in [
+        "log/A",
+        "log/A/1",
+        "book/A",
+        "export/A",
+        "page/A/campaign",
+        "edit/A/campaign",
+    ] {
+        let path = path.replace('A', &a);
+        let answer = admin::handle(&stranger, &path, &HashMap::new(), None).await;
+        assert_eq!(answer.status, 400, "{path}");
+    }
+    let form = HashMap::new();
+    let answer = admin::handle(&stranger, &format!("edit/{a}/campaign"), &form, Some(&form)).await;
+    assert_eq!(answer.status, 400);
 }
 
 #[tokio::test(flavor = "current_thread")]
 async fn admin_edits_survive_a_new_import() {
     let t = Table::new().await;
     let ctx = context(&t.0);
-    let form: HashMap<String, String> = [
+    let open = |path: &'static str| {
+        let ctx = &ctx;
+        async move { admin::handle(ctx, path, &HashMap::new(), None).await.body }
+    };
+    let editor = open("/edit/guide/zombie").await;
+    assert!(
+        editor.contains("hp: 15") && editor.contains("**Undead Fortitude"),
+        "{editor}"
+    );
+    let version = |html: &str| html.split("name=version value=\"").nth(1).unwrap()[..16].to_string();
+    let mut form: HashMap<String, String> = [
+        ("version", version(&editor).as_str()),
         ("title", "Zombie"),
         ("type", "monster"),
         ("summary", "Pomalá <b>mrtvola</b>."),
-        ("text", "x"),
-        ("stats", "{}"),
+        ("now", ""),
+        (
+            "text",
+            "# Mrtvola\r\n\r\n**Kouše**, viz [[guide:wolf|vlk]] a [[nikdo]].\n\n<script>x</script> [zlo](javascript:x)",
+        ),
+        ("stats", "hp: [15"),
     ]
     .map(|(k, v)| (k.to_string(), v.to_string()))
     .into();
-    let saved = admin::handle(&ctx, "/page/guide/zombie", &HashMap::new(), Some(&form)).await;
-    assert!(saved.status == 200 && !saved.body.contains("<b>mrtvola"));
+    let send = async |form: &HashMap<String, String>| {
+        admin::handle(&ctx, "/edit/guide/zombie", &HashMap::new(), Some(form)).await
+    };
+
+    // A mistake keeps what was typed.
+    let wrong = send(&form).await;
+    assert!(wrong.status == 400 && wrong.body.contains("not valid YAML") && wrong.body.contains("**Kouše**"));
+    form.insert("stats".into(), "hp: 15\nmax_hp: 15".into());
+
+    // A preview shows the page and saves nothing.
+    form.insert("action".into(), "preview".into());
+    let preview = send(&form).await.body;
+    assert!(
+        preview.contains("<strong>Kouše</strong>") && preview.contains("lead nowhere: nikdo"),
+        "{preview}"
+    );
+    assert!(!open("/page/guide/zombie").await.contains("Kouše"));
+
+    // Someone else's change in between is not lost without a warning.
+    form.insert("action".into(), "save".into());
+    let good = form.insert("version".into(), "0".repeat(16)).unwrap();
+    assert!(send(&form).await.body.contains("has changed since you opened it"));
+    form.insert("version".into(), good);
+    let saved = send(&form).await;
+    assert_eq!(
+        (saved.status, saved.location.as_deref()),
+        (303, Some("/page/guide/zombie?saved=1"))
+    );
+    let page = open("/page/guide/zombie").await;
+    for part in [
+        "<h1>Mrtvola</h1>",
+        "href=\"/page/guide/wolf\" title=\"guide:wolf\">vlk</a>",
+        "class=missing title=\"There is no page nikdo\"",
+        "&lt;script&gt;",
+        "<del>",
+    ] {
+        assert!(page.contains(part), "{part} is missing in {page}");
+    }
+    for part in ["<b>mrtvola", "<script>", "href=\"javascript"] {
+        assert!(!page.contains(part), "{part} is in {page}");
+    }
     let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
     assert_eq!(prepare(&t.0, &read_content(&dir).unwrap()).await.unwrap(), 0);
     assert!(

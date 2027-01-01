@@ -138,7 +138,7 @@ A creature’s stats can list traits, each with a name and a note in the DM’s 
 - The debug tools combine these logs with the wiki log into one view.
 - Admin and debug views are web pages. They cover location maps, world maps, DM notes and anything else that helps explain the DM’s decisions.
 - The tool developer gets admin access, which is a separate role from players.
-- An admin can edit the DM guide and stories in the debug UI.
+- An admin can edit the DM guide and stories in the debug UI. Pages are shown as people read them, and a separate editor works with their markup, shows a preview and warns when the page has changed meanwhile. The pages need no scripts.
 - The admin map shows everything the DM has placed.
 
 ## Tool list (draft)
