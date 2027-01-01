@@ -208,8 +208,28 @@ pub fn book_name(scope: &str) -> Option<&'static str> {
     }
 }
 
+/// A whole page. `email` and `logout` are of whoever looks at it.
+pub fn html(title: &str, top: &str, email: &str, logout: Option<&str>, status: u16, body: &str) -> Response {
+    let who = logout.map_or(String::new(), |to| {
+        format!(
+            "<div class=who><small>{}</small><a class=button href=\"{to}\">Log out</a></div>",
+            esc(email)
+        )
+    });
+    Response {
+        status,
+        kind: "text/html; charset=utf-8",
+        location: None,
+        body: format!(
+            "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>{}</title><style>{}</style><header><div>{top}{who}</div></header><main>{body}</main></html>",
+            esc(title),
+            include_str!("style.css")
+        ),
+    }
+}
+
 impl View<'_> {
-    pub fn show(&self, status: u16, body: &str) -> Response {
+    pub fn show<D: Db>(&self, ctx: &Ctx<'_, D>, status: u16, body: &str) -> Response {
         let here = |yes: bool| if yes { " aria-current=page" } else { "" };
         let mut top = format!(
             "<nav aria-label=Books><a href=/{}>Campaigns</a><a href=/book/{GUIDE}{}>DM guide</a><a href=/book/{STORIES}{}>Stories</a><a href=/checks{}>Checks</a><a href=/users{}>Users</a></nav>",
@@ -242,16 +262,8 @@ impl View<'_> {
         if !self.bare {
             out += &format!("<h1>{}</h1>", esc(self.title));
         }
-        Response {
-            status,
-            kind: "text/html; charset=utf-8",
-            location: None,
-            body: format!(
-                "<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content=\"width=device-width\"><title>{}</title><style>{}</style><header><div>{top}</div></header><main>{out}{body}</main></html>",
-                esc(self.title),
-                include_str!("style.css")
-            ),
-        }
+        out += body;
+        html(self.title, &top, &ctx.user.email, ctx.logout, status, &out)
     }
 }
 

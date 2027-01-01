@@ -27,6 +27,12 @@ pub struct Response {
     pub body: String,
 }
 
+/// Tells someone who logged in that they may not go on. They can log out and come back as someone else.
+pub fn refused(why: &str, email: &str, logout: Option<&str>) -> Response {
+    let body = format!("<h1>No access</h1><p>{}</p>", esc(why));
+    view::html("No access", "", email, logout, 403, &body)
+}
+
 pub async fn handle<D: Db>(
     ctx: &Ctx<'_, D>,
     path: &str,
@@ -34,12 +40,7 @@ pub async fn handle<D: Db>(
     form: Option<&HashMap<String, String>>,
 ) -> Response {
     if ctx.user.role != Role::Admin {
-        return Response {
-            status: 403,
-            kind: "text/plain; charset=utf-8",
-            location: None,
-            body: "Only admins can see these pages.".into(),
-        };
+        return refused("Only admins can see these pages.", &ctx.user.email, ctx.logout);
     }
     let parts: Vec<&str> = path.trim_matches('/').splitn(3, '/').collect();
     let result = match (&parts[..], form) {
@@ -60,6 +61,7 @@ pub async fn handle<D: Db>(
                 ..View::default()
             };
             return view.show(
+                ctx,
                 404,
                 "<p>There is no such address. <a href=/>Go to the campaigns</a></p>",
             );
@@ -70,7 +72,7 @@ pub async fn handle<D: Db>(
             title: "That did not work",
             ..View::default()
         };
-        view.show(400, &format!("<p>{}</p>", esc(&e.0)))
+        view.show(ctx, 400, &format!("<p>{}</p>", esc(&e.0)))
     })
 }
 
@@ -126,7 +128,7 @@ async fn home<D: Db>(ctx: &Ctx<'_, D>) -> Result<Response> {
         title: "Campaigns",
         ..View::default()
     };
-    Ok(view.show(200, &(out + "</table>")))
+    Ok(view.show(ctx, 200, &(out + "</table>")))
 }
 
 /// The order in which a book lists its types of pages. Others follow by name.
@@ -303,7 +305,7 @@ async fn book<D: Db>(ctx: &Ctx<'_, D>, scope: &str, query: &HashMap<String, Stri
         query: q,
         ..View::default()
     };
-    Ok(view.show(200, &out))
+    Ok(view.show(ctx, 200, &out))
 }
 
 /// What a page links to in its own words, and what its stats name.
@@ -399,7 +401,7 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: Option<&s
             out += "<p>It was deleted. This is what happened to it:</p>";
             out.extend(rows.iter().map(|r| log::entry(r, scope, false)));
         }
-        return Ok(view.show(404, &out));
+        return Ok(view.show(ctx, 404, &out));
     };
     let mut out = format!(
         "<div class=top><h1>{}</h1><a class=button href=\"/edit/{}/{}\">Edit</a></div>",
@@ -448,7 +450,7 @@ async fn page<D: Db>(ctx: &Ctx<'_, D>, scope: &str, slug: &str, saved: Option<&s
     }
     view.title = &p.title;
     view.bare = true;
-    Ok(view.show(200, &out))
+    Ok(view.show(ctx, 200, &out))
 }
 
 /// Every change of one page, or of all of them, latest first.
@@ -571,7 +573,7 @@ async fn editor<D: Db>(ctx: &Ctx<'_, D>, scope: &str, book: &str, slug: &str, dr
         book,
         ..View::default()
     };
-    Ok(view.show(status, &(out + "</div>")))
+    Ok(view.show(ctx, status, &(out + "</div>")))
 }
 
 /// The page as the form describes it.

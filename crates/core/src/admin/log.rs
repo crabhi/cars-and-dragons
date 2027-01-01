@@ -278,7 +278,7 @@ pub async fn timeline<D: Db>(ctx: &Ctx<'_, D>, id: &str, query: &HashMap<String,
         tab: "log",
         ..View::default()
     };
-    Ok(view.show(200, &out))
+    Ok(view.show(ctx, 200, &out))
 }
 
 fn row(c: &Row, id: &str, made: &[&Row]) -> String {
@@ -359,5 +359,5 @@ pub async fn call<D: Db>(ctx: &Ctx<'_, D>, id: &str, seq: &str) -> Result<Respon
         tab: "log",
         ..View::default()
     };
-    Ok(view.show(200, &out))
+    Ok(view.show(ctx, 200, &out))
 }

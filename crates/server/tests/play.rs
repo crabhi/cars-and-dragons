@@ -345,7 +345,18 @@ async fn campaigns_stay_apart() {
             "users",
             "checks",
         ] {
+            other.logout = None;
             let answer = admin::handle(&other, &look(path), &HashMap::new(), None).await;
+            assert!(!answer.body.contains("Log out"), "{path}");
+            other.logout = Some("/leave");
+            let answer = admin::handle(&other, &look(path), &HashMap::new(), None).await;
+            assert!(
+                path.starts_with("export") && role == Role::Admin
+                    || answer
+                        .body
+                        .contains("other@example.com</small><a class=button href=\"/leave\">Log out"),
+                "{path}"
+            );
             assert_eq!(answer.status, status, "{path}");
             assert_eq!(
                 answer.body.contains("Zlý mlýn"),

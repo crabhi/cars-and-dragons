@@ -6,9 +6,8 @@ request reaches the Worker.
 Two things must be true before someone gets in. They have logged in through Access, and an admin has added their address
 to the users. The Worker checks both on every request, so without Access it refuses everyone.
 
-Nobody has gone through this guide on a real account yet. The build, the configuration, the migrations and the checks of
-users were tried with Wrangler 4.177 on a local database and with made-up logins. Steps marked *unconfirmed* come only
-from documentation.
+The server runs at `cd.sedlakovi.org`, where Access refuses anyone without a login. `wrangler.production.toml` already
+has that address and database. Steps marked *unconfirmed* come only from documentation.
 
 ## What to know first
 
@@ -22,7 +21,7 @@ from documentation.
 
 ## What you need
 
-- A Cloudflare account with a domain on it. This guide uses `dm.example.com`.
+- A Cloudflare account with a domain on it. This guide uses `cd.sedlakovi.org`.
 - The Workers Paid plan, from [5 USD a month](https://developers.cloudflare.com/workers/platform/pricing/). The free plan
   allows [10 ms of processor time per request](https://developers.cloudflare.com/workers/platform/limits/#cpu-time). We
   have not measured whether that is enough. Paid also keeps 30 days of database history instead of 7.
@@ -52,7 +51,7 @@ npx wrangler login
 `weur` is Western Europe. `npx wrangler d1 create --help` lists the other locations.
 
 ```bash
-npx wrangler d1 create dungeon-master --location weur
+npx wrangler d1 create cars-and-dragons --location weur
 ```
 
 Put the printed ID in `database_id` in `wrangler.production.toml` and commit it. It is not a secret. If Wrangler offers to
@@ -61,32 +60,32 @@ edit the configuration for you, decline.
 ### 2. Fill the database
 
 ```bash
-npx wrangler d1 migrations apply dungeon-master --remote -c wrangler.production.toml
+npx wrangler d1 migrations apply cars-and-dragons --remote -c wrangler.production.toml
 ```
 
 *Unconfirmed:* Wrangler sends each migration in a single request, and `0004_content.sql` is 6 MB. If Cloudflare refuses
 that one, load it as a file instead:
 
 ```bash
-npx wrangler d1 execute dungeon-master --remote -c wrangler.production.toml --file ../core/migrations/0004_content.sql
+npx wrangler d1 execute cars-and-dragons --remote -c wrangler.production.toml --file ../core/migrations/0004_content.sql
 ```
 
 Only if that succeeded, record it as applied:
 
 ```bash
-npx wrangler d1 execute dungeon-master --remote -c wrangler.production.toml --command "INSERT INTO d1_migrations (name) VALUES ('0004_content.sql')"
+npx wrangler d1 execute cars-and-dragons --remote -c wrangler.production.toml --command "INSERT INTO d1_migrations (name) VALUES ('0004_content.sql')"
 ```
 
 Either way, check that the books are there. There should be 1484 pages in all.
 
 ```bash
-npx wrangler d1 execute dungeon-master --remote -c wrangler.production.toml --command "SELECT scope, count(*) AS pages FROM pages GROUP BY scope"
+npx wrangler d1 execute cars-and-dragons --remote -c wrangler.production.toml --command "SELECT scope, count(*) AS pages FROM pages GROUP BY scope"
 ```
 
 ### 3. Upload the Worker without an address
 
-`wrangler.production.toml` turns off the `workers.dev` address and the previews, and its domain is commented out. So
-nobody can reach the Worker yet.
+`wrangler.production.toml` turns off the `workers.dev` address and the previews, so nobody can reach the
+Worker yet. For a new deployment, first comment out `[[routes]]` there.
 
 ```bash
 npx wrangler deploy -c wrangler.production.toml
@@ -107,7 +106,7 @@ check keeps strangers out.
 
 ### 5. Put the Worker behind Access
 
-1. In the Cloudflare dashboard open **Workers & Pages**, the Worker `dungeon-master`, then the **Access** tab.
+1. In the Cloudflare dashboard open **Workers & Pages**, the Worker `cars-and-dragons`, then the **Access** tab.
 2. Select **Protect this Worker behind Access**, then **All traffic**, and choose the policy from the previous step.
 3. In **Zero Trust > Access controls > Applications**, edit the application this created. Allow only Google as the login
    method.
@@ -121,11 +120,11 @@ check keeps strangers out.
 
 *Unconfirmed:* Cloudflare documents Managed OAuth for self-hosted applications, and protecting a Worker creates one, but
 does not show the two together. If the setting is missing, create a self-hosted application for the address
-`dm.example.com` with the same policy, and turn it on there.
+`cd.sedlakovi.org` with the same policy, and turn it on there.
 
 ### 6. Give it an address
 
-Uncomment `[[routes]]` in `wrangler.production.toml`, enter your domain, and deploy again.
+Put `[[routes]]` back in `wrangler.production.toml` with your domain, and deploy again.
 
 ```bash
 npx wrangler deploy -c wrangler.production.toml
@@ -134,7 +133,7 @@ npx wrangler deploy -c wrangler.production.toml
 ### 7. Check that strangers are kept out
 
 ```bash
-curl -i -X POST https://dm.example.com/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+curl -i -X POST https://cd.sedlakovi.org/mcp -H 'Content-Type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
 ```
 
 The answer must be `401` with a `WWW-Authenticate` header. If it is
@@ -143,18 +142,18 @@ The answer must be `401` with a `WWW-Authenticate` header. If it is
 
 ### 8. Connect Claude
 
-Add `https://dm.example.com/mcp` as a [custom
+Add `https://cd.sedlakovi.org/mcp` as a [custom
 connector](https://claude.com/docs/connectors/custom/add-unlisted.md). On Team and Enterprise plans an owner adds it for
 the organization. For Claude Code:
 
 ```bash
-claude mcp add --transport http dungeon-master https://dm.example.com/mcp
+claude mcp add --transport http dungeon-master https://cd.sedlakovi.org/mcp
 ```
 
 Log in with Google, then ask Claude to start a game. It should offer the stories.
 
-Open `https://dm.example.com/` in a browser. The first admin sees the debug pages and adds the others under **Users**.
-Then try an account that is not there, which must be refused.
+Open `https://cd.sedlakovi.org/` in a browser. The first admin sees the debug pages and adds the others under **Users**.
+Then try an account that is not there, which must be refused. Every page has a **Log out** button to change accounts.
 
 ### 9. Turn on the contradiction check, if you want it
 
@@ -172,14 +171,14 @@ npx wrangler secret put TYPESAFE_API_KEY -c wrangler.production.toml
 2. If there are new migrations, note the database's current bookmark, so that you can come back to it:
 
    ```bash
-   npx wrangler d1 time-travel info dungeon-master -c wrangler.production.toml
+   npx wrangler d1 time-travel info cars-and-dragons -c wrangler.production.toml
    ```
 
 3. Apply the migrations, then deploy. The old code runs for a moment on the new database, so a migration should only add
    things.
 
    ```bash
-   npx wrangler d1 migrations apply dungeon-master --remote -c wrangler.production.toml
+   npx wrangler d1 migrations apply cars-and-dragons --remote -c wrangler.production.toml
    ```
 
    ```bash
@@ -203,7 +202,7 @@ npx wrangler rollback -c wrangler.production.toml
 prints a bookmark for undoing it.
 
 ```bash
-npx wrangler d1 time-travel restore dungeon-master -c wrangler.production.toml --bookmark=BOOKMARK
+npx wrangler d1 time-travel restore cars-and-dragons -c wrangler.production.toml --bookmark=BOOKMARK
 ```
 
 Instead of a bookmark you can give a time, such as `--timestamp=2027-01-15T20:00:00Z`.
@@ -217,12 +216,12 @@ For a copy of your own, save the tables `users`, `campaigns`, `pages`, `links`, 
 index is not needed, since it can be built from the pages. There is no script yet that restores such a copy.
 
 ```bash
-npx wrangler d1 execute dungeon-master --remote -c wrangler.production.toml --json --command "SELECT * FROM pages" > pages.json
+npx wrangler d1 execute cars-and-dragons --remote -c wrangler.production.toml --json --command "SELECT * FROM pages" > pages.json
 ```
 
 ## Look inside
 
-Admins see the campaigns, every call and change, and the answers of Jev in the debug pages at `https://dm.example.com/`.
+Admins see the campaigns, every call and change, and the answers of Jev in the debug pages at `https://cd.sedlakovi.org/`.
 
 Errors and requests as they happen:
 
@@ -235,14 +234,14 @@ Older ones are in the dashboard, in the Worker's **Observability** tab.
 If no admin can log in any more, add one by hand, with the address in lower case:
 
 ```bash
-npx wrangler d1 execute dungeon-master --remote -c wrangler.production.toml --command "INSERT INTO users (email, role, added) VALUES ('someone@example.com', 'admin', '2027-01-01T00:00:00Z')"
+npx wrangler d1 execute cars-and-dragons --remote -c wrangler.production.toml --command "INSERT INTO users (email, role, added) VALUES ('someone@example.com', 'admin', '2027-01-01T00:00:00Z')"
 ```
 
 ## When something is wrong
 
 | What you see | What to check |
 | --- | --- |
-| Claude cannot connect or log in | Managed OAuth is on and the redirect address from step 5 is allowed. `https://dm.example.com/.well-known/oauth-authorization-server` must answer without a login. |
+| Claude cannot connect or log in | Managed OAuth is on and the redirect address from step 5 is allowed. `https://cd.sedlakovi.org/.well-known/oauth-authorization-server` must answer without a login. |
 | Google refuses the login | The person is a test user of the Google app. |
 | Access refuses after the login | The person's address is in the policy. |
 | `403`, "may not use this server" | An admin has added the address that the message names, under **Users**. |

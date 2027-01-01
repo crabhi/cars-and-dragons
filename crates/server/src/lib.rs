@@ -39,6 +39,7 @@ pub fn context<'a>(db: &'a Sqlite, email: &str, role: Role) -> Ctx<'a, Sqlite> {
             email: email.into(),
             role,
         },
+        logout: None,
         now: now(),
     }
 }

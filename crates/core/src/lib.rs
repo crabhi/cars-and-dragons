@@ -77,6 +77,8 @@ pub struct Ctx<'a, D: Db> {
     pub db: &'a D,
     /// Who is asking. They own the campaigns they start, and the log names them.
     pub user: users::User,
+    /// Where a browser logs out, if this host has a login.
+    pub logout: Option<&'static str>,
     /// RFC 3339 time of the request.
     pub now: String,
 }

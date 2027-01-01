@@ -50,7 +50,7 @@ pub async fn page<D: Db>(ctx: &Ctx<'_, D>, problem: Option<&str>) -> Result<Resp
         title: "Users",
         ..View::default()
     };
-    Ok(view.show(if problem.is_some() { 400 } else { 200 }, &out))
+    Ok(view.show(ctx, if problem.is_some() { 400 } else { 200 }, &out))
 }
 
 pub async fn change<D: Db>(ctx: &Ctx<'_, D>, form: &HashMap<String, String>) -> Result<Response> {
@@ -143,5 +143,5 @@ pub async fn checks<D: Db>(ctx: &Ctx<'_, D>, query: &HashMap<String, String>) ->
         title: "Checks by Jev",
         ..View::default()
     };
-    Ok(view.show(200, &out))
+    Ok(view.show(ctx, 200, &out))
 }

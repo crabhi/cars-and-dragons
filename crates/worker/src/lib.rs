@@ -18,6 +18,9 @@ struct D1 {
     jev: Option<String>,
 }
 
+/// Cloudflare Access serves this address on every domain that it protects.
+const LOGOUT: &str = "/cdn-cgi/access/logout";
+
 /// A page is saved before it is checked, so a slow answer is not worth waiting for.
 const PATIENCE: Duration = Duration::from_secs(2);
 
@@ -137,10 +140,31 @@ fn pairs(text: &[u8]) -> HashMap<String, String> {
     url::form_urlencoded::parse(text).into_owned().collect()
 }
 
+/// A debug page for the browser.
+fn answer(page: admin::Response) -> worker::Result<Response> {
+    let headers = Headers::new();
+    headers.set("Content-Type", page.kind)?;
+    headers.set("Content-Security-Policy", admin::POLICY)?;
+    headers.set("Cache-Control", "private, no-store")?;
+    if let Some(to) = page.location {
+        headers.set("Location", &to)?;
+    }
+    Ok(Response::ok(page.body)?.with_status(page.status).with_headers(headers))
+}
+
+/// Plain text for an agent, and a page for a browser. Whoever logged in can log out there.
+fn refuse(request: &Request, why: &str, email: &str) -> worker::Result<Response> {
+    if request.path() == "/mcp" {
+        return Response::error(why, 403);
+    }
+    let logout = (!email.is_empty()).then_some(LOGOUT);
+    answer(admin::refused(why, email, logout))
+}
+
 #[event(fetch)]
 async fn fetch(mut request: Request, env: Env, context: worker::Context) -> worker::Result<Response> {
     let Some(email) = email(&context).await else {
-        return Response::error("Log in through Cloudflare Access first.", 403);
+        return refuse(&request, "Log in through Cloudflare Access first.", "");
     };
     let db = D1 {
         db: env.d1("DB")?,
@@ -149,20 +173,19 @@ async fn fetch(mut request: Request, env: Env, context: worker::Context) -> work
     let user = match users::find(&db, &email).await {
         Ok(Some(user)) => user,
         Ok(None) => {
-            return Response::error(
-                format!("{email} may not use this server. Ask an admin to add you."),
-                403,
-            );
+            let why = format!("{email} may not use this server. Ask an admin to add you.");
+            return refuse(&request, &why, &email);
         }
         Err(e) => return Err(worker::Error::RustError(e.0)),
     };
     let url = request.url()?;
     if from_elsewhere(&request, &url)? {
-        return Response::error("This request came from another website.", 403);
+        return refuse(&request, "This request came from another website.", &email);
     }
     let ctx = Ctx {
         db: &db,
         user,
+        logout: Some(LOGOUT),
         now: now(),
     };
     if url.path() == "/mcp" {
@@ -182,13 +205,5 @@ async fn fetch(mut request: Request, env: Env, context: worker::Context) -> work
     };
     let path = percent_encoding::percent_decode_str(url.path()).decode_utf8_lossy();
     let query = pairs(url.query().unwrap_or("").as_bytes());
-    let page = admin::handle(&ctx, &path, &query, form.as_ref()).await;
-    let headers = Headers::new();
-    headers.set("Content-Type", page.kind)?;
-    headers.set("Content-Security-Policy", admin::POLICY)?;
-    headers.set("Cache-Control", "private, no-store")?;
-    if let Some(to) = page.location {
-        headers.set("Location", &to)?;
-    }
-    Ok(Response::ok(page.body)?.with_status(page.status).with_headers(headers))
+    answer(admin::handle(&ctx, &path, &query, form.as_ref()).await)
 }
