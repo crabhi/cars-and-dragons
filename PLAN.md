@@ -119,7 +119,7 @@ The second round showed the DM writing the same facts on several pages, which th
 - **Text and summary:** what stays true. Values from the stats, such as level or gold, never go there.
 - **Stats:** numbers and abilities.
 
-An optional check asks the decision model Jev whether a saved page contradicts its own summary. The page is saved first, so a missing key, an error or a slow answer never blocks it. The debug pages show the answer beside each change.
+An optional check asks the decision model Jev whether a saved page contradicts its own summary. It works in the standalone server and on Cloudflare, wherever `TYPESAFE_API_KEY` is set. The page is saved first, so a missing key, an error or a slow answer never blocks it. The debug pages show the answer beside each change.
 
 ### Traits
 
@@ -222,7 +222,7 @@ The books are how the DM sees the data, and the single database is how we store 
 
 ### Loading the books on Cloudflare
 
-The first load of the guide and stories is a migration that `dm-server --sql` generates from the Markdown files. A test checks that it gives the same pages as the standalone server’s import. The file is about 6 MB, so it is committed only with the first release. Later content changes need a three-way merge with pages edited in production, which is future work.
+The first load of the guide and stories is a migration, `0004_content.sql`. Like any other migration it stays as it was written and is not regenerated when the Markdown files change. New content will need a migration of its own, with a three-way merge if pages were edited in production. That is future work, for when we have new data.
 
 **Note for implementing agents:** these choices are open to challenge. You are free to propose anything we missed when designing the tools. If a choice such as the storage or the implementation language turns out to be wrong, suggest a different one, backed by data on where it hurt us during implementation.
 

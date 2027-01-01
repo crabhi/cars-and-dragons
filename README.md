@@ -21,6 +21,9 @@ Debug pages with the books, maps and the log of each campaign are at http://127.
 only accepts connections from your own computer, and there is no login. Campaigns are kept in
 `data/dm.db`.
 
+To have saved pages checked for contradictions by the decision model Jev, set `TYPESAFE_API_KEY` before you start the
+server. Without it, everything else works the same.
+
 ## Layout
 
 - `crates/core`: tools, rules, search, maps, logs, MCP and debug pages (`src/admin`), with no I/O. It also builds for

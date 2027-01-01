@@ -3,9 +3,9 @@ repos:
     rev: v5.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^playtest/runs/
+        exclude: ^(playtest/runs/|crates/core/migrations/0004_content\.sql$)
       - id: end-of-file-fixer
-        exclude: ^playtest/runs/
+        exclude: ^(playtest/runs/|crates/core/migrations/0004_content\.sql$)
       - id: mixed-line-ending
         args: [--fix=lf]
       - id: check-yaml
@@ -14,6 +14,7 @@ repos:
       - id: check-merge-conflict
       - id: check-added-large-files
         args: [--maxkb=1024]
+        exclude: ^crates/core/migrations/0004_content\.sql$
   - repo: local
     hooks:
       - id: rustfmt

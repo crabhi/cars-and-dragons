@@ -10,4 +10,3 @@ result
 __pycache__
 /crates/worker/build
 /crates/worker/target
-crates/core/migrations/*_content.sql

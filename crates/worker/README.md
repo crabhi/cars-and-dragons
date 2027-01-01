@@ -14,12 +14,8 @@ npx wrangler d1 migrations apply dungeon-master --local
 npx wrangler dev
 ```
 
-The guide and the stories come in as one more migration, generated from `content`. It is 6 MB and changes with every edit,
-so it is committed only with the first release. Until then a test checks that it gives the same books as the standalone
-server's import. To try it locally:
+The guide and the stories come in with the migration `0004_content.sql`. It holds them as they were when it was written,
+and it is not regenerated when `content` changes.
 
-```bash
-cargo run -p dm-server -- --sql > crates/core/migrations/0004_content.sql
-```
-
-To check saved pages for contradictions, set the secret `TYPESAFE_API_KEY`.
+To check saved pages for contradictions, set the secret `TYPESAFE_API_KEY`. The standalone server does the same check when
+that is an environment variable.

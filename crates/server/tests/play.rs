@@ -944,20 +944,20 @@ async fn saving_works_whatever_jev_says() {
 }
 
 #[tokio::test(flavor = "current_thread")]
-async fn the_first_load_as_sql_gives_the_same_books() {
-    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../content");
-    let pages = read_content(&dir).unwrap();
-    let sql = store::first_load(&pages);
+async fn the_migrations_alone_fill_the_books() {
+    let dir = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../core/migrations");
+    let sql = std::fs::read_to_string(dir.join("0004_content.sql")).unwrap();
     // D1 takes statements of up to 100 kB.
     assert!(sql.split(";\n").all(|s| s.len() < 90_000));
-    let file = std::env::temp_dir().join(format!("dm-first-load-{}.db", std::process::id()));
+    let file = std::env::temp_dir().join(format!("dm-migrations-{}.db", std::process::id()));
     let path = file.to_str().unwrap();
     drop(Sqlite::open(path).unwrap());
     rusqlite::Connection::open(path).unwrap().execute_batch(&sql).unwrap();
     let t = Table(Sqlite::open(path).unwrap());
-    assert_eq!(prepare(&t.0, &pages).await.unwrap(), 0, "nothing is left to import");
     let found = t.ok("search", json!({"book": "guide", "query": "zombies"})).await;
     assert!(found.contains("guide:zombie |"), "{found}");
+    let story = json!({"title": "Mill", "summary": "Two.", "story": "stories:silent-mill"});
+    assert!(t.ok("start_campaign", story).await.contains("Page: silent-mill/odo"));
     drop(t);
     for end in ["", "-wal", "-shm"] {
         let _ = std::fs::remove_file(format!("{path}{end}"));
