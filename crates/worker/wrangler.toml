@@ -20,3 +20,10 @@ aud = "local"
 
 [access.dev.identity]
 email = "dev@localhost"
+
+[observability.logs]
+enabled = true
+invocation_logs = true
+
+[observability.traces]
+enabled = false
